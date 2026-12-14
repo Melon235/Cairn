@@ -1,0 +1,17 @@
+BIN ?= .venv/bin
+PYTHON = $(BIN)/python
+TEST = $(PYTHON) -m pytest -q
+
+.PHONY: setup lint typecheck test-unit test-contract verify
+setup:
+	uv sync --frozen
+lint:
+	$(BIN)/ruff check .
+	$(BIN)/ruff format --check .
+typecheck:
+	$(BIN)/mypy
+test-unit:
+	$(TEST) tests/unit
+test-contract:
+	$(TEST) tests/contract
+verify: lint typecheck test-unit test-contract
