@@ -19,3 +19,7 @@
 复验树 `2144f6cfe6b3b3c5ac216ef8e3d613950de0b6a1`。独立 make verify 83 项通过，PG 加模拟适配器 8 passed in 6.33s，真实模型集成 1 passed in 140.61s；随后发现 Part I 的分块与模式版本名不符合固定基线，CHANGES_REQUIRED。已引用上游 chunker-v7 默认值、改为 schema-v1，拒绝不同构建指纹发布和旧水位使用，增加版本漂移负例与真实指纹断言。
 
 附加打包检查基于上述复验树。沙箱中 uv 缓存锁只读；宿主临时副本 uv build --offline --wheel 退出 0，含 worker 和两份 SQL。离线 pip 从约束解析缺 cryptography，改用锁文件 uv sync --offline --frozen --no-install-project --no-dev，再装 wheel。uv pip check 核对 31 包，仓库外版本、index --help 和 schema 命令均退出 0。最终发行复现留在 S8。
+
+最终复核 PASS。树 `44ffc00d4c437f38390ba1b01cff9cb644438be5`，相对基线的二进制 diff SHA-256 `c632046ff85400643864b7a5f932e82f2db6a1a844c8e4c6470ce2550e0f587f`。独立验证和实施者各自 make verify 退出 0，83 项通过。独立验证上游构建指纹和旧水位拒绝，三个问题关闭。实施者在最终树重跑 test_index.py，9 passed in 7.23s，真实 test-atlasrag-integration，1 passed in 144.94s，退出 0，0 跳过。额外上游固定版本回归使用 Python -B -m pytest -p no:cacheprovider，沙箱挂起终止 143，宿主 12 个相关文件 256 passed in 22.70s，退出 0，原仓未改。自用工作区与集成测试数据隔离，不因后者成功而声称自用经验已建立索引。下一阶段 S5 全量归档及独立恢复。
+
+项目闭环使用隔离部署的真实 MCP 服务。对干净代码提交 `e17c0d92232da427b81c527513ff9a29ff4b6519` 执行 context_get 和 change_capture，再在新进程用 change_get 和 memory_get 核对来源及正文，退出 0。回执 `rcpt-56003878f1f64e7c88114575ce5c54c7`，记忆提交 `e10e154c8a6c95722e2bb0ac27fcc52ce4220f01`，工作区经验 `mem-ef4c9f1b320e446d97d867c6f165b527`，UPDATED / COMMITTED，投影 READY，索引 PENDING。S4 gate PASS。
