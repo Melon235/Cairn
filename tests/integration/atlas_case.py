@@ -1,0 +1,103 @@
+"""Opt-in explicit target. Missing infrastructure fails this gate."""
+
+import pytest
+
+from cairn import atlas
+from cairn.binding import bind
+from cairn.context import ContextRequest, QueryService, TaskScope
+from cairn.errors import CairnError
+from cairn.evidence import maintenance, publication, sync
+from cairn.service import MemoryService
+
+from .support import approve, create, modify
+
+
+def test_real_ingestion_hybrid_scope_and_maintenance(service, tmp_path, repo, monkeypatch):
+    assert atlas.configured(), "Configure a dedicated AtlasRAG stack"
+    other = MemoryService(bind(tmp_path / "second", tmp_path / "home", repo, "shop", "other"))
+    foreign = approve(
+        other,
+        other.capture(
+            create(other, "private", title="Foreign audit", body="foreign_only retry batch ID")
+        ),
+    )
+    sync(other)
+    dev = service
+    mid = approve(dev, dev.capture(create(dev, "own", scope={"modules": ["billing"]})))
+    blocked = approve(
+        dev,
+        dev.capture(create(dev, "tax", title="Separate module", scope={"modules": ["tax"]})),
+    )
+    dev.capture(create(dev, "pending", title="Unapproved proposal"))
+    indexed = sync(dev)
+    with dev.db.connection() as conn:
+        pub = publication(dev.db, conn)
+        assert {entry.memory_id for entry in pub.entries.values()} == {mid, blocked}
+    assert indexed["documents"] == 2
+    assert (
+        indexed["pipeline"]
+        == "91562c1705cc9f7cac47cf8447422afccc225bf2904aff3bb490d5c356c853f1"
+    )
+    assert dev.change_get("own").index_status == "READY"
+    query = QueryService(dev)
+    request = ContextRequest(
+        task="foreign_only retry batch ID",
+        phase="plan",
+        scope=TaskScope(modules=("billing",)),
+        token_budget=32000,
+    )
+    with maintenance(dev.db):
+        structured = query.context(request)
+        assert structured.degradation_reasons == ["ATLASRAG_MAINTENANCE"]
+        assert structured.mandatory_constraints[0]["memory_id"] == mid
+        assert not structured.supporting_documents
+
+    pack = query.context(request)
+    assert not pack.degradation_reasons
+    assert pack.retrieval_mode == "STRUCTURED+HYBRID"
+    assert (
+        pack.committed_memory_revision
+        == pack.projected_memory_revision
+        == pack.indexed_memory_revision
+    )
+    assert foreign not in pack.model_dump_json() and blocked not in pack.model_dump_json()
+    assert len(pack.supporting_documents) == 1
+    doc = pack.supporting_documents[0]
+    assert doc["memory_id"] == mid
+    assert doc["record_version"] == pack.mandatory_constraints[0]["record_version"]
+    assert doc["sources"] == pack.mandatory_constraints[0]["sources"]
+    assert doc["document_id"].startswith("doc_") and doc["revision_id"].startswith("rev_")
+    assert doc["retrieval_chunk_ids"] and doc["context_id"] not in doc["retrieval_chunk_ids"]
+    assert doc["dense_hits"] == doc["bm25_hits"] == 1
+    assert doc["ordering"] == "RERANKER"
+    assert all(
+        doc["scores"][key] is not None
+        for key in ("dense_score", "bm25_score", "fusion_score", "rerank_score")
+    )
+    assert "Keep the batch ID" in doc["content"] and "foreign_only" not in doc["content"]
+
+    old = dev.read().view.records[mid]
+    approve(dev, dev.capture(modify(dev, old, "remove", op="deprecate_proposal")))
+    revoked = query.context(request)
+    assert revoked.degradation_reasons == ["INDEX_LAG"]
+    assert not revoked.mandatory_constraints and not revoked.supporting_documents
+    assert (
+        revoked.indexed_memory_revision
+        == indexed["indexed_memory_revision"]
+        != revoked.memory_revision
+    )
+    after = query.context(
+        request.model_copy(update={"scope": TaskScope(modules=("billing", "tax"))})
+    )
+    assert after.degradation_reasons == ["INDEX_LAG"] and after.supporting_documents
+    assert {d["memory_id"] for d in after.supporting_documents} == {blocked}
+    assert mid not in after.model_dump_json()
+    # A real refusal on a loopback address never falls back to an Internet search.
+    monkeypatch.setenv("CAIRN_MILVUS_URI", "http://127.0.0.1:1")
+    with pytest.raises(CairnError, match="INDEX_UNAVAILABLE"):
+        sync(dev)
+    degraded = query.context(request.model_copy(update={"scope": TaskScope(modules=("tax",))}))
+    assert "INDEX_UNAVAILABLE" in degraded.degradation_reasons
+    assert degraded.retrieval_mode == "STRUCTURED" and not degraded.supporting_documents
+    assert degraded.mandatory_constraints[0]["memory_id"] == blocked
+    assert degraded.indexed_memory_revision == indexed["indexed_memory_revision"]

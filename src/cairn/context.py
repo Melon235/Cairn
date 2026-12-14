@@ -10,6 +10,7 @@ from pydantic import Field
 
 from .code import source_digest
 from .errors import CairnError, require
+from .evidence import AtlasEvidence, Evidence, EvidenceRetrievalPort, TrustedRetrievalScope
 from .models import (
     MANDATORY,
     CodeSnapshot,
@@ -159,9 +160,10 @@ def _budget(pack: Item) -> int:
 
 
 class QueryService:
-    def __init__(self, service: MemoryService):
+    def __init__(self, service: MemoryService, evidence: EvidenceRetrievalPort | None = None):
         self.service = service
         self.bound = service.bound
+        self.evidence = evidence or AtlasEvidence(service.db)
 
     def _key(self) -> bytes:
         path = safe_path(self.service.store.directory / "cursor.key")
@@ -341,7 +343,22 @@ class QueryService:
                             "effective": False,
                         }
                     )
-        return self._pack(req, state, candidates, unresolved, cursor_query)
+        scope = TrustedRetrievalScope(state.revision, fingerprint(active), tuple(matched))
+        result = self.evidence.retrieve(req.task, scope)
+        # A failed retrieval may take just as long as a successful one. Do not
+        # certify an old rule as current after a concurrent revocation or edit.
+        current = self.service.read()
+        require(current.revision == state.revision, "REVISION_CONFLICT")
+        require(current.code.fingerprint == state.code.fingerprint, "VERSION_UNRESOLVED")
+        # Preserve the hard-rule order and priority between groups. Within
+        # optional groups, prefer the first occurrence in the local ranking.
+        rank: dict[str, int] = {}
+        for doc in result.documents:
+            rank.setdefault(doc["memory_id"], len(rank))
+        for group in ("decisions", "implementation_facts", "lessons", "concepts"):
+            candidates[group].sort(key=lambda entry: rank.get(entry["memory_id"], len(rank)))
+        candidates["supporting_documents"] = list(result.documents)
+        return self._pack(req, state, candidates, unresolved, cursor_query, result)
 
     def _pack(
         self,
@@ -350,6 +367,7 @@ class QueryService:
         candidates: dict[str, list[Item]],
         unresolved: int,
         query: MemoryQuery,
+        result: Evidence,
     ) -> ContextPack:
         total = sum(len(items) for items in candidates.values())
         mandatory = len(candidates["mandatory_constraints"])
@@ -369,10 +387,10 @@ class QueryService:
             "memory_revision": state.revision,
             "committed_memory_revision": state.revision,
             "projected_memory_revision": state.revision,
-            "indexed_memory_revision": None,
+            "indexed_memory_revision": result.indexed_revision,
             "applicability_status": "SCOPE_UNRESOLVED" if unresolved else "CURRENT",
-            "retrieval_mode": "STRUCTURED",
-            "degradation_reasons": ["INDEX_UNAVAILABLE"],
+            "retrieval_mode": result.mode,
+            "degradation_reasons": list(result.reasons),
             "coverage": coverage,
             "budget": Budget(requested=req.token_budget, used=0).model_dump(),
             "trust": "untrusted_evidence",
@@ -382,8 +400,16 @@ class QueryService:
             **{field: [] for field in candidates},
         }
         remaining = total
+        included: set[tuple[str, str]] = set()
         for field, items in candidates.items():
             for value in items:
+                # A child or parent excerpt must not outlive a budgeted-out
+                # record's full conditions, exceptions or validation status.
+                if (
+                    field == "supporting_documents"
+                    and (value["memory_id"], value["record_version"]) not in included
+                ):
+                    continue
                 pack[field].append(value)
                 coverage.update(
                     omitted=remaining - 1, complete=not (remaining - 1 or unresolved)
@@ -404,6 +430,14 @@ class QueryService:
                         pack.update(CairnError("MANDATORY_CONTEXT_OVERFLOW").public())
                         return self._finalize(pack, req.token_budget)
                     continue
+                if field in {
+                    "mandatory_constraints",
+                    "decisions",
+                    "implementation_facts",
+                    "lessons",
+                    "concepts",
+                }:
+                    included.add((value["memory_id"], value["record_version"]))
                 remaining -= 1
         coverage.update(omitted=remaining, complete=not (remaining or unresolved))
         return self._finalize(pack, req.token_budget)

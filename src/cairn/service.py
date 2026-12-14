@@ -10,6 +10,7 @@ from .changes import ChangeReceipt, ChangeRequest, Proposal, ReceiptCore, receip
 from .code import snapshot
 from .db import Connection, Database
 from .errors import CairnError, require
+from .evidence import index_status
 from .git import ancestor
 from .models import CodeSnapshot
 from .mutations import capture_files, reviewed_files
@@ -68,6 +69,17 @@ class MemoryService:
                 reasons.append("MEMORY_NOT_READY")
             if projected != rev:
                 reasons.append("PROJECTION_PENDING")
+            indexed, lag = (
+                index_status(
+                    self.db,
+                    rev,
+                    None
+                    if state.view.stale_main
+                    else fingerprint(state.view.applicable(state.code)),
+                )
+                if projected
+                else (None, ["INDEX_UNAVAILABLE"])
+            )
             return {
                 "project_id": self.bound.project_id,
                 "workspace_id": self.bound.workspace_id,
@@ -75,13 +87,13 @@ class MemoryService:
                 "memory_revision": rev,
                 "committed_memory_revision": rev,
                 "projected_memory_revision": projected,
-                "indexed_memory_revision": None,
+                "indexed_memory_revision": indexed,
                 "archive_due": None,
                 "code_snapshot": state.code.model_dump(),
                 "applicability_status": "REBASE_REQUIRED"
                 if state.view.stale_main
                 else "CURRENT",
-                "degradation_reasons": reasons + ["INDEX_UNAVAILABLE"],
+                "degradation_reasons": reasons + lag,
             }
 
     def repair(self) -> str:
@@ -110,10 +122,25 @@ class MemoryService:
             )
 
     def _receipt(self, core: ReceiptCore, revision: str, ready: bool) -> ChangeReceipt:
+        indexed = False
+        if ready:
+            from .atlas import configured
+
+            if configured():
+                try:
+                    current = self.store.head()
+                    state = self._snapshot(current, self.store.read(current))
+                    _, reasons = index_status(
+                        self.db, current, fingerprint(state.view.applicable(state.code))
+                    )
+                    indexed = not reasons
+                except CairnError:
+                    pass
         return ChangeReceipt(
             **core.model_dump(),
             memory_revision=revision,
             projection_status="READY" if ready else "PENDING",
+            index_status="READY" if indexed else "PENDING",
         )
 
     def _lookup(self, files: Files, revision: str, key: str) -> tuple[ReceiptCore, str]:

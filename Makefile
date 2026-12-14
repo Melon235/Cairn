@@ -25,3 +25,7 @@ test-failure-injection:
 .PHONY: test-codex-discovery
 test-codex-discovery:
 	$(PYTHON) scripts/check_codex_discovery.py
+
+.PHONY: test-atlasrag-integration
+test-atlasrag-integration:
+	$(TEST) tests/integration/atlas_case.py

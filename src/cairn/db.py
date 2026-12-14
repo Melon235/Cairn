@@ -42,7 +42,7 @@ class Database:
     def migrate(self) -> None:
         with self.connection() as conn, conn.transaction():
             conn.execute("SELECT pg_advisory_xact_lock(176116289)")
-            for name in ("001_projection.sql",):
+            for name in ("001_projection.sql", "002_evidence.sql"):
                 migration = resources("cairn").joinpath(name).read_text(encoding="utf-8")
                 conn.execute(psycopg.sql.SQL(migration))
 

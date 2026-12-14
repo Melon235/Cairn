@@ -18,6 +18,7 @@ _MESSAGES = {
     "CURSOR_EXPIRED": "Restart this query against the current snapshot.",
     "NOT_IMPLEMENTED": "This capability is unavailable.",
     "ATLASRAG_MAINTENANCE": "The evidence index is in maintenance.",
+    "INDEX_UNAVAILABLE": "Check the local evidence adapter and its dedicated stores.",
     "MANDATORY_CONTEXT_OVERFLOW": "Read all mandatory pages before proceeding.",
     "ARCHIVE_CORRUPT": "Integrity check failed. Use a verified archive.",
     "ARCHIVE_STORAGE_FULL": "Free storage space, then retry the pinned job.",

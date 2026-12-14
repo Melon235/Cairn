@@ -14,6 +14,7 @@ from .changes import ChangeReceipt, ChangeRequest, Proposal
 from .code import snapshot, source_digest
 from .context import ContextPack, ContextRequest, MemoryQuery, QueryService
 from .errors import CairnError
+from .evidence import sync
 from .models import CodeSnapshot, Draft, MemoryRecord, ProjectBinding, WorkspaceBinding
 from .service import MemoryService
 
@@ -57,6 +58,7 @@ def parser() -> argparse.ArgumentParser:
         commands.add_parser(command).add_argument("request", help="JSON file, or - for stdin")
     commands.add_parser("migrate")
     commands.add_parser("repair")
+    commands.add_parser("index").add_argument("action", choices=("sync",))
     source = commands.add_parser("source")
     source.add_argument("path")
     capture = commands.add_parser("capture")
@@ -84,7 +86,9 @@ def execute(args: argparse.Namespace) -> object:
     service = MemoryService(bound)
     if args.command == "migrate":
         service.db.migrate()
-        return {"schema_version": 1}
+        return {"schema_version": 2}
+    if args.command == "index":
+        return sync(service)
     if args.command == "repair":
         return {"projected_memory_revision": service.repair()}
     if args.command == "source":

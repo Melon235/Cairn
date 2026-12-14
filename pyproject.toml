@@ -36,3 +36,7 @@ files = ["src/cairn"]
 
 [tool.setuptools.package-data]
 cairn = ["*.sql"]
+
+[[tool.mypy.overrides]]
+module = ["atlasrag.*", "pymilvus.*", "torch.*"]
+ignore_missing_imports = true

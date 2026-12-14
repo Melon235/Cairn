@@ -120,7 +120,7 @@ def test_management_cli(service, tmp_path):
     def run(*args, data=None):
         return json.loads(subprocess.check_output([*cmd, *args], input=data, text=True))
 
-    assert run("migrate")["schema_version"] == 1
+    assert run("migrate")["schema_version"] == 2
     assert run("source", "design.md")["repo"] == "shop"
     receipt = run("capture", "-", data=create(service).model_dump_json())
     assert receipt == run("change-get", "c1")
