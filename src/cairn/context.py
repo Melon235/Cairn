@@ -1,8 +1,8 @@
 """Deterministic rule selection, bounded presentation and snapshot-tied queries."""
 
 import hmac
+import os
 import secrets
-from fnmatch import fnmatchcase
 from typing import Any, Literal
 from uuid import uuid4
 
@@ -25,9 +25,12 @@ from .models import (
     Scope,
     Text,
 )
+from .relations import RelationFilter, expand, neighbors
 from .safety import atomic_write, canonical, digest, safe_path
+from .scopes import path_matches as path_matches
 from .service import MemoryService, Snapshot
 from .views import fingerprint
+from .wiki import Wiki
 
 Item = dict[str, Any]
 
@@ -51,6 +54,7 @@ class MemoryQuery(Model):
     kinds: tuple[Kind, ...] = Field(default=(), max_length=6)
     scope: TaskScope | None = None
     mandatory_only: bool = False
+    relation: RelationFilter | None = None
     limit: int = Field(default=20, ge=1, le=50, strict=True)
     cursor: str | None = Field(default=None, max_length=128)
 
@@ -66,6 +70,7 @@ class Coverage(Model):
     mandatory_omitted: int
     omitted: int
     unresolved_scope_count: int
+    relation_omitted: int = 0
     mandatory_query: Item | None = None
 
 
@@ -95,6 +100,7 @@ class ContextPack(Model):
     concepts: list[Item]
     supporting_documents: list[Item]
     related_implementations_and_tests: list[Item]
+    navigation: list[Item]
     proposals: list[Item]
     conflicts: list[Item]
     stale_references: list[Item]
@@ -106,22 +112,6 @@ class ContextPack(Model):
     safe_message: str | None = None
     retryable: bool | None = None
     trust: Literal["untrusted_evidence"] = "untrusted_evidence"
-
-
-def path_matches(path: str, pattern: str) -> bool:
-    """A single star stays within a component. A double star spans zero or more."""
-    parts = path.split("/")
-    reachable = {0}
-    for spec in pattern.split("/"):
-        if not reachable:
-            return False
-        if spec == "**":
-            reachable = set(range(min(reachable), len(parts) + 1))
-        else:
-            reachable = {
-                i + 1 for i in reachable if i < len(parts) and fnmatchcase(parts[i], spec)
-            }
-    return len(parts) in reachable
 
 
 def match(scope: Scope, task: TaskScope | None) -> bool | None:
@@ -164,6 +154,8 @@ class QueryService:
         self.service = service
         self.bound = service.bound
         self.evidence = evidence or AtlasEvidence(service.db)
+        self.relations = os.getenv("CAIRN_RELATIONS") == "1"
+        self.wiki = os.getenv("CAIRN_WIKI") == "1"
 
     def _key(self) -> bytes:
         path = safe_path(self.service.store.directory / "cursor.key")
@@ -218,6 +210,17 @@ class QueryService:
         state = self.service.read()
         offset = self._offset(state, req)
         records = state.view.applicable(state.code)
+        metadata: Item = {}
+        if req.relation:
+            require(self.relations, "NOT_IMPLEMENTED")
+            anchor_id = req.relation.anchor_id
+            historical = req.relation.edge == "supersedes"
+            anchor = (state.view.records if historical else records).get(anchor_id)
+            require(anchor and match(anchor.scope, req.scope), "NOT_FOUND")
+            links = self.service.db.links(state.revision, state.view.records)
+            ids, hops = neighbors(links, req.relation)
+            records = {i: r for i, r in records.items() if i in ids}
+            metadata["relation_hops"] = hops
         matches = {
             i: match(r.scope, req.scope)
             for i, r in records.items()
@@ -234,6 +237,7 @@ class QueryService:
             "next_cursor": self._cursor(state, req, end) if end < len(hits) else None,
             "complete": end >= len(hits) and not unresolved,
             "unresolved_scope_count": unresolved,
+            **metadata,
             "trust": "untrusted_evidence",
         }
 
@@ -292,6 +296,7 @@ class QueryService:
             "supporting_documents",
             "related_implementations_and_tests",
             "proposals",
+            "navigation",
         )
         candidates: dict[str, list[Item]] = {name: [] for name in fields}
         candidates["mandatory_constraints"] = [item(r) for r in rules]
@@ -345,6 +350,28 @@ class QueryService:
                     )
         scope = TrustedRetrievalScope(state.revision, fingerprint(active), tuple(matched))
         result = self.evidence.retrieve(req.task, scope)
+        rank: dict[str, int] = {}
+        for doc in result.documents:
+            rank.setdefault(doc["memory_id"], len(rank))
+        omitted = 0
+        if self.relations:
+            links = self.service.db.links(state.revision, state.view.records)
+            related, omitted = expand(
+                links,
+                {r.memory_id: r for r in matched},
+                [r.memory_id for r in rules] + list(rank),
+            )
+            candidates["related_implementations_and_tests"] = related
+            rank = {
+                mid: i
+                for i, mid in enumerate(
+                    dict.fromkeys([entry["memory_id"] for entry in related] + list(rank))
+                )
+            }
+        wiki_error = None
+        if self.wiki:
+            pages, wiki_error = Wiki(self.service).load(state)
+            candidates["navigation"] = [row for row in pages if row["memory_id"] in matched_ids]
         # A failed retrieval may take just as long as a successful one. Do not
         # certify an old rule as current after a concurrent revocation or edit.
         current = self.service.read()
@@ -352,13 +379,12 @@ class QueryService:
         require(current.code.fingerprint == state.code.fingerprint, "VERSION_UNRESOLVED")
         # Preserve the hard-rule order and priority between groups. Within
         # optional groups, prefer the first occurrence in the local ranking.
-        rank: dict[str, int] = {}
-        for doc in result.documents:
-            rank.setdefault(doc["memory_id"], len(rank))
         for group in ("decisions", "implementation_facts", "lessons", "concepts"):
             candidates[group].sort(key=lambda entry: rank.get(entry["memory_id"], len(rank)))
         candidates["supporting_documents"] = list(result.documents)
-        return self._pack(req, state, candidates, unresolved, cursor_query, result)
+        return self._pack(
+            req, state, candidates, unresolved, cursor_query, result, omitted, wiki_error
+        )
 
     def _pack(
         self,
@@ -368,8 +394,10 @@ class QueryService:
         unresolved: int,
         query: MemoryQuery,
         result: Evidence,
+        omitted_links: int,
+        wiki_error: str | None,
     ) -> ContextPack:
-        total = sum(len(items) for items in candidates.values())
+        total = sum(len(items) for items in candidates.values()) + omitted_links
         mandatory = len(candidates["mandatory_constraints"])
         coverage = Coverage(
             complete=not unresolved,
@@ -377,6 +405,8 @@ class QueryService:
             mandatory_omitted=0,
             omitted=0,
             unresolved_scope_count=unresolved,
+            relation_omitted=len(candidates["related_implementations_and_tests"])
+            + omitted_links,
         ).model_dump()
         pack: Item = {
             "request_id": uuid4().hex,
@@ -390,7 +420,7 @@ class QueryService:
             "indexed_memory_revision": result.indexed_revision,
             "applicability_status": "SCOPE_UNRESOLVED" if unresolved else "CURRENT",
             "retrieval_mode": result.mode,
-            "degradation_reasons": list(result.reasons),
+            "degradation_reasons": list(result.reasons) + ([wiki_error] if wiki_error else []),
             "coverage": coverage,
             "budget": Budget(requested=req.token_budget, used=0).model_dump(),
             "trust": "untrusted_evidence",
@@ -406,8 +436,18 @@ class QueryService:
                 # A child or parent excerpt must not outlive a budgeted-out
                 # record's full conditions, exceptions or validation status.
                 if (
-                    field == "supporting_documents"
+                    field
+                    in {
+                        "supporting_documents",
+                        "related_implementations_and_tests",
+                        "navigation",
+                    }
                     and (value["memory_id"], value["record_version"]) not in included
+                ):
+                    continue
+                if (
+                    field == "related_implementations_and_tests"
+                    and (value["anchor_id"], value["anchor_version"]) not in included
                 ):
                     continue
                 pack[field].append(value)
@@ -438,6 +478,8 @@ class QueryService:
                     "concepts",
                 }:
                     included.add((value["memory_id"], value["record_version"]))
+                if field == "related_implementations_and_tests":
+                    coverage["relation_omitted"] -= 1
                 remaining -= 1
         coverage.update(omitted=remaining, complete=not (remaining or unresolved))
         return self._finalize(pack, req.token_budget)

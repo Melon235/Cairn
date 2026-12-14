@@ -15,6 +15,8 @@ _MESSAGES = {
     "SECRET_DETECTED": "Remove sensitive content before submitting.",
     "INVALID_REQUEST": "Check the request against its schema.",
     "NOT_FOUND": "No visible object matches this request.",
+    "LIFECYCLE_CONFLICT": "Replacement history is inconsistent or exceeds the safety limit.",
+    "WIKI_UNAVAILABLE": "Navigation exceeds the local rendering limit.",
     "CURSOR_EXPIRED": "Restart this query against the current snapshot.",
     "NOT_IMPLEMENTED": "This capability is unavailable.",
     "ATLASRAG_MAINTENANCE": "The evidence index is in maintenance.",

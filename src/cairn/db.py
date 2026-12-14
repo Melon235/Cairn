@@ -10,7 +10,8 @@ from psycopg.types.json import Jsonb
 
 from .binding import Binding
 from .errors import CairnError, require
-from .models import MemoryRecord
+from .models import MemoryRecord, Relation
+from .relations import Link
 from .safety import digest
 from .store import Failpoint, Store, no_fault
 from .views import Files, Records, all_views, receipts
@@ -73,6 +74,34 @@ class Database:
             )
             result[record.memory_id] = record
         return result
+
+    def links(self, revision: str, records: Records) -> list[Link]:
+        """Use only this view's projected edges. Verify completeness as well as membership."""
+        expected = {
+            Link(mid, edge) for mid, record in records.items() for edge in record.relations
+        }
+        with self.locked() as conn:
+            require(self.bound.store.head() == revision, "REVISION_CONFLICT")
+            require(self.watermark(conn) == revision, "MEMORY_NOT_READY")
+            rows = conn.execute(
+                "SELECT source_id,edge_type,target_id,source_refs FROM cairn_v1.edges "
+                "WHERE store_id=%s AND channel=%s ORDER BY source_id,edge_type,target_id",
+                (self.store_id, "ws/" + self.bound.workspace_id),
+            )
+            try:
+                links = [
+                    Link(
+                        str(mid),
+                        Relation.model_validate(
+                            {"type": kind, "target_id": target, "source_ids": refs}
+                        ),
+                    )
+                    for mid, kind, target, refs in rows
+                ]
+            except ValueError:
+                raise CairnError("MEMORY_NOT_READY") from None
+        require(set(links) == expected and len(links) == len(expected), "MEMORY_NOT_READY")
+        return links
 
     def project(
         self,

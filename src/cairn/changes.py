@@ -41,6 +41,12 @@ class Operation(Model):
             raise ValueError("supply a complete draft except when retiring a record")
         if self.record and any(r.type == "supersedes" for r in self.record.relations):
             raise ValueError("use propose_supersession for lifecycle changes")
+        if self.record:
+            # Bound new captures without changing v1 storage or rejecting an
+            # existing project just because it has a longer historical list.
+            scope = self.record.scope
+            if max(len(scope.paths), len(scope.modules), len(scope.concepts)) > 128:
+                raise ValueError("at most 128 entries per scope dimension")
         return self
 
 

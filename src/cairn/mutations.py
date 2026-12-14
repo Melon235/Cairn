@@ -14,7 +14,7 @@ from .changes import (
 )
 from .code import verify_sources
 from .errors import CairnError, require
-from .models import Applicability, CodeSnapshot, Draft, MemoryRecord, Relation, now
+from .models import Applicability, CodeSnapshot, Draft, MemoryRecord, Relation, Source, now
 from .safety import canonical, digest, scan
 from .views import (
     MAIN,
@@ -52,6 +52,18 @@ def verify_target(op: Operation, records: Records) -> MemoryRecord | None:
             "INVALID_REQUEST",
         )
     return old
+
+
+def preserved_sources(
+    old: MemoryRecord | None, action: str, draft: Draft
+) -> tuple[Source, ...]:
+    """An edit may not reassign the evidence behind an approved replacement."""
+    if not old or action not in {"revise", "add_relation"}:
+        return ()
+    ids = {sid for e in old.relations if e.type == "supersedes" for sid in e.source_ids}
+    frozen = tuple(s for s in old.sources if s.source_id in ids)
+    require(set(frozen) <= set(draft.sources), "SOURCE_UNVERIFIED")
+    return old.sources if action == "add_relation" else frozen
 
 
 def _record(
@@ -129,7 +141,7 @@ def capture_files(
                 bound.project_id,
                 code.head_commit,
                 op.record.sources,
-                preserved=keep.sources if keep else (),
+                preserved=preserved_sources(old, op.op, op.record),
             )
             for rel in op.record.relations:
                 require(
@@ -137,7 +149,14 @@ def capture_files(
                     "SOURCE_UNVERIFIED",
                 )
         record = _record(bound, op, old, req, code)
-        validate_relations({**view.records, record.memory_id: record})
+        if op.publish_to == "main":
+            # A main proposal cannot rely on a private replacement of a main ID.
+            for rel in record.relations:
+                require(
+                    view.records[rel.target_id].applicability.workspace_id is None,
+                    "SCOPE_DENIED",
+                )
+        validate_relations({**view.records, record.memory_id: record}, pending=True)
         if record.lifecycle == "accepted":
             output[record_path(bound.prefix, record.memory_id)] = record.markdown()
             accepted.append(record.memory_id)
@@ -227,7 +246,7 @@ def reviewed_files(
             bound.project_id,
             code.head_commit,
             record.sources,
-            preserved=keep.sources if keep else (),
+            preserved=preserved_sources(old, prop.action, record),
         )
         if record.kind in {"BUSINESS_RULE", "ENGINEERING_CONVENTION", "ARCHITECTURE_DECISION"}:
             require(

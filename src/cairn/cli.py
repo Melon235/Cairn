@@ -19,6 +19,7 @@ from .errors import CairnError
 from .evidence import sync
 from .models import CodeSnapshot, Draft, MemoryRecord, ProjectBinding, WorkspaceBinding
 from .service import MemoryService
+from .wiki import Wiki
 
 SCHEMAS: list[type[BaseModel]] = [
     ProjectBinding,
@@ -64,6 +65,7 @@ def parser() -> argparse.ArgumentParser:
     commands.add_parser("migrate")
     commands.add_parser("repair")
     commands.add_parser("index").add_argument("action", choices=("sync",))
+    commands.add_parser("wiki").add_argument("action", choices=("build",))
     archive = commands.add_parser("archive").add_subparsers(dest="action", required=True)
     create = archive.add_parser("create")
     create.add_argument("--project", required=True)
@@ -127,6 +129,8 @@ def execute(args: argparse.Namespace) -> object:
         return archives.restore(args.archive_id, args.target)
     if args.command == "index":
         return sync(service)
+    if args.command == "wiki":
+        return Wiki(service).build()
     if args.command == "repair":
         return {"projected_memory_revision": service.repair()}
     if args.command == "source":

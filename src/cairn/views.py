@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from .changes import Proposal, ReceiptCore
 from .errors import require
 from .models import CodeSnapshot, MemoryRecord, WorkspaceBinding
+from .relations import validate_relations as validate_relations
 from .safety import digest
 from .store import Store
 
@@ -44,36 +45,6 @@ def active(records: Records, code: CodeSnapshot | None = None) -> Records:
 
 def fingerprint(records: Records) -> str:
     return digest({i: r.record_version for i, r in records.items()})
-
-
-def validate_relations(records: Records) -> None:
-    """All endpoints must be in this view. Supersession never crosses kinds or cycles."""
-    edges: dict[str, set[str]] = {}
-    for mid, record in records.items():
-        seen = set()
-        for rel in record.relations:
-            require(rel.target_id in records and rel.target_id != mid, "SOURCE_UNVERIFIED")
-            edge = (rel.type, rel.target_id)
-            require(edge not in seen, "INVALID_REQUEST")
-            seen.add(edge)
-            if rel.type == "supersedes":
-                require(records[rel.target_id].kind == record.kind, "INVALID_REQUEST")
-                edges.setdefault(mid, set()).add(rel.target_id)
-    # Iterative traversal avoids recursive blowups even with long histories.
-    done: set[str] = set()
-    for root in edges:
-        stack = [(root, False)]
-        visiting: set[str] = set()
-        while stack:
-            node, closing = stack.pop()
-            if closing:
-                visiting.remove(node)
-                done.add(node)
-            elif node not in done:
-                require(node not in visiting, "INVALID_REQUEST")
-                visiting.add(node)
-                stack.append((node, True))
-                stack.extend((target, False) for target in edges.get(node, set()))
 
 
 @dataclass(frozen=True)
