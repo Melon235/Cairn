@@ -1,0 +1,267 @@
+[
+  {
+    "task": 1,
+    "before": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+    "category": "review",
+    "modules": [
+      "runtime",
+      "cache"
+    ],
+    "query": "Check cache completion and maintenance transitions in the application runtime."
+  },
+  {
+    "task": 2,
+    "before": "287315e828a0c6a60fa31510edd5cf431b5915cd",
+    "category": "feature",
+    "modules": [
+      "runtime"
+    ],
+    "query": "Connect production graph resources to the shared application composition."
+  },
+  {
+    "task": 3,
+    "before": "ce15289de7959438ef5ed6dfb541f47aad0a8129",
+    "category": "fix",
+    "modules": [
+      "runtime",
+      "cache"
+    ],
+    "query": "Ensure query registration and cache writes settle on cancellation."
+  },
+  {
+    "task": 4,
+    "before": "52d9a33d02a1b77f7997b8afc37e39e2b0a19f33",
+    "category": "fix",
+    "modules": [
+      "runtime"
+    ],
+    "query": "Settle all resources on startup failure before giving up process ownership."
+  },
+  {
+    "task": 5,
+    "before": "7323baf2054a6801451328ac921b71ca7f90827e",
+    "category": "refactor",
+    "modules": [
+      "runtime"
+    ],
+    "query": "Reconcile health probes, concurrent admission and graceful shutdown."
+  },
+  {
+    "task": 6,
+    "before": "3fddda86b18ee4adbecccd460981c22b0682e218",
+    "category": "fix",
+    "modules": [
+      "sync"
+    ],
+    "query": "Handle interrupted source deletion and startup recovery safety."
+  },
+  {
+    "task": 7,
+    "before": "57f3b01f2ab579cb03dba312f4f898467e12519e",
+    "category": "fix",
+    "modules": [
+      "cache"
+    ],
+    "query": "Handle ambiguous freshness and concurrent Query Cache updates."
+  },
+  {
+    "task": 8,
+    "before": "6ffab315def59973f47015f742ff4c133af7eec2",
+    "category": "fix",
+    "modules": [
+      "parent"
+    ],
+    "query": "Check canonical Parent Cache identity against published data."
+  },
+  {
+    "task": 9,
+    "before": "deda9190451ad1148e05e34171f3bc50ef80869c",
+    "category": "refactor",
+    "modules": [
+      "cache",
+      "runtime"
+    ],
+    "query": "Coordinate Redis write fencing and resource wiring across the runtime."
+  },
+  {
+    "task": 10,
+    "before": "38a0a425f04e19e9ed75b3a03e156590ccc9bd41",
+    "category": "integration",
+    "modules": [
+      "cache"
+    ],
+    "query": "Make the live cache readiness and write fence transitions reliable."
+  },
+  {
+    "task": 11,
+    "before": "3a9de079281118879f247abc6e9b38a3239f7d5a",
+    "category": "fix",
+    "modules": [
+      "cache",
+      "runtime",
+      "sync"
+    ],
+    "query": "Reconcile cache validation and startup verification with cleanup failures."
+  },
+  {
+    "task": 12,
+    "before": "5f74b201b076850bc18da9ecff12b56acde0260b",
+    "category": "fix",
+    "modules": [
+      "runtime"
+    ],
+    "query": "Preserve ownership of a partially opened database pool during startup cleanup."
+  },
+  {
+    "task": 13,
+    "before": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+    "category": "feature",
+    "modules": [
+      "server",
+      "runtime"
+    ],
+    "query": "Provide the local HTTP application foundation above the shared runtime."
+  },
+  {
+    "task": 14,
+    "before": "e8b7994ec10b7bbcc75d9cf0baf6d1e4d8f651af",
+    "category": "fix",
+    "modules": [
+      "server",
+      "runtime"
+    ],
+    "query": "Review how a server exposes health and coordinator status to local clients."
+  },
+  {
+    "task": 15,
+    "before": "b4c024874ebee0905562333a3cd5d4f4063c20e7",
+    "category": "feature",
+    "modules": [
+      "query",
+      "server"
+    ],
+    "query": "Add bounded session management, query API and disconnect supervision."
+  },
+  {
+    "task": 16,
+    "before": "d3c5587023a44fd56db9a001ae6e6d175c2599dd",
+    "category": "fix",
+    "modules": [
+      "query"
+    ],
+    "query": "Settle cancellation races between a query supervisor and running tasks."
+  },
+  {
+    "task": 17,
+    "before": "019b71890af00c2a75f3b3e60344a9d378542c97",
+    "category": "feature",
+    "modules": [
+      "stream",
+      "control"
+    ],
+    "query": "Provide safe progress streaming and maintenance operation tracking."
+  },
+  {
+    "task": 18,
+    "before": "e59ca88e5acae39efa20af4e3a408faa10b22753",
+    "category": "move",
+    "modules": [
+      "query",
+      "stream"
+    ],
+    "query": "Share cancellation settlement across streaming and HTTP request paths."
+  },
+  {
+    "task": 19,
+    "before": "12bd521700f9ffab91c38d58284e5d1089d36cb4",
+    "category": "feature",
+    "modules": [
+      "launcher",
+      "cli"
+    ],
+    "query": "Build an operational command interface and launcher with safe ownership."
+  },
+  {
+    "task": 20,
+    "before": "56ffdec7a692e2203f8419f84cbf5e0bb9d8585d",
+    "category": "fix",
+    "modules": [
+      "launcher",
+      "control"
+    ],
+    "query": "Reconcile lifecycle metadata, operation settlement and launcher cleanup."
+  },
+  {
+    "task": 21,
+    "before": "8dab02b6d8d22eb7a290181843526e6d8c322d77",
+    "category": "replace",
+    "modules": [
+      "launcher",
+      "cli"
+    ],
+    "query": "Update shutdown acknowledgement for the revised lifecycle protocol."
+  },
+  {
+    "task": 22,
+    "before": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+    "category": "feature",
+    "modules": [
+      "browser"
+    ],
+    "query": "Serve the web client with the existing local application."
+  },
+  {
+    "task": 23,
+    "before": "fc07bbd2d285943437bdbb5daf0e1c69e0767ed6",
+    "category": "fix",
+    "modules": [
+      "browser"
+    ],
+    "query": "Reconcile request ownership and cancellation in the browser client."
+  },
+  {
+    "task": 24,
+    "before": "774565ccc96454a21a6d9418fe5b78046a4798e1",
+    "category": "fix",
+    "modules": [
+      "browser"
+    ],
+    "query": "Bound status and query response processing when the client waits for a body."
+  },
+  {
+    "task": 25,
+    "before": "c86acc5c25415baaf7df61284443d3bb13ada344",
+    "category": "feature",
+    "modules": [
+      "execution"
+    ],
+    "query": "Prepare model dispatch for a bounded acceptance run."
+  },
+  {
+    "task": 26,
+    "before": "0928c33cfee0a4fc8fdc1baa812c05705460fd0b",
+    "category": "refactor",
+    "modules": [
+      "index"
+    ],
+    "query": "Revise local retrieval representations and the indexing pipeline."
+  },
+  {
+    "task": 27,
+    "before": "8149feba2d65b939aa8f4021c52e5b174f846e23",
+    "category": "control",
+    "modules": [
+      "format"
+    ],
+    "query": "Reformat a long condition for the static checks without changing behavior."
+  },
+  {
+    "task": 28,
+    "before": "969c9b8ab2a55c267a07bb521faded007102a4c4",
+    "category": "control",
+    "modules": [
+      "visual"
+    ],
+    "query": "Adjust visual presentation of the knowledge workbench without changing the API."
+  }
+]

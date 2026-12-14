@@ -1,0 +1,62 @@
+{
+  "archive": {
+    "current_rules": 24,
+    "move_checks": {
+      "18": [
+        "src/atlasrag/server/service.py"
+      ],
+      "19": [
+        "src/atlasrag/server/cancellation.py"
+      ],
+      "20": []
+    },
+    "receipts": 44,
+    "relations": 19,
+    "review_operations": 41,
+    "rule_set_digest": "43001adc2ffd88c82e23d51ba7c3220785c6f08c5e032f332bff1ae760c1ea4b",
+    "same_set": true,
+    "seconds": {
+      "archive": 3.2444179089998215,
+      "capture": 12.869435437001812,
+      "review": 10.281256534997738,
+      "snapshot": 4.188419699998121,
+      "wiki": 3.121405297995807
+    }
+  },
+  "batches": [
+    {
+      "documents": 17,
+      "seconds": 535.9027819780003,
+      "task": 1
+    },
+    {
+      "documents": 16,
+      "seconds": 490.90606357899924,
+      "task": 13
+    },
+    {
+      "documents": 1,
+      "seconds": 33.98854914700132,
+      "task": 18
+    },
+    {
+      "documents": 1,
+      "seconds": 32.46370475200092,
+      "task": 19
+    },
+    {
+      "documents": 1,
+      "seconds": 34.439741463000246,
+      "task": 21
+    },
+    {
+      "documents": 8,
+      "seconds": 247.6145237460005,
+      "task": 22
+    }
+  ],
+  "budget": 12000,
+  "pipeline": "91562c1705cc9f7cac47cf8447422afccc225bf2904aff3bb490d5c356c853f1",
+  "repeats": 2,
+  "tasks_digest": "8f8f136e52c7cc53c1ec0227a23e7c9e26646b16b45a32478b9f6861055ef5d1"
+}

@@ -1,0 +1,411 @@
+[
+  {
+    "task": 1,
+    "after": "287315e828a0c6a60fa31510edd5cf431b5915cd",
+    "rules": [
+      "root",
+      "transition",
+      "cancel",
+      "parent"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/runtime/coordinator.py",
+      "src/atlasrag/runtime/maintenance.py",
+      "src/atlasrag/services/cache/session.py",
+      "src/atlasrag/services/local_evidence/parent_context.py"
+    ]
+  },
+  {
+    "task": 2,
+    "after": "1d57d14b98987d00b47f4dc2c7a39c471c9ac00e",
+    "rules": [
+      "root",
+      "pool"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/runtime/production.py",
+      "src/atlasrag/runtime/resources.py"
+    ]
+  },
+  {
+    "task": 3,
+    "after": "52d9a33d02a1b77f7997b8afc37e39e2b0a19f33",
+    "rules": [
+      "transition",
+      "cancel"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/coordinator.py",
+      "src/atlasrag/services/cache/session.py"
+    ]
+  },
+  {
+    "task": 4,
+    "after": "7323baf2054a6801451328ac921b71ca7f90827e",
+    "rules": [
+      "root",
+      "ownership"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/runtime/coordinator.py"
+    ]
+  },
+  {
+    "task": 5,
+    "after": "3fddda86b18ee4adbecccd460981c22b0682e218",
+    "rules": [
+      "root",
+      "transition"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/runtime/coordinator.py",
+      "src/atlasrag/runtime/gate.py",
+      "src/atlasrag/runtime/health.py",
+      "src/atlasrag/runtime/tasks.py"
+    ]
+  },
+  {
+    "task": 6,
+    "after": "57f3b01f2ab579cb03dba312f4f898467e12519e",
+    "rules": [
+      "transition",
+      "safety"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/coordinator.py",
+      "src/atlasrag/services/sync/deletion.py",
+      "src/atlasrag/services/sync/reconciliation.py",
+      "src/atlasrag/services/sync/source_safety.py"
+    ]
+  },
+  {
+    "task": 7,
+    "after": "6ffab315def59973f47015f742ff4c133af7eec2",
+    "rules": [
+      "cancel",
+      "barrier"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/cache_freshness.py",
+      "src/atlasrag/services/cache/session.py"
+    ]
+  },
+  {
+    "task": 8,
+    "after": "deda9190451ad1148e05e34171f3bc50ef80869c",
+    "rules": [
+      "parent"
+    ],
+    "changed": [
+      "src/atlasrag/domain/ingestion/chunks.py",
+      "src/atlasrag/repositories/postgres/chunks.py",
+      "src/atlasrag/repositories/postgres/records.py",
+      "src/atlasrag/services/ingestion/mapping.py",
+      "src/atlasrag/services/local_evidence/parent_context.py",
+      "src/atlasrag/services/local_evidence/ports.py"
+    ]
+  },
+  {
+    "task": 9,
+    "after": "38a0a425f04e19e9ed75b3a03e156590ccc9bd41",
+    "rules": [
+      "root",
+      "cancel",
+      "barrier"
+    ],
+    "changed": [
+      "src/atlasrag/config/models.py",
+      "src/atlasrag/providers/cache/keys.py",
+      "src/atlasrag/providers/cache/redis.py",
+      "src/atlasrag/runtime/cache_freshness.py",
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/runtime/production.py",
+      "src/atlasrag/services/cache/session.py"
+    ]
+  },
+  {
+    "task": 10,
+    "after": "f0194258fdf59ad8db4fe883f9be612afafdfafc",
+    "rules": [
+      "barrier"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/cache_freshness.py",
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/runtime/production.py",
+      "src/atlasrag/services/cache/session.py"
+    ]
+  },
+  {
+    "task": 11,
+    "after": "5f74b201b076850bc18da9ecff12b56acde0260b",
+    "rules": [
+      "root",
+      "transition",
+      "barrier"
+    ],
+    "changed": [
+      "src/atlasrag/providers/cache/keys.py",
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/runtime/coordinator.py",
+      "src/atlasrag/runtime/health.py",
+      "src/atlasrag/services/cache/policy.py",
+      "src/atlasrag/services/cache/session.py",
+      "src/atlasrag/services/sync/verification.py"
+    ]
+  },
+  {
+    "task": 12,
+    "after": "be5a287601ea988fe3b79dd4fed2c7aaafc4a7a8",
+    "rules": [
+      "root",
+      "pool",
+      "ownership"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/composition.py"
+    ]
+  },
+  {
+    "task": 13,
+    "after": "e8b7994ec10b7bbcc75d9cf0baf6d1e4d8f651af",
+    "rules": [
+      "root",
+      "serving",
+      "transport",
+      "local"
+    ],
+    "changed": [
+      "src/atlasrag/application/retrieval.py",
+      "src/atlasrag/cli/__init__.py",
+      "src/atlasrag/cli/main.py",
+      "src/atlasrag/graphs/retrieval/graph.py",
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/runtime/coordinator.py",
+      "src/atlasrag/runtime/health.py",
+      "src/atlasrag/runtime/maintenance.py",
+      "src/atlasrag/runtime/observation.py",
+      "src/atlasrag/runtime/production.py",
+      "src/atlasrag/server/__init__.py",
+      "src/atlasrag/server/app.py",
+      "src/atlasrag/server/auth.py",
+      "src/atlasrag/server/config.py",
+      "src/atlasrag/server/errors.py",
+      "src/atlasrag/server/schemas.py",
+      "src/atlasrag/server/service.py",
+      "src/atlasrag/services/cache/session.py"
+    ]
+  },
+  {
+    "task": 14,
+    "after": "b4c024874ebee0905562333a3cd5d4f4063c20e7",
+    "rules": [
+      "serving",
+      "transport",
+      "local"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/coordinator.py",
+      "src/atlasrag/runtime/health.py",
+      "src/atlasrag/server/auth.py",
+      "src/atlasrag/server/service.py"
+    ]
+  },
+  {
+    "task": 15,
+    "after": "d3c5587023a44fd56db9a001ae6e6d175c2599dd",
+    "rules": [
+      "sessions",
+      "transport",
+      "disconnect"
+    ],
+    "changed": [
+      "src/atlasrag/server/__init__.py",
+      "src/atlasrag/server/app.py",
+      "src/atlasrag/server/schemas.py",
+      "src/atlasrag/server/service.py",
+      "src/atlasrag/server/sessions.py"
+    ]
+  },
+  {
+    "task": 16,
+    "after": "019b71890af00c2a75f3b3e60344a9d378542c97",
+    "rules": [
+      "disconnect"
+    ],
+    "changed": [
+      "src/atlasrag/runtime/tasks.py",
+      "src/atlasrag/server/service.py"
+    ]
+  },
+  {
+    "task": 17,
+    "after": "e59ca88e5acae39efa20af4e3a408faa10b22753",
+    "rules": [
+      "trace",
+      "progress",
+      "operations",
+      "disconnect"
+    ],
+    "changed": [
+      "src/atlasrag/server/__init__.py",
+      "src/atlasrag/server/app.py",
+      "src/atlasrag/server/events.py",
+      "src/atlasrag/server/operations.py",
+      "src/atlasrag/server/schemas.py",
+      "src/atlasrag/server/service.py"
+    ]
+  },
+  {
+    "task": 18,
+    "after": "12bd521700f9ffab91c38d58284e5d1089d36cb4",
+    "rules": [
+      "disconnect",
+      "progress"
+    ],
+    "changed": [
+      "src/atlasrag/server/app.py",
+      "src/atlasrag/server/cancellation.py",
+      "src/atlasrag/server/events.py",
+      "src/atlasrag/server/operations.py",
+      "src/atlasrag/server/service.py"
+    ]
+  },
+  {
+    "task": 19,
+    "after": "56ffdec7a692e2203f8419f84cbf5e0bb9d8585d",
+    "rules": [
+      "ownership",
+      "local",
+      "command",
+      "receipt-v1"
+    ],
+    "changed": [
+      "src/atlasrag/cli/main.py",
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/server/auth.py",
+      "src/atlasrag/server/launcher.py",
+      "src/atlasrag/server/schemas.py"
+    ]
+  },
+  {
+    "task": 20,
+    "after": "dc9e4dde0201a5152c22c3da0afd5af00ef42e74",
+    "rules": [
+      "ownership",
+      "local",
+      "receipt-v1",
+      "operations"
+    ],
+    "changed": [
+      "src/atlasrag/cli/main.py",
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/server/app.py",
+      "src/atlasrag/server/auth.py",
+      "src/atlasrag/server/launcher.py",
+      "src/atlasrag/server/operations.py",
+      "src/atlasrag/server/schemas.py"
+    ]
+  },
+  {
+    "task": 21,
+    "after": "236a98022585abda47699396c28696b82ff4990e",
+    "rules": [
+      "receipt-v2",
+      "ownership",
+      "command"
+    ],
+    "changed": [
+      "src/atlasrag/cli/main.py",
+      "src/atlasrag/runtime/ownership.py",
+      "src/atlasrag/server/auth.py",
+      "src/atlasrag/server/launcher.py",
+      "src/atlasrag/server/schemas.py"
+    ]
+  },
+  {
+    "task": 22,
+    "after": "fc07bbd2d285943437bdbb5daf0e1c69e0767ed6",
+    "rules": [
+      "origin",
+      "display"
+    ],
+    "changed": [
+      "src/atlasrag/server/app.py",
+      "src/atlasrag/server/web/__init__.py",
+      "src/atlasrag/server/web/app.css",
+      "src/atlasrag/server/web/app.js",
+      "src/atlasrag/server/web/index.html"
+    ]
+  },
+  {
+    "task": 23,
+    "after": "06980ad495ec153b441685ab991843e76650bb21",
+    "rules": [
+      "abort",
+      "display"
+    ],
+    "changed": [
+      "src/atlasrag/server/web/app.js"
+    ]
+  },
+  {
+    "task": 24,
+    "after": "179637ace8749ad6079de03204d544763c56658a",
+    "rules": [
+      "poll",
+      "abort"
+    ],
+    "changed": [
+      "src/atlasrag/server/web/app.js"
+    ]
+  },
+  {
+    "task": 25,
+    "after": "455f3326e8dc5341fbcdb254ced13224b6b0dc6a",
+    "rules": [
+      "accounting"
+    ],
+    "changed": [
+      "src/atlasrag/providers/generation/deepseek.py"
+    ]
+  },
+  {
+    "task": 26,
+    "after": "8149feba2d65b939aa8f4021c52e5b174f846e23",
+    "rules": [
+      "hybrid"
+    ],
+    "changed": [
+      "src/atlasrag/domain/indexing/models.py",
+      "src/atlasrag/runtime/composition.py",
+      "src/atlasrag/services/indexing/candidate.py",
+      "src/atlasrag/services/indexing/representation.py",
+      "src/atlasrag/services/indexing/verification.py",
+      "src/atlasrag/services/sync/current_repair.py",
+      "src/atlasrag/services/sync/verification.py"
+    ]
+  },
+  {
+    "task": 27,
+    "after": "5e475d0e9f7e34726abc52d3405ef0eb25efb72b",
+    "rules": [],
+    "changed": [
+      "src/atlasrag/services/indexing/candidate.py"
+    ]
+  },
+  {
+    "task": 28,
+    "after": "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b",
+    "rules": [],
+    "changed": [
+      "src/atlasrag/server/web/app.css",
+      "src/atlasrag/server/web/app.js",
+      "src/atlasrag/server/web/index.html"
+    ]
+  }
+]

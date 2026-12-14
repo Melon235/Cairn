@@ -1,0 +1,984 @@
+[
+  {
+    "key": "root",
+    "start": 1,
+    "scope": [
+      "runtime"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L14-L23",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "0bbe3d98ff4ec2081291c61d528e3d69b07ea828595f3823f3dc49c9342216c8",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-10-part-iv-application-runtime.md · L14-L23"
+  },
+  {
+    "key": "transition",
+    "start": 1,
+    "scope": [
+      "runtime",
+      "sync"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L54-L69",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "87236b48aaa86db05c32b52894bcb923619f7f7f1820017345fb375aad374fa3",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-10-part-iv-application-runtime.md · L54-L69"
+  },
+  {
+    "key": "ownership",
+    "start": 1,
+    "scope": [
+      "runtime",
+      "launcher"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L75-L80",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "17efbd7b330ae7469d7ac675baf7141d3bd68bf4456a284c7fc2b9638a5d713a",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-10-part-iv-application-runtime.md · L75-L80"
+  },
+  {
+    "key": "pool",
+    "start": 1,
+    "scope": [
+      "runtime"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L82-L92",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "82a993e5083914bfd51228aa923fdc2b9cb09f394a7b7bf9cde36ed08e1a62e4",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-10-part-iv-application-runtime.md · L82-L92"
+  },
+  {
+    "key": "cancel",
+    "start": 1,
+    "scope": [
+      "cache"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L96-L101",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "cb6af80d2ef357b5b9f28f09424e0138e38b78d833778932cfbd27fb4c125da9",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-10-part-iv-application-runtime.md · L96-L101"
+  },
+  {
+    "key": "barrier",
+    "start": 1,
+    "scope": [
+      "cache"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L107-L110",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "8e2513d09f59e122e4dd804bd95353c4e58a2cdda8206288bc055e8c2cacc220",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-10-part-iv-application-runtime.md · L107-L110"
+  },
+  {
+    "key": "parent",
+    "start": 1,
+    "scope": [
+      "parent",
+      "cache"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L112-L116",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "ca1107fdf0aa3c7f4a0d432d77ee7103cb2d7bebfe7d2c35cde7b840bbce15f2",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-10-part-iv-application-runtime.md · L112-L116"
+  },
+  {
+    "key": "safety",
+    "start": 1,
+    "scope": [
+      "sync"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L43-L43",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "ca0b6ab8412af18016838307219dbc64bb9f4c92851b9783f62355d246a18153",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-10-part-iv-application-runtime.md · L43-L43"
+  },
+  {
+    "key": "modes",
+    "start": 1,
+    "scope": [],
+    "relation": "transition",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L32-L32",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "eb76577cb55459a32f8705367a1889f83004d4574eb10e73d5a2a8be458adc7d",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L32-L32"
+  },
+  {
+    "key": "lock",
+    "start": 1,
+    "scope": [
+      "runtime",
+      "launcher"
+    ],
+    "relation": "ownership",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L33-L33",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "2cbc7b3f3085d2405dfa5370b8fd8a1b75214806c57e40b543d304fdf28ef46a",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L33-L33"
+  },
+  {
+    "key": "gate",
+    "start": 1,
+    "scope": [
+      "runtime",
+      "sync"
+    ],
+    "relation": "transition",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L34-L35",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "e258dfc7125d99b0b719a6f8ae6534a70485793afe346de54656e4ed3c6654dc",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L34-L35"
+  },
+  {
+    "key": "resources",
+    "start": 1,
+    "scope": [
+      "runtime"
+    ],
+    "relation": "root",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L36-L37",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "63f6f623cc40c1b65dcf85432c4bb0b35a06938b6570aa585f566f409e44959c",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L36-L37"
+  },
+  {
+    "key": "freshness",
+    "start": 1,
+    "scope": [
+      "cache"
+    ],
+    "relation": "barrier",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L38-L38",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "f12d811d13a4142a0c8e4cd5ea5a7aed848eef62d7d0f2a3fb683a1e932bcd65",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L38-L38"
+  },
+  {
+    "key": "maintenance",
+    "start": 1,
+    "scope": [
+      "runtime",
+      "sync"
+    ],
+    "relation": "transition",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L39-L40",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "995f2133feb47b820fc4afe9e8c223b50b4635a371bad81741e377b05ad6ed54",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L39-L40"
+  },
+  {
+    "key": "composition",
+    "start": 1,
+    "scope": [
+      "runtime"
+    ],
+    "relation": "root",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L41-L42",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "7fa87e9112dfa6483df267961d0347533c9a58383840ecda75dcaa4203619e01",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L41-L42"
+  },
+  {
+    "key": "canonical",
+    "start": 1,
+    "scope": [
+      "cache",
+      "parent"
+    ],
+    "relation": "parent",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L44-L45",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "0ed66b89144323d5fc012a5c5eddf5407bad02e7f1301f2ebcb665cda527e380",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L44-L45"
+  },
+  {
+    "key": "write",
+    "start": 1,
+    "scope": [
+      "cache"
+    ],
+    "relation": "cancel",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+      "path": "docs/stages/stage-10-part-iv-application-runtime.md",
+      "symbol": "L46-L46",
+      "content_sha256": "384cc68db9c05e9a421da646a48f369c7d4929e5ca2f59b332d2f733a49439c4"
+    },
+    "span_sha256": "ab005238d2d6f1bedde33ea5cb399e087acdf5c53c392abf972047926c61c441",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-10-part-iv-application-runtime.md · L46-L46"
+  },
+  {
+    "key": "serving",
+    "start": 13,
+    "scope": [
+      "server"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L22-L23",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "8bf6fde82f6aab7d5417599abf7d1c4608658e746714447c24988e0d54f946fe",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L22-L23"
+  },
+  {
+    "key": "transport",
+    "start": 13,
+    "scope": [
+      "server",
+      "query"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L24-L24",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "0f814ed65b983adb0d7c9345ebd706a953d406042de5c27d4cd7e8b9acfb1f9f",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L24-L24"
+  },
+  {
+    "key": "sessions",
+    "start": 13,
+    "scope": [
+      "query"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L25-L25",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "0aecfa6b9ec982f5257a37d1eae354e873f58d1a646ce65b46084c6f8773613f",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L25-L25"
+  },
+  {
+    "key": "disconnect",
+    "start": 13,
+    "scope": [
+      "query",
+      "stream"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L26-L26",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "ff217239f255c18099f044dc4438b5fe95a110c3914aced2f504388c51904ec2",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L26-L26"
+  },
+  {
+    "key": "trace",
+    "start": 13,
+    "scope": [
+      "stream"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L27-L27",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "c7af753fa9c28dd1a2058a1facf9960ae53a6b51b692c6cde13193d64200c27c",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L27-L27"
+  },
+  {
+    "key": "progress",
+    "start": 13,
+    "scope": [
+      "stream"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L28-L28",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "6c34751761f51af94938dfdca47bd83a6670f768be755bc89bef79c47dc8d204",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L28-L28"
+  },
+  {
+    "key": "operations",
+    "start": 13,
+    "scope": [
+      "control"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L29-L29",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "13ba928b270c6e76cd01a635679123c0e8649b60e24a782140296a1b4a20a976",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L29-L29"
+  },
+  {
+    "key": "local",
+    "start": 13,
+    "scope": [
+      "launcher",
+      "server"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L30-L30",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "678422caa68dbbc068845bc35091098a733c4ddd9a0fba43bfb2f3ff3d46c154",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L30-L30"
+  },
+  {
+    "key": "command",
+    "start": 13,
+    "scope": [
+      "cli"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L31-L31",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "d5a4d786adf50b4ec8dfd27e4ae599480ff7faac05445f8ba55f529701238274",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L31-L31"
+  },
+  {
+    "key": "receipt-v1",
+    "start": 13,
+    "scope": [
+      "launcher"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L258-L258",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "b06de2ac5aea1e7df1c6487d8d1c8a7c92efd8bd20ba38ed89062b2f350acfba",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L258-L258"
+  },
+  {
+    "key": "middleware",
+    "start": 13,
+    "scope": [
+      "server",
+      "launcher"
+    ],
+    "relation": "local",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L194-L197",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "b7c66fa7b19c1a1055d12cf86dd756a7f46d669a68302c2d8ed7057cd5f3e083",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-11-local-application-server.md · L194-L197"
+  },
+  {
+    "key": "session-owner",
+    "start": 13,
+    "scope": [
+      "query"
+    ],
+    "relation": "sessions",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L198-L198",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "f85ce568e556207b229e10d6a4de64ddaf5fdfc1c93a6cae0f0ad394b0f20830",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-11-local-application-server.md · L198-L198"
+  },
+  {
+    "key": "events",
+    "start": 13,
+    "scope": [
+      "stream"
+    ],
+    "relation": "trace",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L199-L199",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "093f0803d0bc46755b24f56f1b58d13a8c968656f20f86d9f6459c8bac6043c5",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-11-local-application-server.md · L199-L199"
+  },
+  {
+    "key": "ledger",
+    "start": 13,
+    "scope": [
+      "control"
+    ],
+    "relation": "operations",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L200-L200",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "2fdc8259e53fa075d009a840fdf494412377acb8fcb497e1d897af68e3fe4676",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-11-local-application-server.md · L200-L200"
+  },
+  {
+    "key": "supervision",
+    "start": 13,
+    "scope": [
+      "server",
+      "query",
+      "stream"
+    ],
+    "relation": "transport",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L201-L202",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "4a8a754e1ad952e003ec5ee783ed68b474ecfefd8da009d82ba75d2680d30963",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-11-local-application-server.md · L201-L202"
+  },
+  {
+    "key": "launcher-owner",
+    "start": 13,
+    "scope": [
+      "launcher",
+      "cli"
+    ],
+    "relation": "command",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8ae5afc976f03da85742e44adb35a0392deca4d4",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L203-L206",
+      "content_sha256": "bfa1d04ed8d89ebfaae05195f01f5d9523a37755fa7f1e986840a05ffebba722"
+    },
+    "span_sha256": "d258a825a4e3afcbc9d2a371a3579824f428311b4713b58a40ab4467dabeed74",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-11-local-application-server.md · L203-L206"
+  },
+  {
+    "key": "cancel-before",
+    "start": 18,
+    "scope": [
+      "query",
+      "stream"
+    ],
+    "relation": "disconnect",
+    "replaces": "",
+    "kind": "IMPLEMENTATION_FACT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "code",
+      "code_commit": "e59ca88e5acae39efa20af4e3a408faa10b22753",
+      "path": "src/atlasrag/server/service.py",
+      "symbol": "L75-L82",
+      "content_sha256": "b013f8eeda2f7bf72903c9dedade48dd955a6d1108555da795fb1ecf8ce5e984"
+    },
+    "span_sha256": "28cb62fd6e85f65a1fd87bd8c68ffb1e14cfb4fc14487f8b7723660f292c68ac",
+    "heading": "IMPLEMENTATION_FACT · src/atlasrag/server/service.py · L75-L82"
+  },
+  {
+    "key": "cancel-after",
+    "start": 19,
+    "scope": [
+      "query",
+      "stream"
+    ],
+    "relation": "disconnect",
+    "replaces": "",
+    "kind": "IMPLEMENTATION_FACT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "code",
+      "code_commit": "12bd521700f9ffab91c38d58284e5d1089d36cb4",
+      "path": "src/atlasrag/server/cancellation.py",
+      "symbol": "L9-L16",
+      "content_sha256": "40585e26ad57c37ebed9ee3b21278ea21e2860b7e3f4aba09594110bf8fa56d4"
+    },
+    "span_sha256": "1ddb8115413eac3da91871823475ee460a9bcc5bc14201a60f70a43387d99275",
+    "heading": "IMPLEMENTATION_FACT · src/atlasrag/server/cancellation.py · L9-L16"
+  },
+  {
+    "key": "receipt-v2",
+    "start": 21,
+    "scope": [
+      "launcher"
+    ],
+    "relation": "",
+    "replaces": "receipt-v1",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "8dab02b6d8d22eb7a290181843526e6d8c322d77",
+      "path": "docs/stages/stage-11-local-application-server.md",
+      "symbol": "L264-L267",
+      "content_sha256": "b5e9939652e4c5d7ac3e2ab155429b1c7881c2c8729a5fc7dd57a063461e3290"
+    },
+    "span_sha256": "292a16c846766d2bf4cf57b6bb513d2955df917a6bbc9a7fc614c4c490ed3ef0",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-11-local-application-server.md · L264-L267"
+  },
+  {
+    "key": "origin",
+    "start": 22,
+    "scope": [
+      "browser"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+      "path": "docs/stages/stage-12-web-demo-rag-acceptance.md",
+      "symbol": "L81-L84",
+      "content_sha256": "90134393ce8f4732c9db466ce2aef656f6f8fc08f2afae9dd08981d2d3d16dee"
+    },
+    "span_sha256": "a3bc4d4aa272592ad17bad0f4279651861cf64fe6a654db02a19ddd8235ca63b",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-12-web-demo-rag-acceptance.md · L81-L84"
+  },
+  {
+    "key": "display",
+    "start": 22,
+    "scope": [
+      "browser"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+      "path": "docs/stages/stage-12-web-demo-rag-acceptance.md",
+      "symbol": "L31-L34",
+      "content_sha256": "90134393ce8f4732c9db466ce2aef656f6f8fc08f2afae9dd08981d2d3d16dee"
+    },
+    "span_sha256": "a93973f078fae7ac34519101b4b98824f7936d4305bd619a74f8cf4cdc403460",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-12-web-demo-rag-acceptance.md · L31-L34"
+  },
+  {
+    "key": "poll",
+    "start": 22,
+    "scope": [
+      "browser"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+      "path": "docs/stages/stage-12-web-demo-rag-acceptance.md",
+      "symbol": "L428-L431",
+      "content_sha256": "90134393ce8f4732c9db466ce2aef656f6f8fc08f2afae9dd08981d2d3d16dee"
+    },
+    "span_sha256": "b50e1ae07a507074a8833fb40d7fb21a087ba460a71a92c5f408bb6eaf4fc464",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-12-web-demo-rag-acceptance.md · L428-L431"
+  },
+  {
+    "key": "abort",
+    "start": 22,
+    "scope": [
+      "browser"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+      "path": "docs/stages/stage-12-web-demo-rag-acceptance.md",
+      "symbol": "L332-L334",
+      "content_sha256": "90134393ce8f4732c9db466ce2aef656f6f8fc08f2afae9dd08981d2d3d16dee"
+    },
+    "span_sha256": "15d057f904dacb674fb4ef380bed4bf54a2df674f82a6eac01286616fdd5f4c7",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-12-web-demo-rag-acceptance.md · L332-L334"
+  },
+  {
+    "key": "hybrid",
+    "start": 22,
+    "scope": [
+      "index"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+      "path": "docs/stages/stage-12-web-demo-rag-acceptance.md",
+      "symbol": "L27-L28",
+      "content_sha256": "90134393ce8f4732c9db466ce2aef656f6f8fc08f2afae9dd08981d2d3d16dee"
+    },
+    "span_sha256": "228bb7f228f56170fbc432c4eda14fa38065cebb710031286d6db892a702165b",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-12-web-demo-rag-acceptance.md · L27-L28"
+  },
+  {
+    "key": "accounting",
+    "start": 22,
+    "scope": [
+      "execution"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+      "path": "docs/stages/stage-12-web-demo-rag-acceptance.md",
+      "symbol": "L533-L533",
+      "content_sha256": "90134393ce8f4732c9db466ce2aef656f6f8fc08f2afae9dd08981d2d3d16dee"
+    },
+    "span_sha256": "85206b4caa512791756bd4f437b962e3bfc51022e84a952cbc48f3107e1f9197",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-12-web-demo-rag-acceptance.md · L533-L533"
+  },
+  {
+    "key": "package-draft",
+    "start": 22,
+    "scope": [
+      "browser"
+    ],
+    "relation": "",
+    "replaces": "",
+    "kind": "ENGINEERING_CONVENTION",
+    "pending": true,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+      "path": "docs/stages/stage-12-web-demo-rag-acceptance.md",
+      "symbol": "L117-L121",
+      "content_sha256": "90134393ce8f4732c9db466ce2aef656f6f8fc08f2afae9dd08981d2d3d16dee"
+    },
+    "span_sha256": "a2d9ed9af5c86d782cfbb6ee0f9882bf7e3b6ff88b934694668e8092aa73cfb0",
+    "heading": "ENGINEERING_CONVENTION · docs/stages/stage-12-web-demo-rag-acceptance.md · L117-L121"
+  },
+  {
+    "key": "assets",
+    "start": 22,
+    "scope": [
+      "browser"
+    ],
+    "relation": "origin",
+    "replaces": "",
+    "kind": "DOMAIN_CONCEPT",
+    "pending": false,
+    "source": {
+      "repo": "atlasrag",
+      "source_id": "src",
+      "kind": "design_document",
+      "code_commit": "14361e1aadb539d8b03bf3c0b3298e9b0757bd15",
+      "path": "docs/stages/stage-12-web-demo-rag-acceptance.md",
+      "symbol": "L94-L97",
+      "content_sha256": "90134393ce8f4732c9db466ce2aef656f6f8fc08f2afae9dd08981d2d3d16dee"
+    },
+    "span_sha256": "06ba482de6bf6e14f3915eef0549f09088e58e6a5fb5099b0e00f7989d2fedb1",
+    "heading": "DOMAIN_CONCEPT · docs/stages/stage-12-web-demo-rag-acceptance.md · L94-L97"
+  }
+]

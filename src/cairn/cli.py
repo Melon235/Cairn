@@ -88,6 +88,10 @@ def parser() -> argparse.ArgumentParser:
     capture.add_argument("request", help="JSON file, or - for stdin")
     change = commands.add_parser("change-get")
     change.add_argument("key")
+    closure = commands.add_parser("closure")
+    closure.add_argument("action", choices=["check"])
+    closure.add_argument("--key", required=True)
+    closure.add_argument("--change-id", required=True)
     proposal = commands.add_parser("proposal")
     proposal.add_argument("action", choices=("show", "approve", "reject"))
     proposal.add_argument("proposal_id")
@@ -163,6 +167,8 @@ def execute(args: argparse.Namespace) -> object:
         return service.capture(ChangeRequest.model_validate_json(data)).model_dump()
     if args.command == "change-get":
         return service.change_get(args.key).model_dump()
+    if args.command == "closure":
+        return service.check_closure(args.key, args.change_id)
     if args.command == "proposal":
         if args.action == "show":
             prop = service.proposal(args.proposal_id)

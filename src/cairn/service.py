@@ -172,6 +172,23 @@ class MemoryService:
                 ready = False
             return self._receipt(receipt, intro, ready)
 
+    def check_closure(self, key: str, change_id: str) -> dict[str, str]:
+        """Check the durable receipt against the working copy at check time."""
+        receipt = self.change_get(key)
+        require(receipt.change_id == checked_id(change_id), "REVISION_CONFLICT")
+        current = snapshot(self.bound.repo)
+        require(receipt.code_snapshot.fingerprint == current.fingerprint, "VERSION_UNRESOLVED")
+        return {
+            "memory_closure": receipt.durability,
+            "change_id": receipt.change_id,
+            "receipt_id": receipt.receipt_id,
+            "memory_revision": receipt.memory_revision,
+            "knowledge_effect": receipt.knowledge_effect,
+            "code_fingerprint": current.fingerprint,
+            "projection_status": receipt.projection_status,
+            "index_status": receipt.index_status,
+        }
+
     def _publish(self, conn: Connection, state: Snapshot, changes: Files) -> tuple[str, bool]:
         merged = {**state.files, **changes}
         all_views(self.store, merged)  # Check the entire transaction, including relations.

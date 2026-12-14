@@ -1,0 +1,6 @@
+{
+  "skill": "project-memory-archive",
+  "origins": ["user", "host", "service"],
+  "events": ["full_snapshot_requested", "archive_due", "milestone"],
+  "tools": ["archive_status", "archive_request"]
+}

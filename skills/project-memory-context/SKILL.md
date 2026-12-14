@@ -12,3 +12,5 @@ description: 在已绑定 Cairn 的项目中，开始功能规划、修复缺陷
 5. 汇报时引用适用记录 ID 和局限。未检索到记录时，保留对业务源码和设计原文的检查。
 
 见[调用说明](references/workflow.md)。
+
+带可信事件的宿主可以参考[事件清单](references/events.json)。事件只用于选择流程，授权仍由宿主和服务核对。

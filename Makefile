@@ -33,3 +33,18 @@ test-atlasrag-integration:
 .PHONY: test-archive-roundtrip
 test-archive-roundtrip:
 	$(TEST) tests/integration/test_archive.py tests/integration/test_archive_failure.py
+
+.PHONY: eval-skills
+eval-skills:
+	$(TEST) -s tests/integration/test_skills.py
+
+.PHONY: eval-memory eval-memory-recorded
+eval-memory:
+	$(PYTHON) -u -m evaluation.pilot.run $(PILOT_ARGS)
+eval-memory-recorded:
+	$(PYTHON) -m evaluation.pilot.run --recorded
+
+.PHONY: test-portability
+test-portability:
+	node --version
+	$(TEST) tests/integration/node_case.py

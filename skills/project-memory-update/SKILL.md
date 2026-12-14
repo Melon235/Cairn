@@ -12,3 +12,5 @@ description: 在已绑定 Cairn 的项目中完成独立功能、缺陷修复、
 5. 分别报告代码完成状态、receipt_id、knowledge_effect、durability、投影和语义索引状态。工具缺失或无法确认时报告 `MEMORY_CLOSURE_BLOCKED`，保留最小脱敏交接。
 
 见[请求说明](references/workflow.md)。
+
+带可信事件的宿主可以参考[事件清单](references/events.json)。事件只用于选择流程，授权仍由宿主和服务核对。
