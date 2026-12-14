@@ -36,3 +36,7 @@
 
 - [试点](../docs/evaluation/pilot.md)和[兼容性](../docs/evaluation/compatibility.md)列出工作量、局限、重复与失败。A/B/C/D 分别通过 6、7、7、7 个任务的确定性清单。B 的召回率提高，精确率下降，存在硬规则预算阻塞。没有生成式编码和业务测试解决率。只上传首套去掉正文的测量数据、任务来源与复算代码。
 - 最终 make verify 退出 0，Ruff、strict mypy 29 源文件、46 单元、93 契约全部通过。新增错误时序、未来材料、错误完整性、摘要变化和归档计数回归。make eval-memory-recorded 与 python -m evaluation.pilot.run --recorded --verify-origins 均退出 0。未重跑 GPU 的离线检查与首次采集分开报告。
+
+最终独立复核 PASS。树 `462844580b3306ea7aaf92c6dd6a470bad18aa87`，二进制 diff SHA-256 `667f6f9e5b72f8ae24a5630e2801f50fa7c9ad8cfcb1cd6695b8095d38b7cc68`。独立 make verify 46+93、两种 recorded 检查、PG 专项 14 passed in 15.83s 和 Node 1 passed in 7.80s 均退出 0，无跳过。复核者独立核对 44 个索引输入、72 个任务时点文件、64 次检索、288 个父块、292 个子块映射、两次重放、28 行 CSV 和全部 15 项配对统计。用实际排名和等长模拟元数据重建 168 份结构化上下文，峰值 11999 字节，各字段吻合。未重新采集 GPU 或全量测试。采纳用词建议，将报告中的独立任务数改为不同任务数。代码提交上 CLI closure check 退出 0。用 32000 字节复读全部 5 条项目经验，完整。下一步为 S8 发行包和演示。
+
+项目闭环使用隔离部署的真实 MCP 服务。对干净代码提交 `7c2b2dca1803bffa24f2bd1b5b53b8a66af10e0c` 执行 context_get 和 change_capture，再在新进程用 change_get 和 memory_get 核对来源及正文，退出 0。回执 `rcpt-755d346e102344aa85af8a4e5f614564`，记忆提交 `8515b57aca6df73b94825dc98ef18d7e3fa19adb`，工作区经验 `mem-bcd971a4fcea4dc3b51400e791d1677c`，UPDATED / COMMITTED，投影 READY，索引 PENDING。S7 gate PASS。
