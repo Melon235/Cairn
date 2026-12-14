@@ -1,6 +1,11 @@
 BIN ?= .venv/bin
 PYTHON = $(BIN)/python
-TEST = $(PYTHON) -m pytest -q
+# Ordinary tests must not inherit real model endpoints or deployment policies.
+BASE_ENV = env -u CAIRN_CONFIG -u CAIRN_WIKI -u CAIRN_RELATIONS \
+	-u CAIRN_ALLOW_ARCHIVE_REQUEST -u CAIRN_ARCHIVE_CLOSURES \
+	-u CAIRN_ARCHIVE_DAYS -u CAIRN_ARCHIVE_TIMEZONE
+TEST = $(BASE_ENV) -u CAIRN_ATLAS_DSN -u CAIRN_ATLAS_ROOT -u CAIRN_ATLAS_PYTHON \
+	-u CAIRN_MILVUS_URI -u CAIRN_MILVUS_COLLECTION $(PYTHON) -m pytest -q
 
 .PHONY: setup lint typecheck test-unit test-contract verify
 setup:
@@ -28,7 +33,7 @@ test-codex-discovery:
 
 .PHONY: test-atlasrag-integration
 test-atlasrag-integration:
-	$(TEST) tests/integration/atlas_case.py
+	$(BASE_ENV) $(PYTHON) -m pytest -q tests/integration/atlas_case.py
 
 .PHONY: test-archive-roundtrip
 test-archive-roundtrip:
@@ -48,3 +53,24 @@ eval-memory-recorded:
 test-portability:
 	node --version
 	$(TEST) tests/integration/node_case.py
+
+.PHONY: demo demo-docker package test-clean-install verify-release
+demo:
+	$(PYTHON) -I examples/import_demo/run.py
+demo-docker:
+	bash scripts/demo_postgres.sh "$(PYTHON)"
+package:
+	uv build --no-build-logs
+test-clean-install:
+	$(PYTHON) -I scripts/check_clean_install.py
+
+# Serial gates. The integration suite includes the skills, failure injection
+# and archive subsets. The last gate uses a dedicated real AtlasRAG stack.
+verify-release:
+	$(MAKE) verify
+	$(MAKE) eval-memory-recorded
+	$(MAKE) test-integration
+	$(MAKE) test-portability
+	$(MAKE) test-codex-discovery
+	$(MAKE) test-clean-install
+	$(MAKE) test-atlasrag-integration

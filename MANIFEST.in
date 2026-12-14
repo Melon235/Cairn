@@ -1,0 +1,9 @@
+include .python-version Makefile uv.lock
+recursive-include docs *.md *.jsonl
+recursive-include evaluation *.json *.jsonl *.csv *.py
+recursive-include examples *.md *.mjs *.py *.toml
+recursive-include scripts *.py *.sh
+recursive-include skills *.md *.json
+recursive-include tests *.py
+recursive-include worklogs *.md
+global-exclude *.py[cod]

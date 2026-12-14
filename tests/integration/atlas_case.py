@@ -1,5 +1,10 @@
 """Opt-in explicit target. Missing infrastructure fails this gate."""
 
+import json
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 
 from cairn import atlas
@@ -146,3 +151,47 @@ def test_restored_store_rebuilds_semantics(service, tmp_path, repo):
             pack.supporting_documents[0]["document_id"]
             == next(iter(new.entries.values())).document.document_id
         )
+
+
+def test_import_contract_cli_maps_three_parents_to_one_rule(service, tmp_path, repo):
+    """Reproduce the Chinese runbook example, including conditions and exceptions."""
+    assert atlas.configured()
+    fixture = Path(__file__).parents[2] / "examples/import_demo/contract.md"
+    (repo / "design.md").write_bytes(fixture.read_bytes())
+    subprocess.run(["git", "commit", "-qam", "Import contract"], cwd=repo, check=True)
+    _, body, condition, exception = fixture.read_text().strip().split("\n\n")
+    scope = {"modules": ["imports"]}
+    req = create(
+        service,
+        "imports",
+        title="超时重试",
+        body=body,
+        scope=scope,
+        conditions=[condition],
+        exceptions=[exception],
+    )
+    mid = approve(service, service.capture(req))
+    cli = [Path(sys.executable).with_name("cairn"), "--config", tmp_path / "cfg"]
+    sync_info = json.loads(subprocess.check_output([*cli, "index", "sync"], timeout=960))
+    assert sync_info["documents"] == 1
+    request = dict(task="超时 batch_id 导入重试", phase="plan", scope=scope, token_budget=16000)
+    pack = json.loads(
+        subprocess.check_output(
+            [*cli, "context", "-"], input=json.dumps(request).encode(), timeout=240
+        )
+    )
+    assert pack["coverage"]["complete"] and not pack["degradation_reasons"]
+    assert pack["memory_revision"] == sync_info["indexed_memory_revision"]
+    (rule,) = pack["mandatory_constraints"]
+    assert rule["memory_id"] == mid
+    docs = pack["supporting_documents"]
+    assert len(docs) == len({d["context_id"] for d in docs}) == 3
+    assert len({(d["document_id"], d["revision_id"]) for d in docs}) == 1
+    assert all(any(text in d["content"] for d in docs) for text in [body, condition, exception])
+    # Branch totals describe a single retrieval. Don't sum them over parent blocks.
+    assert {d["dense_hits"] for d in docs} == {3}
+    assert len({d["bm25_hits"] for d in docs}) == 1 and docs[0]["bm25_hits"] > 0
+    for parent in docs:
+        assert parent["memory_id"] == mid and parent["record_version"] == rule["record_version"]
+        assert parent["sources"] == rule["sources"]
+        assert parent["retrieval_chunk_ids"] and parent["ordering"] == "RERANKER"

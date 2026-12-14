@@ -40,64 +40,93 @@ SCHEMAS: list[type[BaseModel]] = [
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(prog="cairn")
+    root = argparse.ArgumentParser(
+        prog="cairn",
+        description="Versioned project memory for a trusted local Git workspace.",
+    )
     root.add_argument("--version", action="version", version=__version__)
     root.add_argument(
         "--config",
         type=Path,
+        help="Private binding file. Defaults to CAIRN_CONFIG or ~/.config/cairn/binding.json.",
         default=Path(
             os.environ.get("CAIRN_CONFIG", "~/.config/cairn/binding.json")
         ).expanduser(),
     )
     commands = root.add_subparsers(required=True, dest="command")
-    project = commands.add_parser("project")
-    register = project.add_subparsers(required=True, dest="action").add_parser("bind")
+    project = commands.add_parser("project", help="Register a Git workspace.")
+    register = project.add_subparsers(required=True, dest="action").add_parser(
+        "bind", help="Create a binding and the public project marker."
+    )
     register.add_argument("--project", required=True)
     register.add_argument("--workspace", required=True)
-    register.add_argument("--repo", type=Path, default=Path.cwd())
-    register.add_argument("--home", type=Path, default=Path.home() / ".local/share/cairn")
-    commands.add_parser("schema")
-    commands.add_parser("status")
-    serve_command = commands.add_parser("serve")
+    register.add_argument("--repo", type=Path, default=Path.cwd(), help="Git worktree root.")
+    register.add_argument(
+        "--home",
+        type=Path,
+        default=Path.home() / ".local/share/cairn",
+        help="Private data root outside any business repository.",
+    )
+    commands.add_parser("schema", help="Print JSON Schemas without opening a project.")
+    commands.add_parser("status", help="Inspect the binding, snapshot and watermarks.")
+    serve_command = commands.add_parser("serve", help="Serve MCP tools over local stdio.")
     serve_command.add_argument("--transport", choices=["stdio"], default="stdio")
-    for command in ("context", "query"):
-        commands.add_parser(command).add_argument("request", help="JSON file, or - for stdin")
-    commands.add_parser("migrate")
-    commands.add_parser("repair")
-    commands.add_parser("index").add_argument("action", choices=("sync",))
-    commands.add_parser("wiki").add_argument("action", choices=("build",))
-    archive = commands.add_parser("archive").add_subparsers(dest="action", required=True)
-    create = archive.add_parser("create")
+    for command, info in (
+        ("context", "Read applicable constraints and evidence within a byte budget."),
+        ("query", "Page through the structured record set."),
+        ("capture", "Submit a change or a reasoned no-op."),
+    ):
+        commands.add_parser(command, help=info).add_argument(
+            "request", help="JSON file, or - for stdin"
+        )
+    commands.add_parser("migrate", help="Apply PostgreSQL migrations.")
+    commands.add_parser("repair", help="Rebuild the PostgreSQL projection from Git.")
+    commands.add_parser(
+        "index", help="Synchronize accepted records to local AtlasRAG."
+    ).add_argument("action", choices=("sync",))
+    commands.add_parser("wiki", help="Build derived navigation.").add_argument(
+        "action", choices=("build",)
+    )
+    archive = commands.add_parser("archive", help="Manage full snapshots.").add_subparsers(
+        dest="action", required=True
+    )
+    create = archive.add_parser("create", help="Pin, build, verify and publish a snapshot.")
     create.add_argument("--project", required=True)
     create.add_argument("--key")
-    archive.add_parser("status").add_argument("archive_id", nargs="?")
-    for operation in ("verify", "restore", "retry"):
-        sub = archive.add_parser(operation)
+    archive.add_parser("status", help="Inspect the schedule or one job.").add_argument(
+        "archive_id", nargs="?"
+    )
+    for operation, info in (
+        ("verify", "Read, check and restore privately for verification."),
+        ("restore", "Restore to a new data root without switching the active binding."),
+        ("retry", "Retry a registered job at its original cutoff."),
+    ):
+        sub = archive.add_parser(operation, help=info)
         sub.add_argument("archive_id")
         if operation == "restore":
-            sub.add_argument("--target", type=Path, required=True)
+            sub.add_argument(
+                "--target", type=Path, required=True, help="New or empty data root."
+            )
     tick = (
-        commands.add_parser("maintenance")
+        commands.add_parser("maintenance", help="Process one pending or due archive.")
         .add_subparsers(required=True, dest="action")
         .add_parser("tick")
     )
     tick.add_argument("--due-only", action="store_true", required=True)
-    source = commands.add_parser("source")
-    source.add_argument("path")
-    capture = commands.add_parser("capture")
-    capture.add_argument("request", help="JSON file, or - for stdin")
-    change = commands.add_parser("change-get")
+    source = commands.add_parser("source", help="Hash a tracked file at HEAD.")
+    source.add_argument("path", help="Repository-relative path.")
+    change = commands.add_parser("change-get", help="Recover a receipt by idempotency key.")
     change.add_argument("key")
-    closure = commands.add_parser("closure")
+    closure = commands.add_parser("closure", help="Match a durable receipt to this snapshot.")
     closure.add_argument("action", choices=["check"])
     closure.add_argument("--key", required=True)
     closure.add_argument("--change-id", required=True)
-    proposal = commands.add_parser("proposal")
+    proposal = commands.add_parser("proposal", help="Inspect or decide a proposal locally.")
     proposal.add_argument("action", choices=("show", "approve", "reject"))
     proposal.add_argument("proposal_id")
     proposal.add_argument("--digest")
     proposal.add_argument("--expected-revision")
-    rebase = commands.add_parser("rebase")
+    rebase = commands.add_parser("rebase", help="Review and advance the workspace baseline.")
     rebase.add_argument("--expected-revision", required=True)
     rebase.add_argument("--code-commit", required=True)
     return root

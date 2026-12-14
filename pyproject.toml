@@ -6,8 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "cairn-project-memory"
 version = "0.1.0"
 description = "Versioned, evidence-backed project memory for coding clients"
+readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = ["pydantic==2.13.5", "psycopg[binary]==3.3.6", "mcp==2.3.0"]
+
+[project.urls]
+Repository = "https://github.com/Melon235/Cairn"
+Documentation = "https://github.com/Melon235/Cairn/blob/main/docs/operations.md"
 
 [project.scripts]
 cairn = "cairn.cli:main"
