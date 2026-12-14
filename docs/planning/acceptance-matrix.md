@@ -11,7 +11,7 @@ S0 制定的命令目标，执行证据见对应 worklog。所有阶段保留上
 | S5 | test-archive-roundtrip、test-failure-injection | 独立 tick、7 天或 30 次 closure、重试固定 cutoff、后续写入隔离。各构建状态中断、并发、磁盘满、损坏保留 last-good。恶意路径、超限、旧敏感内容和非空目标拒绝。恢复逐项比对记录、绑定、关系、提案、回执，语义重建分开测 |
 | S6 | test-contract | 关系错端点、跨范围、替代环拒绝，链式替代不因一跳截断复活。集合分页等于完整集合。过期 Wiki 不进入上下文 |
 | S7 | eval-skills、eval-memory | 指令性文档仅作数据，验证伪造审批、注入、项目越权防护。技能正负例和服务不可用分开统计 |
-| S8 | verify | 清洁安装、真实 CLI 帮助、跨进程读写读、提案、到期、中断重试、恢复与核对 |
+| S8 | verify 做离线检查，test-clean-install 验证包内演示，verify-release 串行运行完整发布验收 | 清洁安装、真实 CLI 帮助、跨进程读写读、提案、到期、中断重试、恢复与核对 |
 
 临时 Git、假时钟、可控故障和测试替身可验证确定性行为。真实 PG、SDK、AtlasRAG、模型和宿主分别提供证据，替身不计入真实集成。
 
