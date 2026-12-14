@@ -20,7 +20,7 @@ verify: lint typecheck test-unit test-contract
 test-integration:
 	$(TEST) tests/integration
 test-failure-injection:
-	$(TEST) tests/integration/test_failure.py
+	$(TEST) tests/integration/test_failure.py tests/integration/test_archive_failure.py
 
 .PHONY: test-codex-discovery
 test-codex-discovery:
@@ -29,3 +29,7 @@ test-codex-discovery:
 .PHONY: test-atlasrag-integration
 test-atlasrag-integration:
 	$(TEST) tests/integration/atlas_case.py
+
+.PHONY: test-archive-roundtrip
+test-archive-roundtrip:
+	$(TEST) tests/integration/test_archive.py tests/integration/test_archive_failure.py

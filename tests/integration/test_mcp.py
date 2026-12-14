@@ -69,9 +69,9 @@ def test_stdio_roundtrip(service, tmp_path, mode, version):
                 client,
                 "archive_request",
                 {"kind": "full_snapshot", "idempotency_key": "a"},
-                "NOT_IMPLEMENTED",
+                "SCOPE_DENIED",
             )
-            await invoke(client, "archive_status", error="NOT_IMPLEMENTED")
+            assert (await invoke(client, "archive_status"))["closures_since_archive"] == 1
         # A fresh process must retrieve the receipt and the actual record.
         async with Client(params, mode=mode, read_timeout_seconds=12) as client:
             current = await invoke(client, "change_get", {"idempotency_key": "c1"})

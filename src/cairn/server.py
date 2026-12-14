@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import os
 from typing import Any, Literal
 
 import mcp_types as types
@@ -11,6 +12,7 @@ from mcp.server.stdio import stdio_server
 from pydantic import ValidationError
 
 from . import __version__
+from .archives import Archives
 from .changes import ChangeRequest
 from .context import ContextRequest, GetRequest, MemoryQuery, QueryService
 from .errors import CairnError
@@ -60,11 +62,11 @@ TOOLS: dict[str, tuple[type[Model], str]] = {
     "change_get": (Lookup, "Recover a committed receipt by the original idempotency key."),
     "archive_status": (
         ArchiveStatus,
-        "Inspect full snapshot jobs. Unavailable until archive support is enabled.",
+        "Check the schedule, last verified snapshot or one registered archive job.",
     ),
     "archive_request": (
         ArchiveRequest,
-        "Request a full snapshot. Unavailable until archive support is enabled.",
+        "Queue a full snapshot if enabled. Reuse the same key on retry. Check archive_status.",
     ),
 }
 
@@ -86,6 +88,14 @@ def dispatch(service: MemoryService, name: str, arguments: dict[str, Any]) -> di
         return service.capture(obj).model_dump(mode="json")
     if isinstance(obj, Lookup):
         return service.change_get(obj.idempotency_key).model_dump(mode="json")
+    if isinstance(obj, ArchiveStatus):
+        return Archives(service).status(obj.job_id)
+    if isinstance(obj, ArchiveRequest):
+        if os.getenv("CAIRN_ALLOW_ARCHIVE_REQUEST") != "1":
+            raise CairnError("SCOPE_DENIED")
+        result = Archives(service).request(obj.idempotency_key)
+        assert result
+        return result
     raise CairnError("NOT_IMPLEMENTED")
 
 

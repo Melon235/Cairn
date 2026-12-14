@@ -12,7 +12,7 @@ from .binding import Binding
 from .errors import CairnError, require
 from .models import MemoryRecord
 from .safety import digest
-from .store import Failpoint, no_fault
+from .store import Failpoint, Store, no_fault
 from .views import Files, Records, all_views, receipts
 
 Connection = psycopg.Connection[tuple[object, ...]]
@@ -42,7 +42,7 @@ class Database:
     def migrate(self) -> None:
         with self.connection() as conn, conn.transaction():
             conn.execute("SELECT pg_advisory_xact_lock(176116289)")
-            for name in ("001_projection.sql", "002_evidence.sql"):
+            for name in ("001_projection.sql", "002_evidence.sql", "003_archives.sql"):
                 migration = resources("cairn").joinpath(name).read_text(encoding="utf-8")
                 conn.execute(psycopg.sql.SQL(migration))
 
@@ -82,10 +82,11 @@ class Database:
         *,
         force: bool = False,
         fault: Failpoint = no_fault,
+        source_store: Store | None = None,
     ) -> None:
         if not force and self.watermark(conn) == revision:
             return
-        store = self.bound.store
+        store = source_store or self.bound.store
         require(store.head() == revision, "REVISION_CONFLICT")
         views = all_views(store, files)
         sid = self.store_id

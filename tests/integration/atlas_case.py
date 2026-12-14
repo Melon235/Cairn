@@ -101,3 +101,48 @@ def test_real_ingestion_hybrid_scope_and_maintenance(service, tmp_path, repo, mo
     assert degraded.retrieval_mode == "STRUCTURED" and not degraded.supporting_documents
     assert degraded.mandatory_constraints[0]["memory_id"] == blocked
     assert degraded.indexed_memory_revision == indexed["indexed_memory_revision"]
+
+
+def test_restored_store_rebuilds_semantics(service, tmp_path, repo):
+    from cairn.archives import Archives
+    from cairn.context import MemoryQuery
+
+    assert atlas.configured()
+    rule = approve(
+        service,
+        service.capture(
+            create(service, "original", body="Retain the original invoice number on retry.")
+        ),
+    )
+    current = QueryService(service).query(MemoryQuery(mandatory_only=True))
+    initial = sync(service)
+    archives = Archives(service)
+    job = archives.create("full")
+    service.capture(create(service, "later", kind="LESSON", conditions=["later stage"]))
+    root = tmp_path / "restored"
+    report = archives.restore(job["archive_id"], root)
+    assert report["semantic_index"] == "REBUILD_REQUIRED"
+    recovered = MemoryService(bind(tmp_path / "recovery", root, repo, "shop", "dev"))
+    assert recovered.status()["indexed_memory_revision"] is None
+    assert QueryService(recovered).query(MemoryQuery(mandatory_only=True)) == current
+    request = ContextRequest(
+        task="original invoice number retry", phase="plan", token_budget=30000
+    )
+    before = QueryService(recovered).context(request)
+    assert before.retrieval_mode == "STRUCTURED" and not before.supporting_documents
+    rebuilt = sync(recovered)
+    assert rebuilt["indexed_memory_revision"] == initial["indexed_memory_revision"]
+    assert rebuilt["generation"] != initial["generation"]
+    pack = QueryService(recovered).context(request)
+    assert pack.retrieval_mode == "STRUCTURED+HYBRID" and not pack.degradation_reasons
+    assert pack.supporting_documents[0]["memory_id"] == rule
+    assert "original invoice number" in pack.supporting_documents[0]["content"]
+    assert not pack.lessons
+    with recovered.db.connection() as conn:
+        new = publication(recovered.db, conn)
+        old = publication(service.db, conn)
+        assert not set(new.entries).intersection(old.entries)
+        assert (
+            pack.supporting_documents[0]["document_id"]
+            == next(iter(new.entries.values())).document.document_id
+        )

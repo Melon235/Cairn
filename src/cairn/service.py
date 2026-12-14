@@ -15,6 +15,7 @@ from .git import ancestor
 from .models import CodeSnapshot
 from .mutations import capture_files, reviewed_files
 from .safety import canonical, checked_id, digest
+from .schedule import due_hint
 from .store import Failpoint, no_fault
 from .views import (
     MAIN,
@@ -88,7 +89,9 @@ class MemoryService:
                 "committed_memory_revision": rev,
                 "projected_memory_revision": projected,
                 "indexed_memory_revision": indexed,
-                "archive_due": None,
+                "archive_due": due_hint(self.db, state.files)
+                if "MEMORY_NOT_READY" not in reasons
+                else None,
                 "code_snapshot": state.code.model_dump(),
                 "applicability_status": "REBASE_REQUIRED"
                 if state.view.stale_main
@@ -141,6 +144,9 @@ class MemoryService:
             memory_revision=revision,
             projection_status="READY" if ready else "PENDING",
             index_status="READY" if indexed else "PENDING",
+            archive_due=due_hint(self.db, self.store.read(self.store.head()))
+            if ready
+            else None,
         )
 
     def _lookup(self, files: Files, revision: str, key: str) -> tuple[ReceiptCore, str]:

@@ -9,7 +9,9 @@ from pathlib import Path
 from pydantic import BaseModel, ValidationError
 
 from . import __version__
-from .binding import bind, load
+from .archive_models import ArchiveManifest, ArchivePolicy, Verification
+from .archives import Archives
+from .binding import bind, load, registration
 from .changes import ChangeReceipt, ChangeRequest, Proposal
 from .code import snapshot, source_digest
 from .context import ContextPack, ContextRequest, MemoryQuery, QueryService
@@ -30,6 +32,9 @@ SCHEMAS: list[type[BaseModel]] = [
     ContextPack,
     ContextRequest,
     MemoryQuery,
+    ArchivePolicy,
+    ArchiveManifest,
+    Verification,
 ]
 
 
@@ -59,6 +64,22 @@ def parser() -> argparse.ArgumentParser:
     commands.add_parser("migrate")
     commands.add_parser("repair")
     commands.add_parser("index").add_argument("action", choices=("sync",))
+    archive = commands.add_parser("archive").add_subparsers(dest="action", required=True)
+    create = archive.add_parser("create")
+    create.add_argument("--project", required=True)
+    create.add_argument("--key")
+    archive.add_parser("status").add_argument("archive_id", nargs="?")
+    for operation in ("verify", "restore", "retry"):
+        sub = archive.add_parser(operation)
+        sub.add_argument("archive_id")
+        if operation == "restore":
+            sub.add_argument("--target", type=Path, required=True)
+    tick = (
+        commands.add_parser("maintenance")
+        .add_subparsers(required=True, dest="action")
+        .add_parser("tick")
+    )
+    tick.add_argument("--due-only", action="store_true", required=True)
     source = commands.add_parser("source")
     source.add_argument("path")
     capture = commands.add_parser("capture")
@@ -81,12 +102,29 @@ def execute(args: argparse.Namespace) -> object:
         return {m.__name__: m.model_json_schema() for m in SCHEMAS}
     if args.command == "project":
         bound = bind(args.config, args.home, args.repo, args.project, args.workspace)
+    elif args.command == "archive" and args.action in {"verify", "restore"}:
+        bound = registration(args.config)
     else:
         bound = load(args.config)
     service = MemoryService(bound)
     if args.command == "migrate":
         service.db.migrate()
-        return {"schema_version": 2}
+        return {"schema_version": 3}
+    if args.command == "maintenance":
+        return Archives(service).create(due_only=True)
+    if args.command == "archive":
+        archives = Archives(service)
+        if args.action == "create":
+            if args.project != bound.project_id:
+                raise CairnError("SCOPE_DENIED")
+            return archives.create(args.key)
+        if args.action == "status":
+            return archives.status(args.archive_id)
+        if args.action == "verify":
+            return archives.verify(args.archive_id)
+        if args.action == "retry":
+            return archives.run(args.archive_id)
+        return archives.restore(args.archive_id, args.target)
     if args.command == "index":
         return sync(service)
     if args.command == "repair":

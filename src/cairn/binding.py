@@ -22,6 +22,15 @@ def marker(project_id: str) -> bytes:
     return canonical({"project_id": project_id, "policy_version": 1}) + b"\n"
 
 
+def mark_data_root(home: Path) -> None:
+    path = safe_path(private_dir(home) / ".cairn-home")
+    expected = canonical({"format": "cairn-home", "version": 1})
+    try:
+        atomic_write(path, expected, create=True)
+    except FileExistsError:
+        require(path.is_file() and path.read_bytes() == expected)
+
+
 class Binding(ProjectBinding):
     @property
     def repo(self) -> Path:
@@ -60,12 +69,19 @@ class Binding(ProjectBinding):
         return ws
 
 
-def load(config: Path) -> Binding:
+def registration(config: Path) -> Binding:
+    """Read trusted operator coordinates even when the original source is lost."""
     config = safe_path(config)
     require(config.is_file(), "PROJECT_NOT_BOUND")
     require(config.stat().st_uid == os.getuid() and config.stat().st_mode & 0o077 == 0)
     binding = Binding.model_validate_json(config.read_bytes())
     require(not config.is_relative_to(binding.repo))
+    require(not safe_path(Path(binding.home)).is_relative_to(binding.repo))
+    return binding
+
+
+def load(config: Path) -> Binding:
+    binding = registration(config)
     binding.workspace(check_code=False)
     return binding
 
@@ -96,7 +112,7 @@ def bind(
     expected_marker = marker(project_id)
     if public_file.exists():
         require(public_file.is_file() and public_file.read_bytes() == expected_marker)
-    private_dir(home)
+    mark_data_root(home)
     private_dir(home / "projects")
     private_dir(config.parent)
     store = result.store
