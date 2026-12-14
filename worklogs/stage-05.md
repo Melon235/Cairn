@@ -20,3 +20,7 @@
 初审树 `14c9197d714313c283d649b03e87aac09796d293`，CHANGES_REQUIRED。独立执行 93 项离线测试和 25 项归档集成通过，另以合成探针复现七项风险。修复跨数据根目标污染、陈旧成功覆盖损坏事件、旧失败作业阻塞新截止点、生产者版本标签不兼容、同截止点策略切换的时间水位、状态多次读取不一致、历史根缺策略与布尔版本混淆。补充历史来源集合和恢复时安全扫描失败登记。新增恢复与验证交错、磁盘复读、不一致状态、旧引用与跨版本、失败重试、策略切换及历史身份负例。中途 make test-archive-roundtrip 29 passed in 44.90s，make test-failure-injection 30 passed in 28.39s。追加并发和目标测试单跑 6 passed，22 deselected。修复后 make verify 退出 0，46 单元与 52 契约通过。
 
 复审树 `6fdd7660c2c5a11c7e492535093b5b61aeb87cc9`。实施者 make test-integration 84 passed in 109.35s，make test-failure-injection 36 passed in 53.45s，退出 0。独立 make verify 98 项、归档专项 35 项、额外 11 项回归通过。独立探针另发现续跑时只核对内存中的成品，可能在磁盘已改变时登记，CHANGES_REQUIRED。已把发布前的磁盘总摘要检查移到正常与重试路径的共同出口，加入测试，强制损坏成品不得登记及推进 last_good。make verify 退出 0，98 项通过。
+
+最终独立复核 PASS。树 `3d6e293e7b5c3a579cacf13352e0a3adf3f35454`，实施者 make test-archive-roundtrip 36 passed in 58.82s。真实 GPU 恢复后重建用例在 `6fdd7660` 启动，1 passed in 116.87s。复核者独立从最终树导出临时副本，原探针、对应测试及前七项回归合计 13 passed in 6.23s，退出 0、无跳过。磁盘损坏返回 ARCHIVE_CORRUPT，进入 FAILED，保留原 last_good。复核的最后一次增量未重复整套集成与 GPU。
+
+项目闭环使用隔离部署的真实 MCP 服务。对干净代码提交 `e5a7041b740244a6be97b78215fb872cabd20922` 执行 context_get 和 change_capture，再在新进程用 change_get 和 memory_get 核对来源及正文，退出 0。回执 `rcpt-fe39eba81a734acf9e31c580e5cd8355`，记忆提交 `04345bc92f027fda5239ae60b0d4d6a63483c31b`，工作区经验 `mem-98a7e78d1f694ccea594d761a60e90f0`，UPDATED / COMMITTED，投影 READY，索引 PENDING。S5 gate PASS。
