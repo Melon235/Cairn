@@ -10,9 +10,11 @@ from pydantic import BaseModel, ValidationError
 
 from . import __version__
 from .binding import bind, load
-from .code import snapshot
+from .changes import ChangeReceipt, ChangeRequest, Proposal
+from .code import snapshot, source_digest
 from .errors import CairnError
 from .models import CodeSnapshot, Draft, MemoryRecord, ProjectBinding, WorkspaceBinding
+from .service import MemoryService
 
 SCHEMAS: list[type[BaseModel]] = [
     ProjectBinding,
@@ -20,6 +22,9 @@ SCHEMAS: list[type[BaseModel]] = [
     CodeSnapshot,
     Draft,
     MemoryRecord,
+    ChangeRequest,
+    ChangeReceipt,
+    Proposal,
 ]
 
 
@@ -42,6 +47,22 @@ def parser() -> argparse.ArgumentParser:
     register.add_argument("--home", type=Path, default=Path.home() / ".local/share/cairn")
     commands.add_parser("schema")
     commands.add_parser("status")
+    commands.add_parser("migrate")
+    commands.add_parser("repair")
+    source = commands.add_parser("source")
+    source.add_argument("path")
+    capture = commands.add_parser("capture")
+    capture.add_argument("request", help="JSON file, or - for stdin")
+    change = commands.add_parser("change-get")
+    change.add_argument("key")
+    proposal = commands.add_parser("proposal")
+    proposal.add_argument("action", choices=("show", "approve", "reject"))
+    proposal.add_argument("proposal_id")
+    proposal.add_argument("--digest")
+    proposal.add_argument("--expected-revision")
+    rebase = commands.add_parser("rebase")
+    rebase.add_argument("--expected-revision", required=True)
+    rebase.add_argument("--code-commit", required=True)
     return root
 
 
@@ -52,13 +73,42 @@ def execute(args: argparse.Namespace) -> object:
         bound = bind(args.config, args.home, args.repo, args.project, args.workspace)
     else:
         bound = load(args.config)
-    ws = bound.workspace()
-    return {
-        "project_id": bound.project_id,
-        "workspace": ws.model_dump(),
-        "memory_revision": bound.store.head(),
-        "code_snapshot": snapshot(bound.repo).model_dump(),
-    }
+    service = MemoryService(bound)
+    if args.command == "migrate":
+        service.db.migrate()
+        return {"schema_version": 1}
+    if args.command == "repair":
+        return {"projected_memory_revision": service.repair()}
+    if args.command == "source":
+        head = snapshot(bound.repo).head_commit
+        return {
+            "repo": bound.project_id,
+            "code_commit": head,
+            "path": args.path,
+            "content_sha256": source_digest(bound.repo, head, args.path),
+        }
+    if args.command == "capture":
+        data = (
+            sys.stdin.buffer.read() if args.request == "-" else Path(args.request).read_bytes()
+        )
+        return service.capture(ChangeRequest.model_validate_json(data)).model_dump()
+    if args.command == "change-get":
+        return service.change_get(args.key).model_dump()
+    if args.command == "proposal":
+        if args.action == "show":
+            prop = service.proposal(args.proposal_id)
+            return {"proposal_digest": prop.proposal_digest, "proposal": prop.model_dump()}
+        if not args.digest or not args.expected_revision:
+            raise CairnError("INVALID_REQUEST")
+        return service.review(
+            args.proposal_id,
+            args.digest,
+            args.expected_revision,
+            approve=args.action == "approve",
+        )
+    if args.command == "rebase":
+        return service.rebase(args.expected_revision, args.code_commit)
+    return service.status()
 
 
 def main() -> int:

@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 
 from .errors import require
-from .git import check_oid, commit, git, require_commit
+from .git import ancestor, check_oid, commit, git, require_commit
 from .models import CodeSnapshot, Source, now
 from .safety import MAX_FILE, digest, relative, safe_path, sha
 
@@ -68,11 +68,21 @@ def source_digest(root: Path, code_commit: str, name: str) -> str:
     return sha(git(root, "cat-file", "blob", oid))
 
 
-def verify_sources(root: Path, project_id: str, head: str, sources: tuple[Source, ...]) -> None:
+def verify_sources(
+    root: Path,
+    project_id: str,
+    head: str,
+    sources: tuple[Source, ...],
+    *,
+    preserved: tuple[Source, ...] = (),
+) -> None:
     for source in sources:
         require(source.repo == project_id)
+        if source in preserved:
+            ancestor(root, source.code_commit, head)
+        else:
+            require(source.code_commit == head, "SOURCE_UNVERIFIED")
         require(
-            source.code_commit == head
-            and source_digest(root, head, source.path) == source.content_sha256,
+            source_digest(root, source.code_commit, source.path) == source.content_sha256,
             "SOURCE_UNVERIFIED",
         )

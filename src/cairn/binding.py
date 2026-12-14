@@ -10,6 +10,7 @@ from .git import ancestor, commit
 from .models import ProjectBinding, WorkspaceBinding, now
 from .safety import atomic_write, canonical, checked_id, digest, private_dir, safe_path
 from .store import Store
+from .views import MAIN, channel_records
 
 
 def binding_name(workspace_id: str) -> str:
@@ -104,19 +105,39 @@ def bind(
             store.publish(
                 None,
                 {
-                    "project.json": canonical({"project_id": project_id, "created_at": now()}),
+                    "project.json": canonical(
+                        {
+                            "project_id": project_id,
+                            "created_at": now(),
+                            "base_code_commit": initial.head_commit,
+                        }
+                    ),
                     "policy.json": canonical({"version": 1}),
                 },
             )
         base = store.head()
         files = store.read(base)
-        require(json.loads(files["project.json"])["project_id"] == project_id)
+        project = json.loads(files["project.json"])
+        require(project["project_id"] == project_id)
+        if "base_code_commit" in project:
+            ancestor(root, project["base_code_commit"], initial.head_commit)
+        else:
+            # S1 stores predate the project-level anchor.
+            anchors = [
+                WorkspaceBinding.model_validate_json(value).base_code_commit
+                for key, value in files.items()
+                if key.endswith("/binding.json")
+            ]
+            if anchors:
+                ancestor(root, anchors[0], initial.head_commit)
         name = binding_name(workspace_id)
         if name in files:
             existing = WorkspaceBinding.model_validate_json(files[name])
             require(existing.root_digest == digest(str(root)))
             ancestor(root, existing.base_code_commit, commit(root))
         else:
+            for anchor in {r.code_commit for r in channel_records(files, MAIN).values()}:
+                ancestor(root, anchor, initial.head_commit)
             ws = WorkspaceBinding(
                 workspace_id=workspace_id,
                 base_code_commit=initial.head_commit,

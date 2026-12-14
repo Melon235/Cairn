@@ -15,3 +15,9 @@ test-unit:
 test-contract:
 	$(TEST) tests/contract
 verify: lint typecheck test-unit test-contract
+
+.PHONY: test-integration test-failure-injection
+test-integration:
+	$(TEST) tests/integration
+test-failure-injection:
+	$(TEST) tests/integration/test_failure.py
