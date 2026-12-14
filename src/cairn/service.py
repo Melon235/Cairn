@@ -76,6 +76,7 @@ class MemoryService:
                 "committed_memory_revision": rev,
                 "projected_memory_revision": projected,
                 "indexed_memory_revision": None,
+                "archive_due": None,
                 "code_snapshot": state.code.model_dump(),
                 "applicability_status": "REBASE_REQUIRED"
                 if state.view.stale_main

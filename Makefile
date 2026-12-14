@@ -21,3 +21,7 @@ test-integration:
 	$(TEST) tests/integration
 test-failure-injection:
 	$(TEST) tests/integration/test_failure.py
+
+.PHONY: test-codex-discovery
+test-codex-discovery:
+	$(PYTHON) scripts/check_codex_discovery.py

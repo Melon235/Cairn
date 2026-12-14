@@ -12,6 +12,7 @@ from . import __version__
 from .binding import bind, load
 from .changes import ChangeReceipt, ChangeRequest, Proposal
 from .code import snapshot, source_digest
+from .context import ContextPack, ContextRequest, MemoryQuery, QueryService
 from .errors import CairnError
 from .models import CodeSnapshot, Draft, MemoryRecord, ProjectBinding, WorkspaceBinding
 from .service import MemoryService
@@ -25,6 +26,9 @@ SCHEMAS: list[type[BaseModel]] = [
     ChangeRequest,
     ChangeReceipt,
     Proposal,
+    ContextPack,
+    ContextRequest,
+    MemoryQuery,
 ]
 
 
@@ -47,6 +51,10 @@ def parser() -> argparse.ArgumentParser:
     register.add_argument("--home", type=Path, default=Path.home() / ".local/share/cairn")
     commands.add_parser("schema")
     commands.add_parser("status")
+    serve_command = commands.add_parser("serve")
+    serve_command.add_argument("--transport", choices=["stdio"], default="stdio")
+    for command in ("context", "query"):
+        commands.add_parser(command).add_argument("request", help="JSON file, or - for stdin")
     commands.add_parser("migrate")
     commands.add_parser("repair")
     source = commands.add_parser("source")
@@ -87,10 +95,25 @@ def execute(args: argparse.Namespace) -> object:
             "path": args.path,
             "content_sha256": source_digest(bound.repo, head, args.path),
         }
-    if args.command == "capture":
+    if args.command == "serve":
+        import asyncio
+
+        from .server import serve
+
+        asyncio.run(serve(service))
+        return None
+    if args.command in {"capture", "context", "query"}:
         data = (
             sys.stdin.buffer.read() if args.request == "-" else Path(args.request).read_bytes()
         )
+        if args.command == "context":
+            return (
+                QueryService(service)
+                .context(ContextRequest.model_validate_json(data))
+                .model_dump()
+            )
+        if args.command == "query":
+            return QueryService(service).query(MemoryQuery.model_validate_json(data))
         return service.capture(ChangeRequest.model_validate_json(data)).model_dump()
     if args.command == "change-get":
         return service.change_get(args.key).model_dump()
@@ -122,7 +145,8 @@ def main() -> int:
     except (OSError, KeyError):
         error = CairnError("MEMORY_NOT_READY")
     else:
-        print(json.dumps(result, ensure_ascii=False))
+        if result is not None:
+            print(json.dumps(result, ensure_ascii=False))
         return 0
     print(json.dumps(error.public()), file=sys.stderr)
     return 1

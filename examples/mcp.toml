@@ -1,0 +1,9 @@
+# Replace the command with the absolute path in the installed environment.
+# Export CAIRN_CONFIG and CAIRN_DSN in the trusted launch environment.
+[mcp_servers.cairn]
+command = "cairn"
+args = ["serve", "--transport", "stdio"]
+env_vars = ["CAIRN_CONFIG", "CAIRN_DSN"]
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+required = false

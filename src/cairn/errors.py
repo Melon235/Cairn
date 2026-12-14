@@ -15,6 +15,7 @@ _MESSAGES = {
     "SECRET_DETECTED": "Remove sensitive content before submitting.",
     "INVALID_REQUEST": "Check the request against its schema.",
     "NOT_FOUND": "No visible object matches this request.",
+    "CURSOR_EXPIRED": "Restart this query against the current snapshot.",
     "NOT_IMPLEMENTED": "This capability is unavailable.",
     "ATLASRAG_MAINTENANCE": "The evidence index is in maintenance.",
     "MANDATORY_CONTEXT_OVERFLOW": "Read all mandatory pages before proceeding.",
