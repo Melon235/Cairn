@@ -11,9 +11,10 @@ from psycopg.types.json import Jsonb
 from .binding import Binding
 from .errors import CairnError, require
 from .models import MemoryRecord, Relation
+from .pages import WikiState, page_path, parse_page
 from .relations import Link
-from .safety import digest
-from .store import Failpoint, Store, no_fault
+from .safety import canonical, digest
+from .store import Failpoint, Store, is_wiki_path, no_fault
 from .views import Files, Records, all_views, receipts
 
 Connection = psycopg.Connection[tuple[object, ...]]
@@ -43,7 +44,12 @@ class Database:
     def migrate(self) -> None:
         with self.connection() as conn, conn.transaction():
             conn.execute("SELECT pg_advisory_xact_lock(176116289)")
-            for name in ("001_projection.sql", "002_evidence.sql", "003_archives.sql"):
+            for name in (
+                "001_projection.sql",
+                "002_evidence.sql",
+                "003_archives.sql",
+                "004_wiki_pages.sql",
+            ):
                 migration = resources("cairn").joinpath(name).read_text(encoding="utf-8")
                 conn.execute(psycopg.sql.SQL(migration))
 
@@ -55,10 +61,36 @@ class Database:
             yield conn
 
     def watermark(self, conn: Connection) -> str | None:
+        # A v3 database may already have a matching revision. Require the
+        # new migration before reporting readiness or moving the Git ref.
+        conn.execute("SELECT latest_page_version,page_state FROM cairn_v1.wiki_pages LIMIT 0")
         row = conn.execute(
             "SELECT revision FROM cairn_v1.watermarks WHERE store_id=%s", (self.store_id,)
         ).fetchone()
         return str(row[0]) if row else None
+
+    def wiki_states(
+        self, conn: Connection, workspace_id: str, revision: str
+    ) -> dict[str, WikiState]:
+        require(workspace_id == self.bound.workspace_id)
+        require(self.watermark(conn) == revision, "MEMORY_NOT_READY")
+        result = {}
+        for page_id, version, raw in conn.execute(
+            "SELECT page_id,latest_page_version,page_state FROM cairn_v1.wiki_pages "
+            "WHERE store_id=%s AND workspace_id=%s",
+            (self.store_id, workspace_id),
+        ):
+            state = parse_page(
+                page_path(workspace_id, str(page_id)), canonical(raw), self.bound.project_id
+            )
+            require(state.latest.page_version == version, "MEMORY_NOT_READY")
+            result[str(page_id)] = state
+        return result
+
+    def wiki_state(
+        self, conn: Connection, workspace_id: str, page_id: str, revision: str
+    ) -> WikiState | None:
+        return self.wiki_states(conn, workspace_id, revision).get(page_id)
 
     def records(self, conn: Connection, channel: str, revision: str) -> Records:
         require(self.watermark(conn) == revision, "MEMORY_NOT_READY")
@@ -118,12 +150,34 @@ class Database:
         store = source_store or self.bound.store
         require(store.head() == revision, "REVISION_CONFLICT")
         views = all_views(store, files)
+        pages = [
+            parse_page(name, data, self.bound.project_id)
+            for name, data in files.items()
+            if is_wiki_path(name)
+        ]
+        require(all("ws/" + p.latest.workspace_id in views for p in pages), "MEMORY_NOT_READY")
         sid = self.store_id
         with conn.transaction():
             conn.execute("DELETE FROM cairn_v1.edges WHERE store_id=%s", (sid,))
             conn.execute("DELETE FROM cairn_v1.records WHERE store_id=%s", (sid,))
             conn.execute("DELETE FROM cairn_v1.receipts WHERE store_id=%s", (sid,))
+            conn.execute("DELETE FROM cairn_v1.wiki_pages WHERE store_id=%s", (sid,))
             with conn.cursor() as cur:
+                cur.executemany(
+                    "INSERT INTO cairn_v1.wiki_pages "
+                    "(store_id,workspace_id,page_id,latest_page_version,page_state) "
+                    "VALUES (%s,%s,%s,%s,%s)",
+                    [
+                        (
+                            sid,
+                            page.latest.workspace_id,
+                            page.latest.page_id,
+                            page.latest.page_version,
+                            Jsonb(page.model_dump(mode="json")),
+                        )
+                        for page in pages
+                    ],
+                )
                 cur.executemany(
                     "INSERT INTO cairn_v1.records VALUES (%s,%s,%s,%s,%s)",
                     [

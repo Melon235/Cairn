@@ -1,0 +1,12 @@
+# Optional dedicated Linux host. Replace the absolute executable path.
+[mcp_servers.cairn]
+command = "/absolute/path/to/cairn"
+args = ["serve", "--transport", "stdio"]
+env_vars = [
+  "CAIRN_CONFIG", "CAIRN_DSN", "CAIRN_ATLAS_ROOT", "CAIRN_ATLAS_PYTHON",
+  "CAIRN_ATLAS_DSN", "CAIRN_MILVUS_URI", "CAIRN_MILVUS_COLLECTION",
+  "CAIRN_RERANK_ENV", "CAIRN_RELATIONS",
+]
+startup_timeout_sec = 30
+tool_timeout_sec = 230
+required = false

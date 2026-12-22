@@ -1,11 +1,16 @@
 """Turn bounded client operations into reviewed proposals or workspace facts."""
 
 import os
+from collections.abc import Callable
 from uuid import uuid4
+
+from pydantic import ValidationError
 
 from .binding import Binding
 from .changes import (
     ChangeRequest,
+    CheckResult,
+    LessonReview,
     Operation,
     Proposal,
     ReceiptCore,
@@ -15,6 +20,18 @@ from .changes import (
 from .code import verify_sources
 from .errors import CairnError, require
 from .models import Applicability, CodeSnapshot, Draft, MemoryRecord, Relation, Source, now
+from .pages import (
+    OperationReference,
+    ProposalReference,
+    ResolvedReference,
+    WikiPage,
+    WikiReference,
+    WikiResult,
+    WikiState,
+    page_path,
+    parse_page,
+    source_checker,
+)
 from .safety import canonical, digest, scan
 from .views import (
     MAIN,
@@ -119,15 +136,166 @@ def _record(
     )
 
 
+def _resolve_wiki_reference(
+    ref: WikiReference,
+    bound: Binding,
+    code: CodeSnapshot,
+    current: Records,
+    proposals: dict[str, Proposal],
+    operations: list[tuple[MemoryRecord, str | None]],
+    source_matches: Callable[[Source], bool],
+) -> ResolvedReference:
+    proposal_id = None
+    if isinstance(ref, OperationReference):
+        require(0 <= ref.operation_index < len(operations), "INVALID_REQUEST")
+        record, proposal_id = operations[ref.operation_index]
+    elif isinstance(ref, ProposalReference):
+        prop = proposals.get(ref.proposal_id)
+        if (
+            prop is None
+            or prop.project_id != bound.project_id
+            or prop.workspace_id != bound.workspace_id
+            or prop.state != "pending"
+            or prop.code_snapshot.fingerprint != code.fingerprint
+        ):
+            raise CairnError("SOURCE_UNVERIFIED")
+        if prop.target_id is not None:
+            base = current.get(prop.target_id)
+            require(
+                base is not None and base.record_version == prop.expected_record_version,
+                "SOURCE_UNVERIFIED",
+            )
+        record, proposal_id = prop.record, prop.proposal_id
+    else:
+        accepted = current.get(ref.memory_id)
+        if accepted is None or accepted.record_version != ref.record_version:
+            raise CairnError("SOURCE_UNVERIFIED")
+        record = accepted
+    registered = {source.source_id: source for source in record.sources}
+    require(set(ref.source_ids) <= registered.keys(), "SOURCE_UNVERIFIED")
+    sources = tuple(registered[sid] for sid in ref.source_ids)
+    require(all(source_matches(source) for source in sources), "SOURCE_UNVERIFIED")
+    return ResolvedReference(
+        memory_id=record.memory_id,
+        record_version=record.record_version,
+        sources=sources,
+        proposal_id=proposal_id,
+    )
+
+
+def _wiki_files(
+    bound: Binding,
+    req: ChangeRequest,
+    view: View,
+    code: CodeSnapshot,
+    files: Files,
+    current: Records,
+    operations: list[tuple[MemoryRecord, str | None]],
+) -> tuple[Files, tuple[WikiResult, ...]]:
+    source_matches = source_checker(bound.repo, bound.project_id, code.head_commit)
+    output: Files = {}
+    results: list[WikiResult] = []
+    for change in req.wiki_changes:
+        name = page_path(bound.workspace_id, change.page_id)
+        stored = parse_page(name, files[name], bound.project_id) if name in files else None
+        if change.op == "create":
+            require(stored is None, "REVISION_CONFLICT")
+        else:
+            require(
+                stored is not None
+                and stored.latest.page_version == change.expected_page_version,
+                "REVISION_CONFLICT",
+            )
+        references = tuple(
+            _resolve_wiki_reference(
+                ref, bound, code, current, view.proposals, operations, source_matches
+            )
+            for ref in change.references
+        )
+        pending = any(ref.proposal_id is not None for ref in references)
+        try:
+            page = WikiPage(
+                project_id=bound.project_id,
+                workspace_id=bound.workspace_id,
+                page_id=change.page_id,
+                title=change.title,
+                kind=change.kind,
+                scope=change.scope,
+                sections=change.sections,
+                references=references,
+                publication_status="PENDING" if pending else "PUBLISHED",
+                change_id=req.change_id,
+                author=bound.actor,
+                created_at=now(),
+                code_commit=code.head_commit,
+            )
+        except ValidationError:
+            raise CairnError("INVALID_REQUEST") from None
+        retained = stored.published_page if stored is not None and pending else None
+        output[name] = canonical(WikiState(latest=page, published=retained))
+        results.append(
+            WikiResult(
+                page_id=page.page_id,
+                page_version=page.page_version,
+                publication_status=page.publication_status,
+            )
+        )
+    return output, tuple(results)
+
+
+def _lesson_reviews(
+    req: ChangeRequest, current: Records, matches: Callable[[Source], bool]
+) -> tuple[LessonReview, ...]:
+    """Bind reports to the read version *before* applying any same-batch revisions."""
+    evidence = {s.source_id: s for s in req.test_evidence}
+    reviews = []
+    for review in req.lesson_reviews:
+        record = current.get(review.memory_id)
+        if record is None or record.record_version != review.record_version:
+            raise CairnError("REVISION_CONFLICT")
+        plan = record.diagnosis.verification if record.diagnosis else None
+        if not plan:
+            raise CairnError("INVALID_REQUEST")
+        require(all(matches(s) for s in record.sources), "SOURCE_UNVERIFIED")
+        sources = {s.source_id: s for s in record.sources}
+        reports = {r.check_id: r for r in review.results}
+        require(reports.keys() <= {c.check_id for c in plan.checks}, "INVALID_REQUEST")
+        results = []
+        for check in plan.checks:
+            result = reports.get(check.check_id)
+            if result is None:
+                result = CheckResult(
+                    check_id=check.check_id, status="NOT_RUN", note="No result supplied."
+                )
+            if result.evidence_id:
+                actual = evidence.get(result.evidence_id)
+                if not actual or not check.test_source_id:
+                    raise CairnError("SOURCE_UNVERIFIED")
+                expected = sources[check.test_source_id]
+                # Allow an unchanged test in a newer HEAD and request-local IDs.
+                require(
+                    (actual.path, actual.symbol, actual.content_sha256)
+                    == (expected.path, expected.symbol, expected.content_sha256),
+                    "SOURCE_UNVERIFIED",
+                )
+            results.append(result)
+        reviews.append(review.model_copy(update={"results": tuple(results)}))
+    return tuple(reviews)
+
+
 def capture_files(
-    bound: Binding, req: ChangeRequest, view: View, code: CodeSnapshot
+    bound: Binding, req: ChangeRequest, view: View, code: CodeSnapshot, files: Files
 ) -> tuple[Files, ReceiptCore]:
     scan(canonical(req))
     verify_sources(bound.repo, bound.project_id, code.head_commit, req.test_evidence)
     current = view.applicable(code)
+    reviews = _lesson_reviews(
+        req, current, source_checker(bound.repo, bound.project_id, code.head_commit)
+    )
     output: Files = {}
     accepted: list[str] = []
     proposed: list[str] = []
+    operation_results: list[tuple[MemoryRecord, str | None]] = []
     for op in req.operations:
         old = verify_target(op, current)
         if old and old.kind == "LESSON" and code.dirty:
@@ -160,6 +328,7 @@ def capture_files(
         if record.lifecycle == "accepted":
             output[record_path(bound.prefix, record.memory_id)] = record.markdown()
             accepted.append(record.memory_id)
+            operation_results.append((record, None))
         else:
             prop = Proposal(
                 proposal_id="prop-" + uuid4().hex,
@@ -175,6 +344,17 @@ def capture_files(
             )
             output[proposal_path(prop.proposal_id)] = canonical(prop)
             proposed.append(prop.proposal_id)
+            operation_results.append((record, prop.proposal_id))
+    wiki_results: tuple[WikiResult, ...] = ()
+    if req.wiki_changes:
+        # Bind explicit references against the records that this capture will leave active.
+        current.update(
+            (r.memory_id, r) for r, proposal_id in operation_results if not proposal_id
+        )
+        pages, wiki_results = _wiki_files(
+            bound, req, view, code, files, current, operation_results
+        )
+        output.update(pages)
     core = ReceiptCore(
         receipt_id="rcpt-" + uuid4().hex,
         project_id=bound.project_id,
@@ -186,17 +366,19 @@ def capture_files(
         summary=req.summary,
         changed_paths=req.changed_paths,
         test_evidence=req.test_evidence,
+        lesson_reviews=reviews,
         noop_reason=req.noop_reason,
         knowledge_effect="UPDATED"
-        if accepted
+        if accepted or any(result.publication_status == "PUBLISHED" for result in wiki_results)
         else "PROPOSED"
-        if proposed
+        if proposed or wiki_results
         else "NO_KNOWLEDGE_CHANGE",
         accepted_ids=tuple(accepted),
         proposal_ids=tuple(proposed),
         trace_id=uuid4().hex,
         created_at=now(),
         author=bound.actor,
+        wiki_results=wiki_results,
     )
     output[receipt_path(req.idempotency_key)] = canonical(core)
     return output, core

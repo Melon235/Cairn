@@ -1,0 +1,1895 @@
+{
+  "arms": {
+    "A": {
+      "actual_history_all": 11,
+      "actual_history_any": 11,
+      "actual_history_final": 11,
+      "added_any": 5,
+      "archive": {
+        "median": 0.57,
+        "n": 12,
+        "sum": 6.205
+      },
+      "decisions": {},
+      "declared_history": {
+        "direct": 1,
+        "none": 1,
+        "partial": 10
+      },
+      "distinct_sources": {
+        "median": 2.0,
+        "n": 12,
+        "sum": 21
+      },
+      "external_seconds": {
+        "added_replay": {
+          "median": 1.797,
+          "n": 12,
+          "sum": 37.084
+        },
+        "grading": {
+          "median": 1.062,
+          "n": 12,
+          "sum": 26.574
+        },
+        "handoff": {
+          "median": 1.257,
+          "n": 6,
+          "sum": 8.997
+        }
+      },
+      "host": {
+        "before": 16,
+        "begin": 12,
+        "locate": 12,
+        "read": 12,
+        "receipt": 12,
+        "ruff": 68,
+        "submit": 12,
+        "test": 62
+      },
+      "issued_receipts": {
+        "archive": 12,
+        "caught_up": 12,
+        "recovered": 12
+      },
+      "location_matching": 8,
+      "lookup_ms": {
+        "median": 17933.5,
+        "n": 12,
+        "sum": 236051
+      },
+      "mcp": {
+        "change_capture": 12,
+        "change_get": 12,
+        "context_get": 12,
+        "list_tools": 12,
+        "memory_get": 36,
+        "project_status": 24,
+        "wiki_get": 24
+      },
+      "n": 12,
+      "new_counts": {
+        "passed": 525
+      },
+      "parents": {
+        "median": 5.0,
+        "n": 12,
+        "sum": 60
+      },
+      "planning_calls": {},
+      "preparation": {
+        "documents": {
+          "median": 5.0,
+          "n": 12,
+          "sum": 60
+        },
+        "index_seconds": {
+          "median": 169.815,
+          "n": 12,
+          "sum": 2103.716
+        },
+        "seed_seconds": {
+          "median": 2.64,
+          "n": 12,
+          "sum": 31.196
+        }
+      },
+      "qualified": 10,
+      "queries": {
+        "bge": 12,
+        "bm25_hits": 12,
+        "cold": 12,
+        "complete": 12,
+        "dense_hits": 12,
+        "lesson_in_context": 12,
+        "lesson_in_ranked": 12,
+        "lesson_wiki_in_ranked": 6,
+        "version_read": 12,
+        "wiki_in_ranked": 7
+      },
+      "ranking_ms": {
+        "median": 4503.5,
+        "n": 12,
+        "sum": 70367
+      },
+      "repeated": {
+        "executed": 6436,
+        "handoff_after_changes": 48,
+        "repeat_cases": 201,
+        "repeat_commands": 3,
+        "repeat_from_handoff": 3,
+        "repeat_from_session": 198
+      },
+      "reports": {
+        "FAILED": 5,
+        "NOT_APPLICABLE": 3,
+        "PASSED": 25
+      },
+      "reused": {
+        "median": 5.0,
+        "n": 12,
+        "sum": 60
+      },
+      "self_tests": {
+        "added_red_green": {
+          "median": 0.0,
+          "n": 12,
+          "sum": 136
+        },
+        "before": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 16
+        },
+        "handed_off": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 19
+        },
+        "handoff_distinct_rerun": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 19
+        },
+        "handoff_repeated": {
+          "median": 2.0,
+          "n": 12,
+          "sum": 51
+        },
+        "history": {
+          "median": 3.0,
+          "n": 12,
+          "sum": 53
+        },
+        "history_final": {
+          "median": 3.0,
+          "n": 12,
+          "sum": 45
+        },
+        "history_final_failures": {
+          "median": 0.0,
+          "n": 12,
+          "sum": 5
+        },
+        "history_seen": {
+          "median": 3.0,
+          "n": 12,
+          "sum": 45
+        },
+        "lint": {
+          "median": 5.0,
+          "n": 12,
+          "sum": 63
+        },
+        "nonzero": {
+          "median": 1.5,
+          "n": 12,
+          "sum": 16
+        },
+        "pytest_failures": {
+          "median": 1.5,
+          "n": 12,
+          "sum": 16
+        },
+        "rework": {
+          "median": 0.5,
+          "n": 12,
+          "sum": 8
+        },
+        "rework_broad": {
+          "median": 0.5,
+          "n": 12,
+          "sum": 8
+        },
+        "tests": {
+          "median": 4.5,
+          "n": 12,
+          "sum": 62
+        }
+      },
+      "sync": {
+        "median": 2.896,
+        "n": 12,
+        "sum": 35.014
+      },
+      "tests_passed": 12,
+      "time": {
+        "delivery": {
+          "median": 488.924,
+          "n": 12,
+          "sum": 6163.571
+        },
+        "first_discriminating": {
+          "median": 432.053,
+          "n": 5,
+          "sum": 2248.639
+        },
+        "first_green": {
+          "median": 432.053,
+          "n": 5,
+          "sum": 2284.721
+        },
+        "first_red": {
+          "median": 436.328,
+          "n": 3,
+          "sum": 1415.966
+        },
+        "first_test": {
+          "median": 177.702,
+          "n": 12,
+          "sum": 1983.311
+        },
+        "locate": {
+          "median": 49.594,
+          "n": 12,
+          "sum": 603.04
+        },
+        "observed": {
+          "median": 488.924,
+          "n": 12,
+          "sum": 6163.571
+        },
+        "other_before_delivery": {
+          "median": 423.935,
+          "n": 12,
+          "sum": 5449.285
+        },
+        "read": {
+          "median": 24.854,
+          "n": 12,
+          "sum": 320.821
+        },
+        "receipt": {
+          "median": 500.849,
+          "n": 12,
+          "sum": 6318.369
+        },
+        "self_tests": {
+          "median": 21.052,
+          "n": 12,
+          "sum": 393.464
+        },
+        "write_and_confirm": {
+          "median": 6.463,
+          "n": 12,
+          "sum": 76.714
+        }
+      },
+      "timed_failure": {
+        "median": 604.929,
+        "n": 2,
+        "sum": 1209.859
+      },
+      "unjudged": 0,
+      "usage": {
+        "covered": 12,
+        "tokens": {
+          "cached_input_tokens": 30265033,
+          "input_tokens": 31190049,
+          "output_tokens": 192764,
+          "total_tokens": 31382813
+        },
+        "tools": {
+          "exec": 449,
+          "wait": 1
+        }
+      }
+    },
+    "B": {
+      "actual_history_all": 11,
+      "actual_history_any": 11,
+      "actual_history_final": 11,
+      "added_any": 6,
+      "archive": {
+        "median": 0.581,
+        "n": 12,
+        "sum": 6.297
+      },
+      "decisions": {
+        "COVERED": 58,
+        "RUN": 74
+      },
+      "declared_history": {
+        "direct": 1,
+        "none": 1,
+        "partial": 10
+      },
+      "distinct_sources": {
+        "median": 5.0,
+        "n": 12,
+        "sum": 60
+      },
+      "external_seconds": {
+        "added_replay": {
+          "median": 2.031,
+          "n": 12,
+          "sum": 39.128
+        },
+        "grading": {
+          "median": 1.055,
+          "n": 12,
+          "sum": 26.342
+        },
+        "handoff": {
+          "median": 1.25,
+          "n": 6,
+          "sum": 9.115
+        }
+      },
+      "host": {
+        "before": 13,
+        "begin": 12,
+        "locate": 12,
+        "read": 12,
+        "receipt": 12,
+        "ruff": 57,
+        "submit": 12,
+        "test": 35
+      },
+      "issued_receipts": {
+        "archive": 12,
+        "caught_up": 12,
+        "recovered": 12
+      },
+      "location_matching": 8,
+      "lookup_ms": {
+        "median": 17208.0,
+        "n": 12,
+        "sum": 249994
+      },
+      "mcp": {
+        "change_capture": 12,
+        "change_get": 12,
+        "context_get": 12,
+        "list_tools": 12,
+        "memory_get": 36,
+        "project_status": 24,
+        "wiki_get": 24
+      },
+      "n": 12,
+      "new_counts": {
+        "passed": 438
+      },
+      "parents": {
+        "median": 5.0,
+        "n": 12,
+        "sum": 60
+      },
+      "planning_calls": {
+        "read": 12,
+        "test": 35
+      },
+      "preparation": {
+        "documents": {
+          "median": 5.0,
+          "n": 12,
+          "sum": 60
+        },
+        "index_seconds": {
+          "median": 169.429,
+          "n": 12,
+          "sum": 2029.656
+        },
+        "seed_seconds": {
+          "median": 2.671,
+          "n": 12,
+          "sum": 31.897
+        }
+      },
+      "qualified": 10,
+      "queries": {
+        "bge": 12,
+        "bm25_hits": 12,
+        "cold": 12,
+        "complete": 12,
+        "dense_hits": 12,
+        "lesson_in_context": 12,
+        "lesson_in_ranked": 12,
+        "lesson_wiki_in_ranked": 12,
+        "version_read": 12,
+        "wiki_in_ranked": 12
+      },
+      "ranking_ms": {
+        "median": 4446.0,
+        "n": 12,
+        "sum": 75679
+      },
+      "repeated": {
+        "executed": 2714,
+        "handoff_after_changes": 25
+      },
+      "reports": {
+        "FAILED": 5,
+        "NOT_APPLICABLE": 3,
+        "PASSED": 25
+      },
+      "reused": {
+        "median": 5.0,
+        "n": 12,
+        "sum": 60
+      },
+      "self_tests": {
+        "added_red_green": {
+          "median": 6.0,
+          "n": 12,
+          "sum": 170
+        },
+        "before": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 13
+        },
+        "handed_off": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 19
+        },
+        "handoff_distinct_rerun": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 19
+        },
+        "handoff_repeated": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 25
+        },
+        "history": {
+          "median": 3.0,
+          "n": 12,
+          "sum": 53
+        },
+        "history_final": {
+          "median": 3.0,
+          "n": 12,
+          "sum": 45
+        },
+        "history_final_failures": {
+          "median": 0.0,
+          "n": 12,
+          "sum": 5
+        },
+        "history_seen": {
+          "median": 3.0,
+          "n": 12,
+          "sum": 45
+        },
+        "lint": {
+          "median": 4.0,
+          "n": 12,
+          "sum": 53
+        },
+        "nonzero": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 9
+        },
+        "pytest_failures": {
+          "median": 1.0,
+          "n": 12,
+          "sum": 8
+        },
+        "rework": {
+          "median": 0.0,
+          "n": 12,
+          "sum": 1
+        },
+        "rework_broad": {
+          "median": 0.0,
+          "n": 12,
+          "sum": 1
+        },
+        "tests": {
+          "median": 3.0,
+          "n": 12,
+          "sum": 35
+        }
+      },
+      "sync": {
+        "median": 2.96,
+        "n": 12,
+        "sum": 35.356
+      },
+      "tests_passed": 12,
+      "time": {
+        "delivery": {
+          "median": 501.32,
+          "n": 12,
+          "sum": 5638.37
+        },
+        "first_discriminating": {
+          "median": 464.608,
+          "n": 6,
+          "sum": 2633.41
+        },
+        "first_green": {
+          "median": 464.608,
+          "n": 6,
+          "sum": 2633.41
+        },
+        "first_red": {
+          "median": null,
+          "n": 0,
+          "sum": null
+        },
+        "first_test": {
+          "median": 159.796,
+          "n": 12,
+          "sum": 2128.529
+        },
+        "locate": {
+          "median": 50.481,
+          "n": 12,
+          "sum": 642.682
+        },
+        "observed": {
+          "median": 501.32,
+          "n": 12,
+          "sum": 5638.37
+        },
+        "other_before_delivery": {
+          "median": 417.149,
+          "n": 12,
+          "sum": 4815.567
+        },
+        "read": {
+          "median": 26.023,
+          "n": 12,
+          "sum": 356.111
+        },
+        "receipt": {
+          "median": 515.298,
+          "n": 12,
+          "sum": 5795.236
+        },
+        "self_tests": {
+          "median": 21.302,
+          "n": 12,
+          "sum": 466.694
+        },
+        "write_and_confirm": {
+          "median": 6.844,
+          "n": 12,
+          "sum": 79.29
+        }
+      },
+      "timed_failure": {
+        "median": 546.702,
+        "n": 2,
+        "sum": 1093.404
+      },
+      "unjudged": 0,
+      "usage": {
+        "covered": 12,
+        "tokens": {
+          "cached_input_tokens": 26523254,
+          "input_tokens": 27365395,
+          "output_tokens": 170263,
+          "total_tokens": 27535658
+        },
+        "tools": {
+          "exec": 423,
+          "wait": 1
+        }
+      }
+    }
+  },
+  "both_pass": {
+    "delivery": {
+      "A_faster": 4,
+      "B_faster": 6,
+      "median": -24.587,
+      "n": 10,
+      "ties": 0
+    },
+    "first_discriminating": {
+      "A_faster": 2,
+      "B_faster": 3,
+      "median": -2.094,
+      "n": 5,
+      "ties": 0
+    },
+    "first_test": {
+      "A_faster": 4,
+      "B_faster": 6,
+      "median": -12.721,
+      "n": 10,
+      "ties": 0
+    },
+    "locate": {
+      "A_faster": 8,
+      "B_faster": 2,
+      "median": 4.011,
+      "n": 10,
+      "ties": 0
+    },
+    "other_before_delivery": {
+      "A_faster": 3,
+      "B_faster": 7,
+      "median": -33.947,
+      "n": 10,
+      "ties": 0
+    },
+    "read": {
+      "A_faster": 8,
+      "B_faster": 2,
+      "median": 1.805,
+      "n": 10,
+      "ties": 0
+    },
+    "receipt": {
+      "A_faster": 4,
+      "B_faster": 6,
+      "median": -26.173,
+      "n": 10,
+      "ties": 0
+    },
+    "self_tests": {
+      "A_faster": 2,
+      "B_faster": 8,
+      "median": -6.753,
+      "n": 10,
+      "ties": 0
+    }
+  },
+  "by_group": {
+    "H": {
+      "A": {
+        "actual_history_all": 6,
+        "actual_history_any": 6,
+        "actual_history_final": 6,
+        "added_any": 4,
+        "archive": {
+          "median": 0.583,
+          "n": 6,
+          "sum": 3.42
+        },
+        "decisions": {},
+        "declared_history": {
+          "partial": 6
+        },
+        "distinct_sources": {
+          "median": 1.5,
+          "n": 6,
+          "sum": 9
+        },
+        "external_seconds": {
+          "added_replay": {
+            "median": 1.99,
+            "n": 6,
+            "sum": 13.968
+          },
+          "grading": {
+            "median": 1.254,
+            "n": 6,
+            "sum": 8.872
+          },
+          "handoff": {
+            "median": 1.257,
+            "n": 6,
+            "sum": 8.997
+          }
+        },
+        "host": {
+          "before": 10,
+          "begin": 6,
+          "locate": 6,
+          "read": 6,
+          "receipt": 6,
+          "ruff": 31,
+          "submit": 6,
+          "test": 26
+        },
+        "issued_receipts": {
+          "archive": 6,
+          "caught_up": 6,
+          "recovered": 6
+        },
+        "location_matching": 6,
+        "lookup_ms": {
+          "median": 19734.0,
+          "n": 6,
+          "sum": 124749
+        },
+        "mcp": {
+          "change_capture": 6,
+          "change_get": 6,
+          "context_get": 6,
+          "list_tools": 6,
+          "memory_get": 18,
+          "project_status": 12,
+          "wiki_get": 12
+        },
+        "n": 6,
+        "new_counts": {
+          "passed": 221
+        },
+        "parents": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "planning_calls": {},
+        "preparation": {
+          "documents": {
+            "median": 5.0,
+            "n": 6,
+            "sum": 30
+          },
+          "index_seconds": {
+            "median": 170.925,
+            "n": 6,
+            "sum": 1093.529
+          },
+          "seed_seconds": {
+            "median": 2.698,
+            "n": 6,
+            "sum": 16.061
+          }
+        },
+        "qualified": 5,
+        "queries": {
+          "bge": 6,
+          "bm25_hits": 6,
+          "cold": 6,
+          "complete": 6,
+          "dense_hits": 6,
+          "lesson_in_context": 6,
+          "lesson_in_ranked": 6,
+          "lesson_wiki_in_ranked": 3,
+          "version_read": 6,
+          "wiki_in_ranked": 3
+        },
+        "ranking_ms": {
+          "median": 6207.5,
+          "n": 6,
+          "sum": 40042
+        },
+        "repeated": {
+          "executed": 2082,
+          "handoff_after_changes": 48,
+          "repeat_cases": 96,
+          "repeat_commands": 1,
+          "repeat_from_handoff": 3,
+          "repeat_from_session": 93
+        },
+        "reports": {
+          "FAILED": 5,
+          "PASSED": 10
+        },
+        "reused": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "self_tests": {
+          "added_red_green": {
+            "median": 18.0,
+            "n": 6,
+            "sum": 112
+          },
+          "before": {
+            "median": 1.5,
+            "n": 6,
+            "sum": 10
+          },
+          "handed_off": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "handoff_distinct_rerun": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "handoff_repeated": {
+            "median": 6.5,
+            "n": 6,
+            "sum": 51
+          },
+          "history": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "history_final": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "history_final_failures": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 5
+          },
+          "history_seen": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "lint": {
+            "median": 5.0,
+            "n": 6,
+            "sum": 30
+          },
+          "nonzero": {
+            "median": 2.0,
+            "n": 6,
+            "sum": 9
+          },
+          "pytest_failures": {
+            "median": 2.0,
+            "n": 6,
+            "sum": 9
+          },
+          "rework": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 5
+          },
+          "rework_broad": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 5
+          },
+          "tests": {
+            "median": 4.5,
+            "n": 6,
+            "sum": 26
+          }
+        },
+        "sync": {
+          "median": 2.952,
+          "n": 6,
+          "sum": 17.764
+        },
+        "tests_passed": 6,
+        "time": {
+          "delivery": {
+            "median": 496.692,
+            "n": 6,
+            "sum": 2991.265
+          },
+          "first_discriminating": {
+            "median": 418.474,
+            "n": 4,
+            "sum": 1816.586
+          },
+          "first_green": {
+            "median": 423.484,
+            "n": 4,
+            "sum": 1852.668
+          },
+          "first_red": {
+            "median": 436.328,
+            "n": 3,
+            "sum": 1415.966
+          },
+          "first_test": {
+            "median": 177.856,
+            "n": 6,
+            "sum": 1002.098
+          },
+          "locate": {
+            "median": 51.059,
+            "n": 6,
+            "sum": 299.35
+          },
+          "observed": {
+            "median": 496.692,
+            "n": 6,
+            "sum": 2991.265
+          },
+          "other_before_delivery": {
+            "median": 420.121,
+            "n": 6,
+            "sum": 2668.865
+          },
+          "read": {
+            "median": 27.017,
+            "n": 6,
+            "sum": 167.549
+          },
+          "receipt": {
+            "median": 509.763,
+            "n": 6,
+            "sum": 3071.766
+          },
+          "self_tests": {
+            "median": 13.96,
+            "n": 6,
+            "sum": 154.85
+          },
+          "write_and_confirm": {
+            "median": 6.345,
+            "n": 6,
+            "sum": 38.764
+          }
+        },
+        "timed_failure": {
+          "median": 508.813,
+          "n": 1,
+          "sum": 508.813
+        },
+        "unjudged": 0,
+        "usage": {
+          "covered": 6,
+          "tokens": {
+            "cached_input_tokens": 13205387,
+            "input_tokens": 13646140,
+            "output_tokens": 95936,
+            "total_tokens": 13742076
+          },
+          "tools": {
+            "exec": 215,
+            "wait": 1
+          }
+        }
+      },
+      "B": {
+        "actual_history_all": 6,
+        "actual_history_any": 6,
+        "actual_history_final": 6,
+        "added_any": 5,
+        "archive": {
+          "median": 0.536,
+          "n": 6,
+          "sum": 3.139
+        },
+        "decisions": {
+          "COVERED": 28,
+          "RUN": 32
+        },
+        "declared_history": {
+          "partial": 6
+        },
+        "distinct_sources": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "external_seconds": {
+          "added_replay": {
+            "median": 2.4,
+            "n": 6,
+            "sum": 16.79
+          },
+          "grading": {
+            "median": 1.131,
+            "n": 6,
+            "sum": 8.066
+          },
+          "handoff": {
+            "median": 1.25,
+            "n": 6,
+            "sum": 9.115
+          }
+        },
+        "host": {
+          "before": 6,
+          "begin": 6,
+          "locate": 6,
+          "read": 6,
+          "receipt": 6,
+          "ruff": 24,
+          "submit": 6,
+          "test": 17
+        },
+        "issued_receipts": {
+          "archive": 6,
+          "caught_up": 6,
+          "recovered": 6
+        },
+        "location_matching": 6,
+        "lookup_ms": {
+          "median": 17506.0,
+          "n": 6,
+          "sum": 132913
+        },
+        "mcp": {
+          "change_capture": 6,
+          "change_get": 6,
+          "context_get": 6,
+          "list_tools": 6,
+          "memory_get": 18,
+          "project_status": 12,
+          "wiki_get": 12
+        },
+        "n": 6,
+        "new_counts": {
+          "passed": 195
+        },
+        "parents": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "planning_calls": {
+          "read": 6,
+          "test": 17
+        },
+        "preparation": {
+          "documents": {
+            "median": 5.0,
+            "n": 6,
+            "sum": 30
+          },
+          "index_seconds": {
+            "median": 168.161,
+            "n": 6,
+            "sum": 1008.144
+          },
+          "seed_seconds": {
+            "median": 2.758,
+            "n": 6,
+            "sum": 16.208
+          }
+        },
+        "qualified": 5,
+        "queries": {
+          "bge": 6,
+          "bm25_hits": 6,
+          "cold": 6,
+          "complete": 6,
+          "dense_hits": 6,
+          "lesson_in_context": 6,
+          "lesson_in_ranked": 6,
+          "lesson_wiki_in_ranked": 6,
+          "version_read": 6,
+          "wiki_in_ranked": 6
+        },
+        "ranking_ms": {
+          "median": 5216.0,
+          "n": 6,
+          "sum": 41593
+        },
+        "repeated": {
+          "executed": 989,
+          "handoff_after_changes": 25
+        },
+        "reports": {
+          "FAILED": 5,
+          "PASSED": 10
+        },
+        "reused": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "self_tests": {
+          "added_red_green": {
+            "median": 19.5,
+            "n": 6,
+            "sum": 151
+          },
+          "before": {
+            "median": 1.0,
+            "n": 6,
+            "sum": 6
+          },
+          "handed_off": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "handoff_distinct_rerun": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "handoff_repeated": {
+            "median": 4.0,
+            "n": 6,
+            "sum": 25
+          },
+          "history": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "history_final": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "history_final_failures": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 5
+          },
+          "history_seen": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 19
+          },
+          "lint": {
+            "median": 4.0,
+            "n": 6,
+            "sum": 24
+          },
+          "nonzero": {
+            "median": 1.0,
+            "n": 6,
+            "sum": 5
+          },
+          "pytest_failures": {
+            "median": 1.0,
+            "n": 6,
+            "sum": 5
+          },
+          "rework": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "rework_broad": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "tests": {
+            "median": 3.0,
+            "n": 6,
+            "sum": 17
+          }
+        },
+        "sync": {
+          "median": 2.987,
+          "n": 6,
+          "sum": 18.088
+        },
+        "tests_passed": 6,
+        "time": {
+          "delivery": {
+            "median": 501.32,
+            "n": 6,
+            "sum": 2729.484
+          },
+          "first_discriminating": {
+            "median": 462.877,
+            "n": 5,
+            "sum": 2139.283
+          },
+          "first_green": {
+            "median": 462.877,
+            "n": 5,
+            "sum": 2139.283
+          },
+          "first_red": {
+            "median": null,
+            "n": 0,
+            "sum": null
+          },
+          "first_test": {
+            "median": 158.077,
+            "n": 6,
+            "sum": 967.335
+          },
+          "locate": {
+            "median": 50.64,
+            "n": 6,
+            "sum": 328.03
+          },
+          "observed": {
+            "median": 501.32,
+            "n": 6,
+            "sum": 2729.484
+          },
+          "other_before_delivery": {
+            "median": 430.791,
+            "n": 6,
+            "sum": 2413.24
+          },
+          "read": {
+            "median": 26.358,
+            "n": 6,
+            "sum": 187.846
+          },
+          "receipt": {
+            "median": 515.298,
+            "n": 6,
+            "sum": 2806.999
+          },
+          "self_tests": {
+            "median": 9.442,
+            "n": 6,
+            "sum": 128.399
+          },
+          "write_and_confirm": {
+            "median": 6.639,
+            "n": 6,
+            "sum": 39.429
+          }
+        },
+        "timed_failure": {
+          "median": 527.315,
+          "n": 1,
+          "sum": 527.315
+        },
+        "unjudged": 0,
+        "usage": {
+          "covered": 6,
+          "tokens": {
+            "cached_input_tokens": 11977620,
+            "input_tokens": 12374677,
+            "output_tokens": 85409,
+            "total_tokens": 12460086
+          },
+          "tools": {
+            "exec": 201,
+            "wait": 1
+          }
+        }
+      }
+    },
+    "X": {
+      "A": {
+        "actual_history_all": 5,
+        "actual_history_any": 5,
+        "actual_history_final": 5,
+        "added_any": 1,
+        "archive": {
+          "median": 0.449,
+          "n": 6,
+          "sum": 2.785
+        },
+        "decisions": {},
+        "declared_history": {
+          "direct": 1,
+          "none": 1,
+          "partial": 4
+        },
+        "distinct_sources": {
+          "median": 2.0,
+          "n": 6,
+          "sum": 12
+        },
+        "external_seconds": {
+          "added_replay": {
+            "median": 1.683,
+            "n": 6,
+            "sum": 23.116
+          },
+          "grading": {
+            "median": 0.988,
+            "n": 6,
+            "sum": 17.702
+          },
+          "handoff": {
+            "median": null,
+            "n": 0,
+            "sum": null
+          }
+        },
+        "host": {
+          "before": 6,
+          "begin": 6,
+          "locate": 6,
+          "read": 6,
+          "receipt": 6,
+          "ruff": 37,
+          "submit": 6,
+          "test": 36
+        },
+        "issued_receipts": {
+          "archive": 6,
+          "caught_up": 6,
+          "recovered": 6
+        },
+        "location_matching": 2,
+        "lookup_ms": {
+          "median": 17086.5,
+          "n": 6,
+          "sum": 111302
+        },
+        "mcp": {
+          "change_capture": 6,
+          "change_get": 6,
+          "context_get": 6,
+          "list_tools": 6,
+          "memory_get": 18,
+          "project_status": 12,
+          "wiki_get": 12
+        },
+        "n": 6,
+        "new_counts": {
+          "passed": 304
+        },
+        "parents": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "planning_calls": {},
+        "preparation": {
+          "documents": {
+            "median": 5.0,
+            "n": 6,
+            "sum": 30
+          },
+          "index_seconds": {
+            "median": 168.069,
+            "n": 6,
+            "sum": 1010.187
+          },
+          "seed_seconds": {
+            "median": 2.5,
+            "n": 6,
+            "sum": 15.135
+          }
+        },
+        "qualified": 5,
+        "queries": {
+          "bge": 6,
+          "bm25_hits": 6,
+          "cold": 6,
+          "complete": 6,
+          "dense_hits": 6,
+          "lesson_in_context": 6,
+          "lesson_in_ranked": 6,
+          "lesson_wiki_in_ranked": 3,
+          "version_read": 6,
+          "wiki_in_ranked": 4
+        },
+        "ranking_ms": {
+          "median": 4309.5,
+          "n": 6,
+          "sum": 30325
+        },
+        "repeated": {
+          "executed": 4354,
+          "repeat_cases": 105,
+          "repeat_commands": 2,
+          "repeat_from_session": 105
+        },
+        "reports": {
+          "NOT_APPLICABLE": 3,
+          "PASSED": 15
+        },
+        "reused": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "self_tests": {
+          "added_red_green": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 24
+          },
+          "before": {
+            "median": 1.0,
+            "n": 6,
+            "sum": 6
+          },
+          "handed_off": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "handoff_distinct_rerun": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "handoff_repeated": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "history": {
+            "median": 5.5,
+            "n": 6,
+            "sum": 34
+          },
+          "history_final": {
+            "median": 4.0,
+            "n": 6,
+            "sum": 26
+          },
+          "history_final_failures": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "history_seen": {
+            "median": 4.0,
+            "n": 6,
+            "sum": 26
+          },
+          "lint": {
+            "median": 5.5,
+            "n": 6,
+            "sum": 33
+          },
+          "nonzero": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 7
+          },
+          "pytest_failures": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 7
+          },
+          "rework": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 3
+          },
+          "rework_broad": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 3
+          },
+          "tests": {
+            "median": 5.0,
+            "n": 6,
+            "sum": 36
+          }
+        },
+        "sync": {
+          "median": 2.862,
+          "n": 6,
+          "sum": 17.25
+        },
+        "tests_passed": 6,
+        "time": {
+          "delivery": {
+            "median": 473.637,
+            "n": 6,
+            "sum": 3172.306
+          },
+          "first_discriminating": {
+            "median": 432.053,
+            "n": 1,
+            "sum": 432.053
+          },
+          "first_green": {
+            "median": 432.053,
+            "n": 1,
+            "sum": 432.053
+          },
+          "first_red": {
+            "median": null,
+            "n": 0,
+            "sum": null
+          },
+          "first_test": {
+            "median": 177.702,
+            "n": 6,
+            "sum": 981.213
+          },
+          "locate": {
+            "median": 48.472,
+            "n": 6,
+            "sum": 303.69
+          },
+          "observed": {
+            "median": 473.637,
+            "n": 6,
+            "sum": 3172.306
+          },
+          "other_before_delivery": {
+            "median": 423.935,
+            "n": 6,
+            "sum": 2780.42
+          },
+          "read": {
+            "median": 23.968,
+            "n": 6,
+            "sum": 153.272
+          },
+          "receipt": {
+            "median": 484.608,
+            "n": 6,
+            "sum": 3246.603
+          },
+          "self_tests": {
+            "median": 30.487,
+            "n": 6,
+            "sum": 238.614
+          },
+          "write_and_confirm": {
+            "median": 6.477,
+            "n": 6,
+            "sum": 37.95
+          }
+        },
+        "timed_failure": {
+          "median": 701.046,
+          "n": 1,
+          "sum": 701.046
+        },
+        "unjudged": 0,
+        "usage": {
+          "covered": 6,
+          "tokens": {
+            "cached_input_tokens": 17059646,
+            "input_tokens": 17543909,
+            "output_tokens": 96828,
+            "total_tokens": 17640737
+          },
+          "tools": {
+            "exec": 234
+          }
+        }
+      },
+      "B": {
+        "actual_history_all": 5,
+        "actual_history_any": 5,
+        "actual_history_final": 5,
+        "added_any": 1,
+        "archive": {
+          "median": 0.581,
+          "n": 6,
+          "sum": 3.158
+        },
+        "decisions": {
+          "COVERED": 30,
+          "RUN": 42
+        },
+        "declared_history": {
+          "direct": 1,
+          "none": 1,
+          "partial": 4
+        },
+        "distinct_sources": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "external_seconds": {
+          "added_replay": {
+            "median": 1.732,
+            "n": 6,
+            "sum": 22.338
+          },
+          "grading": {
+            "median": 1.051,
+            "n": 6,
+            "sum": 18.276
+          },
+          "handoff": {
+            "median": null,
+            "n": 0,
+            "sum": null
+          }
+        },
+        "host": {
+          "before": 7,
+          "begin": 6,
+          "locate": 6,
+          "read": 6,
+          "receipt": 6,
+          "ruff": 33,
+          "submit": 6,
+          "test": 18
+        },
+        "issued_receipts": {
+          "archive": 6,
+          "caught_up": 6,
+          "recovered": 6
+        },
+        "location_matching": 2,
+        "lookup_ms": {
+          "median": 17208.0,
+          "n": 6,
+          "sum": 117081
+        },
+        "mcp": {
+          "change_capture": 6,
+          "change_get": 6,
+          "context_get": 6,
+          "list_tools": 6,
+          "memory_get": 18,
+          "project_status": 12,
+          "wiki_get": 12
+        },
+        "n": 6,
+        "new_counts": {
+          "passed": 243
+        },
+        "parents": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "planning_calls": {
+          "read": 6,
+          "test": 18
+        },
+        "preparation": {
+          "documents": {
+            "median": 5.0,
+            "n": 6,
+            "sum": 30
+          },
+          "index_seconds": {
+            "median": 170.149,
+            "n": 6,
+            "sum": 1021.512
+          },
+          "seed_seconds": {
+            "median": 2.607,
+            "n": 6,
+            "sum": 15.689
+          }
+        },
+        "qualified": 5,
+        "queries": {
+          "bge": 6,
+          "bm25_hits": 6,
+          "cold": 6,
+          "complete": 6,
+          "dense_hits": 6,
+          "lesson_in_context": 6,
+          "lesson_in_ranked": 6,
+          "lesson_wiki_in_ranked": 6,
+          "version_read": 6,
+          "wiki_in_ranked": 6
+        },
+        "ranking_ms": {
+          "median": 4446.0,
+          "n": 6,
+          "sum": 34086
+        },
+        "repeated": {
+          "executed": 1725
+        },
+        "reports": {
+          "NOT_APPLICABLE": 3,
+          "PASSED": 15
+        },
+        "reused": {
+          "median": 5.0,
+          "n": 6,
+          "sum": 30
+        },
+        "self_tests": {
+          "added_red_green": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 19
+          },
+          "before": {
+            "median": 1.0,
+            "n": 6,
+            "sum": 7
+          },
+          "handed_off": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "handoff_distinct_rerun": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "handoff_repeated": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "history": {
+            "median": 5.5,
+            "n": 6,
+            "sum": 34
+          },
+          "history_final": {
+            "median": 4.0,
+            "n": 6,
+            "sum": 26
+          },
+          "history_final_failures": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 0
+          },
+          "history_seen": {
+            "median": 4.0,
+            "n": 6,
+            "sum": 26
+          },
+          "lint": {
+            "median": 4.5,
+            "n": 6,
+            "sum": 29
+          },
+          "nonzero": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 4
+          },
+          "pytest_failures": {
+            "median": 0.5,
+            "n": 6,
+            "sum": 3
+          },
+          "rework": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 1
+          },
+          "rework_broad": {
+            "median": 0.0,
+            "n": 6,
+            "sum": 1
+          },
+          "tests": {
+            "median": 3.0,
+            "n": 6,
+            "sum": 18
+          }
+        },
+        "sync": {
+          "median": 2.884,
+          "n": 6,
+          "sum": 17.268
+        },
+        "tests_passed": 6,
+        "time": {
+          "delivery": {
+            "median": 509.958,
+            "n": 6,
+            "sum": 2908.886
+          },
+          "first_discriminating": {
+            "median": 494.127,
+            "n": 1,
+            "sum": 494.127
+          },
+          "first_green": {
+            "median": 494.127,
+            "n": 1,
+            "sum": 494.127
+          },
+          "first_red": {
+            "median": null,
+            "n": 0,
+            "sum": null
+          },
+          "first_test": {
+            "median": 172.988,
+            "n": 6,
+            "sum": 1161.194
+          },
+          "locate": {
+            "median": 50.481,
+            "n": 6,
+            "sum": 314.652
+          },
+          "observed": {
+            "median": 509.958,
+            "n": 6,
+            "sum": 2908.886
+          },
+          "other_before_delivery": {
+            "median": 407.805,
+            "n": 6,
+            "sum": 2402.327
+          },
+          "read": {
+            "median": 25.555,
+            "n": 6,
+            "sum": 168.265
+          },
+          "receipt": {
+            "median": 523.245,
+            "n": 6,
+            "sum": 2988.237
+          },
+          "self_tests": {
+            "median": 21.988,
+            "n": 6,
+            "sum": 338.295
+          },
+          "write_and_confirm": {
+            "median": 6.844,
+            "n": 6,
+            "sum": 39.861
+          }
+        },
+        "timed_failure": {
+          "median": 566.089,
+          "n": 1,
+          "sum": 566.089
+        },
+        "unjudged": 0,
+        "usage": {
+          "covered": 6,
+          "tokens": {
+            "cached_input_tokens": 14545634,
+            "input_tokens": 14990718,
+            "output_tokens": 84854,
+            "total_tokens": 15075572
+          },
+          "tools": {
+            "exec": 222
+          }
+        }
+      }
+    }
+  },
+  "handover": {
+    "delivery": {
+      "A_faster": 1,
+      "B_faster": 4,
+      "median": -46.22,
+      "n": 5,
+      "ties": 0
+    },
+    "first_discriminating": {
+      "A_faster": 1,
+      "B_faster": 3,
+      "median": -37.572,
+      "n": 4,
+      "ties": 0
+    },
+    "first_test": {
+      "A_faster": 1,
+      "B_faster": 4,
+      "median": -20.284,
+      "n": 5,
+      "ties": 0
+    },
+    "locate": {
+      "A_faster": 4,
+      "B_faster": 1,
+      "median": 9.05,
+      "n": 5,
+      "ties": 0
+    },
+    "other_before_delivery": {
+      "A_faster": 1,
+      "B_faster": 4,
+      "median": -45.851,
+      "n": 5,
+      "ties": 0
+    },
+    "read": {
+      "A_faster": 4,
+      "B_faster": 1,
+      "median": 4.358,
+      "n": 5,
+      "ties": 0
+    },
+    "receipt": {
+      "A_faster": 1,
+      "B_faster": 4,
+      "median": -47.901,
+      "n": 5,
+      "ties": 0
+    },
+    "self_tests": {
+      "A_faster": 1,
+      "B_faster": 4,
+      "median": -6.268,
+      "n": 5,
+      "ties": 0
+    }
+  }
+}

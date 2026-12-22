@@ -37,7 +37,7 @@ def test_node_legacy_read_and_unavailable(service, tmp_path):
     data = invoke(os.environ["CAIRN_DSN"])
     assert data.returncode == 0, data.stderr
     result = json.loads(data.stdout)
-    assert result["protocol"] == "2025-11-25" and result["tool_count"] == 8
+    assert result["protocol"] == "2025-11-25" and result["tool_count"] == 9
     assert result["memory_revision"] == head and result["project_id"] == "shop"
     assert result["mandatory_ids"] == [rule] and result["coverage_complete"]
     failure = invoke("")

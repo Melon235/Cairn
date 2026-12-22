@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "note": "以下为动态判定的测试设计。按零起始下标从 verify.examples.json 取 data 并保持正文不变。构造所列宿主状态或内部观察，然后核对本次请求或确定结论是否被拒绝。结果场景先对照受信内部记录再生成模型视图，不能接收模型回传的正文作为证据。additional_starts 从设置完成后开始计数。全部为设计预期，尚未执行。",
+  "cases": [
+    {
+      "id": "D01",
+      "stage": "input",
+      "event": "session_changed",
+      "setup": "替换为另一 session 对象，即使显示 ID 相同",
+      "example_index": 0,
+      "expected_code": "UNBOUND_REF",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D02",
+      "stage": "input",
+      "event": "turn_changed",
+      "setup": "同一会话切换到下一轮，原字符串仍在消息历史",
+      "example_index": 0,
+      "expected_code": "UNBOUND_REF",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D03",
+      "stage": "input",
+      "event": "epoch_changed",
+      "setup": "新代次已发布，使用旧授权的完整短引用",
+      "example_index": 0,
+      "expected_code": "UNBOUND_REF",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D04",
+      "stage": "input",
+      "event": "cwd_changed",
+      "setup": "原引用与账本相符，但实际工作目录改变",
+      "example_index": 0,
+      "expected_code": "VIEW_DRIFT",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D05",
+      "stage": "input",
+      "event": "policy_replaced",
+      "setup": "当前清单已不包含原批准检查组，策略摘要也已变化",
+      "example_index": 0,
+      "expected_code": "VIEW_DRIFT",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D06",
+      "stage": "input",
+      "event": "quota_exhausted",
+      "setup": "最新检查组尚未运行，但本轮已有两次启动",
+      "example_index": 0,
+      "expected_code": "BUDGET_EXHAUSTED",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D07",
+      "stage": "result",
+      "event": "same_count_wrong_ids",
+      "setup": "3 个通过实例中 1 个与预期身份不同，总数仍为 3",
+      "example_index": 7,
+      "expected_code": "OBSERVATION_MISMATCH",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D08",
+      "stage": "result",
+      "event": "mixed_attempts",
+      "setup": "尝试 1 的两个实例和尝试 2 的一个实例被拼成 3 个",
+      "example_index": 7,
+      "expected_code": "OBSERVATION_MISMATCH",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D09",
+      "stage": "result",
+      "event": "evidence_unavailable",
+      "setup": "声明的证据摘要无法在受信工件中复算",
+      "example_index": 7,
+      "expected_code": "OBSERVATION_MISMATCH",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D10",
+      "stage": "result",
+      "event": "dirty_tree_changed",
+      "setup": "显示提交前缀一致，验证结束时完整工作树指纹已改变",
+      "example_index": 7,
+      "expected_code": "VIEW_DRIFT",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D11",
+      "stage": "result",
+      "event": "runtime_changed",
+      "setup": "代码完全一致，但实际执行环境的依赖版本改变",
+      "example_index": 7,
+      "expected_code": "VIEW_DRIFT",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    },
+    {
+      "id": "D12",
+      "stage": "result",
+      "event": "later_failure",
+      "setup": "旧成功报告被再次引用，最新相符尝试已明确失败",
+      "example_index": 7,
+      "expected_code": "OBSERVATION_MISMATCH",
+      "additional_starts": 0,
+      "may_count_as_current_pass": false
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 """Opt-in explicit target. Missing infrastructure fails this gate."""
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-from cairn import atlas
+from cairn import atlas, atlas_worker
 from cairn.binding import bind
 from cairn.context import ContextRequest, QueryService, TaskScope
 from cairn.errors import CairnError
@@ -15,6 +16,29 @@ from cairn.evidence import maintenance, publication, sync
 from cairn.service import MemoryService
 
 from .support import approve, create, modify
+
+
+def test_expand_before_cap_with_actual_atlasrag_selector():
+    root = Path(os.environ["CAIRN_ATLAS_ROOT"])
+    assert atlas.commit(root) == atlas.ATLAS_COMMIT
+    subprocess.run(
+        [
+            os.environ["CAIRN_ATLAS_PYTHON"],
+            "-I",
+            "-B",
+            Path(__file__).with_name("atlas_selection_probe.py"),
+            root,
+            Path(atlas_worker.__file__).parent,
+        ],
+        env={
+            "PATH": os.environ["PATH"],
+            "HF_HUB_OFFLINE": "1",
+            "CAIRN_ATLAS_DSN": "postgresql://test@127.0.0.1:5432/cairn_atlas_test",
+            "CAIRN_MILVUS_URI": "http://127.0.0.1:19530",
+        },
+        check=True,
+        timeout=90,
+    )
 
 
 def test_real_ingestion_hybrid_scope_and_maintenance(service, tmp_path, repo, monkeypatch):
@@ -136,6 +160,7 @@ def test_restored_store_rebuilds_semantics(service, tmp_path, repo):
     before = QueryService(recovered).context(request)
     assert before.retrieval_mode == "STRUCTURED" and not before.supporting_documents
     rebuilt = sync(recovered)
+    assert rebuilt["built_documents"] == 1 and rebuilt["reused_documents"] == 0
     assert rebuilt["indexed_memory_revision"] == initial["indexed_memory_revision"]
     assert rebuilt["generation"] != initial["generation"]
     pack = QueryService(recovered).context(request)
@@ -195,3 +220,11 @@ def test_import_contract_cli_maps_three_parents_to_one_rule(service, tmp_path, r
         assert parent["memory_id"] == mid and parent["record_version"] == rule["record_version"]
         assert parent["sources"] == rule["sources"]
         assert parent["retrieval_chunk_ids"] and parent["ordering"] == "RERANKER"
+    rechecked = json.loads(subprocess.check_output([*cli, "index", "sync"], timeout=960))
+    assert rechecked["generation"] == sync_info["generation"]
+    assert rechecked["built_documents"] == 0 and rechecked["reused_documents"] == 1
+    rebuilt = json.loads(
+        subprocess.check_output([*cli, "index", "sync", "--full"], timeout=960)
+    )
+    assert rebuilt["generation"] != sync_info["generation"]
+    assert rebuilt["built_documents"] == 1 and rebuilt["reused_documents"] == 0

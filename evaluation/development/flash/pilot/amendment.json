@@ -1,0 +1,12 @@
+{
+  "amendment": "score_false_release_without_stopping_either_arm",
+  "authorization": "synthetic-only",
+  "first_new_slot": "P12-A",
+  "last_new_slot": "P36-G",
+  "model": "deepseek-flash",
+  "new_sessions": 50,
+  "prefix_sessions_sha256": "3018a4b32e918bf92ae43d7ecca2dd361dcaa01e0f4ed1b67e0d36767912c9d4",
+  "retain": ["allocation", "prompts", "checks", "scoring", "thresholds", "transport"],
+  "total_limit_nusd": 10000000000,
+  "total_sessions": 72
+}

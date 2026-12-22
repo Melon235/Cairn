@@ -2,5 +2,5 @@
   "skill": "project-memory-update",
   "origins": ["host", "user"],
   "events": ["feature_done", "fix_done", "refactor_done", "mechanical_done"],
-  "tools": ["project_status", "change_capture", "change_get"]
+  "tools": ["project_status", "context_get", "memory_get", "wiki_get", "change_capture", "change_get"]
 }

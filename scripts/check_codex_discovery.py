@@ -12,6 +12,16 @@ from pathlib import Path
 from cairn.binding import bind
 from cairn.server import TOOLS
 
+# The probe needs local project skills and MCP only. An asynchronous
+# marketplace checkout can otherwise outlive the disposable client home.
+CLIENT_SETTINGS = """
+[analytics]
+enabled = false
+[features]
+plugins = false
+remote_plugin = false
+"""
+
 
 def rpc(proc, seq, method, params):
     req = {"method": method, "params": params}
@@ -66,12 +76,13 @@ def check(base):
         .replace('command = "cairn"', f"command = {json.dumps(str(executable))}")
     )
     config += f'\n[projects.{json.dumps(str(project))}]\ntrust_level = "trusted"\n'
-    (home / "config.toml").write_text(config)
+    (home / "config.toml").write_text(CLIENT_SETTINGS + config)
     env = {
         "PATH": os.environ["PATH"],
         "HOME": str(base),
         "CODEX_HOME": str(home),
         "CAIRN_CONFIG": str(base / "config"),
+        "GIT_ALLOW_PROTOCOL": "file",
         "LANG": "C.UTF-8",
     }
     with subprocess.Popen(

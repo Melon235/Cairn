@@ -239,3 +239,84 @@ def test_no_git_symlink_or_tree_as_source(repo, tmp_path):
     (repo / ".git").symlink_to(tmp_path / "metadata", target_is_directory=True)
     with pytest.raises(CairnError, match="SCOPE_DENIED"):
         snapshot(repo)
+
+
+def test_batched_source_check_matches_original_at_both_commits(repo, monkeypatch):
+    from cairn import pages
+    from cairn.code import source_digests
+    from cairn.safety import MAX_FILE
+
+    names = [f"src/spaced name-{i}.txt" for i in range(260)]
+    (repo / "src").mkdir()
+    for i, path in enumerate(names):
+        (repo / path).write_bytes(b"\0\n" * i)
+    (repo / names[-1]).chmod(0o700)
+    (repo / "src/link").symlink_to("spaced name-0.txt")
+    (repo / "src/huge").write_bytes(b"x" * (MAX_FILE + 1))
+    vcs(repo, "add", "src")
+    vcs(repo, "commit", "-qm", "test corpus")
+    before = vcs(repo, "rev-parse", "HEAD")
+    expected = {name: sha((repo / name).read_bytes()) for name in names}
+    paths = {*names, "src/absent", "src/link", "src/huge", "src"}
+    assert source_digests(repo, before, paths) == expected
+    with pytest.raises(CairnError):
+        source_digests(repo, vcs(repo, "rev-parse", "HEAD^{tree}"), paths)
+    (repo / names[0]).unlink()
+    (repo / names[1]).write_text("changed")
+    (repo / names[2]).unlink()
+    (repo / names[2]).symlink_to("spaced name-3.txt")
+    vcs(repo, "commit", "-qam", "delete, change and replace")
+    after = vcs(repo, "rev-parse", "HEAD")
+    sources = [
+        Source(
+            repo="shop",
+            source_id="src",
+            kind="design_document",
+            code_commit=before,
+            path=path,
+            content_sha256=value,
+        )
+        for path, value in expected.items()
+    ]
+    single = pages.source_checker(repo, "shop", after)
+    flags = [single(s) for s in sources[:4]]
+    assert flags == [False, False, False, True]
+    # Both code versions have enough paths to use the same prefetched view.
+    monkeypatch.setattr(
+        pages, "source_digest", lambda *a: pytest.fail("unexpected direct call")
+    )
+    matches = pages.source_checker(repo, "shop", after, sources=sources)
+    assert [matches(s) for s in sources] == flags + [True] * (len(names) - len(flags))
+    assert not matches(sources[-1].model_copy(update={"repo": "another"}))
+    assert not matches(sources[1].model_copy(update={"content_sha256": sha(b"changed")}))
+
+
+def test_batch_never_uses_unverified_output_or_cross_request_cache(repo, monkeypatch):
+    from cairn import code, pages
+
+    paths = {f"missing-{i}" for i in range(10)}
+    head = vcs(repo, "rev-parse", "HEAD")
+    sources = [
+        Source(
+            repo="shop",
+            source_id="src",
+            kind="code",
+            code_commit=head,
+            path=path,
+            content_sha256=sha((repo / "design.md").read_bytes()),
+        )
+        for path in ("design.md", *paths)
+    ]
+
+    def unavailable(*args):
+        raise CairnError("SOURCE_UNVERIFIED")
+
+    monkeypatch.setattr(pages, "source_digests", unavailable)
+    verified = pages.source_checker(repo, "shop", head, sources=sources)
+    assert verified(sources[0]) and not verified(sources[1])
+    monkeypatch.setattr(pages, "source_digest", unavailable)
+    cold = pages.source_checker(repo, "shop", head, sources=sources)
+    assert not cold(sources[0])
+    monkeypatch.setattr(code, "git", lambda *args, **kwargs: b"mismatched blob\n")
+    with pytest.raises(CairnError, match="SOURCE_UNVERIFIED"):
+        list(code.read_blobs(repo, {"design.md": (head, 1)}))

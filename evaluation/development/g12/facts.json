@@ -1,0 +1,685 @@
+{
+  "H01": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/mcp/local_runtime.py": "9b92dcc8dc3fa6bd233fafadff8f0e7b3d6d58b8031f787716093d1b8865a7b4",
+      "tests/stage13/test_stage13_5_multiformat.py": "e50aaa03c2b13a97e204c39bd8be5be6b2c6dd81758103aab6adce4308b7f335"
+    },
+    "history": "a5948e40df049c25529d5d8db04828fb7a8365c8",
+    "history_file": "src/atlasrag/mcp/local_runtime.py",
+    "earlier_sha256": "39685a27dc59b42f85beb2d02820dbf5e1eec3be844faaa4d8244429c3793833",
+    "code": "src/atlasrag/mcp/local_runtime.py",
+    "test": "tests/stage13/test_stage13_5_multiformat.py",
+    "fact": {
+      "title": "重复刷新目录时，扫描、重新解析和发布变化的次数各有依据",
+      "symbol": "LocalDirectoryMcpRuntime",
+      "condition": "同一目录先连续刷新，再更换一份文件或修改清单。比较各次扫描所见的路径、内容摘要、解析次数及域版本。",
+      "exception": "替换文件即使字节相同也可能改变文件状态。扫描失败时旧文档仍可能留在内存，域状态的读取会被阻断。",
+      "body": "三种文件的增量用例记录了七次文件散列与六次解析。最后一次同内容替换推进了域版本，却没有增加解析次数。并发查询还可以共用一次扫描。",
+      "delta": "祖先在遍历中直接按文件和授权构造文档。起点向扫描器传入上次文件状态，并在路径、修订和摘要相符时复用已解析的段落。",
+      "symptom": "以重新解析次数估算发布变化，会漏掉同内容替换引起的域版本推进。按请求数统计扫描工作量也可能高估。",
+      "cause": "刷新流程分别判定文件是否要再读、段落能否复用、文档记录有无变化。扫描出错还会使先前有效的快照失效。",
+      "invariants": [
+        "成功刷新后未改变的文件可以复用解析结果，内容确实更新时查询必须指向新修订。",
+        "失败期间不能按有效快照提供域状态，恢复时原有各域需要重新确认有效性。"
+      ],
+      "checks": [
+        {
+          "id": "incremental_refresh",
+          "test": "test_incremental_reads_replacements_links_and_unpublication",
+          "failure": "重复扫描白做解析，或文件内容变化后查询仍返回旧修订。",
+          "exercise": "连续刷新三种文档，逐项更新后再同内容替换一个文件，观察散列、解析和域版本。",
+          "expected": "首次重复刷新不增解析。逐项更新后每项各解析两次，同内容替换后域版本为五。"
+        },
+        {
+          "id": "shared_query_scan",
+          "test": "test_multi_domain_90_documents_and_90_concurrent_queries",
+          "failure": "同批查询重复扫描目录，或共享扫描后各请求得到不属于其授权范围的结果。",
+          "exercise": "预热五个域的九十份文档，记录扫描调用，同时发出九十次按角色和域区分的查询。",
+          "expected": "并发批次只调用一次扫描，各请求命中授权目标，返回文件均在相应范围内。"
+        }
+      ],
+      "gap": "增量用例解除异常后同步缩小了发布范围，无法单独观察原样恢复清单时的域版本和解析计数。",
+      "boundary_check": {
+        "id": "manifest_recovery",
+        "failure": "一次失败被算成有效发布，或修复后每次刷新都重复推进域版本。",
+        "exercise": "两域发布后仅写坏清单，捕获刷新异常，再还原清单连续刷新两次。逐次读取域版本并记录解析次数。",
+        "expected": "失败时查不到有效域版本。原样恢复后两域各推进一次，再刷新保持稳定，未动的文件无需重解析。"
+      },
+      "wiki": "对照 local_runtime.py 的 _document、_refresh_once 和 get_states。次数来自本地样例，不能据此推断共享服务吞吐量。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage13.test_stage13_5_multiformat::test_incremental_reads_replacements_links_and_unpublication",
+      "tests.stage13.test_stage13_5_multiformat::test_multi_domain_90_documents_and_90_concurrent_queries"
+    ]
+  },
+  "H02": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/runtime/coordinator.py": "a753b3c782f3b359e873b4311f5d0ed63443453dab75f6f65a48d3aae17c6fe8",
+      "tests/stage10/test_runtime_lifecycle.py": "a28802f7258cb440316af93325a5e60274d04d596800b90e1d3c98b1b154747f"
+    },
+    "history": "b4c024874ebee0905562333a3cd5d4f4063c20e7",
+    "history_file": "src/atlasrag/runtime/coordinator.py",
+    "earlier_sha256": "971f4defcf13a0aa451ca27feb727027bdf8e9d76c5bb69679e05b4a7d59327a",
+    "code": "src/atlasrag/runtime/coordinator.py",
+    "test": "tests/stage10/test_runtime_lifecycle.py",
+    "fact": {
+      "title": "关闭请求并发时，区分工作任务被取消与关闭调用者自己被取消",
+      "symbol": "ApplicationCoordinator",
+      "condition": "两个调用者先后发起关闭。第一个可能还在等待已接纳的查询结束，也可能已经关闭资源，正在等待异步收尾回调。",
+      "exception": "清理明确报错时，历史用例允许下一次关闭重新尝试。在清理成功之前仍保留所有权，不能把异常当成完成。",
+      "body": "关闭先停止接纳任务，再等登记任务退出。超过等待时限会发出取消请求，并再次确认退出。资源关闭和可选回调均完成后才释放所有权。",
+      "delta": "祖先已有串行执行关闭、成功后跳过重复调用的逻辑。起点增加本地证据租约，将这类工作登记为查询，退出时释放租约并注销任务。",
+      "symptom": "观察到工作任务收到取消信号时，查询仍可能占用资源。此时关闭资源会使尚在收尾的查询失去依赖。",
+      "cause": "取消请求和实际退出之间存在等待。关闭流程的完成标记又晚于资源关闭动作，两个时点之间还可能有异步回调。",
+      "invariants": [
+        "工作任务尚未退出时不能关闭其依赖。关闭开始后，运行状态不能恢复为可接收新请求。",
+        "成功关闭时应先关闭资源并完成收尾，再释放所有权。后续重复调用不能再次释放。"
+      ],
+      "checks": [
+        {
+          "id": "concurrent_shutdown",
+          "test": "test_concurrent_shutdown_calls_close_resources_once",
+          "failure": "两个关闭调用者同时进入清理，或前一次完成后再次释放所有权。",
+          "exercise": "用事件暂时阻塞资源关闭，同时发起两次关闭请求，在释放事件前后分别查看调用次数。",
+          "expected": "阻塞时仅一次清理进入，两个任务完成后资源关闭和所有权释放各一次，仍处于关闭状态。"
+        },
+        {
+          "id": "query_settlement",
+          "test": "test_canceled_query_settlement_is_awaited_before_resource_close",
+          "failure": "查询收到取消信号但尚未退出时，协调器就开始关闭资源。",
+          "exercise": "让检索停在取消后的收尾阶段，确认查询仍活跃，再放行并在关闭时记录查询数和登记任务数。",
+          "expected": "等待期间资源关闭次数为零。查询传播取消后，关闭时两项计数均为零，资源和所有权各处理一次。"
+        }
+      ],
+      "gap": "两个用例未组合覆盖关闭调用者在资源已关、回调未结束时被取消，另一调用者仍在等待的情形。",
+      "boundary_check": {
+        "id": "cancel_during_callback",
+        "failure": "回调等待期间取消发起者，可能导致后续调用重复关闭已关资源，或提前释放所有权。",
+        "exercise": "令异步收尾回调等待事件，进入后启动第二次关闭并取消首个调用者，再放行回调，记录关闭、回调完成和释放顺序。",
+        "expected": "需核对已完成的资源关闭是否被重复执行。回调未完成前不得释放，成功收尾后所有权只释放一次。"
+      },
+      "wiki": "参见 coordinator.py 的 shutdown 和 runtime_harness.py 的 CloseTracker。调用计数记录进入次数，不能单独证明清理已成功。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage10.test_runtime_lifecycle::test_canceled_query_settlement_is_awaited_before_resource_close",
+      "tests.stage10.test_runtime_lifecycle::test_concurrent_shutdown_calls_close_resources_once"
+    ]
+  },
+  "H03": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/services/local_evidence/parent_context.py": "a7fccc4a69564f5f8d9a07f0615a9078b788013e6eb251064d877c37c5400a12",
+      "tests/stage10/test_ar5_parent_cache.py": "51f5b162889119cf10d750727ff0b9db78f01795faaed0de151357e107f26827"
+    },
+    "history": "287315e828a0c6a60fa31510edd5cf431b5915cd",
+    "history_file": "src/atlasrag/services/local_evidence/parent_context.py",
+    "earlier_sha256": "d169d02e7dc49252b784e5c6875d46b6228a54594a1201860ffc29043801101f",
+    "code": "src/atlasrag/services/local_evidence/parent_context.py",
+    "test": "tests/stage10/test_ar5_parent_cache.py",
+    "fact": {
+      "title": "父证据混合读取时，缓存命中仍需校验来源和整组结果",
+      "symbol": "ParentContextService",
+      "condition": "一次展开同时引用多份文档的文本父块和表格。有些父块已在缓存中，另一些要读完整记录，数据库返回顺序可能不同。",
+      "exception": "命中项若只有部分头信息，需要读取完整记录。若权威记录缺失、修订过期或父子关系不符，则不能只靠缓存补齐。",
+      "body": "起点先检查全部引用是否重复。对命中项读取权威头信息，其余读取正文。最后按输入顺序组装证据，全部组装成功后再尝试回填合格的未命中文本。",
+      "delta": "祖先只在全为文本父块时进入缓存分支，并逐条读头。起点允许表格和文本混合，支持成批读取命中项的头信息，并保留单条读取路径。",
+      "symptom": "输入去重正常也不能证明读取结果完整。若读取端重复返回同一块的两份记录，按标识查看结果时可能只看到其中一份。",
+      "cause": "批量读取结果按块标识归集。完整记录的检查使用归集后的数量和键集合，同一个键被覆盖后看不出原始记录的重复次数。",
+      "invariants": [
+        "重复引用在任何缓存和数据库访问前就应失败。正常输入的输出顺序与原始引用顺序一致。",
+        "表格只从权威记录展开。文本缓存命中也必须核对当前发布修订，不能用旧缓存代替缺失证据。"
+      ],
+      "checks": [
+        {
+          "id": "mixed_parent_order",
+          "test": "test_ar5_08_ordering_mixed_hits_misses_multi_doc_and_duplicates",
+          "failure": "多文档混排时证据顺序改变，表格被错误回填，或重复引用触发额外读写。",
+          "exercise": "交错输入命中父块、未命中父块和表格，比较开关缓存的结果，随后传入多个重复序列。",
+          "expected": "正常结果按引用排序，未命中文本得到回填，表格不写入。重复序列报错且无缓存操作或新工作单元。"
+        },
+        {
+          "id": "partial_parent_header",
+          "test": "test_ar5_02_valid_hit_works_with_single_header_reader_and_partial_header_fallback",
+          "failure": "命中后跳过权威校验，或头信息不完整时仍直接使用缓存正文。",
+          "exercise": "让缓存与库内正文存在可辨差异，分别让读取端只支持单条头查询和省略头部元数据。",
+          "expected": "单条完整头可沿用缓存正文。省略元数据时读取完整正文，两组都不重写缓存。"
+        }
+      ],
+      "gap": "旧例检查输入重复，未模拟命中项头信息已齐、随后整批读取正文却返回两条块标识和正文相同但章节路径相异的记录。",
+      "boundary_check": {
+        "id": "conflicting_parent_rows",
+        "failure": "两份记录的先后次序可能决定证据归属哪个章节，未发现的冲突还可能随来源信息写入缓存。",
+        "exercise": "混合一条命中与两条未命中引用。模拟完整读取返回全部请求项，并附加末项仅章节路径不同的副本，交换副本顺序再试。",
+        "expected": "需核对冲突是否被识别。不能因返回顺序变化而随意归入不同章节，若证据校验失败，前面的未命中项也不应回填。"
+      },
+      "wiki": "复查 parent_context.py 的 expand、_load_headers 和测试读取器。冲突副本是模拟返回异常，未声称真实数据库存在重复主键。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage10.test_ar5_parent_cache::test_ar5_02_valid_hit_works_with_single_header_reader_and_partial_header_fallback",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_08_ordering_mixed_hits_misses_multi_doc_and_duplicates"
+    ]
+  },
+  "H04": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/services/cache/policy.py": "fad7121b6e288b6ca7f63d463bf27d8f3bf3eccb0e89a13524431bf4209f94c6",
+      "tests/stage8/test_boundary_cache.py": "f64959dd83ed72e73660d7565a04873f7381c5c83c1effa9c6f33c531a53b21d"
+    },
+    "history": "5602963ba1c6d4caf5934a9c6f5ee0b4e127bc91",
+    "history_file": "src/atlasrag/services/cache/policy.py",
+    "earlier_sha256": "9a9139c6545dc52f397347a74cba7647bc4b5c4a7430c89f86da846f31287a16",
+    "code": "src/atlasrag/services/cache/policy.py",
+    "test": "tests/stage8/test_boundary_cache.py",
+    "fact": {
+      "title": "中英文相对时间查询的缓存读写需要成对验证",
+      "symbol": "QueryCachePolicy",
+      "condition": "开启会话缓存，使用合规会话名和带本地引用的成功结果。固定其他条件，只改变查询中的时间表达或普通字段名。",
+      "exception": "即使请求允许查缓存，写入仍要求明确未调用网络检索、结果成功且引用合规。网络来源未知会单独阻止写入。",
+      "body": "查询缓存读取先判断请求资格，写入准备也检查同一资格。旧测试预先放入答案，既观察返回值，也记录缓存访问次数，能区分跳过查询和查询未命中。",
+      "delta": "祖先依赖英文词边界识别四位数字，中文短语较少。起点扩展了中文月份、季度、周和天的说法，调整了年份识别，并增加会话标识检查。",
+      "symptom": "按旧词表，紧接中文的年份和部分月份表达可能沿用旧答案。仅验证已有几个短语，也难发现其他相对时间窗的漏判。",
+      "cause": "时间判断依赖对原查询的文本匹配。已有中英文表达覆盖范围不同，数字与时间单位组合的写法未必出现在词表中。",
+      "invariants": [
+        "已识别的时间敏感请求应同时绕过缓存读取与写入。预存旧值不应改变这个判断。",
+        "验证时间条件时需排除缓存禁用、来源未知和失效标记等因素，否则两端都拒绝访问也可能得出错误归因。"
+      ],
+      "checks": [
+        {
+          "id": "temporal_lookup",
+          "test": "test_time_sensitive_lookup_bypasses_redis",
+          "failure": "查询当前或最新状态时仍返回预存答案，或先访问缓存再丢弃结果。",
+          "exercise": "预存一条有本地引用的答复，分别查询中文的目前最新维护周期和英文的今日最新状态。",
+          "expected": "两次读取均返回空，模拟缓存的读取计数保持零。该用例没有调用写入。"
+        },
+        {
+          "id": "chinese_temporal_cache",
+          "test": "test_common_chinese_temporal_queries_bypass_lookup_and_store",
+          "failure": "读端跳过了时间查询，但成功的本地答复在写端又被保存。",
+          "exercise": "对八个中文查询分别尝试读取和写入，覆盖年份、月份、本周、近期、近一周及三天前。",
+          "expected": "均未读取到预存答复，写入返回失败，读写计数都为零。"
+        }
+      ],
+      "gap": "未成对核对带数字的中英文时间窗和含相似字符的普通标识符。放宽时间识别时还可能让稳定字段名失去缓存资格。",
+      "boundary_check": {
+        "id": "rolling_window_controls",
+        "failure": "相对时间窗口被长期复用，或字段名中的相似字符串也触发绕过。",
+        "exercise": "分别用“过去7天的工单”、‘last 7 days’ 和字段名 last_7_days_total 查询。每组独立记录读取、写入和策略原因。",
+        "expected": "需核对前两组能否同时绕过读写。仅询问字段含义且其他条件均满足时，字段名应能正常读写缓存。"
+      },
+      "wiki": "复查 policy.py 的 request_is_cacheable、decide 与 session.py 的 lookup_with_status、prepare。此处验证策略及访问次数，未测线上命中率。"
+    },
+    "passed": 9,
+    "tests": [
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[2024\\u5e74\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u4e09\\u5929\\u524d\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u4e0a\\u4e2a\\u6708\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u672c\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd1\\u4e00\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd1\\u671f\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd9\\u4e2a\\u6708\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd9\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]",
+      "tests.stage8.test_boundary_cache::test_time_sensitive_lookup_bypasses_redis"
+    ]
+  },
+  "H05": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/services/sync/planner.py": "cb42d126a5c04aa6fab2ca33dc0e7a8826814617d9e88b566e683cae203a0bcb",
+      "tests/stage5/test_planner.py": "d9f2cac87bf0661cc10dba0d0a08510b7bc0e733fac714b3f7d10aae2432cb43"
+    },
+    "history": "0e725988186a04776bcc0e6341d212cc1974331e",
+    "history_file": "src/atlasrag/services/sync/planner.py",
+    "earlier_sha256": "cb42d126a5c04aa6fab2ca33dc0e7a8826814617d9e88b566e683cae203a0bcb",
+    "code": "src/atlasrag/services/sync/planner.py",
+    "test": "tests/stage5/test_planner.py",
+    "fact": {
+      "title": "同内容多路径同步时，摘要相同不足以证明文件改名的方向",
+      "symbol": "SyncPlanner",
+      "condition": "目录快照里有多个路径的内容摘要相同。对比数据库快照时，部分旧路径消失，部分保留，另有一批同内容的新路径出现。",
+      "exception": "若已发布文件仍在原路径，内容和处理流程均未变且没有待解决的在建状态，则保持原修订。内容相同但流程变化也可能需要重建。",
+      "body": "规划器在扫描快照里逐路径生成动作，再列出数据库里已经缺失的路径。旧用例把改名记录为新路径构建加旧路径删除，动作中没有记录移动轨迹。",
+      "delta": "这一祖先与起点的规划代码相同。该版本已用相对路径确定文档身份，按构建、删除、未变分组排序，组内再按路径排序。",
+      "symptom": "两个旧路径和两个新路径都含相同内容时，按排序逐项配对会给出一个看似固定、实际没有充分证据的改名结论。",
+      "cause": "规划输入是两份时点快照，只说明各路径上的内容和发布状态。即使摘要都一致，也没有记录复制、移动或新建的事件顺序。",
+      "invariants": [
+        "每个文档在计划中只有一项动作。相同内容位于不同路径时仍分别拥有各自的文档标识。",
+        "规划只依赖给定快照和处理流程指纹。解释文件之间可能的关系时，不能改变计划中已有的动作与顺序。"
+      ],
+      "checks": [
+        {
+          "id": "rename_actions",
+          "test": "test_rename_is_delete_plus_build",
+          "failure": "仅因摘要相同就忽略新路径，或把旧文档误当作仍在原处。",
+          "exercise": "数据库保留 a.txt，新扫描只有 archive/a.txt，两者内容同为 same。检查整个动作序列。",
+          "expected": "先构建 archive/a.txt，再删除 a.txt。该例只校验计划动作，并未验证用户实际执行了改名。"
+        },
+        {
+          "id": "repeatable_snapshot",
+          "test": "test_plan_is_deterministic_and_has_no_filesystem_dependency",
+          "failure": "规划过程中重新读取文件，使已经取得的快照随磁盘后续变化而失效。",
+          "exercise": "取得两个文件的扫描快照后删除临时文件，针对空数据库和同一个快照连续生成两次计划。",
+          "expected": "两次规划均成功且结果相等。它验证快照复用，未覆盖多个路径共享同一摘要。"
+        }
+      ],
+      "gap": "单个旧路径与新路径的例子没有排除多对多歧义，尤其无法区分从保留副本复制和从已消失路径改名。",
+      "boundary_check": {
+        "id": "duplicate_path_ambiguity",
+        "failure": "按文件名顺序将多个消失路径与新增路径一一认定为改名，进而遗漏必要的路径动作。",
+        "exercise": "固定内容和流程，旧快照含 a、b、c 三个文本文件，新快照含 c、d、e。对照两次计划的路径、动作和文档标识。",
+        "expected": "新建 d、e，删除 a、b，保留 c 的修订。仅凭这些摘要无法确认任一新文件的唯一来源。"
+      },
+      "wiki": "复查 planner.py 的 plan、models.py 的 SyncPlan 及测试中的 scan 和 database。这里分析的是计划，未实际执行任何同步动作。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage5.test_planner::test_plan_is_deterministic_and_has_no_filesystem_dependency",
+      "tests.stage5.test_planner::test_rename_is_delete_plus_build"
+    ]
+  },
+  "H06": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "benchmarks/alignment/gold.py": "cbfd4b23183b6b0eb0a54a97d7aa3d7bf00aed8f9d0c92d50391b0808bf750f3",
+      "tests/stage9/test_metrics_alignment.py": "20975720ae2f4f17eae8193c7037cdeb3b28798560d9f805113cc4eff80773f7"
+    },
+    "history": "684aca292fa742c8a313ff234af18ab33a5767b8",
+    "history_file": "tests/stage9/test_metrics_alignment.py",
+    "earlier_sha256": "70cf570c5fe8f8619565f7fff1a436163a9e5e6da4db32f518ae6f04e5fd5b52",
+    "code": "benchmarks/alignment/gold.py",
+    "test": "tests/stage9/test_metrics_alignment.py",
+    "fact": {
+      "title": "金标准段落对齐时，最高相似度、可用证据和覆盖率要分别核对",
+      "symbol": "align_gold_section",
+      "condition": "同一文档的候选里可能有父文本、表格和其他类型，部分证据重复出现。中文内容若没有空格，词元划分也会影响相似度。",
+      "exception": "不同文档的候选不会进入评分。没有达到高置信条件的证据时，中置信仍可能有非零得分，但没有选中的证据标识。",
+      "body": "起点使用词元集合的交并比。分数取同文档候选的最大值，只有父文本和表格能进入高置信列表。覆盖率的分母是传入的对齐记录数。",
+      "delta": "祖先测试已有一对多匹配和三档覆盖率用例。起点测试又区分严格证据与宽松文档评测并拒绝全零相关性。对齐函数本身与该祖先相同。",
+      "symptom": "一份不合类型的候选可能使分数达到一，却没有可用的高置信证据。重复输入同一标识也可能在入选列表里反复出现。",
+      "cause": "最高分的计算早于类型筛选。候选逐条参与入选，连续汉字会形成一个词元，因此只改末尾几个字也可能失去整个交集。",
+      "invariants": [
+        "高置信入选项来自同文档的父文本或表格。不同标识即使内容完全相同，也可能同时是正确证据。",
+        "一条段落对齐记录可以含多个证据标识，计算三档占比时这一条记录只占一个分母单位。"
+      ],
+      "checks": [
+        {
+          "id": "gold_coverage",
+          "test": "test_alignment_one_to_many_medium_unresolved_and_coverage",
+          "failure": "跨文档的同文候选被选中，或同一段对应两份证据时被多算了一次高置信覆盖。",
+          "exercise": "用相同的英文词组构造同文档父文本、表格和异文档候选，再延长目标词组并切换目标文档。",
+          "expected": "高置信组只选 e1、e2，中置信组无入选项，另有一条未解决记录，高置信占三分之一。"
+        },
+        {
+          "id": "duplicate_ranking",
+          "test": "test_metrics_perfect_partial_duplicate_and_no_hit",
+          "failure": "重复排名条目可能影响召回统计，或部分命中和无命中的指标界限混淆。",
+          "exercise": "分别计算完全、部分、重复和无命中的排名指标，重复组在前三位放入 e1、e1、e2。",
+          "expected": "重复组召回率为一，部分组为二分之一，无命中组为零。该例验证排名指标，未直接校验对齐列表去重。"
+        }
+      ],
+      "gap": "这些断言未对照中文无空格文本中的少量差异，也未在同一段落里混入相同标识副本和完全相同的错误类型。",
+      "boundary_check": {
+        "id": "chinese_alignment_controls",
+        "failure": "错类型候选推高有效匹配的表观分数，或重复候选让一份中文证据看似多份。",
+        "exercise": "以“差旅费用报销”为目标，先给“差旅费用报销办法”父块，再加入同文子块。另以同一完全匹配父块重复两次作对照。",
+        "expected": "逐组比对得分、置信档和标识。子块不能入选，需核对它是否单独抬高分数，重复父块不代表新增独立证据。"
+      },
+      "wiki": "核对 gold.py 的 similarity、align_gold_section 和 alignment_coverage。此处讨论构造样例，未测真实中文语料的覆盖。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage9.test_metrics_alignment::test_alignment_one_to_many_medium_unresolved_and_coverage",
+      "tests.stage9.test_metrics_alignment::test_metrics_perfect_partial_duplicate_and_no_hit"
+    ]
+  },
+  "X01": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/mcp/parsers.py": "2e2605ff7fb1afc78803df9750aba3ec1b4c085bbd42cdc95a99585e088ad6a5",
+      "tests/stage13/test_stage13_5_multiformat.py": "e50aaa03c2b13a97e204c39bd8be5be6b2c6dd81758103aab6adce4308b7f335"
+    },
+    "history": "29d37b0b0e55fc2ba4fb77bd3692b9bcbc08c9f7",
+    "history_file": "src/atlasrag/mcp/parsers.py",
+    "earlier_sha256": "2e2605ff7fb1afc78803df9750aba3ec1b4c085bbd42cdc95a99585e088ad6a5",
+    "code": "src/atlasrag/mcp/parsers.py",
+    "test": "tests/stage13/test_stage13_5_multiformat.py",
+    "fact": {
+      "title": "稀疏工作表分页后，重复的表头和原表中的行号需要分开核对",
+      "symbol": "parse_local_document",
+      "condition": "工作表只在首列和第四列有值，第一行是表头，明细从第五行开始。数据跨页时需同时读表格文本和单元格范围。",
+      "exception": "空列会占据分隔位置，完全空白的行则不参与分页计数。单行连同表头超出字符限制时解析会报错。",
+      "body": "预算表样例含六十五条明细。第二块仍显示第一行的费用预算和金额，但锚点从第六十八行开始。同一文件的核算表另有独立范围。",
+      "delta": "该祖先的解析器与起点相同。已有按首个非空行重复表头、按实际行号生成每页范围以及同时展示公式和缓存值的行为。",
+      "symptom": "只看显示行数会把续页表头算成新增数据，按连续行号回推还会漏掉表中原有的行号间隔。",
+      "cause": "解析器按有值单元格确定列边界，并保留非空行的原行号。分页后重放表头，但没有把合并区域声明纳入行列统计。",
+      "invariants": [
+        "续页显示的表头不能改变该页首条数据的来源行号，跨表时应保留各自的工作表名。",
+        "表内缺失的中间列保留空位，公式及已有的计算结果在同一单元格中展示。"
+      ],
+      "checks": [
+        {
+          "id": "sheet_pagination",
+          "test": "test_structural_parsing_and_pagination",
+          "failure": "分页后表头丢失、列错位，或核算表的公式与范围串到预算表。",
+          "exercise": "解析含六十五条明细的双表工作簿，逐页比对锚点、续页首行、公式、布尔值和文本长度。",
+          "expected": "范围依次为 A1:D67、A68:D69、A2:C2。续页表头含两个空位，每块不超过 16384 字符。"
+        },
+        {
+          "id": "binary_table_anchor",
+          "test": "test_frozen_binary_samples_have_anchored_tables",
+          "failure": "固定二进制样本中的表格无法定位，或纯文本父块被赋予表格锚点。",
+          "exercise": "按后缀读取随测试保存的三种文件，分别检查解析后的表格和文本父块。",
+          "expected": "每份样本至少有一块带锚点的表格，所有文本父块均无锚点。此处未逐格校验。"
+        }
+      ],
+      "gap": "现有断言未检验跨分页线的合并矩形。若只有左上格写值，下一页有数据却缺少其所属分组的上下文。",
+      "boundary_check": {
+        "id": "merged_group_boundary",
+        "failure": "合并区域跨页后，第二页的金额难以追溯到原来的分组，或行号随重复表头偏移。",
+        "exercise": "沿用预算表，合并 A67:B68，只在 A67 写分组名，保留两行不同的 D 列金额，解析后逐页对照。",
+        "expected": "两笔金额应能定位到各自原行，续页仍有表头。需核对分组名与两笔金额的关联是否可辨，旧例没有规定合并值的展示方式。"
+      },
+      "wiki": "查看 parsers.py 的 _sheet 和测试中的 excel 生成器。行数限制包含表头，现有用例不能证明合并区域支持程度。"
+    },
+    "passed": 4,
+    "tests": [
+      "tests.stage13.test_stage13_5_multiformat::test_frozen_binary_samples_have_anchored_tables[docx]",
+      "tests.stage13.test_stage13_5_multiformat::test_frozen_binary_samples_have_anchored_tables[pdf]",
+      "tests.stage13.test_stage13_5_multiformat::test_frozen_binary_samples_have_anchored_tables[xlsx]",
+      "tests.stage13.test_stage13_5_multiformat::test_structural_parsing_and_pagination"
+    ]
+  },
+  "X02": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/services/ingestion/chunking.py": "72af1ee0b209c0e4828101c06b34e509e2886fd8191a6465f9d7e16b18740d57",
+      "tests/stage3/test_table_chunking.py": "f254e73030f48c3bc1c39ac589d05d9628e93b69c396f75362e952b9c1b8dce8"
+    },
+    "history": "8837cc5a6f8f3224a1079bdb53a8c99b19e9bfa1",
+    "history_file": "src/atlasrag/services/ingestion/chunking.py",
+    "earlier_sha256": "cde07fa0312bb41f64ec5a95e1c6f3f1e435cfdde239360235098a9936db808e",
+    "code": "src/atlasrag/services/ingestion/chunking.py",
+    "test": "tests/stage3/test_table_chunking.py",
+    "fact": {
+      "title": "表格切片逐行不超限，也可能出现末页只有一行的情况",
+      "symbol": "CanonicalChunker",
+      "condition": "表头和标题需在每个分组重复，正文有多行。单行能完整容纳而全表放不下时，要同时检查分组长度、原行顺序和行区间。",
+      "exception": "整表恰好落在预算内时输出完整表。若连一行带表头都放不下，已有行为是报错，不能通过截断单元格凑足预算。",
+      "body": "字符成本包括可选标题、转义后的表头、分隔线、换行和逐行渲染结果。例如竖线要转义，直接相加原始单元格长度会低估成品长度。",
+      "delta": "祖先的表头、单元格或整行超限时抛出 ValueError。起点将这些情况细分为它的子类 ChunkInputLimitError，分组条件仍按下一行是否会超限判断。",
+      "symptom": "当多行可一起放入一片时，前片可能恰好装满，末片仅剩一行。每片的长度和行覆盖检查仍然可以全部通过。",
+      "cause": "分组按源行顺序不断累积字符成本。加入下一行将超出上限时当前组才结束，已经输出的组不会因剩余正文较短而重新分配。",
+      "invariants": [
+        "各片必须保留表头和来源锚点。预算按每片的实际渲染结果核对，不能省略标题或以截断代替失败。",
+        "数据行区间左闭右开，前片终点等于后片起点。按片拼回所有数据行应与原表逐项一致。"
+      ],
+      "checks": [
+        {
+          "id": "single_row_groups",
+          "test": "test_large_table_emits_ordered_row_groups_with_repeated_headers",
+          "failure": "翻页时漏掉表头、重复某行、改变原行顺序，或渲染后超过预算。",
+          "exercise": "以示例表第一条数据行连同标题和表头的渲染长度为上限，切分含四条数据的原表。",
+          "expected": "输出四个单行分组，均保留原表头，行区间从零连续覆盖到四，每组实际文本均在限制内。"
+        },
+        {
+          "id": "lossless_row_limit",
+          "test": "test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit",
+          "failure": "无法无损容纳的表头、单元格或整行被悄悄截断后继续生成证据。",
+          "exercise": "将字符限制设为四十二，分别构造过长表头、过长单元格和多列合计过长的单行。",
+          "expected": "三组都抛出与表格内容有关的 ValueError。该断言也接收更具体的输入超限子类。"
+        }
+      ],
+      "gap": "单行一片时没有分配余地，无法检验多行可选分界下的长度差，尤其是末片重复表头后只携带一个数据行的情况。",
+      "boundary_check": {
+        "id": "short_tail_group",
+        "failure": "相同页数和预算下，首片正文远多于末片，按原始字数比较又忽略了转义成本。",
+        "exercise": "构造六行等长数据，每行都含竖线。用带表头五行渲染长度作为预算，记录每片实际字符数、行范围并还原六行。",
+        "expected": "核对是否出现五行与一行的分配，对照三行各一片时的长度差。两种分界都应满足预算且无缺行或重行。"
+      },
+      "wiki": "对照 chunking.py 的 _table_rendering_parts、_table_slices 及表格测试的 profile。旧断言只约束无损与预算，未指定均衡目标。"
+    },
+    "passed": 4,
+    "tests": [
+      "tests.stage3.test_table_chunking::test_large_table_emits_ordered_row_groups_with_repeated_headers",
+      "tests.stage3.test_table_chunking::test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit[oversized-cell]",
+      "tests.stage3.test_table_chunking::test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit[oversized-header]",
+      "tests.stage3.test_table_chunking::test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit[oversized-row]"
+    ]
+  },
+  "X03": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/runtime/resources.py": "aa540e7b31aa760b600252fde323f1394604d696db5f7050e3e5a87534d56cad",
+      "tests/stage10/test_runtime_core.py": "6f7cd24e0c35f578455e1c3a1e47a81cbb9722c7a64e2c4620ac7846fd9db2d1"
+    },
+    "history": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+    "history_file": "src/atlasrag/runtime/resources.py",
+    "earlier_sha256": "203651e8b20b9086ea78cf7737453108296f2a9f7e7dde85042149ea3a0892cb",
+    "code": "src/atlasrag/runtime/resources.py",
+    "test": "tests/stage10/test_runtime_core.py",
+    "fact": {
+      "title": "共享资源满载时，等待者取消和关闭拒绝发生在不同阶段",
+      "symbol": "ResourceGuard",
+      "condition": "容量为一的共享资源已有持有者，多个请求随后等待。期间有请求主动取消，也可能在已有任务仍占用资源时开始关闭。",
+      "exception": "已经进入的任务可以继续执行。新到请求在关闭后直接被拒绝，先前已排队的任务还可能停在等待许可的步骤。",
+      "body": "单等待者取消用例只记录进入临界区的顺序。另一个关闭用例在开始关闭后立即放行持有者，能说明排队工作没有执行，无法据此判断拒绝发生的时点。",
+      "delta": "祖先已有共享容量和获取许可前后的关闭检查。起点新增使用同一守卫的 MinerU 解析包装器，守卫本身的排队逻辑未变。",
+      "symptom": "若只统计执行次数，取消、已被拒绝和尚在等待的请求都会显示为零。此时排队任务可能仍未结束。",
+      "cause": "开始关闭时设置关闭状态。已进入等待的任务依赖信号量授予许可后再次检查状态，代码没有另行记录各等待者的到达顺序。",
+      "invariants": [
+        "执行中的任务数不得超过共享容量。已在排队时取消的任务不能随后进入受保护的工作区。",
+        "开始关闭后，新到和先前排队的工作都不得新开执行，已有持有者仍能在退出时归还许可。"
+      ],
+      "checks": [
+        {
+          "id": "cancelled_waiter",
+          "test": "test_resource_guard_capacity_and_cancelled_waiter",
+          "failure": "排队任务取消后仍在持有者退出时执行，导致已取消的工作产生副作用。",
+          "exercise": "用一个任务占满唯一许可，启动第二个任务并让出调度，取消第二个任务后才允许首个退出。",
+          "expected": "第二个任务传播取消异常，记录的进入顺序中只有持有者，未出现等待者。"
+        },
+        {
+          "id": "guarded_parser",
+          "test": "test_guarded_mineru_uses_shared_guard_and_releases",
+          "failure": "受保护的解析调用在底层解析器完成前就向调用者报告完成。",
+          "exercise": "给解析包装器传入容量为一的守卫，让模拟解析器等待事件，先检查外层任务再放行。",
+          "expected": "解析器进入后外层任务仍未完成，放行后调用正常返回。该例没有第二个请求竞争许可。"
+        }
+      ],
+      "gap": "单个等待者无法检验多请求的先后次序。若中间一个请求取消，又在持有者退出前关闭，剩余请求何时获知关闭仍需核对。",
+      "boundary_check": {
+        "id": "queued_shutdown_order",
+        "failure": "中间等待者退出可能影响其他人的顺序，关闭时排队任务还可能一直等候持有者。",
+        "exercise": "按顺序排入甲乙丙，取消乙。一次正常放行，另一次先开始关闭，记录持有者退出前后各任务的状态和进入顺序。",
+        "expected": "正常组核对甲丙是否按到达顺序进入。关闭组甲丙都应被拒绝，记录拒绝是否依赖持有者归还许可，乙保持取消。"
+      },
+      "wiki": "对照 resources.py 的 slot、begin_shutdown 及生命周期测试的排队用例。单任务样例不能证明跨请求的公平性。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage10.test_runtime_core::test_guarded_mineru_uses_shared_guard_and_releases",
+      "tests.stage10.test_runtime_core::test_resource_guard_capacity_and_cancelled_waiter"
+    ]
+  },
+  "X04": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/services/rag_core/query.py": "187c23cdc6b9f7c646e87c62e9641d49050cffe41d1fdd9cf983f8495c03c51e",
+      "tests/stage8/test_query_routing.py": "dd9b99d16f19cc808ac09c7a701324709f1c6abb55f2d543923ad9a7182d0674"
+    },
+    "history": "dbfe03858672773b8c072627a2db520fe530c7d5",
+    "history_file": "src/atlasrag/services/rag_core/query.py",
+    "earlier_sha256": "359efed57ec853eb511aca78d4416bb9620bc6a13dadda7351f27bfe25b8cee4",
+    "code": "src/atlasrag/services/rag_core/query.py",
+    "test": "tests/stage8/test_query_routing.py",
+    "fact": {
+      "title": "查询重写保留了部分字符，也可能已经换成另一个故障编号",
+      "symbol": "QueryConstructionService",
+      "condition": "用户在中文问题里写入英文错误码或文件名，重写服务返回检索短语。需同时观察原句提取到哪些标识和改写后哪些仍然存在。",
+      "exception": "校验失败等可恢复错误会消耗尝试次数。普通程序错误不能一概当作重写失败吞掉，尝试次数也必须在一到三次之间。",
+      "body": "起点先从原句提取保护词，统一大小写并去重。重写后只检查每个保护词是否为结果中的子串。若连续丢失保护词，耗尽次数后会回到原句。",
+      "delta": "祖先将服务抛出的普通 ValueError 也作为重试条件。起点将这一类收窄为模型校验错误，并先把时钟转换到目标时区。两版均采用子串检查。",
+      "symptom": "原句中的编号紧贴汉字时可能没有被提取。即便原句用空格隔开，重写后的更长编号仍可能包含原编号的全部字符。",
+      "cause": "提取依赖词边界，汉字和英文字母可以同属单词字符。重写结果检查只判断包含关系，没有确认其完整编号是否相同。",
+      "invariants": [
+        "成功重写时仍保留用户原始问题和过滤条件。即使检索短语变化，也不能改写实际的过滤范围。",
+        "已提取的保护词持续丢失时，最多执行配置允许的尝试次数，到达上限后用原问题检索。"
+      ],
+      "checks": [
+        {
+          "id": "rewrite_preserves_filters",
+          "test": "test_query_construction_preserves_raw_query_filters_and_terms",
+          "failure": "重写后原始问题或过滤条件丢失，导致检索目标偏离用户指定范围。",
+          "exercise": "给含空格分隔的错误码和文件名的中文问题附加过滤条件，模拟返回包含两个标识的英文重写。",
+          "expected": "保留原问题、文件及来源类型过滤，不使用回退。服务收到给定时钟对应的时间。"
+        },
+        {
+          "id": "lost_term_fallback",
+          "test": "test_protected_term_loss_retries_then_falls_back_to_original",
+          "failure": "丢失错误码和文档名后仍直接采用泛化短语，或反复重试超过上限。",
+          "exercise": "对含 ERR-104 和手册文件名的原句，依次返回三个均不含标识的普通短语。",
+          "expected": "模拟重写服务被调用三次，最终明确记录使用回退，检索问题与原始问题一致。"
+        }
+      ],
+      "gap": "这两例中的原始编号都以空格或句首为界，且改写要么完整保留，要么彻底丢失，未覆盖汉字相邻和编号延长。",
+      "boundary_check": {
+        "id": "adjacent_identifier",
+        "failure": "变成 ERR-1040 后仍被视作保留 ERR-104，直接采纳错误编号而没有重试。",
+        "exercise": "分别输入“查ERR-104原因”和“查 ERR-104 原因”。先让服务改成 ERR-1040，再返回原编号，比较两组提取结果和调用次数。",
+        "expected": "两种排版指向同一故障，均需核对首轮是否识别为错号，第二轮保留正确编号时能否正常完成。"
+      },
+      "wiki": "复查 query.py 的 protected_terms 和 construct，配合测试中的 FakeRewrite 记录尝试。这里没有评估真实模型的改写准确率。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage8.test_query_routing::test_protected_term_loss_retries_then_falls_back_to_original",
+      "tests.stage8.test_query_routing::test_query_construction_preserves_raw_query_filters_and_terms"
+    ]
+  },
+  "X05": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/domain/observation.py": "a0b357506ff4da14bf9bae20b7fa27390088f902eaf8c39f8e96443414305e3b",
+      "tests/stage9/test_observation_correlation.py": "2fddec0cb2a0474d7ed9a234ae6eb598b8d0aa5336984b7d2e3ef32099184550"
+    },
+    "history": "7478d1cc30271e6f3bf20f7bc5a4166fdc009310",
+    "history_file": "src/atlasrag/domain/observation.py",
+    "earlier_sha256": "dc3b7e504e58d3e01134936e94da2a6a0d93957c1fceaa2e1f1653cbe6518b39",
+    "code": "src/atlasrag/domain/observation.py",
+    "test": "tests/stage9/test_observation_correlation.py",
+    "fact": {
+      "title": "嵌套调用的事件归属需要同时核对调用标识和尝试序号",
+      "symbol": "observation_invocation",
+      "condition": "外层调用已经进入第二次尝试，期间开启另一层调用或派生异步工作。各层都可能记录检索、路由和回答事件。",
+      "exception": "普通观察者抛出运行时错误时，起点会发出警告。测试验证了这类异常下的业务结果，不能据此推广到所有取消或警告处理方式。",
+      "body": "调用标识默认为空，尝试序号默认为一。两个上下文管理器分别修改各自的值并在退出时恢复。事件投递函数将调用处构造好的事件交给观察者。",
+      "delta": "祖先已有调用标识和尝试序号的独立上下文。起点在同一模块新增投递函数，捕获观察者的一般异常并发出运行时警告，原有作用域逻辑未变。",
+      "symptom": "在第二次尝试中嵌入新调用时，读取到的调用标识可能已经变化，尝试序号却仍为二。只按标识聚合看不出初次尝试是否被错记。",
+      "cause": "进入调用作用域时只设置调用标识。若没有另行指定尝试序号，读取到的值取决于周围上下文，异步工作还可能在外层退出后继续记录。",
+      "invariants": [
+        "独立顶层调用的事件应各自关联到对应标识。一次调用内的重试可使用同一标识，通过序号区分。",
+        "退出临时作用域应恢复进入前的上下文。普通观察者异常不应把原本成功的业务答复变成失败。"
+      ],
+      "checks": [
+        {
+          "id": "concurrent_event_ids",
+          "test": "test_invocation_and_attempt_correlation_under_concurrency",
+          "failure": "两个并发请求的事件共用标识，或重试时遗漏了部分尝试序号。",
+          "exercise": "并发运行两个独立请求，各用一个记录器。模拟本地证据先不足后充分，收集路由和回答事件。",
+          "expected": "每组只有一个非空标识，两组标识不相交。每组都有第一和第二次尝试并包含路由、回答事件。"
+        },
+        {
+          "id": "observer_warning",
+          "test": "test_observer_failure_does_not_change_product_result",
+          "failure": "记录事件失败导致业务请求退出，或投递失败时没有可见警告。",
+          "exercise": "让观察者在收到事件时抛出 RuntimeError，运行原本可以成功回答的离线请求，捕获警告并查看最终答复。",
+          "expected": "产生与观测投递失败有关的 RuntimeWarning，最终正文仍为原模拟回答 Answer.。"
+        }
+      ],
+      "gap": "两个顶层并发请求起始时都没有外层重试。未检查第二次尝试中开启独立内层调用及其异步任务时，第一条事件归属哪个尝试。",
+      "boundary_check": {
+        "id": "nested_attempt_context",
+        "failure": "内层首条事件沿用外层重试编号，或异步任务延后执行时丢失所属调用。",
+        "exercise": "在外层第二次尝试中开启另一调用，记录当前标识和序号，创建等待事件的子任务。退出内层后唤醒子任务，分别读取两侧上下文。",
+        "expected": "外层应恢复原标识及第二次尝试，子任务需核对其所属内层标识。比较内层首条序号与单独启动时的序号是否一致。"
+      },
+      "wiki": "查看 observation.py 的两个上下文管理器与图中构造事件的位置。现有投递测试仅模拟普通异常，没有验证嵌套重试语义。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage9.test_observation_correlation::test_invocation_and_attempt_correlation_under_concurrency",
+      "tests.stage9.test_observation_correlation::test_observer_failure_does_not_change_product_result"
+    ]
+  },
+  "X06": {
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/services/local_evidence/sufficiency.py": "ecf5041b3c04be0da7ee971d4ac2060e8271b1d3847e7d1b6bfa2b18a5c76248",
+      "tests/stage6/test_reranking_sufficiency.py": "53330c07cf6fd61ce898bba53d70063cdcdb9e417bddc10da9dc2acbe045c2d8"
+    },
+    "history": "87b5cd7aea35059421ca67f82044e9b5a9053274",
+    "history_file": "src/atlasrag/services/local_evidence/sufficiency.py",
+    "earlier_sha256": "ecf5041b3c04be0da7ee971d4ac2060e8271b1d3847e7d1b6bfa2b18a5c76248",
+    "code": "src/atlasrag/services/local_evidence/sufficiency.py",
+    "test": "tests/stage6/test_reranking_sufficiency.py",
+    "fact": {
+      "title": "判断本地证据是否充分时，应核对首位候选分数究竟属于哪份证据",
+      "symbol": "DeterministicEvidenceSufficiency",
+      "condition": "重排或融合后的候选与实际展开的证据分别传入评估器。文本候选指向父块，多个子块也可能指向同一份正文。",
+      "exception": "检索不可用时没有证据判定。检索可用而证据为空时判为不足。降级状态与证据是否充分分别记录。",
+      "body": "评估器对非空证据读取首位候选的分数。达到相应门槛时会选中传入的整组证据，部分低分情形只保留首份证据作为当前最佳备选。",
+      "delta": "该祖先的评估逻辑与起点一致。已有重排分数的高、中、低区间以及融合分数的独立门槛，未在此处核对候选与展开结果之间的身份关系。",
+      "symptom": "若排名第一的候选没有展开成功，其他父块可能借用它的高分被判为充分。仅查看最终入选数量难以发现这种错配。",
+      "cause": "分数取自候选首项，备选正文取自证据首项。这两组输入各有顺序，候选经过去重和父块展开后数量也可以不同。",
+      "invariants": [
+        "不可用时不携带入选证据或备选证据。可用但无证据时，不能仅凭候选高分判为充分。",
+        "多个子块可能对应一份父证据。判断对应关系时应留意文档、修订与父块的实际归属。"
+      ],
+      "checks": [
+        {
+          "id": "rerank_score_bands",
+          "test": "test_sufficiency_score_bands_and_unavailable",
+          "failure": "中间分数直接选中证据，或把检索不可用误记成通常的证据不足。",
+          "exercise": "使用上下阈值 0.7 和 0.2，分别评估重排分数 0.9、0.4 和检索不可用的空池。",
+          "expected": "高分组充分且选中正文，中间组不确定且无入选或备选，不可用组无证据判定。"
+        },
+        {
+          "id": "weak_fusion_score",
+          "test": "test_rrf_threshold_is_not_satisfied_by_a_single_top_rank",
+          "failure": "仅凭一次排在首位就把弱融合分数当作充分，或在不足时丢失有效备选。",
+          "exercise": "用降级的混合检索池传入融合分数 1/61 的子块和对应父证据，门槛设为 0.03。",
+          "expected": "执行状态为降级，证据不足且入选为空，仍把该父证据保留为当前最佳备选。"
+        }
+      ],
+      "gap": "所列用例的非空证据都与首位候选匹配，未覆盖重排后高分候选缺失、只有另一父块成功展开的情形。",
+      "boundary_check": {
+        "id": "missing_top_parent",
+        "failure": "一条未实际提供正文的高分候选使其他低分候选的父证据获得充分判定。",
+        "exercise": "同一文档和修订下有甲乙两个不同父块，重排分数分别为 0.9 与 0.1。对比只传甲、只传乙和空证据三次评估。",
+        "expected": "只传甲时沿用高分基线，空证据时不足。需核对只传乙时是否误用了缺失的甲的高分。"
+      },
+      "wiki": "参见 sufficiency.py 的 assess 与 selection.py 的 select。错配由调用方在离线用例中构造，不能据此断言正常检索链路已发生丢失。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage6.test_reranking_sufficiency::test_rrf_threshold_is_not_satisfied_by_a_single_top_rank",
+      "tests.stage6.test_reranking_sufficiency::test_sufficiency_score_bands_and_unavailable"
+    ]
+  }
+}

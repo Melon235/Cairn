@@ -13,26 +13,43 @@ from .archive_models import ArchiveManifest, ArchivePolicy, Verification
 from .archives import Archives
 from .binding import bind, load, registration
 from .changes import ChangeReceipt, ChangeRequest, Proposal
+from .checks import CheckDecision, CheckPlanningRequest, plan_checks
 from .code import snapshot, source_digest
 from .context import ContextPack, ContextRequest, MemoryQuery, QueryService
+from .dsh_detail import DetailRequest, TraceLookup, identify, read_detail
+from .dsh_faults import FaultReview, discover, prepare
+from .dsh_recall import Recall
 from .errors import CairnError
 from .evidence import sync
+from .handoff import HandoffPlan, HandoffRequest, plan_handoff
 from .models import CodeSnapshot, Draft, MemoryRecord, ProjectBinding, WorkspaceBinding
+from .pages import WikiGet, WikiPage
+from .safety import MAX_FILE, scan
 from .service import MemoryService
 from .wiki import Wiki
 
 SCHEMAS: list[type[BaseModel]] = [
     ProjectBinding,
     WorkspaceBinding,
+    FaultReview,
+    DetailRequest,
+    TraceLookup,
+    Recall,
     CodeSnapshot,
     Draft,
     MemoryRecord,
     ChangeRequest,
     ChangeReceipt,
+    CheckPlanningRequest,
+    CheckDecision,
+    HandoffRequest,
+    HandoffPlan,
     Proposal,
     ContextPack,
     ContextRequest,
     MemoryQuery,
+    WikiGet,
+    WikiPage,
     ArchivePolicy,
     ArchiveManifest,
     Verification,
@@ -75,17 +92,103 @@ def parser() -> argparse.ArgumentParser:
         ("context", "Read applicable constraints and evidence within a byte budget."),
         ("query", "Page through the structured record set."),
         ("capture", "Submit a change or a reasoned no-op."),
+        ("dsh-lesson", "Prepare a sourced fault review for explicit capture, without writing."),
+        ("plan-checks", "Compare local test observations with the current checkout."),
+        ("plan-handoff", "Locate entry points and check the minimum delivery regressions."),
     ):
         commands.add_parser(command, help=info).add_argument(
             "request", help="JSON file, or - for stdin"
         )
+    for command, info in (
+        ("dsh-index", "Import first-parent Python history as versioned workspace facts."),
+        ("dsh-faults", "List historical fault candidates for review, without writing."),
+    ):
+        history = commands.add_parser(command, help=info)
+        history.add_argument("--source-root", required=True, help="Tracked source directory.")
+        history.add_argument("--tests-root", default="tests")
+        history.add_argument("--commits", type=int, default=1800)
+        if command == "dsh-index":
+            history.add_argument(
+                "--package-tests",
+                action="store_true",
+                help="Treat conventional tests inside the source package as test associations.",
+            )
+    commands.add_parser(
+        "dsh-read", help="Read an exact memory or published Wiki section from stdin."
+    )
+    assess = commands.add_parser("dsh-assess", help="Private dsh verification protocol.")
+    assess.add_argument("--host-json", required=True, action="store_true")
+    mode = assess.add_mutually_exclusive_group()
+    mode.add_argument("--validate-policy", action="store_true")
+    mode.add_argument("--turn-worker", action="store_true")
+    commands.add_parser(
+        "dsh-identify",
+        help="Resolve private trace identities against this project's active versions.",
+    )
+    reader = commands.add_parser(
+        "dsh-recall", help="Read a bounded dsh task from stdin in the bound repository."
+    )
+    ranking = reader.add_mutually_exclusive_group()
+    ranking.add_argument(
+        "--atlas-local",
+        action="store_true",
+        help="Try local AtlasRAG and report degradation (legacy option).",
+    )
+    ranking.add_argument(
+        "--retrieval",
+        choices=("auto", "vector", "atlas-required", "lexical"),
+        help="Use local vectors when configured (auto), require vectors or BGE, or use lexical only.",
+    )
+    reader.add_argument(
+        "--host-json",
+        action="store_true",
+        help="Return the versioned dsh host envelope including local retrieval counters.",
+    )
+    host = commands.add_parser(
+        "dsh-reader", help="Serve one bound checkout on a private, foreground Unix socket."
+    )
+    host.add_argument(
+        "--socket", required=True, type=Path, help="Fresh path in a private directory."
+    )
+    host.add_argument(
+        "--retrieval", choices=("auto", "vector", "atlas-required", "lexical"), default="auto"
+    )
+    host.add_argument(
+        "--idle-seconds", type=int, default=900, help="Stop after 1..86400 idle seconds."
+    )
+    weights = host.add_mutually_exclusive_group()
+    weights.add_argument(
+        "--gpu-idle-seconds",
+        type=int,
+        default=0,
+        help="Hold the dedicated local GPU lease across reads for 1..60 idle seconds (0 off).",
+    )
+    weights.add_argument(
+        "--keep-models",
+        action="store_true",
+        help="Park local weights in RAM between GPU leases.",
+    )
     commands.add_parser("migrate", help="Apply PostgreSQL migrations.")
     commands.add_parser("repair", help="Rebuild the PostgreSQL projection from Git.")
-    commands.add_parser(
-        "index", help="Synchronize accepted records to local AtlasRAG."
-    ).add_argument("action", choices=("sync",))
-    commands.add_parser("wiki", help="Build derived navigation.").add_argument(
-        "action", choices=("build",)
+    index = commands.add_parser(
+        "index",
+        help="Synchronize eligible records and published Wiki sections to local AtlasRAG.",
+    )
+    index.add_argument("action", choices=("sync",))
+    index.add_argument("--full", action="store_true", help="Rebuild every eligible document.")
+    wiki = commands.add_parser(
+        "wiki", help="Read versioned pages or build derived navigation."
+    ).add_subparsers(dest="action", required=True)
+    wiki.add_parser("build", help="Build derived navigation.")
+    get = wiki.add_parser("get", help="Read a Wiki page or one of its sections.")
+    get.add_argument("page_id")
+    get.add_argument("--section-id")
+    get.add_argument("--page-version", help="Require this exact page version.")
+    get.add_argument(
+        "--view",
+        choices=("published", "latest"),
+        default="published",
+        help="Use latest for editing, including pending or stale content.",
     )
     archive = commands.add_parser("archive", help="Manage full snapshots.").add_subparsers(
         dest="action", required=True
@@ -135,16 +238,97 @@ def parser() -> argparse.ArgumentParser:
 def execute(args: argparse.Namespace) -> object:
     if args.command == "schema":
         return {m.__name__: m.model_json_schema() for m in SCHEMAS}
+    if args.command == "dsh-assess":
+        from .claims import MAX_IPC
+        from .dsh_assess import dispatch as assess
+        from .dsh_assess import load_policy, serve_turn
+
+        policy = Path(os.environ["CAIRN_VERIFICATION_POLICY"])
+        if args.validate_policy:
+            _, identity = load_policy(policy, Path.cwd())
+            return {"schema": 1, "policy_digest": identity}
+        if args.turn_worker:
+            serve_turn(args.config, policy, sys.stdin.buffer, sys.stdout.buffer)
+            return None
+        raw = sys.stdin.buffer.read(MAX_IPC + 1)
+        result = assess(MemoryService(load(args.config)), Path.cwd(), policy, raw)
+        sys.stdout.buffer.write(result)
+        return None
     if args.command == "project":
         bound = bind(args.config, args.home, args.repo, args.project, args.workspace)
     elif args.command == "archive" and args.action in {"verify", "restore"}:
         bound = registration(args.config)
     else:
         bound = load(args.config)
+    if args.command in {"plan-checks", "plan-handoff", "dsh-lesson"}:
+        if args.request == "-":
+            raw = sys.stdin.buffer.read(MAX_FILE + 1)
+        else:
+            with Path(args.request).open("rb") as f:
+                raw = f.read(MAX_FILE + 1)
+        scan(raw)
+        if args.command == "dsh-lesson":
+            return prepare(
+                MemoryService(bound), FaultReview.model_validate_json(raw)
+            ).model_dump(mode="json")
+        if args.command == "plan-handoff":
+            return plan_handoff(bound, HandoffRequest.model_validate_json(raw)).model_dump(
+                mode="json"
+            )
+        plan = plan_checks(bound, CheckPlanningRequest.model_validate_json(raw))
+        return {"decisions": [d.model_dump(mode="json") for d in plan]}
     service = MemoryService(bound)
+    if args.command == "dsh-reader":
+        from .dsh_reader import serve as serve_reader
+
+        serve_reader(
+            service,
+            args.config,
+            args.socket,
+            args.retrieval,
+            args.idle_seconds,
+            args.keep_models,
+            args.gpu_idle_seconds,
+        )
+        return None
+    if args.command == "dsh-faults":
+        return discover(
+            bound.repo,
+            snapshot(bound.repo).head_commit,
+            args.source_root,
+            args.tests_root,
+            args.commits,
+        )
+    if args.command == "dsh-index":
+        from .dsh_history import publish
+
+        return publish(
+            service,
+            args.source_root,
+            args.tests_root,
+            args.commits,
+            package_tests=args.package_tests,
+        )
+    if args.command in {"dsh-recall", "dsh-read", "dsh-identify"}:
+        from .dsh_recall import recall
+
+        raw = sys.stdin.buffer.read(MAX_FILE + 1)
+        scan(raw)
+        if args.command == "dsh-identify":
+            return identify(service, TraceLookup.model_validate_json(raw), Path.cwd())
+        if args.command == "dsh-read":
+            return read_detail(service, DetailRequest.model_validate_json(raw), Path.cwd())
+        return recall(
+            service,
+            Recall.model_validate_json(raw),
+            Path.cwd(),
+            atlas_local=args.atlas_local,
+            retrieval=None if args.atlas_local else args.retrieval or "auto",
+            host_json=args.host_json,
+        )
     if args.command == "migrate":
         service.db.migrate()
-        return {"schema_version": 3}
+        return {"schema_version": 4}
     if args.command == "maintenance":
         return Archives(service).create(due_only=True)
     if args.command == "archive":
@@ -161,9 +345,18 @@ def execute(args: argparse.Namespace) -> object:
             return archives.run(args.archive_id)
         return archives.restore(args.archive_id, args.target)
     if args.command == "index":
-        return sync(service)
+        return sync(service, full=args.full)
     if args.command == "wiki":
-        return Wiki(service).build()
+        if args.action == "build":
+            return Wiki(service).build()
+        return service.wiki_get(
+            WikiGet(
+                page_id=args.page_id,
+                section_id=args.section_id,
+                page_version=args.page_version,
+                view=args.view,
+            )
+        )
     if args.command == "repair":
         return {"projected_memory_revision": service.repair()}
     if args.command == "source":

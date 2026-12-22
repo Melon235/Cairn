@@ -12,11 +12,12 @@ import zlib
 from dataclasses import dataclass, field
 
 from .changes import Proposal, ReceiptCore
-from .errors import require
+from .errors import CairnError, require
 from .git import check_oid, git
 from .models import MemoryRecord, Source, WorkspaceBinding
+from .pages import parse_page
 from .safety import MAX_FILE, atomic_write, canonical, digest, private_dir, scan, sha
-from .store import REF, Store, check_name
+from .store import REF, Store, check_name, is_binding_path, is_wiki_path
 
 MAX_OBJECTS = 24000
 MAX_INFLATED = 128 * 1024 * 1024
@@ -72,7 +73,22 @@ class History:
 
     def collect(self, project_id: str, path: str, data: bytes) -> None:
         refs: tuple[Source, ...] = ()
-        if path.endswith(".md"):
+        if is_wiki_path(path):
+            try:
+                state = parse_page(path, data, project_id)
+            except CairnError:
+                raise CairnError(BAD) from None
+            pages = [state.latest]
+            if state.published:
+                pages.append(state.published)
+            self.commits.update(page.code_commit for page in pages)
+            refs = tuple(
+                source
+                for page in pages
+                for reference in page.references
+                for source in reference.sources
+            )
+        elif path.endswith(".md"):
             record = MemoryRecord.parse(data)
             self.commits.add(record.code_commit)
             refs = record.sources
@@ -86,7 +102,7 @@ class History:
             require(receipt.project_id == project_id, BAD)
             self.commits.add(receipt.code_snapshot.head_commit)
             refs = receipt.test_evidence
-        elif path.endswith("/binding.json"):
+        elif is_binding_path(path):
             self.commits.add(WorkspaceBinding.model_validate_json(data).base_code_commit)
         for ref in refs:
             require(ref.repo == project_id, BAD)
@@ -99,7 +115,7 @@ def _validate_paths(
 ) -> None:
     """Validate every historical path including names removed before the cutoff."""
     visited: set[tuple[str, str]] = set()
-    checked: set[str] = set()
+    checked: set[tuple[str, str]] = set()
     walked = 0
 
     def tree(oid: str, prefix: str) -> None:
@@ -128,9 +144,9 @@ def _validate_paths(
                 require(mode == b"100644" and objects[child][0] == b"blob", BAD)
                 check_name(path)
                 required.discard(path)
-                if child not in checked:
+                if (path, child) not in checked:
                     history.collect(project_id, path, objects[child][1])
-                    checked.add(child)
+                    checked.add((path, child))
                 if path == "policy.json":
                     require(objects[child][1] == canonical({"version": 1}), BAD)
                 if path == "project.json":

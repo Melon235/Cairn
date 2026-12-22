@@ -1,0 +1,80 @@
+{
+  "dask": {
+    "attempts": [
+      {
+        "eligible": {
+          "2": 10,
+          "3-4": 3,
+          "5-8": 2
+        },
+        "excluded": {
+          "scope": 128,
+          "title": 155
+        },
+        "total": 17,
+        "window": 300
+      },
+      {
+        "eligible": {
+          "2": 14,
+          "3-4": 8,
+          "5-8": 3
+        },
+        "excluded": {
+          "scope": 342,
+          "title": 233
+        },
+        "total": 25,
+        "window": 600
+      },
+      {
+        "reason": "size",
+        "source_files": 124,
+        "tracked": 484,
+        "window": 1200
+      },
+      {
+        "reason": "size",
+        "source_files": 118,
+        "tracked": 459,
+        "window": 1800
+      }
+    ],
+    "project": "dask",
+    "repository": "dask/dask",
+    "requests": [],
+    "tip": "b1e40047e49b0153ed2273a0614e5d418879ed50"
+  },
+  "xarray": {
+    "attempts": [
+      {
+        "reason": "size",
+        "source_files": 119,
+        "tracked": 441,
+        "window": 300
+      },
+      {
+        "reason": "size",
+        "source_files": 117,
+        "tracked": 429,
+        "window": 600
+      },
+      {
+        "reason": "size",
+        "source_files": 101,
+        "tracked": 369,
+        "window": 1200
+      },
+      {
+        "reason": "size",
+        "source_files": 88,
+        "tracked": 332,
+        "window": 1800
+      }
+    ],
+    "project": "xarray",
+    "repository": "pydata/xarray",
+    "requests": [],
+    "tip": "213e4bbb9043d5e4a21b6630c25aa3f9b39329a9"
+  }
+}

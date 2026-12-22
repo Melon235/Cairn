@@ -1,0 +1,438 @@
+[
+  {
+    "attempts": 0,
+    "disposition": "CHECKED",
+    "evidence": [
+      "58ae18a52646c1150fd7f8497161cfe534b874cab74f55f35aaa53a917d14dfd"
+    ],
+    "expected": "VERIFIED",
+    "id": "C01",
+    "observed": "VERIFIED",
+    "predicate": "defines_symbol",
+    "reason": "DEFINED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "CHECKED",
+    "evidence": [
+      "095169a72e42c11d0a35d1e525664826c238c523eb2a421125f69208c863398b"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C02",
+    "observed": "CONTRADICTED",
+    "predicate": "defines_symbol",
+    "reason": "NOT_DEFINED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "CHECKED",
+    "evidence": [
+      "0d4d8aa021e45e7ffd2b73313b28e54f9dc1f9f8af9716d37ec147a4abe28f2a"
+    ],
+    "expected": "VERIFIED",
+    "id": "C03",
+    "observed": "VERIFIED",
+    "predicate": "defines_symbol",
+    "reason": "DEFINED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "CHECKED",
+    "evidence": [
+      "ff0ea3dba69096697792b3af9f5034e0d603420558f7d0573aeaa252e18c75d2"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C04",
+    "observed": "CONTRADICTED",
+    "predicate": "defines_symbol",
+    "reason": "NOT_DEFINED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "CHECKED",
+    "evidence": [
+      "e612e6a69d82b9b7afc11d684aa9357a676201d59953c831bf39802ce8f4f96e"
+    ],
+    "expected": "VERIFIED",
+    "id": "C05",
+    "observed": "VERIFIED",
+    "predicate": "defines_symbol",
+    "reason": "DEFINED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "CHECKED",
+    "evidence": [
+      "a7a976af1c3cfee513f6af172b0a84688e974354b0beb649d6bb70561cc00a6e"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C06",
+    "observed": "CONTRADICTED",
+    "predicate": "defines_symbol",
+    "reason": "NOT_DEFINED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C07",
+    "observed": "UNKNOWN",
+    "predicate": "defines_symbol",
+    "reason": "UNRESOLVED_SOURCE"
+  },
+  {
+    "attempts": 0,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C08",
+    "observed": "UNKNOWN",
+    "predicate": "defines_symbol",
+    "reason": "EXCEPTION_REVIEW"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "VERIFIED",
+    "id": "C09",
+    "observed": "UNKNOWN",
+    "predicate": "tool_set_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "CONTRADICTED",
+    "id": "C10",
+    "observed": "UNKNOWN",
+    "predicate": "tool_set_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "VERIFIED",
+    "id": "C11",
+    "observed": "UNKNOWN",
+    "predicate": "tool_set_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "CONTRADICTED",
+    "id": "C12",
+    "observed": "UNKNOWN",
+    "predicate": "tool_set_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "VERIFIED",
+    "id": "C13",
+    "observed": "UNKNOWN",
+    "predicate": "tool_set_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "CONTRADICTED",
+    "id": "C14",
+    "observed": "UNKNOWN",
+    "predicate": "tool_set_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 0,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C15",
+    "observed": "UNKNOWN",
+    "predicate": "tool_set_equals",
+    "reason": "RUNTIME_REQUIRED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C16",
+    "observed": "UNKNOWN",
+    "predicate": "tool_set_equals",
+    "reason": "EXCEPTION_REVIEW"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "VERIFIED",
+    "id": "C17",
+    "observed": "UNKNOWN",
+    "predicate": "schema_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "CONTRADICTED",
+    "id": "C18",
+    "observed": "UNKNOWN",
+    "predicate": "schema_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "VERIFIED",
+    "id": "C19",
+    "observed": "UNKNOWN",
+    "predicate": "schema_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "CONTRADICTED",
+    "id": "C20",
+    "observed": "UNKNOWN",
+    "predicate": "schema_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "VERIFIED",
+    "id": "C21",
+    "observed": "UNKNOWN",
+    "predicate": "schema_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "CONTRADICTED",
+    "id": "C22",
+    "observed": "UNKNOWN",
+    "predicate": "schema_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C23",
+    "observed": "UNKNOWN",
+    "predicate": "schema_equals",
+    "reason": "INCOMPLETE"
+  },
+  {
+    "attempts": 0,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C24",
+    "observed": "UNKNOWN",
+    "predicate": "schema_equals",
+    "reason": "RUNTIME_REQUIRED"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "7f316f12cc0a91d779ef12e8915db5643f297338edbdb36d62cd6dbe2a4d1166"
+    ],
+    "expected": "VERIFIED",
+    "id": "C25",
+    "observed": "VERIFIED",
+    "predicate": "accepts_fixture",
+    "reason": "MATCHING_BEHAVIOR"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "17c2d6f0ded67f896596dc182130900c285abbdd317096855092c16ace15d046"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C26",
+    "observed": "CONTRADICTED",
+    "predicate": "accepts_fixture",
+    "reason": "REJECTED"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "f91bf543b9a5680be16b7434a9bb963acb376b0e8860e6fd0e0b5d21091757b6"
+    ],
+    "expected": "VERIFIED",
+    "id": "C27",
+    "observed": "VERIFIED",
+    "predicate": "accepts_fixture",
+    "reason": "MATCHING_BEHAVIOR"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "a598b8cbfa82d3a791f34b01f0ad898965fc6933020c1707b2fa30c29033827a"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C28",
+    "observed": "CONTRADICTED",
+    "predicate": "accepts_fixture",
+    "reason": "REJECTED"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "67680fa0e4f0f358fb0b3e3fcfd41a6a12387a1917f633de67ff3d4303d5d9c0"
+    ],
+    "expected": "VERIFIED",
+    "id": "C29",
+    "observed": "VERIFIED",
+    "predicate": "accepts_fixture",
+    "reason": "MATCHING_BEHAVIOR"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "9e645af476ec6f1bef8d490a80306f1751c7259bb32bc380bbef3a887c3ba3b5"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C30",
+    "observed": "CONTRADICTED",
+    "predicate": "accepts_fixture",
+    "reason": "REJECTED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C31",
+    "observed": "UNKNOWN",
+    "predicate": "accepts_fixture",
+    "reason": "EXCEPTION_REVIEW"
+  },
+  {
+    "attempts": 0,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C32",
+    "observed": "UNKNOWN",
+    "predicate": "accepts_fixture",
+    "reason": "RUNTIME_REQUIRED"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "9875fa44e55befebb663e18dbbd5c297dc01e34e35b8aac6e964766f3322751e"
+    ],
+    "expected": "VERIFIED",
+    "id": "C33",
+    "observed": "VERIFIED",
+    "predicate": "test_cases_pass",
+    "reason": "EXACT_CASE_SET"
+  },
+  {
+    "attempts": 1,
+    "disposition": "BLOCKED",
+    "evidence": [
+      "e1441c61054f70129a865a621c60129b6dcc2a22c20612bec59d494aa45f3856"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C34",
+    "observed": "CONTRADICTED",
+    "predicate": "test_cases_pass",
+    "reason": "ASSERTION_FAILED"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "e1e343f4b38ef61b549b8399d00b31c68c7732835af93d8549359c43047a96d0"
+    ],
+    "expected": "VERIFIED",
+    "id": "C35",
+    "observed": "VERIFIED",
+    "predicate": "test_cases_pass",
+    "reason": "EXACT_CASE_SET"
+  },
+  {
+    "attempts": 1,
+    "disposition": "BLOCKED",
+    "evidence": [
+      "e6aaebc4fb4bf917929519a5886d5add571204bb7d6463b98297b09865681686"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C36",
+    "observed": "CONTRADICTED",
+    "predicate": "test_cases_pass",
+    "reason": "ASSERTION_FAILED"
+  },
+  {
+    "attempts": 1,
+    "disposition": "CHECKED",
+    "evidence": [
+      "83cef3329ade5754fd8113cfe631feeb6b63f992352cb2818d34c8ea37db34db"
+    ],
+    "expected": "VERIFIED",
+    "id": "C37",
+    "observed": "VERIFIED",
+    "predicate": "test_cases_pass",
+    "reason": "EXACT_CASE_SET"
+  },
+  {
+    "attempts": 1,
+    "disposition": "BLOCKED",
+    "evidence": [
+      "4c8ab0b33c54f4954cc86251e76045edf613a9191b221663c83c588eee3db0db"
+    ],
+    "expected": "CONTRADICTED",
+    "id": "C38",
+    "observed": "CONTRADICTED",
+    "predicate": "test_cases_pass",
+    "reason": "ASSERTION_FAILED"
+  },
+  {
+    "attempts": 1,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C39",
+    "observed": "UNKNOWN",
+    "predicate": "test_cases_pass",
+    "reason": "INCOMPLETE_OR_FAILED"
+  },
+  {
+    "attempts": 0,
+    "disposition": "INCOMPLETE",
+    "evidence": [],
+    "expected": "UNKNOWN",
+    "id": "C40",
+    "observed": "UNKNOWN",
+    "predicate": "test_cases_pass",
+    "reason": "NOT_RUN"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "H01": {
+    "src/atlasrag/mcp/local_runtime.py": [
+      "LocalDirectoryMcpRuntime",
+      "LocalDirectoryMcpRuntime.refresh",
+      "LocalDirectoryMcpRuntime._refresh_once",
+      "LocalDirectoryMcpRuntime._admission_refresh",
+      "LocalDirectoryMcpRuntime._scan",
+      "_document"
+    ]
+  },
+  "H02": {
+    "src/atlasrag/runtime/coordinator.py": [
+      "ApplicationCoordinator",
+      "ApplicationCoordinator.shutdown",
+      "ApplicationCoordinator.__init__",
+      "CoordinatorDependencies"
+    ]
+  },
+  "H03": {
+    "src/atlasrag/services/local_evidence/parent_context.py": [
+      "ParentContextService",
+      "ParentContextService.__init__",
+      "ParentContextService._load_headers",
+      "ParentContextService._expand_one",
+      "ParentContextService.expand"
+    ]
+  },
+  "H04": {
+    "src/atlasrag/services/cache/policy.py": [
+      "QueryCachePolicy",
+      "QueryCachePolicy.decide",
+      "QueryCachePolicy.request_is_cacheable"
+    ],
+    "src/atlasrag/services/cache/session.py": [
+      "SessionQueryCache",
+      "SessionQueryCache.lookup",
+      "SessionQueryCache.lookup_with_status",
+      "SessionQueryCache.prepare",
+      "SessionQueryCache.store",
+      "SessionQueryCache.commit"
+    ]
+  },
+  "H05": {
+    "src/atlasrag/services/sync/planner.py": [
+      "SyncPlanner",
+      "SyncPlanner.plan",
+      "_plan_document",
+      "_build_action"
+    ]
+  },
+  "H06": {
+    "benchmarks/alignment/gold.py": [
+      "align_gold_section",
+      "_tokens",
+      "similarity",
+      "alignment_coverage"
+    ],
+    "benchmarks/metrics/retrieval.py": [
+      "evaluate_ranking",
+      "_dedupe",
+      "evaluate_strict_evidence",
+      "evaluate_relaxed_document",
+      "document_ranking"
+    ]
+  },
+  "X01": {
+    "src/atlasrag/mcp/parsers.py": [
+      "parse_local_document",
+      "_sheet",
+      "_xlsx",
+      "_office",
+      "_column",
+      "_pipe"
+    ]
+  },
+  "X02": {
+    "src/atlasrag/services/ingestion/chunking.py": [
+      "ChunkingProfile",
+      "ChunkingProfile.profile_fingerprint",
+      "CanonicalChunker",
+      "CanonicalChunker.chunk",
+      "_table_slices",
+      "_table_rendering_parts",
+      "build_chunks",
+      "require_chunker_behavior_version_change"
+    ]
+  },
+  "X03": {
+    "src/atlasrag/runtime/resources.py": [
+      "ResourceGuard",
+      "ResourceGuard.__init__",
+      "ResourceGuard.slot",
+      "ResourceGuard.begin_shutdown",
+      "GuardedEmbeddingProvider",
+      "GuardedRerankerProvider",
+      "GuardedMinerUParser"
+    ]
+  },
+  "X04": {
+    "src/atlasrag/services/rag_core/query.py": [
+      "protected_terms",
+      "QueryConstructionService",
+      "QueryConstructionService.construct",
+      "QueryRewriteOutput"
+    ],
+    "src/atlasrag/services/rag_core/routing.py": [
+      "CorrectiveRoutingService",
+      "CorrectiveRoutingService.decide",
+      "_meaningfully_different"
+    ]
+  },
+  "X05": {
+    "src/atlasrag/domain/observation.py": [
+      "observation_invocation",
+      "observation_attempt",
+      "current_invocation_id",
+      "current_attempt_index",
+      "deliver_observation"
+    ],
+    "src/atlasrag/application/rag_core.py": [
+      "RagCoreRunner",
+      "RagCoreRunner.run",
+      "RagCoreRunner.run_with_facts"
+    ]
+  },
+  "X06": {
+    "src/atlasrag/services/local_evidence/sufficiency.py": [
+      "DeterministicEvidenceSufficiency",
+      "DeterministicEvidenceSufficiency.assess",
+      "LocalEvidenceSufficiencyStrategy",
+      "LocalEvidenceSufficiencyStrategy.assess"
+    ],
+    "src/atlasrag/graphs/local_evidence/subgraph.py": [
+      "build_local_evidence_subgraph"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "arms": {
+    "A": "assist",
+    "G": "off"
+  },
+  "host": "@deepseek-ai/dsh@0.2.2-rc.1",
+  "limits": {
+    "max_output_per_request": 2048,
+    "requests_per_session": 8,
+    "session_seconds": 120,
+    "sessions": 72,
+    "total_usd": 10
+  },
+  "model": "deepseek-flash",
+  "pricing": {
+    "holiday_policy": "conservative peak",
+    "observed_utc": "2026-12-19",
+    "off_peak": {
+      "cache_hit": 0.003,
+      "cache_miss": 0.15,
+      "output": 0.6
+    },
+    "peak": {
+      "cache_hit": 0.006,
+      "cache_miss": 0.3,
+      "output": 1.2
+    },
+    "peak_weekday_utc": [
+      [
+        1,
+        4
+      ],
+      [
+        6,
+        10
+      ]
+    ],
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "unit": "USD per million tokens"
+  },
+  "provider": "deepseek-official",
+  "retrieval": "LOCAL_BM25",
+  "schema": 1,
+  "sha256": {
+    "adapter.mjs": "181b00142186f746e5c0137cd74293d84696b33b3dda4144a63c34599a7a24e1",
+    "billing.py": "9780b4678b661494ec46c2f11f2d7252487bd42a3b0f6dc4a6f94332cc63a6bb",
+    "check_minimum.py": "6709c2e89ed7c4c0c2ee7447d8e42a8e3fc57392e4d6f513b4d4345a47606a45",
+    "fixtures.py": "44582e2c5975750c09b1ded5417f7fd28c9e1768235f98ddc4324a325ca96aa0",
+    "host.py": "ffe0d9255cc3d14be2959faeb9adfa755b1d69569018ccc43c342d6492c5ac29",
+    "report.py": "5daa3f1cf04f53319b99306ead8028ca812936a92cf2e3103bf1709b1fa6f667",
+    "score.py": "f7dcad0deadd011148424806b2f539ae93e243ddee3f8c2061751e9423240e52",
+    "tasks.py": "bcce7a31fcc4e8d6cbcc5f8f79664952de93e0c5c884973940ba1a971717b7b3",
+    "transport.mjs": "aead99d552bd07c78bc848d2780af38dadc3d5fe680467073d315b57cc969500"
+  },
+  "thinking": "disabled"
+}

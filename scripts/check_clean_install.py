@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tarfile
 import tempfile
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
 VERSION = PROJECT["version"]
 STEM = PROJECT["name"].replace("-", "_") + "-" + VERSION
-SQL = {"001_projection.sql", "002_evidence.sql", "003_archives.sql"}
+SQL = {"001_projection.sql", "002_evidence.sql", "003_archives.sql", "004_wiki_pages.sql"}
 HELP = {
     "": ["--config", "closure", "capture"],
     "project bind": ["--repo", "--home", "--project", "--workspace"],
@@ -22,6 +23,16 @@ HELP = {
     "context": ["request"],
     "query": ["request"],
     "capture": ["request"],
+    "dsh-index": ["--source-root", "--tests-root", "--commits", "--package-tests"],
+    "dsh-recall": ["--atlas-local", "--retrieval", "vector", "atlas-required", "--host-json"],
+    "dsh-read": ["--help"],
+    "dsh-reader": ["--socket", "--retrieval", "vector", "--idle-seconds", "--keep-models"],
+    "dsh-identify": ["--help"],
+    "dsh-assess": ["--host-json", "--validate-policy", "--turn-worker"],
+    "dsh-faults": ["--source-root", "--tests-root", "--commits"],
+    "dsh-lesson": ["request"],
+    "plan-checks": ["request"],
+    "plan-handoff": ["request"],
     "change-get": ["key"],
     "closure": ["check", "--key", "--change-id"],
     "proposal": ["--digest", "--expected-revision", "approve", "reject"],
@@ -31,8 +42,9 @@ HELP = {
     "archive verify": ["archive_id"],
     "archive retry": ["archive_id"],
     "archive restore": ["archive_id", "--target"],
-    "index": ["sync"],
-    "wiki": ["build"],
+    "index": ["sync", "--full"],
+    "wiki": ["build", "get"],
+    "wiki get": ["page_id", "--section-id", "--page-version", "--view"],
     "rebase": ["--expected-revision", "--code-commit"],
 }
 
@@ -63,12 +75,104 @@ def inspect_release(artifacts, clean):
             ".python-version",
             "Makefile",
             "scripts/demo_postgres.sh",
+            "integrations/dsh/README.md",
+            "integrations/dsh/index.mjs",
+            "integrations/dsh/flash.mjs",
+            "integrations/dsh/assessment.mjs",
+            "integrations/dsh/assessment-view.mjs",
+            "integrations/dsh/turn-ledger.mjs",
+            "integrations/dsh/final-answer.mjs",
+            "evaluation/development/flash/audit.py",
+            "evaluation/development/flash/check.sh",
+            "evaluation/development/flash/RESULTS.md",
+            "evaluation/development/flash/results.csv",
+            "evaluation/development/flash/predicates.jsonl",
+            "evaluation/development/flash/verify.runtime-cases.json",
+            "evaluation/development/flash/inventory.json",
+            "evaluation/development/flash/acceptance.json",
+            "evaluation/development/flash/calibration.json",
+            "evaluation/development/flash/evidence/ablation.json",
+            "evaluation/development/flash/evidence/acceptance.json",
+            "evaluation/development/flash/evidence/calibration-initial.json",
+            "evaluation/development/flash/evidence/calibration.json",
+            "evaluation/development/flash/evidence/candidate.json",
+            "evaluation/development/flash/evidence/checks.json",
+            "evaluation/development/flash/evidence/delivery.json",
+            "evaluation/development/flash/evidence/loopback.json",
+            "evaluation/development/flash/evidence/qualification.json",
+            "evaluation/development/flash/evidence/replay.tsv",
+            "evaluation/development/flash/evidence/timings.json",
+            "evaluation/development/flash/pilot/manifest.json",
+            "evaluation/development/flash/pilot/protocol.json",
+            "evaluation/development/flash/pilot/billing.py",
+            "evaluation/development/flash/pilot/fixtures.py",
+            "evaluation/development/flash/pilot/recount.py",
+            "evaluation/development/flash/pilot/report.py",
+            "evaluation/development/flash/pilot/tasks.py",
+            "evaluation/development/flash/pilot/results/README.md",
+            "evaluation/development/flash/pilot/results/run.json",
+            "evaluation/development/flash/pilot/results/sessions.jsonl",
+            "evaluation/development/flash/pilot/results/summary.json",
+            "evaluation/development/flash/pilot/AMENDMENT.md",
+            "evaluation/development/flash/pilot/amendment.json",
+            "evaluation/development/flash/pilot/amendment.py",
+            "evaluation/development/flash/pilot/recovery.py",
+            "evaluation/development/flash/pilot/comparison.py",
+            "evaluation/development/flash/pilot/results/interruption/README.md",
+            "evaluation/development/flash/pilot/results/interruption/P22-A.json",
+            "evaluation/development/flash/pilot/results/interruption/P22-A.diagnostic.json",
+            "evaluation/development/flash/pilot/results/interruption/diagnostics.jsonl",
+            "evaluation/development/flash/pilot/results/interruption/recovery.json",
+            "evaluation/development/flash/pilot/results/interruption/run.json",
+            "evaluation/development/flash/pilot/results/interruption/sessions.jsonl",
+            "evaluation/development/flash/pilot/results/interruption/summary.json",
+            "evaluation/development/flash/pilot/results/continuation/README.md",
+            "evaluation/development/flash/pilot/results/continuation/diagnostics.jsonl",
+            "evaluation/development/flash/pilot/results/continuation/pairs.csv",
+            "evaluation/development/flash/pilot/results/continuation/run.json",
+            "evaluation/development/flash/pilot/results/continuation/sessions.jsonl",
+            "evaluation/development/flash/pilot/results/continuation/settlement.json",
+            "evaluation/development/flash/pilot/results/continuation/summary.json",
+            "integrations/dsh/trace.mjs",
+            "integrations/dsh/report.mjs",
+            "integrations/dsh/close.mjs",
+            "integrations/dsh/context.mjs",
+            "integrations/dsh/history.mjs",
+            "integrations/dsh/retrieval.mjs",
+            "integrations/dsh/reader.mjs",
+            "integrations/dsh/test/history.test.mjs",
+            "integrations/dsh/test/retrieval.test.mjs",
+            "integrations/dsh/verification.mjs",
+            "integrations/dsh/sources.mjs",
+            "integrations/dsh/test/verification.test.mjs",
+            "integrations/dsh/test/context.test.mjs",
+            "integrations/dsh/test/trace.test.mjs",
+            "integrations/dsh/install.mjs",
+            "integrations/dsh/run.mjs",
+            "integrations/dsh/package.json",
+            "integrations/dsh/test/plugin.test.mjs",
+            "scripts/codex_session.py",
             "docs/demo.md",
             "docs/evidence/demo.jsonl",
+            "docs/evidence/wiki-g1.jsonl",
+            "docs/evidence/rerank-g2.jsonl",
+            "docs/evidence/wiki-g3.jsonl",
+            "docs/evidence/wiki-g4.jsonl",
             "docs/interface.md",
+            "docs/adr/0013-incremental-publication.md",
+            "docs/adr/0015-source-selection-and-checks.md",
             "docs/operations.md",
             "docs/acceptance.md",
             "examples/mcp.toml",
+            "examples/dsh/cairn-interface.policy.json",
+            "examples/mcp-rerank.toml",
+            "examples/rerank.env.example",
+            "evaluation/development/tasks.json",
+            "evaluation/development/judge.py",
+            "evaluation/maintenance.py",
+            "evaluation/replay_context.py",
+            "tests/integration/diagnosis_case.py",
+            "tests/integration/session_rerank_case.py",
             "examples/AGENTS-bridge.md",
             "evaluation/pilot/results/observations.jsonl",
         }
@@ -77,6 +181,40 @@ def inspect_release(artifacts, clean):
                 f"skills/project-memory-{name}/{path}"
                 for path in ("SKILL.md", "references/events.json", "references/workflow.md")
             )
+        flash = "evaluation/development/flash"
+        flows = f"{flash}/multifile"
+        protocol = json.loads((ROOT / flows / "protocol.json").read_bytes())
+        needed.update(protocol["sources"])
+        needed.update(
+            f"{flash}/latency/{name}" for name in ("README.md", "runs.jsonl", "report.py")
+        )
+        needed.update(
+            f"{flows}/{name}"
+            for name in (
+                "protocol.json",
+                "AMENDMENT.md",
+                "RETRY.md",
+                "REQUESTS.md",
+                "resume.py",
+                "review_stop.py",
+                "accounting.py",
+                "remaining.py",
+                "request_account.py",
+                "request_host.py",
+                "request_run.py",
+                "metered.mjs",
+                "metered.test.mjs",
+                "tally.py",
+                "recheck.py",
+                "results/README.md",
+                "results/summary.json",
+                "results/review.json",
+                "results/recheck.json",
+                "results/sessions.jsonl",
+                "results/triples.csv",
+                "results/hashes.json",
+            )
+        )
         needed |= {
             str(f.relative_to(ROOT))
             for f in (ROOT / "examples/import_demo").iterdir()
@@ -157,11 +295,159 @@ def check(base):
         "print(sys.version.split()[0], cairn.__version__, 'installed in site-packages')",
     )
     assert run(cli, "--version", output=True).strip() == VERSION
+    # Recount the packaged observations with the wheel environment, with neither
+    # project sources nor any of the development-only dependencies available.
+    recount = json.loads(
+        run(python, "-IB", "evaluation/development/flash/audit.py", output=True)
+    )
+    assert recount["controls"]["scenarios"] == 314
+    assert recount["loopback"]["scripted_sessions"] == 72
+    evidence = clean / "evaluation/development/flash/evidence"
+    qualified = json.loads((evidence / "qualification.json").read_bytes())
+    assert (
+        qualified["runtime"] == json.loads((evidence / "candidate.json").read_bytes())["commit"]
+    )
+    assert all(qualified["recount"][key] == value for key, value in recount.items())
+    assert qualified["result_files"] == {
+        f.name: hashlib.sha256(f.read_bytes()).hexdigest()
+        for f in evidence.iterdir()
+        if f.name != "qualification.json"
+    }
+    print("Recounted packaged offline Flash evidence", flush=True)
+    pilot = json.loads(
+        run(python, "-SB", "-m", "evaluation.development.flash.pilot.recount", output=True)
+    )
+    assert not pilot["summary"]["complete"] and pilot["stopped_at"] == "P11-G"
+    assert pilot["summary"]["reconciled_calls"] == 58
+    print("Reconciled the closed pilot offline without launching dsh", flush=True)
+    trial = json.loads(
+        run(python, "-SB", "-m", "evaluation.development.flash.pilot.comparison", output=True)
+    )
+    costs = trial["accounting"]
+    assert trial["summary"]["complete"] and trial["comparison"]["all"]["n"] == 36
+    assert costs["actual_starts"] == 73 and costs["fully_metered_sessions"] == 72
+    assert costs["metered_calls"] == 248 and costs["request_attempts"] == 249
+    assert costs["conservative_upper_nusd"] == 831_984_768
+    assert trial["sensitivity"]["first_attempt"]["net"] == 0
+    print("Recounted 36 Flash pairs and 73 starts offline", flush=True)
+    local = json.loads(
+        run(python, "-SB", "evaluation/development/flash/latency/report.py", output=True)
+    )
+    assert local["all"]["faster"] == 18 and local["all"]["saved_pct"] == 35.74
+    multifile = json.loads(
+        run(python, "-SB", "-m", "evaluation.development.flash.multifile.tally", output=True)
+    )
+    counts = multifile["billing"]
+    assert counts["completed"] == 108 and 109 <= counts["starts"] <= 119
+    assert counts["starts"] == 108 + len(counts["lost"])
+    assert counts["upper_nusd"] <= 10_000_000_000
+    assert multifile["protocol_review"]["same_version_triplets"] == 35
+    print("Recounted 18 timing pairs and 36 multi-file Flash triplets offline", flush=True)
+    # Optional Node client. Resolve all modules in the copied profile with the
+    # wheel's entrypoint, without loading any dsh credentials or model provider.
+    if (
+        shutil.which("node")
+        and int(run("node", "-p", "process.versions.node.split('.')[0]", output=True)) >= 22
+    ):
+        profile = base / "profiles-only"
+        run(
+            "node",
+            "integrations/dsh/install.mjs",
+            "--env-only",
+            "--home",
+            profile,
+            "--cairn",
+            cli,
+            "--retrieval",
+            "atlas-required",
+            output=True,
+        )
+        plugin = profile / "profiles/cairn/node_modules/cairn-dsh/index.mjs"
+        run(
+            "node",
+            "--input-type=module",
+            "-e",
+            "const p=await import(process.argv[1]); if(typeof p.apply!=='function')process.exit(1)",
+            plugin.as_uri(),
+        )
+        print("Loaded packaged dsh plugin in a fresh profile", flush=True)
+        policy = base / "policy.json"
+        policy.write_text(
+            json.dumps(
+                dict(
+                    schema=1,
+                    policy_id="cold",
+                    project_id="example",
+                    workspace_id="dev",
+                    roots=["src"],
+                )
+            )
+        )
+        policy.chmod(0o600)
+        run(
+            "node",
+            "integrations/dsh/install.mjs",
+            "--env-only",
+            "--name",
+            "flash",
+            "--home",
+            profile,
+            "--cairn",
+            cli,
+            "--preset",
+            "flash",
+            "--assessment",
+            "assist",
+            "--verification-policy",
+            policy,
+            output=True,
+        )
+        folder = profile / "profiles/flash"
+        patches = json.loads((folder / "cordis.patch.yml").read_bytes())
+        by_id = {r["id"]: r for r in patches if "id" in r}
+        assert by_id["agent-default-model"]["config"] == dict(
+            provider="deepseek-official", model="deepseek-flash"
+        )
+        assert by_id["compaction-basic"]["config"]["summarizationModel"] == "deepseek-flash"
+        for extension in ("session-log-deepseek", "plugin-package-inventory-deepseek"):
+            assert by_id[extension]["disabled"] is True
+        assert (
+            patches[-1]["insert"][0]["config"]["policyDigest"]
+            == hashlib.sha256(policy.read_bytes()).hexdigest()
+        )
+        run(
+            "node",
+            "--input-type=module",
+            "-e",
+            "const p=await import(process.argv[1]); if(typeof p.apply!=='function')process.exit(1)",
+            (folder / "node_modules/cairn-dsh/index.mjs").as_uri(),
+        )
+        print("Verified packaged Flash profile and installed policy digest", flush=True)
     for command, expected in HELP.items():
         help_text = run(cli, *command.split(), "--help", output=True)
         assert all(token in help_text for token in expected), command
     schemas = json.loads(run(cli, "schema", output=True))
-    assert {"ChangeReceipt", "ContextPack", "ArchiveManifest", "Verification"} <= schemas.keys()
+    assert {
+        "ChangeReceipt",
+        "ContextPack",
+        "ArchiveManifest",
+        "Verification",
+        "WikiGet",
+        "WikiPage",
+        "HandoffRequest",
+        "FaultReview",
+        "DetailRequest",
+        "TraceLookup",
+        "Recall",
+        "HandoffPlan",
+    } <= schemas.keys()
+    assert "regressions" in schemas["HandoffRequest"]["properties"]
+    assert {"assertions", "examples"} <= schemas["HandoffPlan"]["$defs"]["LessonAdvice"][
+        "properties"
+    ].keys()
+    assert "diagnosis" in schemas["Draft"]["properties"]
+    assert "retrieval_timings" in schemas["ContextPack"]["properties"]
+    assert "wiki_deduplicated" in schemas["ContextPack"]["$defs"]["Coverage"]["properties"]
     print(f"Validated {len(HELP)} help screens and {len(schemas)} schemas", flush=True)
     run(python, "-I", "examples/import_demo/run.py", demo=True)
 

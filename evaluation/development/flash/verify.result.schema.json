@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cairn P0 · cairn_verify 模型可见结果",
+  "description": "对 result 字符串作 JSON 解析后按本结构校验。不能用于核发许可或证明实际执行。",
+  "type": "object",
+  "required": [
+    "schema",
+    "ref",
+    "attempt",
+    "as_of",
+    "status",
+    "freshness",
+    "coverage",
+    "subject",
+    "predicate",
+    "reason",
+    "finding",
+    "evidence",
+    "action",
+    "authority"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "^V[1-8]-[0-9a-f]{16}$",
+      "minLength": 19,
+      "maxLength": 19
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{12}$",
+      "minLength": 12,
+      "maxLength": 12
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "CONTRADICTED",
+        "PARTIALLY_VERIFIED",
+        "UNKNOWN",
+        "STALE"
+      ]
+    },
+    "freshness": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "UNDETERMINED"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "checked",
+        "expected",
+        "complete"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "checked": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "expected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 512
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "predicate": {
+      "type": "string",
+      "enum": [
+        "defines_symbol",
+        "tool_set_equals",
+        "schema_equals",
+        "accepts_fixture",
+        "test_cases_pass"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,47}$"
+    },
+    "finding": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 156
+      },
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "REPORT_COUNTEREXAMPLE",
+        "USE_LIMITED",
+        "USE",
+        "RECHECK",
+        "BLOCK_DEPENDENT_ACTION",
+        "REQUEST_REVIEW"
+      ]
+    },
+    "authority": {
+      "const": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "CONTRADICTED",
+              "PARTIALLY_VERIFIED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "freshness": {
+            "const": "CURRENT"
+          },
+          "coverage": {
+            "properties": {
+              "checked": {
+                "minimum": 1
+              }
+            }
+          },
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "const": "USE"
+          },
+          "coverage": {
+            "properties": {
+              "complete": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "CONTRADICTED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "enum": [
+              "REPORT_COUNTEREXAMPLE",
+              "BLOCK_DEPENDENT_ACTION",
+              "REQUEST_REVIEW"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "PARTIALLY_VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "enum": [
+              "USE_LIMITED",
+              "BLOCK_DEPENDENT_ACTION",
+              "RECHECK",
+              "REQUEST_REVIEW"
+            ]
+          },
+          "coverage": {
+            "properties": {
+              "complete": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "UNKNOWN",
+              "STALE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "enum": [
+              "RECHECK",
+              "REQUEST_REVIEW",
+              "BLOCK_DEPENDENT_ACTION"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "STALE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "freshness": {
+            "const": "STALE"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "freshness": {
+            "enum": [
+              "CURRENT",
+              "UNDETERMINED"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "complete": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "expected": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "checked": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

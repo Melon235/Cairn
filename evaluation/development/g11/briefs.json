@@ -1,0 +1,148 @@
+{
+  "H01": {
+    "module": "events",
+    "area": "src/atlasrag",
+    "brief": "慢消费者下，SSE 进度分放在两处，先从工作线程发出的帧可能排在后发的环内帧之后。请修改服务端 StreamChannel。一个调用内所有合法 progress 共享 sse_queue_maxsize 的总容量，按接纳顺序跨线程 FIFO，observe 返回后环内 has_pending_progress 与 pop_progress_nowait 即可见，不要求先让出事件循环。满时仅淘汰全局最早未取帧。工作线程不能等待消费者或直接操作 asyncio.Event，保留每批一次跨线程唤醒，pending_cross_thread_count 只含尚未唤醒且未消费或淘汰的工作线程帧，环回调或终态发布后归零。首个终态独占槽，允许工作线程发布且须唤醒等待者，保留全部未取进度，后续事件不改终态。环内 close 可重复，丢弃未取进度，保留已有终态，拒绝迟到的一切发布。新增线程安全 progress_stats() 返回独立 dict，五个整数 accepted、delivered、buffered、overflow、discarded 分别为累计合法接纳、已弹出、当前未取、容量淘汰、关闭清空，首项等于后四项之和。dropped_progress_count 仅为 overflow。入场前、非法、错调用、超长和终态后进度一律不计。保持现有 SSE 帧格式、过滤与可靠终态。",
+    "handoff": "已有限流和终态保留场景。接手时请核对工作线程与事件循环同时发进度时的顺序，以及消费者关闭后积压的处置。",
+    "minimum": {
+      "thread_burst": "tests/stage11/test_sse_streaming.py::test_wpc_f03_cross_thread_bounded_handoff_and_terminal_preservation",
+      "progress_filter": "tests/stage11/test_sse_streaming.py::test_sse_projection_allowlist_bounds_overflow_and_thread_handoff",
+      "compat1": "tests/stage11/test_sse_streaming.py::test_sse_slow_consumer_overflow_during_active_stream_completes_unblocked",
+      "compat2": "tests/stage11/test_sse_streaming.py::test_sse_immediate_completion_and_post_admission_error_before_observation"
+    }
+  },
+  "H02": {
+    "module": "health",
+    "area": "src/atlasrag",
+    "brief": "HealthRegistry 的缓存只跟随生命周期。知识核验被撤销再恢复时，即使最终布尔值相同，探测也可能跨过不可信窗口。请为 HealthSnapshot 增加尾部默认 0 的 verification_generation。注册表从未核验、代 0 开始，set_knowledge_verified 只收真正 bool，其他值报 ValueError 且不改变状态。每次真值切换立即递增知识代并清空 snapshot，同值不变。refresh、manual_refresh、refresh_if_stale、readiness 都要尊重两种代次。探测以实际取得刷新锁并开批时的生命周期与知识代为准；任一代在批内改变（含撤销再恢复）时，该批可供直接调用者诊断，须返回起始两代与完成时的 runtime，knowledge_verified 与 hard_healthy 均为假，不得发布为 snapshot 或供复用。完成的批次即使失效也单调计入 generation。readiness 遇失效批只额外核对一次，可复用其他调用者已完成的有效同代新鲜批次，连续两次漂移返回 False，不因正常不健康重跑。每个强制 refresh 仍独立串行；手动、过期刷新保留时效及排队复查，未过期的旧快照在切换后也不可用。保持当前模式判断、软依赖投影、超时与取消语义，以及旧构造兼容。",
+    "handoff": "原探测已区分强制刷新与缓存复用，生命周期跨越检查也在。接手请注意知识标记在运行中变化，不能只比对完成时的状态。",
+    "minimum": {
+      "snapshot_age": "tests/stage10/test_runtime_health.py::test_fresh_snapshot_is_reused_and_expired_snapshot_refreshes",
+      "forced_refresh": "tests/stage10/test_runtime_health.py::test_concurrent_health_refreshes_are_bounded_and_serialized",
+      "lifecycle_transition": "tests/stage10/test_runtime_health.py::test_stale_probe_spanning_lifecycle_transition_is_not_current",
+      "compat1": "tests/stage10/test_runtime_health.py::test_unknown_knowledge_is_not_certified_by_dependency_health",
+      "compat2": "tests/stage10/test_runtime_health.py::test_readiness_uses_current_runtime_mode_not_stale_snapshot"
+    }
+  },
+  "H03": {
+    "module": "query",
+    "area": "src/atlasrag",
+    "brief": "查询改写把编号的前缀当成保留，中文紧邻文件名时也可能漏检。升级 protected_terms 与 QueryConstructionService.construct，保持原请求、过滤、时区和重试边界。按 ASCII 不分大小写提取完整技术标识，去重后小写排序成 tuple。中文等非 ASCII 字符是分隔。把连续的 ASCII 字母数字、下划线、点、连字符及成对双冒号作为一个候选，去掉首尾的点，其余不拆分。仅保留整段符合下列之一的词。至少两个字母加短横线加一串数字的工单，两个以上点分十进制数字段，双冒号连接的至少两个标识符（各段字母开头，后续为字母数字或下划线），字母开头且含下划线的标识符，或有非空文件主名（字母数字、点、横线、下划线）加 pdf/docx/xlsx/md/txt 扩展名。改写前后保护集合须相同，禁止丢失、替换、拼接和新增，重复次数不计。每次重验提供方输出，非 QueryRewriteOutput、伪造实例或无效 Unicode 均可恢复。QueryConstructionResult 新增默认空元组 attempt_reasons，每次调用一个字符串，依赖错误为 DEPENDENCY，ProviderResponseError、ValidationError 和非法结果为 INVALID，丢词为 MISSING（优先），加词为 EXTRA，接受为 ACCEPTED。不要存原始输出、异常或词表。失败耗尽按原文回退，编程错误及取消仍传播。",
+    "handoff": "原查询改写已有保护词检查与最多三次尝试。接手请核查中英文相邻、只改了数字后缀和错误输出的处理，保留原始过滤条件。",
+    "minimum": {
+      "local_day": "tests/stage8/test_query_routing.py::test_timezone_conversion_crosses_utc_day_boundary",
+      "missing_terms": "tests/stage8/test_query_routing.py::test_protected_term_loss_retries_then_falls_back_to_original",
+      "propagate_error": "tests/stage8/test_query_routing.py::test_unexpected_value_error_propagates",
+      "compat1": "tests/stage8/test_query_routing.py::test_query_construction_preserves_raw_query_filters_and_terms",
+      "compat2": "tests/stage8/test_query_routing.py::test_protected_terms_extracts_identifiers"
+    }
+  },
+  "H04": {
+    "module": "execution",
+    "area": "src/atlasrag",
+    "brief": "大目录同步时，信号量限制了正在构建的文档，等待调度的任务数却随目录增长，过时的恢复目标也会套到新计划。改造 BuildExecutionService.execute。开始任何 reset、resume、清理或 full_build 前，按原模型重新验证三份输入，拒绝 BLOCKED，每个 BUILD 在扫描中须有同路径同内容哈希；额外扫描条目可忽略。每个恢复目标须对应一个 BUILD，文档、路径、修订、内容哈希和管线都吻合。以上不符均报 ValueError 且整批无副作用。完整构建回执文档和修订必须与动作一致，否则报 ValueError，不得用错误身份做后续清理。每次 execute 限制在途构建与等待任务总量为 O(max_concurrency)，不为每个动作建等待任务（并发上限为 2 且处理 64 个动作时，执行方同时新增的 asyncio 任务须少于 24 个）；同一服务的并发调用仍共享并发上限，独立工作应能并行。按计划顺序领取工作，按文档 ID 排列结果。保留既有业务、技术、来源变化与残留清理分类，非预期异常须等其余独立动作完成后按计划先后抛首个，不包成异常组。外部取消须停止领取，取消并等在途工作退出再传播，不能落下后台写入。",
+    "handoff": "之前的验证有多个文档、单独恢复和技术失败。请保留正常及失败时的清理归属，核对跨版本的恢复输入和大目录调度。",
+    "minimum": {
+      "isolated_build": "tests/stage5/test_execution.py::test_failed_build_is_cleaned_and_does_not_cancel_other_builds",
+      "technical_failure": "tests/stage5/test_execution.py::test_technical_failure_is_not_recorded_as_business_failed",
+      "changed_source": "tests/stage5/test_execution.py::test_source_mutation_is_not_a_business_failure",
+      "compat1": "tests/stage5/test_execution.py::test_recovery_target_uses_resume_mode",
+      "compat2": "tests/stage5/test_execution.py::test_concurrency_is_bounded_and_isolated"
+    }
+  },
+  "H05": {
+    "module": "candidate",
+    "area": "src/atlasrag",
+    "brief": "索引只按条数切批，中文和带上下文的表格容易在单次嵌入占用过多内存。为 services.indexing.candidate.index_candidate 和 CandidateVerificationAttempt.index 增加可选关键字 max_batch_bytes，BuildResources 尾部增加同名字段，DocumentBuildServices.index_candidate 全链传递。默认 None 保持旧行为，非正整数（含 bool、浮点）报 ConfigurationError，必须早于事务、时钟和外部调用。启用时，按规范可检索顺序贪心取满足 batch_size 和该批所有表示 dense_text 的 UTF-8 字节总和上限的最长连续前缀，恰好等于可用，禁止截断、重排或跨批留存向量和记录。须在更新状态、提交或任何索引与嵌入工作前确定整份候选可分批。单条超限用 RepresentationInputLimitError 携带首个超限项 actual_bytes 和预算 max_bytes，经构建服务仍按表示失败分类。保持短事务，候选只加载一次用于此次写入，返回内容与写入前完全一致的原始规范快照（含原始状态与有序分块），核验另行回读。在启用预算时也须保留清空范围、可见性和失败重试语义。重新索引失败不得再消费旧核验凭据。",
+    "handoff": "起点已有按条数分批、部分失败后覆盖候选和验证前回读。请保留同一份候选事实和索引可见性检查。",
+    "minimum": {
+      "partial_retry": "tests/stage4/test_candidate_indexing.py::test_partial_four_of_ten_retry_replaces_r2_and_preserves_r1",
+      "residual_rows": "tests/stage4/test_candidate_indexing.py::test_delete_must_be_observably_empty_and_early_iterator_is_closed",
+      "batch_order": "tests/stage4/test_candidate_indexing.py::test_persisted_canonical_order_batches_and_short_transaction",
+      "compat1": "tests/stage4/test_candidate_indexing.py::test_commit_failure_prevents_all_external_index_work",
+      "compat2": "tests/stage4/test_candidate_indexing.py::test_invalid_batch_bounds_fail_before_work"
+    }
+  },
+  "H06": {
+    "module": "markdown",
+    "area": "src/atlasrag",
+    "brief": "原生 MarkdownParser 遇到下划线式标题会丢失章节语义，表格内的行内代码也会被竖线拆开。新增仅关键字 subset_version，默认字符串 1 保持现有解析；只另接受字符串 2，否则 ValueError，成功及失败文档均在 parse_info.parser_version 标相应版本。第二版在围栏外，普通单行文字后紧邻的至少三个同种等号或减号可作一级或二级标题下划线。两行均最多三个前导空格，下划线可有尾随空白。标题去首尾空白，须有字母或数字、不能带竖线、不是已有标题、列表或围栏。即使紧跟上一段也只升级紧邻的一行。按原标题栈同步路径、锚点和首个一级标题。表格中，成对等长的整段连续反引号及其间内容原样保留（含反斜杠和竖线），从左到右取下一个同长度的段作为配对，未配对段按普通文字，绝不跨行。仅在跨度外按原规则处理转义的竖线和反斜杠；首尾只有真实分隔符才作外框，偶数个反斜杠后的竖线是分隔符。没有任何实际分隔符的行不作表行。保持围栏、列表、表格列数错误和规范元素顺序、确定性，无额外解析依赖。",
+    "handoff": "原生解析已有跳级标题栈、管道转义和代码围栏失败分类。要在新版本保留这些边界，并保持旧调用的结果。",
+    "minimum": {
+      "heading_stack": "tests/stage3/test_markdown_parser.py::test_markdown_heading_stack_is_deterministic_with_skipped_levels",
+      "escaped_pipe": "tests/stage3/test_markdown_parser.py::test_markdown_pipe_cells_support_escaped_delimiter",
+      "bad_source": "tests/stage3/test_markdown_parser.py::test_markdown_parser_returns_explicit_failed_result_for_bad_source",
+      "compat1": "tests/stage3/test_markdown_parser.py::test_markdown_parse_is_semantically_deterministic",
+      "compat2": "tests/stage3/test_markdown_parser.py::test_markdown_parser_covers_frozen_subset_in_source_order"
+    }
+  },
+  "X01": {
+    "module": "reranking",
+    "area": "src/atlasrag",
+    "brief": "高密度命中文档常耗尽重排预算，展示时又只保留一个父块。给 LocalEvidenceProfile 增加独立的 rerank_per_context 与 evidence_per_document，可空、默认 None，配置时只接受严格正整数。前者启用时 RerankerService 在整个输入池按原序首轮每个上下文最多送指定条，未满 max_rerank_candidates 再从跳过的候选按原序补足。上下文键含文档、修订、类型，文本取 parent_id，表格取 chunk_id。按首轮再补位的顺序一次调用，分数与各自原位置绑定，降序排列，同分依原池位置；尾部为所有未送候选按原序，不丢失相同文本或重复 ID 的位置。保留已有各项分数，只有送评项更新 rerank_score。响应须为等长 list 或 tuple，仅含能表示为有限浮点的 int 或 float，布尔非法。不合法响应与既有可恢复依赖错误统一原池原顺序标 degraded，编程错误及取消传播。后者启用时 UniqueEvidenceSelector 先按现有键去重，再按相同两轮策略，按 document_id 限首轮，不区分修订，最终取 max_evidence。均不启用时对合法输入保持旧顺序。保持原始查询和模型不变，不接外部服务。",
+    "minimum": {
+      "score_binding": "tests/stage6/test_reranking_sufficiency.py::test_reranker_uses_original_query_and_reorders_by_score",
+      "provider_degraded": "tests/stage6/test_reranking_sufficiency.py::test_reranker_failure_preserves_ordering_and_marks_degraded",
+      "compat1": "tests/stage6/test_selection.py::test_duplicate_children_collapse_to_first_parent_in_rank_order",
+      "compat2": "tests/stage6/test_reranking_sufficiency.py::test_sufficiency_score_bands_and_unavailable"
+    }
+  },
+  "X02": {
+    "module": "representation",
+    "area": "src/atlasrag",
+    "brief": "表格和子块需要带章节的稠密表示，但不希望重复标题改变 BM25 词频。新增 representation-v3-bounded。在 domain.indexing.models 提供冻结、禁止额外字段的 RepresentationProfileV3，保持 schema_version 为严格整数 1，strategy_name 固定为 bounded-dense-breadcrumb，representation_version 固定为 representation-v3-bounded，均有默认值。接入现有联合类型、版本解析、RepresentationBuilder 和真实索引及独立核验路径。TEXT_CHILD 的原文为 raw_content，TABLE 为原有规范切片渲染。sparse_text 必须逐字保留原文，dense_text 在 max_text_bytes 容量内尽量添加路径。按原顺序取 section_path；表格若有非空 sheet_name 且不等于路径末项，将它追加为最深一级。按整段从最深连续向外取能容纳的最长后缀，首个放不下即停止，禁止跳级；以空格大于号空格连接，加单个换行后接原文，计 UTF-8 全部字节。无可容纳的完整后缀时两路均为原文。原文单独超限仍报 RepresentationInputLimitError 和原文字节数。不得裁剪空白、改规范块及其原始结构化来源、放行父块或伪造配置。仍拒绝未带后缀的 representation-v3。版本 1、2 的行为、旧版本容量错误、管线指纹隔离与投影的两列对应关系都必须保留。",
+    "minimum": {
+      "table_context": "tests/stage4/test_representation.py::test_v2_table_representation_enriches_section_path_and_preserves_canonical",
+      "byte_capacity": "tests/stage4/test_representation.py::test_text_capacity_counts_utf8_bytes_and_accepts_exact_boundary",
+      "rendered_table": "tests/stage4/test_representation.py::test_table_representation_preserves_renderer_and_typed_lineage",
+      "compat1": "tests/stage4/test_representation.py::test_version_drift_and_forged_profile_fail_before_build",
+      "compat2": "tests/stage4/test_candidate_verification.py::test_exact_persisted_projection_verifies_without_embedding_and_consumes_once"
+    }
+  },
+  "X03": {
+    "module": "replay",
+    "area": "benchmarks",
+    "brief": "需要按 query 对两次离线检索观测作配对比较，不能让重复次数多的 query 决定总分。在 benchmarks.metrics.replay 新增 compare_runs(left, right, *, gold_documents, cutoffs=(5,10), attempt_view=AttemptSelection.FINAL_LOCAL_ATTEMPT)。两边各是非空的 CaseObservationArtifact 序列，各自唯一非空 run_id 且两侧不同，内部 invocation_id 非空不重复。按 (query_id,repetition_index) 一对一匹配，拒绝空白 ID、重复和缺对。每条须经现有验证且为 COMPLETED + SUCCESS，采用 FIRST 或 FINAL 枚举且与声明一致；两侧各取自身相应尝试。四路排序各用原有去重文档指标，所取候选须有非空 document_id。gold_documents 为恰好覆盖 query 集的字典，每个值为非空的文档到 0..3 严格整数的字典，文档键非空白且至少一个正例。cutoffs 为非空 list 或 tuple 的互异严格正整数。违规均用 ObservationArtifactError，不改旧 replay_case_metrics 约定。返回 tuple，每项 dict 键恰为 stage,k,metric,queries,pairs,left,right,delta,wins,ties,losses。按 RANKING_STAGES 的字符串值（沿定义次序）、k 升序、hit/recall/mrr/ndcg 顺序逐行。每侧先在 query 内按重复取算术均值再对 query 等权平均，保留浮点精度。delta 为右减左，胜平负按各 query 两侧均值，绝对差不超过 1e-12 为平。另提供 benchmarks.reporting.report.render_paired_csv(rows) 严格按上述字段顺序，带表头、LF 结束，三个浮点字段保留六位小数，其余计数十进制。顺序与输入样本排列无关，无生产调用。",
+    "minimum": {
+      "attempt_views": "tests/stage9/test_metric_replay.py::test_first_final_and_per_attempt_replay_are_explicit",
+      "missing_stage": "tests/stage9/test_metric_replay.py::test_missing_ranking_stage_fails_closed",
+      "offline_replay": "tests/stage9/test_metric_replay.py::test_replay_from_artifact_without_production_calls",
+      "compat1": "tests/stage9/test_metrics_alignment.py::test_document_ranking_deduplicates_documents",
+      "compat2": "tests/stage9/test_metrics_alignment.py::test_graded_ndcg_and_empty_relevance"
+    }
+  },
+  "X04": {
+    "module": "accounting",
+    "area": "benchmarks",
+    "brief": "增量摄入的汇总计数会掩盖来源缺漏。请让 benchmarks.ingestion.accounting.IngestionAccounting 提供只读 issues 元组，按字典序去重并累积以下独立原因；complete 当且仅当 issues 为空。预期路径集合非空，四类列表（预期、已核验发布、不变、构建记录的相对路径）各自只含非空白且不重复的字符串，有违记 INVALID_PATHS。路径项可为任意值，集合比较和计数只取字符串原值，非字符串在账本与评估绑定时一定不匹配。按原字符串集合比较，核验发布与预期不等记 PUBLISHED_MISMATCH。构建与不变须不相交且并集等于预期，否则 COVERAGE_MISMATCH。每条构建必须 READY 且无 failure_reason，否则 BUILD_FAILED；READY 必须带与路径匹配的规范 document_id 和有效 revision_id，否则 IDENTITY_MISMATCH。from_actual 的 sync_result 可省为 None，此时不凭计数造记录；若存在，非 SUCCESS、非 SAFE_TO_SERVE 或存在失败、技术或变更计数记 SYNC_UNHEALTHY。planned_builds、ready_builds 均须等于实际 READY 条数，verified_documents 等于预期去重数，planned_deletions 等于 deleted_documents，否则 SYNC_COUNTS。保留旧字段。CorpusReadinessGate.assess 增加可选关键字 accounting，省略时保持现有行为。有账本则并入其全部 issues，预期和已发布路径分别与本次评估按含重复的无序列表核对，构建记录与 ingestion.records 按完整记录无序且含重复核对，ingestion.expected_count 与预期路径个数一致，任一不符再记 ACCOUNTING_MISMATCH。不得绕过原有校验，仍按实际记录有无区分 PARTIAL 与 NOT_READY，支持全量不变的真实空构建。",
+    "minimum": {
+      "noop_accounting": "tests/stage9/test_ingestion_quality.py::test_accounting_handles_noop_and_failure_without_synthetic_records",
+      "readiness_paths": "tests/stage9/test_ingestion_quality.py::test_ingestion_exact_set_and_readiness_gate",
+      "compat1": "tests/stage9/test_ingestion_quality.py::test_ingestion_failure_accounting_and_source_set",
+      "compat2": "tests/stage9/test_ingestion_quality.py::test_readiness_negative_cases_and_freshness"
+    }
+  },
+  "X05": {
+    "module": "review",
+    "area": "src/atlasrag",
+    "brief": "模型回答里的 Markdown 示例可含形如 [L1]、[W7] 的文字，现有复核与引用解析都把它当成真实出处。为 services.answer.citations 提供 citation_ids_in_prose(text) 返回按首次出现去重的 tuple；OutputReviewService.review、CitationResolver.resolve、AnswerRunner 都须遵循同一正文边界，保留原始回答逐字不变。沿用原 [L正整数]、[W正整数] 无前导零格式，左括号前连续反斜杠为奇数时算字面量。跳过以下完整代码区。行首允许最多三个空格，至少三个连续反引号或波浪号开启围栏，开行可带说明，闭行用同字符且长度不短于开头，后面只许空白。完整围栏优先。其他行内，反引号按连续整段、从左到右配对下一段相同长度，不跨行，长度不等可在内部；没配对的定界符按普通文字。未闭合的围栏不能吞掉后续正文。兼容 LF 与 CRLF。声明集合只与正文有效引用比较，未知 ID 仍阻断，已知集合不符继续受限再生成，直接解析不符报 CitationResolutionError。沿用原网页来源和内部标识检查，同样只看代码区以外文字且不可因移除代码把两边文字粘成一个词。协议控制检查仍针对完整原文，保留 URL 路径的原有精确编码比较。",
+    "minimum": {
+      "source_review": "tests/stage7/test_answer_pipeline.py::test_control_leakage_and_forged_url_block_but_code_url_is_allowed",
+      "unknown_id": "tests/stage7/test_answer_pipeline.py::test_unknown_citation_blocks_without_fabricated_citations",
+      "known_mismatch": "tests/stage7/test_answer_pipeline.py::test_citation_mismatch_regenerates_once_then_succeeds",
+      "compat1": "tests/stage7/test_answer_pipeline.py::test_mixed_answer_accepts_and_resolves_in_first_appearance_order",
+      "compat2": "tests/stage7/test_answer_pipeline.py::test_citation_resolution_rejects_unknown_mapping"
+    }
+  },
+  "X06": {
+    "module": "operations",
+    "area": "src/atlasrag",
+    "brief": "本地维护状态目前只能按 ID 查快照，wait_active 针对整个服务；查看一个操作时可能误等到下一次操作。给 MaintenanceOperationRegistry 和 ApplicationServerService 增加 async wait_operation(operation_id, *, timeout=None)，不改 HTTP。按调用时查到的那条记录等待终态并返回与 get_operation 相同的 OperationStatusResponse。None 一直等；非负且有限的 int/float（不含 bool）为秒数，零只读当前状态，超时返回该操作当时的非终态快照。非法超时在查找前报 ValueError。终态立即返回。不存在、已经淘汰或准入前回滚须以原 OPERATION_NOT_FOUND 报错；在 STARTING 登记的等待者跨过 RUNNING 继续等到终态或回滚。已登记的等待即使随后淘汰也能领到原结果，不能延长保留队列或读到别的记录。成功、技术异常、业务失败、后台取消均须唤醒所有等待者。使用异步通知，不能轮询或持锁等待。等待超时或取消只影响等待者，取消原样传播，保持原 wait_active 和维护准入逻辑。注册表新增只读 waiter_count，统计 wait_operation 中正在等待通知的人数，所有路径退出后及时清零，不含只读快照和 wait_active。",
+    "minimum": {
+      "cancel_race": "tests/stage11/test_control_operations.py::test_wpc_f04_maintenance_idempotent_cancellation_and_bounded_wait_active",
+      "admission_abort": "tests/stage11/test_control_operations.py::test_maintenance_admission_races_on_draining_abort_and_client_cancel",
+      "compat1": "tests/stage11/test_control_operations.py::test_maintenance_freshness_invalidation_and_bounded_retention",
+      "compat2": "tests/stage11/test_control_operations.py::test_sync_from_serving_and_maintenance_exclusion_and_recover_lifecycle"
+    }
+  }
+}

@@ -17,6 +17,7 @@ _MESSAGES = {
     "NOT_FOUND": "No visible object matches this request.",
     "LIFECYCLE_CONFLICT": "Replacement history is inconsistent or exceeds the safety limit.",
     "WIKI_UNAVAILABLE": "Navigation exceeds the local rendering limit.",
+    "WIKI_STALE": "Review the Wiki page against its current record and source dependencies.",
     "CURSOR_EXPIRED": "Restart this query against the current snapshot.",
     "NOT_IMPLEMENTED": "This capability is unavailable.",
     "ATLASRAG_MAINTENANCE": "The evidence index is in maintenance.",

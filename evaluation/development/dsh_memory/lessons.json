@@ -1,0 +1,62 @@
+{
+  "22025": [
+    {
+      "commit": "12bb16da8fbadac34e2de318cc79d7d765f35a96",
+      "code_path": "django/utils/text.py",
+      "code_symbol": "acompress_sequence",
+      "test_path": "tests/decorators/test_gzip.py",
+      "test_symbol": "GzipPageTests.test_async_streaming_response_yields_chunks_incrementally",
+      "runner": "unittest",
+      "trigger": "An async streaming response with five small chunks is served through gzip_page.",
+      "symptom": "Compressed output accumulates until the end of the stream.",
+      "cause": "Reading the buffer just after a gzip write can see no compressed data if the writer has not flushed.",
+      "principle": "Preserve incremental delivery when modifying async gzip iteration. Final decompression alone cannot check when chunks are delivered.",
+      "exercise": "Collect the compressed chunks of the async gzip_page response with five input chunks.",
+      "expected": "More than two compressed chunks are emitted."
+    },
+    {
+      "commit": "60a17fccf4f2fa31b823b0f938005897f2f3ef16",
+      "code_path": "django/db/models/fields/related_descriptors.py",
+      "code_symbol": "ForwardManyToOneDescriptor.get_prefetch_querysets",
+      "test_path": "tests/prefetch_related/tests.py",
+      "test_symbol": "MultiDbTests.test_forward_fk_prefetch_custom_queryset_uses_parent_database",
+      "runner": "unittest",
+      "trigger": "A forward relation is prefetched with a custom queryset for a parent loaded from the other database.",
+      "symptom": "The prefetched book can come from a different database.",
+      "cause": "The user-supplied queryset path omitted the parent instance routing hint.",
+      "principle": "Keep the parent's database routing hints when using a custom Prefetch queryset.",
+      "exercise": "Create distinct first books in two databases and load the author via other with a custom Prefetch.",
+      "expected": "Author and first book both use other, and the book title is Dive into Rust."
+    }
+  ],
+  "22040": [
+    {
+      "commit": "1b4d021b6525bff6439b9d3b8d5388a1a1906ecd",
+      "code_path": "django/db/models/fields/json.py",
+      "code_symbol": "JSONIn.resolve_expression_parameter",
+      "test_path": "tests/model_fields/test_jsonfield.py",
+      "test_symbol": "TestQuerying.test_in_value_explicit_output_field",
+      "runner": "unittest",
+      "trigger": "A JSONField __in lookup uses a Value(None) expression with a CharField output on SQLite.",
+      "symptom": "The JSON lookup crashes while adapting the expression parameter.",
+      "cause": "The typed expression compiles to SQL NULL without a bind parameter, so JSON encoding has no value to process.",
+      "principle": "Keep the behavior of explicitly typed non-JSON expressions separate from direct Python values in membership filters.",
+      "exercise": "Query the nullable JSON field using a list containing Value(None, output_field=CharField()).",
+      "expected": "The query completes and returns an empty sequence."
+    },
+    {
+      "commit": "23b659402663dace32a04a0bf15dd13e5bfadc7e",
+      "code_path": "django/db/models/sql/query.py",
+      "code_symbol": "Query._subquery_fields_len",
+      "test_path": "tests/composite_pk/test_filter.py",
+      "test_symbol": "CompositePKFilterTests.test_filter_comments_by_users_subquery",
+      "runner": "unittest",
+      "trigger": "A tuple membership lookup uses a values subquery projecting a multi-column ForeignObject.",
+      "symptom": "A valid membership subquery can be rejected for an apparent width mismatch.",
+      "cause": "Counting field names misses the multiple target columns represented by ColPairs.",
+      "principle": "Compare the actual projected width, including the targets of composite expressions, for subquery membership.",
+      "exercise": "Use the user projection of comments with id 3 as the user__in subquery in the composite key fixture.",
+      "expected": "The result contains just comment_3."
+    }
+  ]
+}

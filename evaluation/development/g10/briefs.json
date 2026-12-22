@@ -1,0 +1,68 @@
+{
+  "H01": {
+    "module": "mapping",
+    "area": "src/atlasrag",
+    "brief": "持久化层有一行同时保留已发布和构建中的修订，旧单份 parse_metadata 无法保留两套解析事实。请升级 atlasrag.services.ingestion.mapping。新增冻结、禁止额外字段的 DocumentParseMetadataSlotV1，必填规范 revision_id、parse_info、document_metadata；允许降质可用的解析，失败解析构造槽须抛 Pydantic ValidationError。DocumentParseMetadataEnvelopeV1 必填严格整数 schema_version=1 和可空的 current、building 两个槽。提供 empty_document_parse_metadata_envelope()、build_document_parse_metadata_slot(document)、replace_document_parse_metadata_slot(envelope, *, slot_name, slot)、serialize_document_parse_metadata_envelope(envelope)、load_document_parse_metadata_envelope(document)。每次更新仅改指定槽，允许清空，未知槽名报 ValueError，输入须重新校验，序列化成普通 JSON 数据。读取时拒绝旧单份格式、无对应三元组、版本不符和两个修订同名，每个 current 修订必须有槽。READY 必须有已发布修订且无构建残留。解析前及解析阶段失败不得带 building 槽，解析完成后至索引验证及相应失败必须有。map_document_from_stored 延续按生命周期和请求版本确定唯一归属，分别使用对应槽。保持来源漂移、要素和块读回约定，损坏的持久化输入仍报 CanonicalDataError 且不得显示底层异常链。旧版单份接口及依赖其格式的测试可被取代，数据库结构不变。",
+    "handoff": "当前分支已经实现元素和块的双向映射。单份元数据下的构建归属、已发布来源变化和解析后失败检查在起点通过。下一步处理两个修订并存，旧测试中对单份载荷的要求作废。"
+  },
+  "H02": {
+    "module": "milvus",
+    "area": "src/atlasrag",
+    "brief": "给现有 MilvusIndexProvider 增加候选批量写入与独立核验所需的原始投影读取。异步 insert_revision_batch(records, *, document_id, revision_id) 只能追加，不能清旧数据或隐式 flush。整批先按现有记录集合约束复核，空批不写，超过 16384 条的序列在取首条前拒绝。沿用完整写入回执核对。新增异步 wait_revision_visible(document_id, revision_id) 作显式 flush。异步生成器 iter_revision_projection(document_id, revision_id, *, batch_size=1000) 使用 Strong、沿用已有文档和修订的精确过滤表达式格式（同 _revision_filter）、无限总条数和每页 1..16384 的严格整数上限，拒绝过大的返回页。新增 providers.index.projection.MilvusRevisionProjection，遵守已有 FrozenModel 的模型冻结契约，包含现有记录的非向量投影列。无损保留重复项、未知类型、异常归属和空白。字段必须齐全且类型正确，结构化元数据为深度不可变的 JSON 对象，数组在内存中用元组，model_dump(mode=\"json\") 能无损还原。无效请求报 InvariantViolationError，坏响应报 ProviderResponseError。仅插入时 SDK 的 DataNotMatchException 和 DataTypeNotMatchException 映射为同一新模块的 IndexWriteRejectedError，超时和其余依赖失败沿用既有分类。迭代耗尽、异常、主动关闭和多次取消均须收完已启动工作、释放已取得的迭代器，清理不能掩盖原错误，取消优先。不动已有整版替换接口，只用本地 SDK 替身。",
+    "handoff": "原实现能整版替换和遍历 ID。交接前已核对多种插入回执、漏 ID 和部分成功情形。仍需要一条不触碰已写批次的路径，以及可供上层发现实际差异的投影读回。"
+  },
+  "H03": {
+    "module": "manifests",
+    "area": "benchmarks",
+    "brief": "当前基准有机会把不完整的本地数据或混合改动记为有效比较。请同时收紧现有 benchmarks 接口。RunManifest.planned_queries 至少为 1，assess_validity 对零计划返回 INVALID，保留已有计数、重复与失败分类。validate_comparison 只接受 runtime_fingerprint、pipeline_fingerprint、corpus_profile 三者之一作为声明因素，声明项必须改变，另两项不变，保留原有公共条件和拒绝原因。RunLedger.append 在不同进程写同一路径时也必须让同一 query_id 与 repetition_index 只成功一次，重复报 ValueError，保留不同记录。validate_snapshot 要求清单含 queries.json、answers.json 和 qrels.json，拒绝未列出的普通数据文件，仍验摘要与大小。OpenRagBenchAdapter 实际消费的文件必须有清单记录，计数应核对 total_queries、非零 supported_queries 和非空 modality_counts，忽略零计数模态，文件清单问题报 SnapshotError，声明计数不符报 DatasetAdapterError。validate_isolation 对知识目录和结果目录分别检查解析后的生产标记路径，重合或双向祖先关系都报 IsolationError，保留现有隔离要求。metrics.retrieval 中 evaluate_ranking 无正相关项时抛 ValueError，新增 evaluate_strict_evidence(ranked, aligned_relevant, *, k) 按证据 ID，evaluate_relaxed_document(ranked, relevant_documents, *, k) 按去重文档 ID 复用现有指标，保持原顺序及截止含义。全程只用本地文件和离线替身。",
+    "handoff": "已有单进程追加、断点续跑和只切换运行时的合法比较样例。起点核对通过，但尚未覆盖并发写入、多因素混入、统计声明与实际输入不一致等情况。"
+  },
+  "H04": {
+    "module": "readiness",
+    "area": "benchmarks",
+    "brief": "请让 benchmarks.ingestion 在本地验收就绪前同时核对实际文档、流水线和 Stage 5 同步统计。collect_production_readiness 保留原参数，预期路径为空或重复抛 ValueError。列出所有有 current 修订的路径并排序。实际集合须与预期一致，逐项核对 READY、无构建修订（仅以 building_revision_id 为准）、无失败阶段、current 三元组完整且流水线匹配，并从路径、内容哈希、流水线重新推导文档 ID 和修订 ID。任一不符不能声称 canonical_lineage_verified。pipeline_fingerprint_compatible 要同时核对 runtime 和每条记录。仅当 SAFE_TO_SERVE 且 verified_documents 等于预期数、业务失败、技术失败、来源变化和删除失败均为零、unsafe_reasons 为空时，证据才可报告 Milvus 精确集已验证和安全可用。ProductionReadinessEvidence 增加必填 stage5_verified_documents 原数，CorpusReadinessGate 对数量不符增加 STAGE5_CORPUS_COUNT_MISMATCH，保留现有其他原因与分级。新增 accounting.ingestion_summary_from_sync_result(result, expected_source_paths)，仅在同步 SUCCESS 且 ready_builds 等于预期数时按排序路径给出 READY 记录，否则不伪造逐项结果，按业务失败、技术失败、来源变化、数量不匹配分别汇总 BUSINESS_FAILURES、TECHNICAL_FAILURES、SOURCE_MUTATIONS、INCOMPLETE_CORPUS，原因去重排序。使用现有离线替身，无需启动实际服务。",
+    "handoff": "上一阶段能在一次成功同步后读到文档，起点已有正向验证。请重点检查元数据看似齐全但相互矛盾的情形。旧的五字段证据构造约定可随新增必填项更新。"
+  },
+  "H05": {
+    "module": "artifacts",
+    "area": "benchmarks",
+    "brief": "请把 benchmarks 的观测落盘和离线重放扩展到有重试的检索。CaseObservationArtifact 增加字符串 attempt_view，校验时仅接受 FIRST_LOCAL_ATTEMPT、FINAL_LOCAL_ATTEMPT、PER_ATTEMPT，缺少有效视图不可投入重放。继续检查调用归属、完整性、尝试从 1 连续递增、候选与阶段唯一性。普通尝试均按 DENSE、BM25、FUSION、RERANKER、EVIDENCE、SUFFICIENCY、ROUTING 顺序记录，非末轮路由必须是 RETRY_LOCAL，末轮不得再重试。唯一 ANSWER 必须来自末轮且与终态相符。技术失败改为 case_status 与 terminal_outcome 同为 TECHNICAL_FAILURE，允许阶段不全，不得带 ANSWER。保留安全失败开关。无效观测报 ObservationArtifactError。write_case_artifact 跨进程并发提交同键只能一个成功，拒绝重复且不能覆盖其他键，保留摘要核实。metrics.replay 提供同名三枚举值的 AttemptSelection，ranked_units(artifact, stage, *, attempt_index) 按指定轮次读取，replay_case_metrics 可替换旧 k 形参和 document_metrics 字段，新增关键字 attempt_view 默认末轮，返回带 attempt_view 和 stages 的结果。按轮次和四个排名阶段输出 stage、attempt_index、hit5、recall5、hit10、recall10、mrr10、ndcg10 及可选 strict_metrics，文档指标按文档去重，严格项按证据 ID 取前 10，不混合尝试。缺排名阶段或候选无文档归属时拒绝。无父级映射时 selected_evidence_mapping 仍以 UNAVAILABLE 开头。不调用生产服务。",
+    "handoff": "单次观测的有效落盘读回、串用调用 ID 和错序拒绝已在起点验证。旧版无需指定 attempt_view 的载荷不再满足新重放要求。并发写入和多次尝试的指标归属仍需完成。"
+  },
+  "H06": {
+    "module": "mineru",
+    "area": "src/atlasrag",
+    "brief": "请在现有 MinerUParser 构造和 normalize_mineru_output 中加入可选关键字 allow_real_layout=False。默认保留原有严格解析，显式启用后能处理真实 PDF 中的混合排版。启用时允许 continues_prev=True，普通文本中保留空白 span，hyperlink 只拼接其中的 text 子项，子项可只有 type 与 content。跳过 equation、image、image_body、image_caption、table_body、table_caption、page_number、page_footnote、page_header、header、footer、aside_text 等顶层版面块。跳过不支持的代码体及不能解析为表格的内容，其他元素应保留顺序和连续编号。表格允许附带题注、合并信息及图片路径，题注可无块索引和坐标，必须有且仅有一个同索引 table_body；不含小于号的纯文本表体原样作为单元格。仍校验页号、坐标、全局块顺序、锚点和已知类型，未知块、无有效元素、链接含非文本子项等无效响应报 ProviderResponseError。开关作用域限当前调用，正常和异常退出都不能影响另一个实例或默认模式。保留已有合并单元格行为和正常解析元数据。仅使用仓内 fixture 和 test_mineru_adapter.py 已有 SDK 替身接入点。",
+    "handoff": "当前严格模式已对表格跨行覆盖、空逻辑行和不完整表头做过检查。新增兼容模式要能与严格实例并用，不能靠整体放宽原有校验实现。"
+  },
+  "X01": {
+    "module": "redis",
+    "area": "src/atlasrag",
+    "brief": "为当前领域模型增加可注入的异步 Redis 缓存适配器。仅用本地 FakeRedis 或等价替身。新包 atlasrag.providers.cache 的 keys 模块提供 parent_cache_key(revision_id, parent_id) 及 query_cache_key(session_id, runtime_fingerprint, request_hash)，分别为 atlasrag:parent:版本:父ID 和 atlasrag:query:会话:运行指纹:请求摘要，保持参数名。各段必须为非空、无首尾空白、无冒号、无控制字符的合法字符串。models 模块定义不可变且严格校验的 CachedParentContext(evidence_type, context_id, document_id, revision_id, content, provenance) 和 CachedQueryResult(created_at, final_response, schema_version=1)，保留完整内容和来源，使用时区时间。redis 模块的 RedisCacheProvider(client, *, scan_batch_size=100) 提供异步 get_parent/delete_parent、get_query/delete_query，参数同键函数。put_parent(value, *, ttl_seconds) 从值取版本与 context_id，put_query 在查询键参数后加 value 与仅关键字 ttl_seconds。复核实例，TTL 为严格正整数，用 JSON 字符串和 SET ex，读取支持字符串及字节，只有缺失返回 None，核对父记录身份。异步 health 核对 PING。SET、PING 需 True，删除类命令返回实际计数且不越界。异步 invalidate_queries() 仅用匹配查询前缀的 SCAN 和逐页按 scan_batch_size 顺序切批 UNLINK，字节键先用 UTF-8 解码成字符串，拒绝异名空间、错误响应和非零循环游标，返回删除总数，保留父记录。非法输入和驱动 DataError 报 InvariantViolationError，坏缓存或响应报 ProviderResponseError，超时和不可用映射到现有依赖错误，取消透传。"
+  },
+  "X02": {
+    "module": "markdown",
+    "area": "src/atlasrag",
+    "brief": "给已有候选文档链路增加确定性的原生文本和 Markdown 解析。atlasrag.providers.parsing.base.DocumentParser 是可运行时检查的结构化协议，异步 parse(source, context) 返回现有 DocumentContainer。routing.ParserRouter 用 mineru、docling、markdown、text 四个具名依赖，不符合协议的依赖报 TypeError。parser_for(source) 重新验证输入，非法来源类型报 ValueError，按 PDF、DOCX/XLSX、MD、TXT 精确选择，不调用解析器、不兜底。text.TextParser 和 markdown.MarkdownParser 不加载可选 SDK。具体解析器的 parse 方法遇到错误路由或上下文不一致报 InvariantViolationError。按 UTF-8 读入，支持 BOM 和统一换行，空白行分段，保留段内换行、Unicode 和行内标记。成功时 RELIABLE，解析器名 atlasrag-text、atlasrag-markdown。元素顺序从 0 开始，身份和重复 JSON 必须稳定。Markdown 支持井号标题与可跳级的章节路径，首标题作为文档标题。支持 -、+、* 或数字后加点或右括号的逐项列表，每两空格一级。反引号或波浪号围栏保留缩进、换行与语言。管道表格识别带冒号的对齐行和转义竖线，保留表头、行及所在标题锚点。无法识别的普通语法如引用行按段落保留。空内容、坏编码、非法控制字符、未闭合围栏、空代码或表列数错误返回 FAILED、空元素，failure_code 分别用 EMPTY_SOURCE、INVALID_UTF8、INVALID_TEXT_CONTROL、UNCLOSED_CODE_FENCE、EMPTY_CODE_BLOCK、INVALID_TABLE。沿用现有来源、修订和规范元素约束，不添加依赖。"
+  },
+  "X03": {
+    "module": "verification",
+    "area": "src/atlasrag",
+    "brief": "为现有候选索引实现独立、一次性核验。新增 atlasrag.services.indexing.verification.CandidateVerificationAttempt(uow_factory, context, *, config, index)，异步 index(*, embedding, clock, batch_size=1)、verify(*, batch_size=1000)、consume_verified(unit, context)。让既有 index_candidate 返回实际用于外部写入前的规范候选快照，快照公开 canonical_digest 摘要字段。verify 的无效批大小（含 0）报 ConfigurationError。用持久化文档、元素、块和策略元数据绑定权威输入，忽略纯状态切换、更新时间和枚举顺序，不能仅凭行数、ID 或回执判断。索引结束、核验前后和消费时重读规范数据，只允许相同版本及 INDEXING 状态。verify 仅按已有表示契约推导非向量投影，遍历并关闭真实接口提供的整套投影，不调用向量模型。严格比较字段、类型、结构化元数据、父子归属、表格范围与锚点，拒绝遗漏、多余、重复或变更。合法的权威内容改变、投影不符报 domain.indexing.failures.IndexVerificationError（同时从 verification 可导入，有 reason 属性，权威变化用 canonical_changed，漏项用 missing_ids）。providers.index.projection 新增 IndexProjectionMalformedError，作为 ProviderResponseError 子类，仅把明确的畸形投影读取映射为上述核验错误 malformed_projection。持久层损坏、技术异常及清理错误保持原分类。consume_verified 在调用方事务内返回规范候选，不写、不提交、不调外部服务。成功凭据只可在本实例消费一次；无索引依据、不同上下文、失败或过期、重复使用和操作重叠须失效，缺失、过期、消费不符及重叠拒绝用 InvariantViolationError，在途操作不得恢复失效凭据。用已有离线替身。"
+  },
+  "X04": {
+    "module": "publication",
+    "area": "src/atlasrag",
+    "brief": "新增 atlasrag.services.indexing.publication.publish_revision(uow_factory, context, *, verification, clock) 异步发布入口，沿用现有 CandidateVerificationAttempt，仅凭同一轮已核验结果发布。调用方已持有文档租约。只开一个事务，在其中先通过 consume_verified 按现有顺序复核文档、元素、块，再写文档、设置运行时元数据标志，最后提交一次。原子提升 building 的修订、内容哈希、流水线三元组和解析槽到 current，清空构建三元组、槽和失败信息，置 READY，保留其他字段，用 clock() 的带零 UTC 偏移时间更新 updated_at，错误时间报 ValueError。通过 unit.runtime_metadata.set_query_cache_invalidation_required(True) 写失效标记，即使原标志为真也要确认。回传 RuntimeMetadata 需校验，未确认置位报 InvariantViolationError。成功返回现有 PublishResult，含上一已发布修订或 None。不得调用提供方、删除旧索引、自动重试或绕过事务。任一阶段异常都不能留下部分状态，原异常透传；无论成功、失败还是事务建立前中断，凭据都应失效，需重新验证。给现有核验对象添加同步 invalidate_verified()，在正在验证时使这次结果作废且不能提前解开操作占用。保留原有不变量、规范损坏与核验不匹配的错误区分，使用本地模拟工作单元验收。"
+  },
+  "X05": {
+    "module": "fusion",
+    "area": "src/atlasrag",
+    "brief": "在 atlasrag.services.local_evidence 下实现从现有两路 RetrievalBranchResult 到父证据的确定性组合。profile.LocalEvidenceProfile 是冻结配置，dense_top_k、bm25_top_k、rrf_k、max_rerank_candidates、max_evidence 默认依次为 20、20、60、20、5，仅接受严格正整数。fusion.fuse(dense, bm25, *, profile) 返回 CandidatePool。复验两路和参数位置，错位报 InvariantViolationError。仅 UNAVAILABLE 表示分支故障，健康空集仍有效。两路健康时 HYBRID/RRF，按从 1 起的排名求倒数排名融合，单路缺席贡献 0，保留各自原分数；同分先按最佳单路名次、再按 chunk_id 升序。两路健康时按 chunk_id 合并，同一路重复或跨路相同 ID 的文档、修订、块类型、父 ID、检索文本不一致报 CanonicalDataError。只剩一路时保留该路原候选、顺序和分数，返回对应 ONLY 模式和原排序，无虚构融合分。都失败时 UNAVAILABLE、空集、RRF。故障时 degraded 为真。融合本身不截断。selection.UniqueEvidenceSelector(*, profile).select(pool) 按顺序返回 EvidenceRef 元组；文本子块归于其父，表格以自身为证据，按文档、修订、证据类型和上下文 ID 去重，再应用 max_evidence。仅做离线组合，不接数据库或模型。"
+  },
+  "X06": {
+    "module": "answers",
+    "area": "src/atlasrag",
+    "brief": "请用现有 AnswerInput、GenerationResult 和 FinalResponse 实现可注入的回答流程，只使用本地假生成器。入口 atlasrag.application.answer.AnswerRunner(services).run(input) 异步返回 (FinalResponse, AnswerExecutionOutcome)。graphs.answer.subgraph.AnswerServices 用 compression、builder、generation、review、resolver、profile 六个具名字段注入并同名读回。atlasrag.services.answer 下提供 profile.AnswerProfile(max_regenerations=1)（0 至 3）、compression.IdentityCompression 及 CompressionError、generation_input.GenerationInputBuilder(profile=...)、review.OutputReviewService、citations.CitationResolver 和 CitationResolutionError。另提供 providers.generation.base.GenerationProtocolError。保持证据 ID 及归属，兼容纯网页、混合、最佳匹配不足等已有输入。注入的 prepare 与 generate 都接受一个位置参数。生成前调用一次压缩器的异步 prepare(input)，抛 CompressionError 时沿用原始证据。交给异步 generation.generate 的输入保留 local_knowledge 各项的 content（包括有效纯空白）。按正文中 [L1]、[W1] 等首次出现顺序去重并从原证据还原引文，本地同名文件用相对路径区分。resolver.resolve(generation, answer_input) 同步返回最终答复，未知引用或标记集合与 used_citation_ids 不符报 CitationResolutionError。整个流程遇未知标记直接安全失败，已知标记集合不符或生成器抛协议错误可在上限内重生成。不得沿用上一轮无效结果。成功保留生成正文并标 SUCCESS，最终失败标 SAFE_FAILURE 并返回非空说明和空引文，其他程序错误透传。无需供应商接入、抓取或改动既有领域对象。"
+  }
+}

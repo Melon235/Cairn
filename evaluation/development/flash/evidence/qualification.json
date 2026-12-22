@@ -1,0 +1,138 @@
+{
+  "baseline": {
+    "commit": "2c49d80",
+    "contract": 164,
+    "legacy_host": 3,
+    "node": 40,
+    "unit": 233
+  },
+  "compatibility": {
+    "command": "pytest -q tests/integration tests/integration/node_case.py",
+    "failed": 0,
+    "passed": 211,
+    "skipped": 0
+  },
+  "counts_overlap": true,
+  "environment": {
+    "bubblewrap": "0.9.0",
+    "cpu": "Intel Core i7-11800H",
+    "distribution": "Ubuntu 24.04.4",
+    "dsh": "0.2.2-rc.1",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "logical_processors": 16,
+    "mcp": "2.3.0",
+    "node": "22.22.2",
+    "postgres_image": "postgres:17.8-alpine",
+    "pydantic": "2.13.5",
+    "pytest": "9.0.3",
+    "python": "3.11.16"
+  },
+  "final_fast_checks": {
+    "commands": [
+      "make verify",
+      "CAIRN_TEST_REPORT=1 make test-dsh"
+    ],
+    "contract": 166,
+    "failed": 0,
+    "mypy": "passed",
+    "node": 156,
+    "ruff": "passed",
+    "skipped": 0,
+    "unit": 416
+  },
+  "managed_model": {
+    "compaction": "deepseek-flash",
+    "main": "deepseek-flash",
+    "provider": "deepseek-official",
+    "retrieval": "LOCAL_BM25",
+    "transport": "synthetic loopback"
+  },
+  "offline": {
+    "calibration_ablation_release": 6,
+    "command": "make verify-dsh-offline",
+    "contract": 166,
+    "deadlines": 2,
+    "failed": 0,
+    "flash": 54,
+    "latency": 1,
+    "legacy_host": 3,
+    "mcp": 5,
+    "node": 156,
+    "paired_script": 36,
+    "probe": 33,
+    "skipped": 0,
+    "transport": 3,
+    "unit_at_start": 412
+  },
+  "recount": {
+    "calibration": {
+      "first": 18,
+      "incorrect": 0,
+      "insufficient": 10,
+      "transport_fixed": 30
+    },
+    "controls": {
+      "identical_request_pairs": 40,
+      "max_bytes": {
+        "change": 216,
+        "first": 4005,
+        "result": 478
+      },
+      "scenarios": 314
+    },
+    "delivery": 20,
+    "history": {
+      "REBIND": 40,
+      "RECHECK": 5,
+      "REUSE": 375
+    },
+    "loopback": {
+      "scripted_requests": 240,
+      "scripted_sessions": 72
+    },
+    "node": [
+      156,
+      3
+    ],
+    "pytest": [
+      412,
+      166,
+      5,
+      3,
+      54,
+      33,
+      2,
+      1,
+      6,
+      36
+    ],
+    "timing": {
+      "max_cleanup_ms": 1.5,
+      "max_ms": 303.291,
+      "median_ms": 161.8175,
+      "p95_ms": 232.743,
+      "pairs": 100
+    }
+  },
+  "result_files": {
+    "ablation.json": "3bca5f7a7b9d9e2be480c491bbc079467d8f6cc3c5525130ae71181e8b9eb060",
+    "acceptance.json": "d7ac56cab5e2553d20d8efd204492aa34c21b7601a07404179396e070fdbe0d3",
+    "calibration-initial.json": "568c2b445e2576c9805c8653f5f7b5f9e0586574348fd87e12940d1a9812dd8e",
+    "calibration.json": "bcf75d74839216c8cf962b1a823afe1db9ebe1ba932f4db27ea86a94b71e9ca3",
+    "candidate.json": "0124ca38d3ec07a86463175eb45bf6eb976b62658b54a586b1915c8ddbae154c",
+    "checks.json": "3827e6beb34136b3d8ffc009972728371eb55ea2bc7e6f11efd16b50f34688e2",
+    "delivery.json": "b0bceeb20de19f03545458fd2c531350e245bf1efdf62591c7d381bbf0428d9e",
+    "loopback.json": "697a65b44b8e818c338802b619950cb63695f0d7910fb7a2cb0f4850a4cb36f6",
+    "replay.tsv": "c711f528d207059b1add928a891415c44f4c0e25b468717531025b95aec3eabe",
+    "timings.json": "0b11042bbf81982609669dd747410b8d22e4c7fd45f302b3760d37055a1adf0d"
+  },
+  "runtime": "1df64885b3dfb330dd834a7b368c40741cf5d019",
+  "supplement": {
+    "build": "UV_OFFLINE=1 .venv/bin/python -I scripts/check_clean_install.py",
+    "claims": 155,
+    "probes": 33,
+    "restored": true,
+    "routes": 20,
+    "smoke": 11
+  }
+}

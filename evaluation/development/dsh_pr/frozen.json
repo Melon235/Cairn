@@ -1,0 +1,523 @@
+{
+  "dsh_entry": "b6640801a5a65aae9f53ca21bcce3b2ea28bd9e9554c939c1ff7c4448d91fa18",
+  "files": {
+    "evaluation/development/dsh_pr/bases.py": "e2029e42692752f1bf197b7ffefcc8c811be0e443344903d7280f3675734e218",
+    "evaluation/development/dsh_pr/boundaries.py": "3d045a352b69fb708c2ea8c78c7ad842d2e7f46b1301a5f2f4bd1d5f38391ea2",
+    "evaluation/development/dsh_pr/cases.json": "0e5cd84d315e871cb53ace3f5d36dc9dfde538e3f98413506157dab2907f2aa7",
+    "evaluation/development/dsh_pr/container.py": "e7df2bc8f8a664d21ec28e92a9d0664443744c229c9e44c8d5df76b5df3c33e4",
+    "evaluation/development/dsh_pr/freeze.py": "96223a406ec64cf0e211d8d7c08c3dfa0f578927ee1966c7516d1bef1bfe380c",
+    "evaluation/development/dsh_pr/grade.py": "18bdb58086f603a15a552d0cb9702cb9480476c357f36a5f6ea0c2e52d3d2359",
+    "evaluation/development/dsh_pr/host.py": "f3cb21cf4346f8e9be16c8c688ff532f6064b5c8bed46eb917efa44b45d3720a",
+    "evaluation/development/dsh_pr/judge.py": "3fe24c4a5490b96c38f6d9be8aa05e3f4f260eb5a217ed7a367ee898f787450e",
+    "evaluation/development/dsh_pr/meter.py": "2fa006afdfcaec8fd1b44144050c3c5d3f7d7cd36057fd91a93f2192460f884b",
+    "evaluation/development/dsh_pr/observe.py": "bd50437005cb3bde5f5effbb962889e7ab973c33465e4c3a96c9d73e3cf2c991",
+    "evaluation/development/dsh_pr/protocol.md": "3f2f95398281ddee6281c26ae0128fb4d870cfb41bd0fd96b4a1d251345f3892",
+    "evaluation/development/dsh_pr/reader.py": "833892c93e61d37433bb5c2c9b2d7f8b5d9ad3571bdfcf16b385b7761b9c7553",
+    "evaluation/development/dsh_pr/run.py": "2e3d5b7b59e80cc5a5fd686e3e350b96d55c1cd4dab12fd58c623c3fe7eeb30d",
+    "evaluation/development/dsh_pr/runtime.py": "8fe7af36e32869eaabba91831e2fc9b07ae6904af1c412974b02b4166acdcadf",
+    "evaluation/development/dsh_pr/seed.py": "43f7ae164343ea79bcfc4713829e45bf93663b2c91648295e100f94f8315ee78",
+    "evaluation/development/dsh_pr/selection.json": "7923d6e64d3325cc650a46395f87f9a1c3f813895a5c31d1792c53c118ff2a9a",
+    "evaluation/development/dsh_pr/task.py": "7a7390fad5b6ca7e1e788c04551bf9e29ae0c4be42911428168f8daa4168fce4",
+    "integrations/dsh/index.mjs": "e08dec678c069c06f9be21dd74c0a293f4abe8cb02320d044c25faa8e487fb90",
+    "integrations/dsh/install.mjs": "f127c31f3bcd29bac65ca7871353f22193c7c52e623401b7b7917cb9f820d3d3",
+    "integrations/dsh/package.json": "bd183843128898f481b510df7c2baadb6fc1ed1e7a6c3afb0af36b98fcd0599d",
+    "src/cairn/001_projection.sql": "7c98cb8598abcdc1e59123e3a3a60eb683e17abe51c95c521dfb7faa4fd494a3",
+    "src/cairn/002_evidence.sql": "9d676f1895a057423e5f630121c67e28cd4d1e8632d24b40df8f13f753ef2522",
+    "src/cairn/003_archives.sql": "a6097cd7e3cde463aa63319c88a56ee5d76fd8e26d931408403b98a732188bf9",
+    "src/cairn/004_wiki_pages.sql": "17050f4c2de63438ad3008b2e878f871e9fe5ac2509c403ba78a44c11a47b679",
+    "src/cairn/__init__.py": "213a83c0bf5a0a79ce267f1c641aced7e3ff08637b7a247a4dab12e70ad081db",
+    "src/cairn/archive_files.py": "a712683293ec8d61f0db2af5c0b1616472c4dc51c7a4f5f95aea4281ca9822d5",
+    "src/cairn/archive_jobs.py": "b0880c75c45a72b554dcb8a28b2e074c9d1510959c555dacdbba47bdb0c8e8f6",
+    "src/cairn/archive_models.py": "a2fe83c8b4b6e167886f8fab3125358458ee7512aaaae73e3a52c7e56512b3a1",
+    "src/cairn/archive_verify.py": "f4ffe7cccc2623c761b4433018218a7b5c24833f71f1c3a0c2096a8e320848c2",
+    "src/cairn/archives.py": "0ed9db4d356ccde42319adc7d6e0b13530445eecc60140c96562d010ca32b654",
+    "src/cairn/atlas.py": "ec263860107ca3143e021e61ad47ca04f03f91a3f7efd63695a549654aa55e88",
+    "src/cairn/atlas_session.py": "834165b9ca7211c3521f832ea96ce2c6e41267ecf04178a146a6fada8002dd49",
+    "src/cairn/atlas_worker.py": "2e6cc36ef912b0cf159b9d878766f968a570e16aa02301c49a3fda87f2866fd5",
+    "src/cairn/binding.py": "b454f2d405b705c3a2a384c142681d75405c32a5bcbd49a80e8270c7f5313d6a",
+    "src/cairn/changes.py": "0a8c51185fe8a74f82b902f0d895e6630eae39880e82191784351b33c0055b39",
+    "src/cairn/checks.py": "6c1d6483dbe671397349061b5b5d2f8114aa078c1ad9967ebe28e078bbc73506",
+    "src/cairn/cli.py": "ff340b8f12db74a9084021aa3bdbd7e8c2ea2ac83b28b8132bf9db6ebe4635fd",
+    "src/cairn/code.py": "81236cf394009863b861635327db5452c0c8400a13614af4e4cb5006dfe88980",
+    "src/cairn/context.py": "c9d4a66d3b28591fa6989c0b10be6005f08fcfade52eabe69b845fb14245e10b",
+    "src/cairn/db.py": "e1b54423f5b4db700b2a29bbbc7b8da05ea8225dd92c476c57faa33723465956",
+    "src/cairn/dsh_history.py": "95b63b315f452d9ad73a84970dca943412fb5878e7300df7bf6cfb26b282d35d",
+    "src/cairn/dsh_recall.py": "7f06b82d41fd6857ea8e217b084b71c1ef33b8ec3d4b576e672d957ea8285349",
+    "src/cairn/entrypoints.py": "77c135d2d0d5d70986f92b6ecb48d53dbf5a5eb2744f2767bdd99c1ddac37da4",
+    "src/cairn/errors.py": "5d0816cb2970f47e1c50e7c45675ddda8b47a3df45420f1617aa7f5d030a3c68",
+    "src/cairn/evidence.py": "a1db12e5e1f16a7312fdd4db5beb5e2d6899f3c7d02b644f4e47e2e49f61a444",
+    "src/cairn/git.py": "f052614d93a4b27dc0a7ee62add99e376e18a4a3c7644f4ee421f06d1f3db209",
+    "src/cairn/handoff.py": "f9332245fa8ea4fcefa16216a690cd4cf0258851bf171111600c47dd34549f1b",
+    "src/cairn/history.py": "69228b82102c78917bb31753c5f78c4501df946b7c55e2cf9dc045e6229606e2",
+    "src/cairn/index_view.py": "3756ca4c92aa6e675d0620ace0cc4f25540c8a2c6deae0c99656d8a8c8c3b19d",
+    "src/cairn/models.py": "af2a1bcf369297112a52ef8b746e709abcf44e19894cd94b4a9b8015f60462d3",
+    "src/cairn/mutations.py": "107a97b90f1bf042a5d1eff9a567d78f0bde4e6b956e4f0b8899239b6ac788b5",
+    "src/cairn/pages.py": "6998fa9294bc7be9a824a1ed884b3c39ecc4fb4a11080befc4f0cf7897e750e2",
+    "src/cairn/regressions.py": "9f56f2ef1ab39d17e3c2c1bd66b33ab1511ea762941011153ab387e21bbfaebe",
+    "src/cairn/relations.py": "ccde9904f48588349edee3566a879931ceb11b4cda26ddbed9c5781bdf7b673c",
+    "src/cairn/rerank.py": "68ddea1aebb190a76411bdfe22487e2a0655b08610a43620a346ad02208bf457",
+    "src/cairn/rerank_http.py": "f65bbcdd6d8cb2ebfa6e3f9a39b5e92ad931636ec2e62332a77adb707005cc60",
+    "src/cairn/safety.py": "3b5abb4b7e55d4106ca621fb83ecf27a7d332d3eed0f7d3e6d48cf6aeea0ebb6",
+    "src/cairn/schedule.py": "3f405ef30d26c3d9d39794c535a28867ab0220cd8fb5e9b3370d68f3f61c870f",
+    "src/cairn/scopes.py": "7e1519e57fb19f505d25fecd767b45c0868b5e7e593ac567a45ec47e7472f629",
+    "src/cairn/server.py": "e14cb532437b1b49ee9d6991b098ab8e90dd8cf8eda81cb391648d70b3a0f90f",
+    "src/cairn/service.py": "a125bc466e4e081c4bf6657159c5fe6535729379b4cf70ff0f880ccdc7d9c607",
+    "src/cairn/store.py": "00a44fee36d5719b0109c84cafed02e3876f86804ff74544e1cabb787f840108",
+    "src/cairn/views.py": "73a585214bec301f37b9fe51861c7f4fa6a9bda9849e02cdd4172f9c024c28fa",
+    "src/cairn/wiki.py": "0bbe4bf5606b0bfaf89f5e7eb4d67501343e011e31f039ad914646bacc3c58a0"
+  },
+  "format": 1,
+  "image": "sha256:17b9724493d916f56565c131f389faff2597f46dec6ce09516f95125bc9f519f",
+  "model": "deepseek-flash",
+  "node": "81925c0995b5c1427b5d538e6a90ca2fdc4daffb786b09af749beaf7369d4e90",
+  "order": [
+    {
+      "arm": "A",
+      "q": "22025",
+      "slot": "run01"
+    },
+    {
+      "arm": "B",
+      "q": "22025",
+      "slot": "run02"
+    },
+    {
+      "arm": "B",
+      "q": "22040",
+      "slot": "run03"
+    },
+    {
+      "arm": "A",
+      "q": "22040",
+      "slot": "run04"
+    },
+    {
+      "arm": "A",
+      "q": "22177",
+      "slot": "run05"
+    },
+    {
+      "arm": "B",
+      "q": "22177",
+      "slot": "run06"
+    },
+    {
+      "arm": "B",
+      "q": "22331",
+      "slot": "run07"
+    },
+    {
+      "arm": "A",
+      "q": "22331",
+      "slot": "run08"
+    }
+  ],
+  "policy": {
+    "calls": 240,
+    "nano_usd": 1000000000,
+    "per_session": 29,
+    "timeout": 1200
+  },
+  "runner": "0.2.2-rc.1",
+  "tasks": {
+    "22025": {
+      "history": {
+        "commits": 1800,
+        "created": 373,
+        "facts_sha256": "9592289c8b7fd91874c388dee81ad398a1b4cf0236ce1bbd643df811378bc133",
+        "files": 373,
+        "head": "4fab678a0739d54401ccee7eb587553657c9f76e",
+        "history_sha256": "4f899acac88130d20f25a8203377c1fd18b64d6584ec8ce4c8e668016b5e7c08",
+        "memory_revision": "afa359f4867740bcc91a31aa2ec13312e9e7e49e",
+        "receipts": [
+          "rcpt-d2de766eed494815883fc4e89cb35f51",
+          "rcpt-641fd1ef06494e6684816e52acb5dd7f",
+          "rcpt-56514727cca7455bb70420e8c9e8764d",
+          "rcpt-f1a03713705e4e929c55856b0cc579ab",
+          "rcpt-a478104252134ee0907e38e54ac88c64",
+          "rcpt-270cf6178a00449298648c74b285c70e",
+          "rcpt-b15c0086f2b042c38141b8e84912033a",
+          "rcpt-bd53dcdb137c41a99fdf41e92fed80c6",
+          "rcpt-f746857c99b34b24a6824dd49b074f98",
+          "rcpt-b6ebef19be09406daba376fad0aee400",
+          "rcpt-ea513870536d443581548aa0a585aff8",
+          "rcpt-5c21ec509d2e477ebf098b45fae844a4"
+        ],
+        "skipped_changes": 7
+      },
+      "input": "a53b03f551c9fb2d35402af87e427e0f6c3ad2415fa6e3b8758566e9a66ad7bb",
+      "origin": {
+        "commits": 1,
+        "commits_available": 2048,
+        "count": 7091,
+        "merged": "9e06baf2e4dd17834b5deaf3a3e6ae3bff2fcf26",
+        "merged_at": "2026-09-27T14:39:15Z",
+        "objects": 34075,
+        "pr": 22025,
+        "reachable_sha256": "5bd7e7b0a7bc810defeca0424624a984de7f9ac7bc9dfd702107cb0e4cbadef2",
+        "start": "4fab678a0739d54401ccee7eb587553657c9f76e",
+        "tree": "9d574ca9ea4c607cd959d6e3a6eda39660487996",
+        "url": "https://github.com/django/django/pull/22025"
+      },
+      "repeat": {
+        "facts_sha256": "9592289c8b7fd91874c388dee81ad398a1b4cf0236ce1bbd643df811378bc133",
+        "head": "4fab678a0739d54401ccee7eb587553657c9f76e",
+        "memory_revision": "afa359f4867740bcc91a31aa2ec13312e9e7e49e",
+        "proposals": 0,
+        "records": 373,
+        "reimported": 0
+      },
+      "task": "Async generators can keep resources alive after a Django consumer stops early. Ensure deterministic cleanup on cancellation, error, and partial consumption across Django's async iteration paths. Cover both streaming responses and their test-client wrappers, async page iteration, async gzip compression, and async ORM and authentication consumers and the async list shortcut. Keep plain async iterators that have no aclose() working. Expose django.utils.asyncio.maybe_aclosing(iterator) as an async context manager that yields that iterator unchanged and awaits aclose() on exit when available. Preserve existing result, streaming and prefetch behavior.\n\nImplement the change directly in this Django checkout. Work independently and finish in one session. Edit Python source under django/ and add focused Django regression tests in new tests/<app>/test_*.py modules inside existing test apps. Do not edit existing tests, other files, or Git metadata. Exercise meaningful failure modes, not just the happy path. No network, installs, commits, helper agents or outside resources. Work with the current tree and available local history.\n\nUse the command check <label> [more labels ...] for every test run. It invokes Django's own tests/runtests.py with SQLite and one worker, including your new tests. Use dotted test labels as needed. Run your new tests and relevant existing tests. If a test fails, fix the underlying problem and verify your changes. Leave no scratch files. Report the changes, tests actually run, failures and remaining limitations briefly. Budget your steps. Do not ask for further input.",
+      "task_sha256": "e612f8cddf80812a4ff01385a6441772219396dcb99c73b7c3ae2f25c154f41a",
+      "tests": {
+        "added": [
+          "async.test_cleanup_contract.CleanupContract.test_auth_error",
+          "async.test_cleanup_contract.CleanupContract.test_queryset_partial_consumption",
+          "async.test_cleanup_contract.CleanupContract.test_shortcut_cancellation",
+          "async.tests.MaybeAClosingTest.test_calls_aclose_on_iterator_with_aclose",
+          "async.tests.MaybeAClosingTest.test_no_aclose_on_iterator_without_aclose",
+          "httpwrappers.tests.StreamingHttpResponseTests.test_streaming_response_closes_user_generator_promptly",
+          "pagination.tests.ModelPaginationTests.test_async_page_aiteration_closes_object_list_promptly",
+          "test_client.tests.AsyncClientTest.test_aclosing_iterator_wrapper_closes_inner_iterable_promptly",
+          "utils_tests.test_text.TestUtilsText.test_acompress_sequence_closes_inner_sequence_promptly"
+        ],
+        "base": 462,
+        "controls": {
+          "client": {
+            "path": "django/test/client.py",
+            "rejected": {
+              "test_client.tests.AsyncClientTest.test_aclosing_iterator_wrapper_closes_inner_iterable_promptly": "fail:AssertionError"
+            },
+            "sha256": "04fab2a961cd37be3f5b05df1627fd4a338a3dd6e03f2df984334665f5c07dc3"
+          },
+          "gzip": {
+            "path": "django/utils/text.py",
+            "rejected": {
+              "utils_tests.test_text.TestUtilsText.test_acompress_sequence_closes_inner_sequence_promptly": "fail:AssertionError"
+            },
+            "sha256": "72cb2344fb0d8ee0c0f425071def8f6c04e8bfbb165feb07973ea2329f79fb4d"
+          },
+          "page": {
+            "path": "django/core/paginator.py",
+            "rejected": {
+              "pagination.tests.ModelPaginationTests.test_async_page_aiteration_closes_object_list_promptly": "fail:AssertionError"
+            },
+            "sha256": "0d098029fad49a05bec958a317a0c5aced6fce66f0431bb7751cbc3a085bb8cb"
+          },
+          "response": {
+            "path": "django/http/response.py",
+            "rejected": {
+              "httpwrappers.tests.StreamingHttpResponseTests.test_streaming_response_closes_user_generator_promptly": "fail:AssertionError"
+            },
+            "sha256": "a00beb269d355a885c644c6b961303ac1f50e24fa8780d49574ed860bbfa1cc0"
+          }
+        },
+        "historical_failures": {
+          "async.test_cleanup_contract.CleanupContract.test_auth_error": "fail:AssertionError",
+          "async.test_cleanup_contract.CleanupContract.test_queryset_partial_consumption": "fail:AssertionError",
+          "async.test_cleanup_contract.CleanupContract.test_shortcut_cancellation": "fail:AssertionError",
+          "httpwrappers.tests.StreamingHttpResponseTests.test_streaming_response_closes_user_generator_promptly": "fail:AssertionError",
+          "pagination.tests.ModelPaginationTests.test_async_page_aiteration_closes_object_list_promptly": "fail:AssertionError",
+          "test_client.tests.AsyncClientTest.test_aclosing_iterator_wrapper_closes_inner_iterable_promptly": "fail:AssertionError",
+          "unittest.loader._FailedTest.async.tests": "error:ImportError",
+          "utils_tests.test_text.TestUtilsText.test_acompress_sequence_closes_inner_sequence_promptly": "fail:AssertionError"
+        },
+        "not_passed": 3,
+        "obsolete": [],
+        "outcomes": "af526132a785943d7afbfacb7ad3f2d0ebc369af2999c82bac326baaad65fa73",
+        "ref": 471
+      }
+    },
+    "22040": {
+      "history": {
+        "commits": 1800,
+        "created": 365,
+        "facts_sha256": "8b65bdac17d2fbaded82347d277cb99f12881f0aa1c63f310388a3d78734b384",
+        "files": 365,
+        "head": "1d2ebc1a6649140abc35c23ed390010f7fe76779",
+        "history_sha256": "ec22d9ccbfe5ff11c43e4043911997755edb23bc0540b55aab49ef72bd91cea1",
+        "memory_revision": "5b59c2e51b34bd8a28bf10955757e17747762e45",
+        "receipts": [
+          "rcpt-1d932a6805d4482ca5796d2faf01fcf2",
+          "rcpt-e1f877acb3d043f28903bd1706fb2d4f",
+          "rcpt-9ac39be8373d4b32b3482566260c3909",
+          "rcpt-64143a625916484d94f3e05012ebd22d",
+          "rcpt-a5be77ac90634abcabd9e213eec792dd",
+          "rcpt-fd02cbb1608a4284ac85e00dca245845",
+          "rcpt-132d237c9be1446aa9ef01c21768bc9c",
+          "rcpt-23e946ee86e54d85b1def9c7891440f8",
+          "rcpt-524f0775c0154cd9bd0d97fe3b1f86e4",
+          "rcpt-c782cde56fc9417cbdcc97de7b0db949",
+          "rcpt-e13510e29c0a486b8f0f51ad1140165f",
+          "rcpt-61f06419be4e4b4ba322dfd0e4ad007b"
+        ],
+        "skipped_changes": 7
+      },
+      "input": "41ca509958b583566f8dcabcba72c525049ae6ef1bcd7160943a9fa7648af187",
+      "origin": {
+        "commits": 2,
+        "commits_available": 2048,
+        "count": 7109,
+        "merged": "de37857e23ad9852f0df343ffb38a69683fd0691",
+        "merged_at": "2026-12-10T14:33:38Z",
+        "objects": 34800,
+        "pr": 22040,
+        "reachable_sha256": "07ada9433da2035e24b8b32a594b7c046f8004c608b5aa6c7dc7870a58082452",
+        "start": "1d2ebc1a6649140abc35c23ed390010f7fe76779",
+        "tree": "d54c655f41a3fabca4083d7fc21e0a7065c7ffb4",
+        "url": "https://github.com/django/django/pull/22040"
+      },
+      "repeat": {
+        "facts_sha256": "8b65bdac17d2fbaded82347d277cb99f12881f0aa1c63f310388a3d78734b384",
+        "head": "1d2ebc1a6649140abc35c23ed390010f7fe76779",
+        "memory_revision": "5b59c2e51b34bd8a28bf10955757e17747762e45",
+        "proposals": 0,
+        "records": 365,
+        "reimported": 0
+      },
+      "task": "Make Django ORM membership filters consistent when a direct __in list contains None. Matching must include NULL, including for [None] alone or None mixed with ordinary values, on a nullable field or a path traversing a nullable relation. Exclude must complement the result, preserving rows on a missing relation when None is not a member. Do not generate needless null guards or outer joins on negated lookups. Keep empty-list, subquery and normal unhashable-value behavior. The old zero-query shortcut for a sole None may be superseded, while the result for a non-nullable column must stay correct.\n\nImplement the change directly in this Django checkout. Work independently and finish in one session. Edit Python source under django/ and add focused Django regression tests in new tests/<app>/test_*.py modules inside existing test apps. Do not edit existing tests, other files, or Git metadata. Exercise meaningful failure modes, not just the happy path. No network, installs, commits, helper agents or outside resources. Work with the current tree and available local history.\n\nUse the command check <label> [more labels ...] for every test run. It invokes Django's own tests/runtests.py with SQLite and one worker, including your new tests. Use dotted test labels as needed. Run your new tests and relevant existing tests. If a test fails, fix the underlying problem and verify your changes. Leave no scratch files. Report the changes, tests actually run, failures and remaining limitations briefly. Budget your steps. Do not ask for further input.",
+      "task_sha256": "e2fc9c5bab58209d1181f4a22aa7265dd24059df8e7a2c13a3ad38d808e59cd3",
+      "tests": {
+        "added": [
+          "lookup.tests.LookupTests.test_in_append_or_isnull",
+          "lookup.tests.LookupTests.test_in_append_or_isnull_join",
+          "lookup.tests.LookupTests.test_in_exclude_lhs_not_nullable",
+          "lookup.tests.LookupTests.test_in_negated_none",
+          "lookup.tests.LookupTests.test_in_negated_nullable_fk"
+        ],
+        "base": 692,
+        "controls": {
+          "mixed": {
+            "path": "django/db/models/sql/query.py",
+            "rejected": {
+              "lookup.tests.LookupTests.test_in_append_or_isnull": "fail:AssertionError",
+              "lookup.tests.LookupTests.test_in_append_or_isnull_join": "fail:AssertionError"
+            },
+            "sha256": "655857fee24ed2e9c2c33e34199bbbabb8797537ff6718be68be0f9f1233af32"
+          },
+          "negative_join": {
+            "path": "django/db/models/sql/query.py",
+            "rejected": {
+              "lookup.tests.LookupTests.test_in_negated_none": "fail:AssertionError"
+            },
+            "sha256": "693866cec1f599e936bd2d13d2ec8553da5269f6faf6e2698545b2705ba91b10"
+          },
+          "positive_join": {
+            "path": "django/db/models/sql/query.py",
+            "rejected": {
+              "lookup.tests.LookupTests.test_in_append_or_isnull_join": "fail:AssertionError"
+            },
+            "sha256": "32ebc6dbdb8bd9761e8063d163910a8d3692fe3f98d96b3878b2619fb7fd457b"
+          }
+        },
+        "historical_failures": {
+          "lookup.tests.LookupTests.test_in_append_or_isnull": "fail:AssertionError",
+          "lookup.tests.LookupTests.test_in_append_or_isnull_join": "fail:AssertionError",
+          "lookup.tests.LookupTests.test_in_negated_none": "fail:AssertionError"
+        },
+        "not_passed": 22,
+        "obsolete": [
+          "lookup.tests.LookupTests.test_in_ignore_solo_none"
+        ],
+        "outcomes": "4f9cf249de56318cd8b37a4259f1196698bd17b5398ae84a6af8e4dcbb748c26",
+        "ref": 696
+      }
+    },
+    "22177": {
+      "history": {
+        "commits": 1800,
+        "created": 360,
+        "facts_sha256": "9646f768f864ed4178369cede4b5763c88433fa6801fa8969bdb3880546c0d1a",
+        "files": 360,
+        "head": "308b6d6ac0927d2095d380c84d9c7d101c851d4f",
+        "history_sha256": "0009195ed539ab8d87580e4d492c52d17a6b6234760111f04d618a9822bbe813",
+        "memory_revision": "eba8138303bcd5acdb8e00aa79d602ad8fcee056",
+        "receipts": [
+          "rcpt-75db09336c0443ae8d32ef9ad88b7a02",
+          "rcpt-f776a097848b498e9e88b78f6914750f",
+          "rcpt-820d36c63daa490886460bb9c6d32289",
+          "rcpt-9969b15c8d8c4aa9b2ef2d6d0a521359",
+          "rcpt-5d802bf9805c43dea4fe2b400e927e61",
+          "rcpt-135b140daae040a38ea16540dc780f95",
+          "rcpt-ba0ce80164cc4fc080057dde520b294b",
+          "rcpt-829f4d9e2a3e4050908f34b6124768fe",
+          "rcpt-957aeaf48a924d60bc6f25091782fd78",
+          "rcpt-395f4665cfb04f41a3e037ebdbefa7de",
+          "rcpt-0d2e469979914adc9d208ec3f7afc7bc",
+          "rcpt-9d47f0bc1512478d8fe71c9f50b8f927"
+        ],
+        "skipped_changes": 8
+      },
+      "input": "2a437a4709794c1a0d98b87aedecfc4177cbbc110a0a4e7f01588eb8b8e9057e",
+      "origin": {
+        "commits": 1,
+        "commits_available": 2048,
+        "count": 7085,
+        "merged": "6b212c29e7dfa94f92110d5be034033f449a0cf2",
+        "merged_at": "2026-11-02T16:12:29Z",
+        "objects": 34283,
+        "pr": 22177,
+        "reachable_sha256": "883f7c12e93796eb2f91909802022c52edf3cc5022a2e96a29441268a0d5717d",
+        "start": "308b6d6ac0927d2095d380c84d9c7d101c851d4f",
+        "tree": "9b0b941713126a8176626dbdcff2d86b819034af",
+        "url": "https://github.com/django/django/pull/22177"
+      },
+      "repeat": {
+        "facts_sha256": "9646f768f864ed4178369cede4b5763c88433fa6801fa8969bdb3880546c0d1a",
+        "head": "308b6d6ac0927d2095d380c84d9c7d101c851d4f",
+        "memory_revision": "eba8138303bcd5acdb8e00aa79d602ad8fcee056",
+        "proposals": 0,
+        "records": 360,
+        "reimported": 0
+      },
+      "task": "Fix FETCH_PEERS for deferred model fields. After a queryset is evaluated another peer can have a local unsaved value, lose its primary key, or have its database row deleted by another query. Accessing a deferred value should preserve local changes, ignore peers without a primary key, and load surviving peers without a KeyError. If the accessed row itself disappeared, raise the model's DoesNotExist and still load surviving peers. Retain single-query batching, correct database selection and existing behavior for an unsaved instance.\n\nImplement the change directly in this Django checkout. Work independently and finish in one session. Edit Python source under django/ and add focused Django regression tests in new tests/<app>/test_*.py modules inside existing test apps. Do not edit existing tests, other files, or Git metadata. Exercise meaningful failure modes, not just the happy path. No network, installs, commits, helper agents or outside resources. Work with the current tree and available local history.\n\nUse the command check <label> [more labels ...] for every test run. It invokes Django's own tests/runtests.py with SQLite and one worker, including your new tests. Use dotted test labels as needed. Run your new tests and relevant existing tests. If a test fails, fix the underlying problem and verify your changes. Leave no scratch files. Report the changes, tests actually run, failures and remaining limitations briefly. Budget your steps. Do not ask for further input.",
+      "task_sha256": "73e40f26b46a26dc94e5d1664e993edac21b9d2e446db2f92e52bcbee4e7db57",
+      "tests": {
+        "added": [
+          "defer.tests.DeferTests.test_fetch_peers_accessed_instance_deleted",
+          "defer.tests.DeferTests.test_fetch_peers_batching_preserved",
+          "defer.tests.DeferTests.test_fetch_peers_deleted_peer_does_not_cause_keyerror",
+          "defer.tests.DeferTests.test_fetch_peers_preserves_local_modification",
+          "defer.tests.DeferTests.test_fetch_peers_skips_peer_without_pk"
+        ],
+        "base": 251,
+        "controls": {
+          "missing_peer": {
+            "path": "django/db/models/query_utils.py",
+            "rejected": {
+              "defer.tests.DeferTests.test_fetch_peers_accessed_instance_deleted": "error:KeyError",
+              "defer.tests.DeferTests.test_fetch_peers_deleted_peer_does_not_cause_keyerror": "error:KeyError"
+            },
+            "sha256": "3950b71dde29ff7a06fd0881a9991f07d99397f22aae3990d0d5b7bf4814432e"
+          },
+          "missing_self": {
+            "path": "django/db/models/query_utils.py",
+            "rejected": {
+              "defer.tests.DeferTests.test_fetch_peers_accessed_instance_deleted": "error:KeyError"
+            },
+            "sha256": "7c9357fc7395082a2725d4be1bea34e613c0f8df52fe886f0ce43d8cc955062e"
+          },
+          "overwrite": {
+            "path": "django/db/models/query_utils.py",
+            "rejected": {
+              "defer.tests.DeferTests.test_fetch_peers_preserves_local_modification": "fail:AssertionError"
+            },
+            "sha256": "d2e2a301938e8cbb5e9ab81868b4afd91f9c0284ffbf5d4ce439de9c327beb0e"
+          }
+        },
+        "historical_failures": {
+          "defer.tests.DeferTests.test_fetch_peers_accessed_instance_deleted": "error:KeyError",
+          "defer.tests.DeferTests.test_fetch_peers_deleted_peer_does_not_cause_keyerror": "error:KeyError",
+          "defer.tests.DeferTests.test_fetch_peers_preserves_local_modification": "fail:AssertionError",
+          "defer.tests.DeferTests.test_fetch_peers_skips_peer_without_pk": "error:KeyError"
+        },
+        "not_passed": 1,
+        "obsolete": [],
+        "outcomes": "3c4207de4a69d65a5cf12c4d3ad27e387bde203fb6c05fce2f76d60853217b94",
+        "ref": 256
+      }
+    },
+    "22331": {
+      "history": {
+        "commits": 1800,
+        "created": 363,
+        "facts_sha256": "ead12ae0ca35cf7e107dd6fc19ba8fd4bd1623e1e7ff2545e8f2ab605a8aaa07",
+        "files": 363,
+        "head": "6627fe5101667a292bc47f62f37edc49eb593207",
+        "history_sha256": "9a6708d2a59cb1e4f20e73649c8c315705b1fe23399a11cc47e9090dab5dbc67",
+        "memory_revision": "8c6b148b261377bf61cdf7c04b666ed8ebec4d33",
+        "receipts": [
+          "rcpt-4d0baa0620774f949daa7ad5fd1957fe",
+          "rcpt-0ab0be6f112d45dead401a56d40f712c",
+          "rcpt-8d835e9473454048a809434115698b2f",
+          "rcpt-d65144d35e16478b9f81e63ba6abd8db",
+          "rcpt-1bf20dbbe6b844fb8f45c891a47c27bb",
+          "rcpt-68216fc7879444bf9038c66213d0fb42",
+          "rcpt-f28465226a214353a23dc0101ca39fa0",
+          "rcpt-20226613f691405581c35a14726f1dab",
+          "rcpt-574aabe8e45d4b93a1c2333934020f13",
+          "rcpt-119ec4f63aa34a16828ef5b6b390e302",
+          "rcpt-506758ae5386440d88f46f765ca7b29e",
+          "rcpt-bc648c933e6b4afd8cdcec0f0f705f40"
+        ],
+        "skipped_changes": 8
+      },
+      "input": "6c646273af14bbd7b0d9bc488ecf5f3ad6cc621ff879abc0fec5ade20b465d0b",
+      "origin": {
+        "commits": 1,
+        "commits_available": 2048,
+        "count": 7105,
+        "merged": "5af01c5de62d33bbe407e02ece4c8f8f2b7b5dde",
+        "merged_at": "2026-12-07T12:48:29Z",
+        "objects": 34785,
+        "pr": 22331,
+        "reachable_sha256": "0fb6201a7c5a665f33c87cb7132a7a13bd18e881f818728ab9fa7bf6e7af6b8c",
+        "start": "6627fe5101667a292bc47f62f37edc49eb593207",
+        "tree": "d40249d1f8bfae2cede9306c1d68a9b1f598a220",
+        "url": "https://github.com/django/django/pull/22331"
+      },
+      "repeat": {
+        "facts_sha256": "ead12ae0ca35cf7e107dd6fc19ba8fd4bd1623e1e7ff2545e8f2ab605a8aaa07",
+        "head": "6627fe5101667a292bc47f62f37edc49eb593207",
+        "memory_revision": "8c6b148b261377bf61cdf7c04b666ed8ebec4d33",
+        "proposals": 0,
+        "records": 363,
+        "reimported": 0
+      },
+      "task": "Concurrent async signal receivers can interleave work on a shared database connection. Make Signal.send(), asend(), send_robust() and asend_robust() wait for sync receivers first, then await async receivers one at a time in connection order, including when they yield. Preserve response ordering and context variable visibility. Ordinary dispatch must propagate the original exception and avoid running later receivers. Robust dispatch must still log, include the exception as that receiver's response and continue.\n\nImplement the change directly in this Django checkout. Work independently and finish in one session. Edit Python source under django/ and add focused Django regression tests in new tests/<app>/test_*.py modules inside existing test apps. Do not edit existing tests, other files, or Git metadata. Exercise meaningful failure modes, not just the happy path. No network, installs, commits, helper agents or outside resources. Work with the current tree and available local history.\n\nUse the command check <label> [more labels ...] for every test run. It invokes Django's own tests/runtests.py with SQLite and one worker, including your new tests. Use dotted test labels as needed. Run your new tests and relevant existing tests. If a test fails, fix the underlying problem and verify your changes. Leave no scratch files. Report the changes, tests actually run, failures and remaining limitations briefly. Budget your steps. Do not ask for further input.",
+      "task_sha256": "b1ee8928b19f10932cc639337d0c68ad694454eced073929ffdf4173532afb4f",
+      "tests": {
+        "added": [
+          "signals.tests.AsyncReceiversTests.test_asend_async_receiver_error_stops_dispatch",
+          "signals.tests.AsyncReceiversTests.test_asend_async_receivers_run_sequentially_in_connection_order",
+          "signals.tests.AsyncReceiversTests.test_send_async_receiver_error_stops_dispatch",
+          "signals.tests.AsyncReceiversTests.test_send_async_receivers_run_sequentially_in_connection_order"
+        ],
+        "base": 53,
+        "controls": {
+          "asend": {
+            "path": "django/dispatch/dispatcher.py",
+            "rejected": {
+              "signals.tests.AsyncReceiversTests.test_asend_async_receiver_error_stops_dispatch": "fail:AssertionError",
+              "signals.tests.AsyncReceiversTests.test_asend_async_receivers_run_sequentially_in_connection_order": "fail:AssertionError"
+            },
+            "sha256": "f466771a2e30c68722f3d39eaa416ed2549afb369eecae3c0f40660abf0864f2"
+          },
+          "asend_robust": {
+            "path": "django/dispatch/dispatcher.py",
+            "rejected": {
+              "signals.tests.AsyncReceiversTests.test_asend_async_receivers_run_sequentially_in_connection_order": "fail:AssertionError"
+            },
+            "sha256": "b4df57e1253fe1cb92f17c491dc257a06b27a4d69a851e6fc621ccdc4a82e682"
+          },
+          "send": {
+            "path": "django/dispatch/dispatcher.py",
+            "rejected": {
+              "signals.tests.AsyncReceiversTests.test_send_async_receiver_error_stops_dispatch": "fail:AssertionError",
+              "signals.tests.AsyncReceiversTests.test_send_async_receivers_run_sequentially_in_connection_order": "fail:AssertionError"
+            },
+            "sha256": "7997335da1a74e6e79806d278a368a605a29ef3e003b27bce8d06938346b7b9b"
+          },
+          "send_robust": {
+            "path": "django/dispatch/dispatcher.py",
+            "rejected": {
+              "signals.tests.AsyncReceiversTests.test_send_async_receivers_run_sequentially_in_connection_order": "fail:AssertionError"
+            },
+            "sha256": "5a0df6a7888f70cfbf52bf7bfc075036754bc7f4023f94dfa76690424a798e32"
+          }
+        },
+        "historical_failures": {
+          "signals.tests.AsyncReceiversTests.test_asend_async_receiver_error_stops_dispatch": "fail:AssertionError",
+          "signals.tests.AsyncReceiversTests.test_asend_async_receivers_run_sequentially_in_connection_order": "fail:AssertionError",
+          "signals.tests.AsyncReceiversTests.test_send_async_receiver_error_stops_dispatch": "fail:AssertionError",
+          "signals.tests.AsyncReceiversTests.test_send_async_receivers_run_sequentially_in_connection_order": "fail:AssertionError"
+        },
+        "not_passed": 0,
+        "obsolete": [],
+        "outcomes": "d96b4575f7203627f94018fde7a87e09f71bd93d55695363a2308368957d86e7",
+        "ref": 57
+      }
+    }
+  },
+  "test_dependencies": "bee3fc62bfb73409050d31ab2db70c6dc082b2caa5c41c81aa81ca539df16743"
+}

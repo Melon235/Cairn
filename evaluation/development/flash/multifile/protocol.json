@@ -1,0 +1,83 @@
+{
+  "arms": {
+    "A": "ca66db7e93f24324e183253b32686c562fe68fb1",
+    "B": "dddfc76c7436477c19a2ef3b3ec0e7837ac97155",
+    "G": "dddfc76c7436477c19a2ef3b3ec0e7837ac97155"
+  },
+  "budget": {
+    "held_per_failure": 786432000,
+    "held_per_session": 6291456000,
+    "max_output": 2048,
+    "planned": 108,
+    "requests": 8,
+    "seconds": 120,
+    "starts": 109,
+    "usd_nano": 10000000000
+  },
+  "code": {
+    "ca66db7e93f24324e183253b32686c562fe68fb1": "e2e34455bc75654fe07bd37d180bfcba06339f1960c0bb2dcb309f5940daf0be",
+    "dddfc76c7436477c19a2ef3b3ec0e7837ac97155": "3b6a8f941e07b0a9893b1cd743d336c0b76e4b355da20a2952a13b73c8be8083"
+  },
+  "dsh": {
+    "files": 37,
+    "package": "@deepseek-ai/dsh",
+    "sha256": "710086fbf04b43b9778edfd904cf353abb634a001868db3d740ddaddbc769d92",
+    "version": "0.2.2-rc.1"
+  },
+  "model": "deepseek-flash",
+  "pricing": {
+    "off_peak": {
+      "hit": 3,
+      "miss": 150,
+      "output": 600
+    },
+    "peak": {
+      "hit": 6,
+      "miss": 300,
+      "output": 1200
+    },
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "unit": "nano-USD per token",
+    "verified_utc": "2026-12-20"
+  },
+  "provider": "deepseek-official",
+  "responses": [
+    "deepseek-flash",
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-1214"
+  ],
+  "retrieval": "LOCAL_BM25",
+  "schema": 1,
+  "sources": {
+    "evaluation/development/flash/multifile/PLAN.md": "c31b1b29910db82349d438db3b6cf6896a212628896ff23cec9955866fa71c02",
+    "evaluation/development/flash/multifile/adapter.mjs": "2811572eb894a533151614558c99af3f4909981cb8f8f8ae62f979c6cba022ba",
+    "evaluation/development/flash/multifile/analysis.py": "ec485dc32673657648f9b60cf20722086fedd7b8c7eb87b4ae4e8ec0dcaf6cb4",
+    "evaluation/development/flash/multifile/checker.py": "4a86a97df4baed3754bd5c355adcf0b06069a51f4c8a7bb6b8065a9082ad20cc",
+    "evaluation/development/flash/multifile/fixtures.py": "f0b768e3ac8f3c5761bb56c2fd10ec0136862121edb9bead4e2f63fa31df05a5",
+    "evaluation/development/flash/multifile/host.py": "16ed12606df2ca400acf0f0637667ed1854a7f30ff3afc10dc2509d629e7d7ee",
+    "evaluation/development/flash/multifile/ledger.py": "389464bc32e84b7f9b2d46446f4cc5ee48e46043fe49790a9b72af4325e2b300",
+    "evaluation/development/flash/multifile/manifest.json": "de0dd17203bdcf9f33d23d3517db3bd10e2192db4c70cefd547173c6b49b5da6",
+    "evaluation/development/flash/multifile/oracle.py": "90333f8792a150271eb97acc9ff4ace06741dd467aaccf087462de930625b77e",
+    "evaluation/development/flash/multifile/protocol.py": "a67c5aedb9edbace95d39b0cd135e7fd7582feb61f2a64b35a892774b275b2fc",
+    "evaluation/development/flash/multifile/qualification.json": "fbb564dee8e81ef04d037699a6dac3faa8b1516319d79648cbacbf93708bd96a",
+    "evaluation/development/flash/multifile/run.py": "1e0a4312f29a2476f05ae68ed5444700a1c56ca42dce040d6ca456b67cdd1af0",
+    "evaluation/development/flash/multifile/score.py": "e818599cd04e09327649918adb7379c5583d356d25e484ad9f276e2cc3f8c261",
+    "evaluation/development/flash/multifile/tasks.py": "c0eb756c550cf3611360b115c634a3ba0c0e753bde63911aa91951915491276e",
+    "evaluation/development/flash/multifile/transport.mjs": "2dbd82238ec361087013eedbbfcc23eb84f0c2df28e4b2694c929fdc08321bcc",
+    "evaluation/development/flash/pilot/adapter.mjs": "181b00142186f746e5c0137cd74293d84696b33b3dda4144a63c34599a7a24e1",
+    "evaluation/development/flash/pilot/billing.py": "9780b4678b661494ec46c2f11f2d7252487bd42a3b0f6dc4a6f94332cc63a6bb",
+    "evaluation/development/flash/pilot/check_minimum.py": "6709c2e89ed7c4c0c2ee7447d8e42a8e3fc57392e4d6f513b4d4345a47606a45",
+    "evaluation/development/flash/pilot/fixtures.py": "44582e2c5975750c09b1ded5417f7fd28c9e1768235f98ddc4324a325ca96aa0",
+    "evaluation/development/flash/pilot/host.py": "ffe0d9255cc3d14be2959faeb9adfa755b1d69569018ccc43c342d6492c5ac29",
+    "evaluation/development/flash/pilot/report.py": "5daa3f1cf04f53319b99306ead8028ca812936a92cf2e3103bf1709b1fa6f667",
+    "evaluation/development/flash/pilot/score.py": "f7dcad0deadd011148424806b2f539ae93e243ddee3f8c2061751e9423240e52",
+    "evaluation/development/flash/pilot/tasks.py": "bcce7a31fcc4e8d6cbcc5f8f79664952de93e0c5c884973940ba1a971717b7b3",
+    "evaluation/development/flash/pilot/transport.mjs": "aead99d552bd07c78bc848d2780af38dadc3d5fe680467073d315b57cc969500",
+    "evaluation/development/flash/versions.py": "bb93716f3acd75cffe4c4d9dc643a06a61d7ccbfd2041ac30d0237a0994577eb",
+    "pyproject.toml": "0a8d9b3a79be7fc0ad1dec234449b41c7d4f4ca94aa0dc553a5b0a6c66318a56",
+    "tests/integration/dsh_multifile_case.py": "ae8c714c5d5eeef4c5a2d75de7be0d11378d324bd938e0c0d2f8e4524b5de263",
+    "tests/unit/test_multifile.py": "5686914805fea0666fd103fedc85fdb2b26c3a9165cf04fd8c79b5f136cb9067",
+    "uv.lock": "02e4b153f12e617124ab697264f329d9602f62a0fcace627e4118abf7acfccdd"
+  },
+  "thinking": "disabled"
+}

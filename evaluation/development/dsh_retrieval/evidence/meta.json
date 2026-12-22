@@ -1,0 +1,264 @@
+{
+  "projects": {
+    "matplotlib": {
+      "history": {
+        "commits": {
+          "in_scope": 109,
+          "not_in_scope": 147
+        },
+        "eligible_sources": 139,
+        "import_summary": {
+          "commits": 256,
+          "created": 128,
+          "facts_sha256": "5dfebd92b16a203bcf727d0f5ddc3337cb94800033015ffc9f9779c7840d6917",
+          "files": 128,
+          "head": "3281435aca318aeaa7edfe0afba31e2bcc91b1d4",
+          "history_sha256": "826e1d40f7459949f1899694368fa1d7d13b97e1f100a783c3ea66935a0c8619",
+          "memory_revision": "1c9122533704e65e62bc188d2ca32c99b5802625",
+          "skipped_changes": 0,
+          "symbol_omissions": 0,
+          "symbol_only_files": 68
+        }
+      },
+      "merges": [
+        {
+          "date": "2026-11-13T21:25:06Z",
+          "id": "matplotlib-01",
+          "merge": "3eafceb086265a509991d14d81d94110ba73584d",
+          "merged": true,
+          "pr": 32437,
+          "repo": "matplotlib/matplotlib"
+        },
+        {
+          "date": "2026-07-27T18:22:22Z",
+          "id": "matplotlib-02",
+          "merge": "97193c659982da6a18264efcb3c46eaee0d63e5c",
+          "merged": true,
+          "pr": 32124,
+          "repo": "matplotlib/matplotlib"
+        },
+        {
+          "date": "2026-07-10T18:16:28Z",
+          "id": "matplotlib-03",
+          "merge": "1b5f69120c24f303bc8e19d6f90f4c209123d394",
+          "merged": true,
+          "pr": 31975,
+          "repo": "matplotlib/matplotlib"
+        },
+        {
+          "date": "2026-09-21T14:40:08Z",
+          "id": "matplotlib-04",
+          "merge": "615ff27caeeeb4934bf9164c51c92706a1cc95a0",
+          "merged": true,
+          "pr": 32120,
+          "repo": "matplotlib/matplotlib"
+        },
+        {
+          "date": "2026-10-30T22:20:51Z",
+          "id": "matplotlib-05",
+          "merge": "77d92769a22458f87ff413301d3513eca117295a",
+          "merged": true,
+          "pr": 32529,
+          "repo": "matplotlib/matplotlib"
+        },
+        {
+          "date": "2026-11-26T00:50:43Z",
+          "id": "matplotlib-06",
+          "merge": "6b7fbe91c227a8e9320e451e6f8b3d3c7cabed25",
+          "merged": true,
+          "pr": 32635,
+          "repo": "matplotlib/matplotlib"
+        }
+      ],
+      "publication": {
+        "built_documents": 128,
+        "documents": 128,
+        "generation": "3e13c3bc587f740d82cb5c1cd6c7249e2939f77073a19f8172adcbcf1866e27c",
+        "indexed_memory_revision": "1c9122533704e65e62bc188d2ca32c99b5802625",
+        "pipeline": "91562c1705cc9f7cac47cf8447422afccc225bf2904aff3bb490d5c356c853f1",
+        "reused_documents": 0
+      },
+      "sha256": {
+        "controls.jsonl": "b9d9d8f5b80c7329ad17ab99688f6d766c34fff31d5db2fbcf7f13e18c3d20ea",
+        "run/complete": "99e01b710369d5811d62b9b960ef01003bc8eac3e0beb97a47f2395f7e7ce291",
+        "run/identity.json": "e293764d0f90378a51cf8f14d49d77284050067de41c1caead04d334e360ac5a",
+        "run/timing.jsonl": "2b138d8cba81b980747427031d6e52565bb1b894c43d0f1c29e72c559def18ca"
+      },
+      "sync_seconds": 509.555
+    },
+    "pytest": {
+      "history": {
+        "commits": {
+          "in_scope": 99,
+          "not_in_scope": 157
+        },
+        "eligible_sources": 69,
+        "import_summary": {
+          "commits": 256,
+          "created": 65,
+          "facts_sha256": "45ee5218674bf46ad66b398b5fee57bbedcdc157f44b883efbd1285cac10c3b7",
+          "files": 65,
+          "head": "27ed4b95be0a0a64d99702a753a02fbeb46c8c0d",
+          "history_sha256": "e1e8a831fcad32632d05ecdce16324bbfb3a202668daddd77971892b80c68e38",
+          "memory_revision": "d399ed6443d944d82142f9be893b9af17b80c4be",
+          "skipped_changes": 0,
+          "symbol_omissions": 0,
+          "symbol_only_files": 17
+        }
+      },
+      "merges": [
+        {
+          "date": "2026-08-18T18:44:15Z",
+          "id": "pytest-01",
+          "merge": "c0ab40c93b3a6bc0c1d586f5c313b265f7ceabed",
+          "merged": true,
+          "pr": 14903,
+          "repo": "pytest-dev/pytest"
+        },
+        {
+          "date": "2026-08-25T06:56:31Z",
+          "id": "pytest-02",
+          "merge": "977575388358e8c00b77a397546304c91dc5794b",
+          "merged": true,
+          "pr": 14811,
+          "repo": "pytest-dev/pytest"
+        },
+        {
+          "date": "2026-08-27T15:33:25Z",
+          "id": "pytest-03",
+          "merge": "814d3da7f473ffde635559af58292ed90f23793d",
+          "merged": true,
+          "pr": 14915,
+          "repo": "pytest-dev/pytest"
+        },
+        {
+          "date": "2026-06-09T15:13:58Z",
+          "id": "pytest-04",
+          "merge": "a8ac094e80df788aec844794170b126eab0be7a4",
+          "merged": true,
+          "pr": 14567,
+          "repo": "pytest-dev/pytest"
+        },
+        {
+          "date": "2026-07-27T19:57:50Z",
+          "id": "pytest-05",
+          "merge": "d575dba9343a4dca757e4be6af82836031f99500",
+          "merged": true,
+          "pr": 14523,
+          "repo": "pytest-dev/pytest"
+        },
+        {
+          "date": "2026-08-20T10:34:44Z",
+          "id": "pytest-06",
+          "merge": "d724e161fbe681edc8dff8308d6523f4f59623a4",
+          "merged": true,
+          "pr": 14774,
+          "repo": "pytest-dev/pytest"
+        }
+      ],
+      "publication": {
+        "built_documents": 65,
+        "documents": 65,
+        "generation": "ac9797f14551fc7105e7c58405a8914e901699d2a508c8c4d503e12a5c1dbb40",
+        "indexed_memory_revision": "d399ed6443d944d82142f9be893b9af17b80c4be",
+        "pipeline": "91562c1705cc9f7cac47cf8447422afccc225bf2904aff3bb490d5c356c853f1",
+        "reused_documents": 0
+      },
+      "sha256": {
+        "controls.jsonl": "3f56e5aa0373e0750088d5143fa5d0f404a04756eb5181029b676fa742a52d38",
+        "run/complete": "99e01b710369d5811d62b9b960ef01003bc8eac3e0beb97a47f2395f7e7ce291",
+        "run/identity.json": "3c151cee27e152c2d9220df4fd2dc6b5cfddc8993b7fdb43d2c39a756f86865c",
+        "run/timing.jsonl": "413694bc6b9acf1d232374793a70f1fb68b557224437039b1308fdaa6e0f7f04"
+      },
+      "sync_seconds": 259.21
+    },
+    "sklearn": {
+      "history": {
+        "commits": {
+          "in_scope": 114,
+          "not_in_scope": 140,
+          "over_24": 2
+        },
+        "eligible_sources": 349,
+        "import_summary": {
+          "commits": 256,
+          "created": 290,
+          "facts_sha256": "c2087f1f9037d29158e7dcbb281781ed670a4b5bb474e9bc8a79ea8da2085987",
+          "files": 290,
+          "head": "d6f188097e255822d99633f13f4d6304cc76a7c8",
+          "history_sha256": "3b49f0216b4f628985f4bc71ffeafe0283050b442a3971a3be97ec16983d7827",
+          "memory_revision": "b84b7c5cdb9b01bb2b6c07fcc857e28fa3ebab82",
+          "skipped_changes": 2,
+          "symbol_omissions": 0,
+          "symbol_only_files": 197
+        }
+      },
+      "merges": [
+        {
+          "date": "2026-12-10T09:41:13Z",
+          "id": "sklearn-01",
+          "merge": "ede4b7e289e9a8053a41e36fe32ae530bda1eac3",
+          "merged": true,
+          "pr": 35679,
+          "repo": "scikit-learn/scikit-learn"
+        },
+        {
+          "date": "2026-11-11T00:00:27Z",
+          "id": "sklearn-02",
+          "merge": "98408191f7e021819b5b39c82db92c116ed03619",
+          "merged": true,
+          "pr": 35050,
+          "repo": "scikit-learn/scikit-learn"
+        },
+        {
+          "date": "2026-09-14T23:26:50Z",
+          "id": "sklearn-03",
+          "merge": "7ed8c95c0ed0475ca7df95989e00f4f4467146d0",
+          "merged": true,
+          "pr": 34659,
+          "repo": "scikit-learn/scikit-learn"
+        },
+        {
+          "date": "2026-09-30T12:08:03Z",
+          "id": "sklearn-04",
+          "merge": "bbf8863a869f118a1a42422d8cc67ec6c07f2fe0",
+          "merged": true,
+          "pr": 34681,
+          "repo": "scikit-learn/scikit-learn"
+        },
+        {
+          "date": "2026-11-02T15:43:36Z",
+          "id": "sklearn-05",
+          "merge": "c62d980f7f17ce53b7f636bf8a9992343c38e42a",
+          "merged": true,
+          "pr": 35253,
+          "repo": "scikit-learn/scikit-learn"
+        },
+        {
+          "date": "2026-11-05T11:17:53Z",
+          "id": "sklearn-06",
+          "merge": "59ec4fb22d2eccd8f6bcbe864c55379e0bcd68ff",
+          "merged": true,
+          "pr": 35261,
+          "repo": "scikit-learn/scikit-learn"
+        }
+      ],
+      "publication": {
+        "built_documents": 290,
+        "documents": 290,
+        "generation": "ab4c40be04c33041cdbbf852b27eac4a51314a8e03031786020a99c02928b7e1",
+        "indexed_memory_revision": "b84b7c5cdb9b01bb2b6c07fcc857e28fa3ebab82",
+        "pipeline": "91562c1705cc9f7cac47cf8447422afccc225bf2904aff3bb490d5c356c853f1",
+        "reused_documents": 0
+      },
+      "sha256": {
+        "controls.jsonl": "133a2b8a296da4b688b8fe1c8906be5a7fcb0b17b85668a500d7a96f6a261368",
+        "run/complete": "99e01b710369d5811d62b9b960ef01003bc8eac3e0beb97a47f2395f7e7ce291",
+        "run/identity.json": "e5ba56cc426c8e19b73f244617800e9b438a7330c1d32d45b7a4e31b7bca9274",
+        "run/timing.jsonl": "050c59f80ab040ba7a5f9f66efba0c71bf01e1a4d04a4371b5eca12a914bd58f"
+      },
+      "sync_seconds": 1087.056
+    }
+  },
+  "selection_sha256": "1bf5de0906815f8bf32b8c2e8256fb4884ba84f96a640c037ec2e301540ab056"
+}

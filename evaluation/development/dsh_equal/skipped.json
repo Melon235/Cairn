@@ -1,0 +1,47 @@
+[
+  {
+    "attempts": [
+      {
+        "eligible": {
+          "3-4": 3,
+          "5-8": 1
+        },
+        "excluded": {
+          "duplicate_or_rejected": 1,
+          "scope": 200,
+          "title": 95
+        },
+        "total": 4,
+        "window": 300
+      },
+      {
+        "eligible": {
+          "3-4": 11,
+          "5-8": 3
+        },
+        "excluded": {
+          "duplicate_or_rejected": 1,
+          "scope": 358,
+          "title": 226
+        },
+        "total": 15,
+        "window": 600
+      },
+      {
+        "reason": "size",
+        "source_files": 103,
+        "tracked": 476,
+        "window": 1200
+      },
+      {
+        "reason": "size",
+        "source_files": 98,
+        "tracked": 463,
+        "window": 1800
+      }
+    ],
+    "project": "pydantic",
+    "repository": "pydantic/pydantic",
+    "tip": "779f9c03144d2732b0d7ec792b6a6507525ae098"
+  }
+]

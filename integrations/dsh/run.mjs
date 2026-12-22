@@ -1,0 +1,165 @@
+/** Run one task with the local dsh installation in a disposable Cairn profile. */
+import { spawnSync } from "node:child_process";
+import {
+  accessSync, constants, existsSync, mkdtempSync, readFileSync, readdirSync,
+  realpathSync, rmSync, statSync, writeFileSync,
+} from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { dirname, isAbsolute, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { install, minimumFrom, profile } from "./install.mjs";
+import { fetchMemory, render } from "./index.mjs";
+import { host } from "./retrieval.mjs";
+import { DSH_VERSION, flashFlags, fromFlags, verifyDump } from "./flash.mjs";
+
+// Prefer an explicit executable. The WSL installation may live only in
+// npm's local cache rather than on PATH. Never download or execute npx.
+function binaryPath() {
+  const root = join(homedir(), ".npm", "_npx");
+  const bins = (process.env.PATH || "").split(":").filter(isAbsolute).map(dir => join(dir, "dsh"));
+  if (existsSync(root)) {
+    for (const item of readdirSync(root)) {
+      if (/^[a-f0-9]{16}$/.test(item)) bins.push(join(root, item, "node_modules/.bin/dsh"));
+    }
+  }
+  const matches = new Set();
+  for (const candidate of bins) {
+    if (!existsSync(candidate)) continue;
+    try {
+      const path = entry(candidate);
+      const meta = statSync(path);
+      if ([0, process.getuid()].includes(meta.uid) && !(meta.mode & 0o022)) matches.add(path);
+    } catch { /* skip unrecognized or incomplete packages */ }
+  }
+  if (matches.size !== 1) throw new Error("Set DSH_BIN to the trusted absolute dsh executable");
+  return [...matches][0];
+}
+
+function entry(binary) {
+  if (!binary || !isAbsolute(binary)) throw new Error("Supply --dsh /absolute/path/to/dsh");
+  const file = realpathSync(binary);
+  const dir = dirname(dirname(file));
+  const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+  if (pkg.name !== "@deepseek-ai/dsh" || pkg.version !== DSH_VERSION ||
+      realpathSync(join(dir, pkg.bin.dsh)) !== file) {
+    throw new Error("Expected installed @deepseek-ai/dsh 0.2.2-rc.1");
+  }
+  return file;
+}
+
+function settings(opts) {
+  return {
+    ...fromFlags(opts),
+    managed: !opts["env-only"], scope: opts.scope, traceDir: opts["trace-dir"], minimum: minimumFrom(opts.minimum),
+    atlasLocal: opts["atlas-local"], retrieval: opts.retrieval, readerSocket: opts["reader-socket"], details: opts.details && !opts["no-details"],
+    sourceRoot: opts["source-root"], testsRoot: opts["tests-root"], checkLabels: opts["check-labels"],
+    entryLimit: opts["entry-limit"] === undefined ? undefined : Number(opts["entry-limit"].trim() || NaN),
+    memoryBytes: opts["memory-bytes"] === undefined ? undefined : Number(opts["memory-bytes"]),
+    stepBytes: opts["step-bytes"] === undefined ? undefined : Number(opts["step-bytes"]),
+    historyBytes: opts["history-bytes"] === undefined ? undefined : Number(opts["history-bytes"]),
+    toolBytes: opts["tool-bytes"] === undefined ? undefined : Number(opts["tool-bytes"]),
+  };
+}
+
+// Exercise precisely the profile's reader without loading dsh, a model, or its credentials.
+export async function recallCheck(opts, task) {
+  const config = profile(resolve(opts.cairn), settings(opts)).at(-1).insert[0].config;
+  const memory = await fetchMemory(config.executable, process.cwd(), task, AbortSignal.timeout(225000),
+    config.scope, config.minimum, config);
+  const text = render(memory, config.memoryBytes);
+  return {
+    ranking: memory.ranking, retrieval: memory[host], partial: memory.partial,
+    rules: memory.rules.length, evidence: memory.evidence.length, wiki: memory.wiki.length,
+    links: memory.links?.length ?? 0, more: memory.more?.length ?? 0,
+    displayBytes: Buffer.byteLength(text),
+  };
+}
+
+export function launch(opts, task) {
+  const binary = opts.dsh ? entry(opts.dsh) : binaryPath();
+  const executable = resolve(opts.cairn);
+  accessSync(executable, constants.X_OK);
+  const managed = !opts["env-only"];
+  const original = process.env.DSH_HOME || join(homedir(), ".dsh");
+  const credentials = resolve(original, ".credentials.yaml");
+  if (!opts.check && managed && !existsSync(credentials)) {
+    throw new Error("Missing dsh managed credentials. Use --env-only for an existing environment binding.");
+  }
+  const home = mkdtempSync(join(tmpdir(), "cairn-dsh-"));
+  try {
+    const folder = install(home, "cairn", executable, settings(opts));
+    const path = join(folder, "cordis.patch.yml");
+    const patch = JSON.parse(readFileSync(path, "utf8"));
+    if (managed) {
+      patch.find(row => row.id === "credentials").config = { path: credentials, watch: false };
+    }
+    if (!opts.preset) {
+      for (const id of ["llm-retry", "tool-web", "tool-subagent", "tool-subagent-control",
+        "tool-subagent-fork", "tool-workflow"]) patch.push({ id, disabled: true });
+    }
+    writeFileSync(path, JSON.stringify(patch));
+    const env = { ...process.env, DSH_HOME: home };
+    if (opts["reader-socket"]) {
+      // Database and index bindings belong exclusively to the separate reader.
+      for (const key of Object.keys(env)) if (key.startsWith("CAIRN_")) delete env[key];
+    }
+    delete env.DEEPSEEK_BASE_URL;
+    if (managed) delete env.DEEPSEEK_API_KEY;
+    const flags = opts.check ? ["--dump-config"] : ["--permission-mode", "workspace-write", "-"];
+    const child = spawnSync(process.execPath, [binary, "--profile", "cairn", ...flags], {
+      env, input: task, stdio: ["pipe", opts.check ? "pipe" : "inherit", "inherit"],
+      encoding: "utf8",
+    });
+    if (child.error) throw child.error;
+    if (child.status !== 0) return child.status ?? 1;
+    if (opts.check) {
+      if (opts.preset === "flash") verifyDump(binary,child.stdout);
+      if (!["cairn-recall", "cairn-dsh", "deepseek-flash"].every(k => child.stdout.includes(k))) {
+        throw new Error("Expected profile entries not found");
+      }
+      console.log("dsh profile resolves cairn-dsh and deepseek-flash (configuration only)");
+    }
+    return 0;
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+}
+
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      ...flashFlags,
+      dsh: { type: "string", default: process.env.DSH_BIN },
+      cairn: { type: "string", default: fileURLToPath(new URL("../../.venv/bin/cairn", import.meta.url)) },
+      "env-only": { type: "boolean", default: false },
+      scope: { type: "string" },
+      "trace-dir": { type: "string" },
+      "source-root": { type: "string" }, "tests-root": { type: "string" },
+      "check-labels": { type: "boolean", default: false },
+      "tool-bytes": { type: "string" },
+      "step-bytes": { type: "string" }, "history-bytes": { type: "string" },
+      minimum: { type: "string" },
+      details: { type: "boolean", default: true },
+      "no-details": { type: "boolean" },
+      retrieval: { type: "string" },
+      "reader-socket": { type: "string" },
+      "recall-check": { type: "boolean" },
+      "atlas-local": { type: "boolean", default: false },
+      "memory-bytes": { type: "string" },
+      "entry-limit": { type: "string" },
+      check: { type: "boolean", default: false },
+    },
+  });
+  if (!values.check && positionals.length !== 1) {
+    throw new Error('Expected one task in quotes, or "-" for standard input');
+  }
+  if (values.scope) values.scope = JSON.parse(values.scope);
+  const task = values.check ? "" : positionals[0] === "-" ? readFileSync(0, "utf8") : positionals[0];
+  if (!values.check && !task.trim()) throw new Error("Empty task");
+  if (values["recall-check"]) {
+    if (values.check) throw new Error("Choose --check or --recall-check");
+    console.log(JSON.stringify(await recallCheck(values, task)));
+  } else process.exitCode = launch(values, task);
+}

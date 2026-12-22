@@ -1,0 +1,866 @@
+[
+  {
+    "cite_required": true,
+    "entry": "app/box_plan.py",
+    "expected": "YES",
+    "helpers": [
+      "app/net_weight.py",
+      "app/boxes_needed.py"
+    ],
+    "hidden": null,
+    "id": "M01",
+    "kind": "inspect",
+    "language": "zh",
+    "minimum": "d2596d5bbb92532738e46cc1c8509397eec85f686b3c57a2a809359a3f5b2a31",
+    "name": "box_plan",
+    "order": "GAB",
+    "policies": {
+      "A": "c0fa5d9731da09c22c6a5b723845a28a023868867d1d8986d851b41841b4f727",
+      "B": "33c0da6fe4afb13fce5ee47a82e67c29d72891dbb55df6734b324898fe5b35b0"
+    },
+    "project": "freight",
+    "prompt": "bf07f4340adebd6e99baaaa0890d073de1c7e494cd2e277b1fae4bc9a0d7ff0b",
+    "reference": null,
+    "workspace": "ab0b823cf9f899273bf81e9825c0c7c44e3d54a9a4665e0805730d91be5490a0"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/billing_window.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/offset_bucket.py",
+      "app/bucket_bounds.py"
+    ],
+    "hidden": "00e4ddbe69603b21cf9a947d7b4b9646a0867225eb43857dc78e97a4d3e72e24",
+    "id": "M02",
+    "kind": "repair",
+    "language": "en",
+    "minimum": "8afb2a0eadbfc0a5f0505c14312902cf67df478a77513333d7ce02fdaeaf7843",
+    "name": "billing_window",
+    "order": "GAB",
+    "policies": {
+      "A": "3a8892b94ff209450decf184bcbf45b863d9213a7cb7dd2f2658ad8294b0fec0",
+      "B": "6d4884c0c8d1b2a2fc8431c68194c256dfb8490db13b2b11f7c1946d147cf247"
+    },
+    "project": "ledgerlab",
+    "prompt": "7054e615357c124c2136cb4969755a810f0af7bef08e4acd8401419300b80ac0",
+    "reference": "51162315159b56098f678124d200f34f059593587f5b1df6e6eec73009689ff9",
+    "workspace": "8b279ba3ae9698102dbabee5f4953ca8f5b2b0edb207c23209ffc62d1001129c"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/meeting.py",
+    "expected": "YES",
+    "helpers": [
+      "app/extend_interval.py",
+      "app/overlaps.py"
+    ],
+    "hidden": null,
+    "id": "M03",
+    "kind": "inspect",
+    "language": "zh",
+    "minimum": "a5a35f96f835eb60ce40aec1a3f4f388cb45be3d6dff5f3b9f81f3f4c6d7108c",
+    "name": "meeting",
+    "order": "BGA",
+    "policies": {
+      "A": "874c905f0e00447be4b3eb1b062930945908f2d71ec8353b0a2075981e53262b",
+      "B": "8fb8a33f8617372a3c1c9080a431d1e9e06d0c25641be1a0dc1ebc725f0c062b"
+    },
+    "project": "shifts",
+    "prompt": "2966aff76e1153b605d83f5046b5e54f23bb477b3b9aeb58c67c48664752889c",
+    "reference": null,
+    "workspace": "3c39c8c9ac1513d8b8af41887151491236af8a423f52ff6f1fec18d228e26db9"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/rate_series.py",
+    "expected": "YES",
+    "helpers": [
+      "app/steps.py",
+      "app/count_jumps.py"
+    ],
+    "hidden": null,
+    "id": "M04",
+    "kind": "inspect",
+    "language": "en",
+    "minimum": "d4d9342869ccf5d970c0609a0419cf991278642f669c42dd5c56bf6608793c2e",
+    "name": "rate_series",
+    "order": "BGA",
+    "policies": {
+      "A": "4e6cb1cbfe76f9a8e63a50170ad247b924b31f40c0e17f76156c22b37e8aa07d",
+      "B": "4fafbcc51b7f3acfb00e033ce377fcc9d3b0593aa1a8f6671eac411919f131b2"
+    },
+    "project": "telemetry",
+    "prompt": "4abf1c706d5fa4c36ec44ab84da2e613193ef5ecb65054fd4d25710edc6399b1",
+    "reference": null,
+    "workspace": "24c9ad760aac3d44f3bf66eec48eddda6ab1857f88eaeef9676d7db2c16cb5ae"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/restock.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/short_lines.py",
+      "app/order_lots.py"
+    ],
+    "hidden": "f23cbb5ffa4925eead4352f1edc362dff5387f22577c105fdc3ea07ea8c0bedc",
+    "id": "M05",
+    "kind": "repair",
+    "language": "zh",
+    "minimum": "d8483b43f1f5d055f715b9cb84240cd9e1db396fee19f058caf81212567b9325",
+    "name": "restock",
+    "order": "AGB",
+    "policies": {
+      "A": "de0cfa4032ca851685a8307b0ea6c54f43dee85351115fcbdd4aed2659fb5a59",
+      "B": "32fdce030709605b728c75bd9cfdd387a572b51be5bc0090503fdb83f012d29e"
+    },
+    "project": "stockroom",
+    "prompt": "00ed5ef79481e9c9748f8a00eb36c9f7f143dbb1d7621b3354913d2c6b9340ee",
+    "reference": "6750b0fe73212953262e084c21b7c9b6c4492cf25d5886098da2b0fc1edb5b3b",
+    "workspace": "76222ef3ee4534580de6cfa660067cd349eee77c20919ae74993ae98aadb5348"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/label.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/clean_token.py",
+      "app/title_tail.py"
+    ],
+    "hidden": "5414c07865c119a955fe2d3cf50eee6ddb733b7badd7e901d30e5328b35ae49c",
+    "id": "M06",
+    "kind": "repair",
+    "language": "en",
+    "minimum": "d34743735f126bb271324dfaa2a2203f6ac8b2528236fe006a6c35b52ff680d1",
+    "name": "label",
+    "order": "AGB",
+    "policies": {
+      "A": "2872a9b6f6a30e02fc665c8869c3aba87ffcfaa3d1803db61ada481721772a63",
+      "B": "5fbdac0318908c5cd1e93d77580b50ebd2eb424488e5b6d5b9e744a85ca6a16d"
+    },
+    "project": "catalog",
+    "prompt": "1f02dbc1175aefd2ffa7d77ff6922d99d3e18942eb4b14d04eb1e0c315b6e316",
+    "reference": "3b9dda5324a539b61e4f097f58afaa83edbcf55455557f7c71f4942cd5bac465",
+    "workspace": "1a4da6f312e009a5b2f8fc91215a25a7d709f6566e57a3bee5e21772bc590b78"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/dock_fee.py",
+    "expected": "NO",
+    "helpers": [
+      "app/occupied_slots.py",
+      "app/invoice_units.py"
+    ],
+    "hidden": null,
+    "id": "M07",
+    "kind": "inspect",
+    "language": "en",
+    "minimum": "e8b9200dfe5525662ea48e71f1d5bd685ec609988352d3d7b91f273467096625",
+    "name": "dock_fee",
+    "order": "GBA",
+    "policies": {
+      "A": "212a7b18661a443b451dea54b5ab9e6d940173e15670bb117e2856f185203e65",
+      "B": "5dbd6979a82a02686a2a41f1db64147b9d3d3beb9e957f32d5be4c324fbc88f3"
+    },
+    "project": "freight",
+    "prompt": "41441bcfc88f859fa42f03e314ca2981905281e982018f095d4aa682eec2f334",
+    "reference": null,
+    "workspace": "ab0b823cf9f899273bf81e9825c0c7c44e3d54a9a4665e0805730d91be5490a0"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/credit_note.py",
+    "expected": "NO",
+    "helpers": [
+      "app/apply_floor.py",
+      "app/rebate.py"
+    ],
+    "hidden": null,
+    "id": "M08",
+    "kind": "inspect",
+    "language": "mixed",
+    "minimum": "b1b6f7c3d393b97c4f317bb69f4765d142e00499606645c6f87def2cd4680949",
+    "name": "credit_note",
+    "order": "GBA",
+    "policies": {
+      "A": "3b27722e3a741e5e3dda4394f7ff4f25cacc13fee64bd03a649ea2e98f6b0b0d",
+      "B": "4009d9f9f2d85697a4a0e1308402c9534b89192723ceb6a91880a14f547214ff"
+    },
+    "project": "ledgerlab",
+    "prompt": "b7adc1ef87a1ef6a0c7be95abb71021956fe303c8a96158c3617acb2fa765b7f",
+    "reference": null,
+    "workspace": "8b279ba3ae9698102dbabee5f4953ca8f5b2b0edb207c23209ffc62d1001129c"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/clock_face.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/wrap_clock.py",
+      "app/split_clock.py"
+    ],
+    "hidden": "ae7ded8272acc4ba30ddd46baf95f564a6603736e8387311a92e1c4e5c8eff0e",
+    "id": "M09",
+    "kind": "repair",
+    "language": "en",
+    "minimum": "12c54a45b33af9a32bf1f060148850962b775d36ab09a262b386276e3232ef0b",
+    "name": "clock_face",
+    "order": "BAG",
+    "policies": {
+      "A": "ea69223ffee74f566a0b659c4a8b2c304f91067acff6318750ed27e4b3940294",
+      "B": "7bc52124831cc86ac4fdd2d2c3c96f05cc5f8e0fc424ade4e6114619a0a933c2"
+    },
+    "project": "shifts",
+    "prompt": "a7a5c05360c7c5fd37461c0b13e743ba4b3bcdb8de4560606cf8265d3cde387e",
+    "reference": "cadadf68e73611af687625d8e1064dc43b4249d1d9a84c575c9959cba374a0c8",
+    "workspace": "3c39c8c9ac1513d8b8af41887151491236af8a423f52ff6f1fec18d228e26db9"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/sensor_id.py",
+    "expected": "NO",
+    "helpers": [
+      "app/device_trim.py",
+      "app/unit_tag.py"
+    ],
+    "hidden": null,
+    "id": "M10",
+    "kind": "inspect",
+    "language": "mixed",
+    "minimum": "398efeaad10e8c325605d32815440982ef6e5f4c3a83427d91d30579d39bf9d8",
+    "name": "sensor_id",
+    "order": "BAG",
+    "policies": {
+      "A": "f845eccdb3ed679372e62ee83516b47355475c28e4eab564d0ced30faf6a350c",
+      "B": "8ce66e32d37dcb6f2060cc5f66e55336b1a8ec007f2721b9a1ce78f557ebc9d2"
+    },
+    "project": "telemetry",
+    "prompt": "e12f5d0e3453be0202f29874f10e3ec0966681a818a32fc968524ba2eab5b235",
+    "reference": null,
+    "workspace": "24c9ad760aac3d44f3bf66eec48eddda6ab1857f88eaeef9676d7db2c16cb5ae"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/top_values.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/price_floor.py",
+      "app/leaders.py"
+    ],
+    "hidden": "b89e23784b72cf63de38a9146eaaf3a0223bca625b18860de450013c65ccbb56",
+    "id": "M11",
+    "kind": "repair",
+    "language": "en",
+    "minimum": "aeda0cb5515980571b5982f406e33cd9cf39f36dbce42f8c5e398051ffba451e",
+    "name": "top_values",
+    "order": "ABG",
+    "policies": {
+      "A": "0af0ba33303e6d5d069821df8017d606ce670b76253e0cc9e7b8db7f5eb1b3f0",
+      "B": "f12af14ddb58c8596680b873be291bef9cb190994719752320e7659686a46e3a"
+    },
+    "project": "stockroom",
+    "prompt": "26c9c8ed2880bfb8ec4726df0fbf3a398e239d1bd439e0a256b2f41ede67a4a3",
+    "reference": "1be24e0638743e0946d6a5c70e4e2a41fe3a2fbb3afcd39bca1acc9b534f6550",
+    "workspace": "76222ef3ee4534580de6cfa660067cd349eee77c20919ae74993ae98aadb5348"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/chapters.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/bound_pages.py",
+      "app/split_pages.py"
+    ],
+    "hidden": "df3b9205e9cc0e43b2aeb17e810e1af35cf0a195dcddb759288b1c7292feeb20",
+    "id": "M12",
+    "kind": "repair",
+    "language": "mixed",
+    "minimum": "250555aced99172aff1c4ae5091ae8f9473923c64e156ae860468c7f1c2cc0b8",
+    "name": "chapters",
+    "order": "ABG",
+    "policies": {
+      "A": "6b62aafc9cd9133cdbfe580723c16dc55dc13030eafe86d3619384000447c320",
+      "B": "2c52cd8e6ed571deeaf8674cd1361ad34b243bd37e3234b0d2b598652d93e1c4"
+    },
+    "project": "catalog",
+    "prompt": "137838e45d10c4b2016a27fa234a8e18d6a83220433e2f2c86b22d1c7c199433",
+    "reference": "38df2636c23c9ddb266c5fd48961c35a0cb52f31c5978c47a5ca600a3cc0688a",
+    "workspace": "1a4da6f312e009a5b2f8fc91215a25a7d709f6566e57a3bee5e21772bc590b78"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/route_tag.py",
+    "expected": "YES",
+    "helpers": [
+      "app/depot_name.py",
+      "app/compact_prefix.py"
+    ],
+    "hidden": null,
+    "id": "M13",
+    "kind": "inspect",
+    "language": "mixed",
+    "minimum": "daf47a3c1bdaff9dfd7a25585cb04b620a5ad1d5130ce6c73bc86e9eda1b6c95",
+    "name": "route_tag",
+    "order": "AGB",
+    "policies": {
+      "A": "99bd4d3dffd4be57fa64fde99110b26cda66e42f875592167bb71b381e4012c0",
+      "B": "f26e0d4de4f1a90ce21d6602c99f4ade67caa234ed5a1a6d9dd318e33a1c42c5"
+    },
+    "project": "freight",
+    "prompt": "fc9a87be89b3878d5f9ab75ce9ad402fd42d83aedd2e5ddcd1dff9fcefeb5c46",
+    "reference": null,
+    "workspace": "ab0b823cf9f899273bf81e9825c0c7c44e3d54a9a4665e0805730d91be5490a0"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/taxed_total.py",
+    "expected": "YES",
+    "helpers": [
+      "app/sum_items.py",
+      "app/tax_up.py"
+    ],
+    "hidden": null,
+    "id": "M14",
+    "kind": "inspect",
+    "language": "zh",
+    "minimum": "330cabfb5e5f79d7eb250e28f8045620bfd884c7247ce29e72791f653e0395b4",
+    "name": "taxed_total",
+    "order": "AGB",
+    "policies": {
+      "A": "7a3cc026d90c1df781bde1df71f35d51423ea87c653a369c900f3b0f4f2345d1",
+      "B": "a08e8065a4f5039356138f5ea7789bbb3a2fbe10ef651de7b7b107506bc06963"
+    },
+    "project": "ledgerlab",
+    "prompt": "94026d664d244041e3fc37a746ad6bb3f00254267b286c40dfbebb1fed20c73d",
+    "reference": null,
+    "workspace": "8b279ba3ae9698102dbabee5f4953ca8f5b2b0edb207c23209ffc62d1001129c"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/recent_dates.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/last_records.py",
+      "app/dates_over.py"
+    ],
+    "hidden": "3e697cc0830754068e6ff346b1fa51ba39998e6b8104288469a03ef8771930b7",
+    "id": "M15",
+    "kind": "repair",
+    "language": "mixed",
+    "minimum": "26a9ba0540d3d3b829d37d0dc6071aa457d443c61f0b61309325d84f350ad5bc",
+    "name": "recent_dates",
+    "order": "GAB",
+    "policies": {
+      "A": "13454c843f1f488d49d581568199ccdb24cdc2a92272d5e51d03fea6bc4ea319",
+      "B": "6becb2b1c5c48a13d6ba875f2153cca4854b38e7ecb635b6dcc29f75dfae3ea2"
+    },
+    "project": "shifts",
+    "prompt": "876f85272d3457a400e713c05d3153e421a9658e48dfe8133ef55792c4874c9a",
+    "reference": "2c1dd4ca122c604f16ceaac9374dc8c5cadd34af93f15857d5f550d15baf0119",
+    "workspace": "3c39c8c9ac1513d8b8af41887151491236af8a423f52ff6f1fec18d228e26db9"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/smooth.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/rolling_total.py",
+      "app/spikes.py"
+    ],
+    "hidden": "87480bbaddc0acbedc94c4c8bc349e97d01bb3b99563a2893ae4f43bd8316223",
+    "id": "M16",
+    "kind": "repair",
+    "language": "zh",
+    "minimum": "36cb9d41d1c8b1f449a4e82833b17f45b629ea48bd73d58e2f869f8c64760850",
+    "name": "smooth",
+    "order": "GAB",
+    "policies": {
+      "A": "7b2418f3b5931af37e04c37d585dec64fb8ef91f446e3e32019eb9b0b161bdbb",
+      "B": "ff5b27987cfffac332cd4e55f8af67314ea70fab4268b69c2b19bd8c28d9a8f4"
+    },
+    "project": "telemetry",
+    "prompt": "d98ebc5f408cfcd7104a3be6ea7fd6bf49b0c533f9329dadf6f6c24242d03318",
+    "reference": "8b4763d0c93ecfdab526c38454f840b66746a6a579a254b87d228b65852f7af0",
+    "workspace": "24c9ad760aac3d44f3bf66eec48eddda6ab1857f88eaeef9676d7db2c16cb5ae"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/floor_stock.py",
+    "expected": "YES",
+    "helpers": [
+      "app/units_left.py",
+      "app/minimum_lot.py"
+    ],
+    "hidden": null,
+    "id": "M17",
+    "kind": "inspect",
+    "language": "mixed",
+    "minimum": "aa5af153fc0f7c94bfd6ec34c9ee205914f64a1c93b69fb02b0063472a21a86b",
+    "name": "floor_stock",
+    "order": "BGA",
+    "policies": {
+      "A": "828f609370e85cdc17425758d833308b97343f01a1b1adfc13b75dbed1f67a1a",
+      "B": "ac5a766885cee7715f661e32ad4ab2c497b239a527ab2116faa144d090e6cb5b"
+    },
+    "project": "stockroom",
+    "prompt": "d9eb62c0ceeb1b3bb77cc7da5ec671f80d5655513104ccd5231ce9773a7df638",
+    "reference": null,
+    "workspace": "76222ef3ee4534580de6cfa660067cd349eee77c20919ae74993ae98aadb5348"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/lookup.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/index_titles.py",
+      "app/first_match.py"
+    ],
+    "hidden": "583a3c068867f8b2fec8609767cb823c8535ae3711278dccc2face6282d39a70",
+    "id": "M18",
+    "kind": "repair",
+    "language": "zh",
+    "minimum": "3f413421f333d53adba7425a9110fa9d37399d84ef6fb944e770229d2da5813f",
+    "name": "lookup",
+    "order": "BGA",
+    "policies": {
+      "A": "c9aad70533c10f9c25f9364ed3d985a06a3c61df450da599e3354a1a0a503b33",
+      "B": "1a0ca4d150a5890ec315d8848311870254e846f04a3dea143763005a7e81bbb9"
+    },
+    "project": "catalog",
+    "prompt": "7a81c1f035a14c8d741623518cc60b5dc4f19602b0d68325acc799c6917dd8f6",
+    "reference": "d6d4f251674ee257ac9652adcd82ac47316dca2c2bf67d16442eb274d9e4f758",
+    "workspace": "1a4da6f312e009a5b2f8fc91215a25a7d709f6566e57a3bee5e21772bc590b78"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/pallets.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/pack_groups.py",
+      "app/spare_places.py"
+    ],
+    "hidden": "287150528f340c92ba8bca7aa8cd5001224bdcf2a09ed52d01d5037163fe2173",
+    "id": "M19",
+    "kind": "repair",
+    "language": "zh",
+    "minimum": "85e0c4efd845c843e14c74761faa8d509329aaad8f93cb55839c1678c47f09a6",
+    "name": "pallets",
+    "order": "ABG",
+    "policies": {
+      "A": "f3c0d16dbad54e561ad2094c2a946476634a12258d4af5356794040e31f1138b",
+      "B": "0e8f7e8cd12f3d872b2dd20bd279dabe4b90108df82f14afd42668621e087b42"
+    },
+    "project": "freight",
+    "prompt": "744c038933e384318bc176495b51e14f06ce3e831913c9018d421f851ba8271c",
+    "reference": "7698c50a6679cd5a37d3fc2e4612bd491c5000fa31d715d9aa8fdd531081daab",
+    "workspace": "ab0b823cf9f899273bf81e9825c0c7c44e3d54a9a4665e0805730d91be5490a0"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/balance_due.py",
+    "expected": "NO",
+    "helpers": [
+      "app/reserve_cash.py",
+      "app/is_due.py"
+    ],
+    "hidden": null,
+    "id": "M20",
+    "kind": "inspect",
+    "language": "en",
+    "minimum": "edc25458f5ed4b60041de2e90b14da1114344d44f2d5cdfeddb30b7605f5b18d",
+    "name": "balance_due",
+    "order": "ABG",
+    "policies": {
+      "A": "d6c0e46b99f08eeb05861ad2a88ffe4e6c3c42ce529f939c37143c9c6c3468c3",
+      "B": "07338b5e37f0f8ba399fa5f21b102b69a9073b5e5dd45a8eda451e7a250cf545"
+    },
+    "project": "ledgerlab",
+    "prompt": "37c3778a5aa3f037081c27711e5ecd288a8a15f757fbe4b6863f28fbf1885c77",
+    "reference": null,
+    "workspace": "8b279ba3ae9698102dbabee5f4953ca8f5b2b0edb207c23209ffc62d1001129c"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/coverage.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/paid_span.py",
+      "app/round_span.py"
+    ],
+    "hidden": "f6c512e02ccb6f610e835e979921ae8dda24a89d3996890d1b68e6ec2ec9fa97",
+    "id": "M21",
+    "kind": "repair",
+    "language": "zh",
+    "minimum": "dd54d7197c80caf9cf9b1caca41ad5c6654f3a4ce97e3be100bdec0a3b4c397a",
+    "name": "coverage",
+    "order": "GBA",
+    "policies": {
+      "A": "e7a037bb8d9750527c0269f692ce19331c44be5e0ed7fc998fa36da10ffdaacb",
+      "B": "cc11bf8d909fa6234fcfb25c4ce5727e7576f9bed367ff6ccb61c0a4455b6b93"
+    },
+    "project": "shifts",
+    "prompt": "12d7a21fd531f6bdeb27e31a66af1d17d0560dde7c2e57299947fb5bd96ba15d",
+    "reference": "1a33b632543b832fb8aac8af1cefda233d335e0c8c7a6ac91fd6084c7039b1ca",
+    "workspace": "3c39c8c9ac1513d8b8af41887151491236af8a423f52ff6f1fec18d228e26db9"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/heartbeat.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/sample_stride.py",
+      "app/last_seen.py"
+    ],
+    "hidden": "86f6036ec5c859e0012fd4d7b6ad28ab282672771b76b0d6634e749c9a6226d9",
+    "id": "M22",
+    "kind": "repair",
+    "language": "en",
+    "minimum": "e760b067643e56dbd646c8c8780f2769a6aeff3182f43e96ec81075758d8c777",
+    "name": "heartbeat",
+    "order": "GBA",
+    "policies": {
+      "A": "a971c7ac5a6373a01faca0f319df7c61a1e10ea4ff1d7c80448794c542e0dc11",
+      "B": "fb11e79dc0450f0aaf7a146e05e0c0226c5553e26b63b34a29aa7411a4bfba77"
+    },
+    "project": "telemetry",
+    "prompt": "73efd80c1bc5ddc6dee0c5a49eb815dbf97699abf3c484e060323de37d72fd83",
+    "reference": "020a82f0814385dea9caf44a7814e92288207e60f869c4589790a4a04986d67c",
+    "workspace": "24c9ad760aac3d44f3bf66eec48eddda6ab1857f88eaeef9676d7db2c16cb5ae"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/count_skus.py",
+    "expected": "NO",
+    "helpers": [
+      "app/normalize_sku.py",
+      "app/unique_count.py"
+    ],
+    "hidden": null,
+    "id": "M23",
+    "kind": "inspect",
+    "language": "zh",
+    "minimum": "08bf629100335545d64e8fc9ad644a856ce68977854b3e4c227b446b83cc5bb8",
+    "name": "count_skus",
+    "order": "BAG",
+    "policies": {
+      "A": "dd91b2113acfb3b089c58e46243087f9d3a8c29cfde287ff2c3fbbf6eee7ca27",
+      "B": "2cf913da98be2feb6f1f10b939b4295d84ebb179300c998f1d489851128778f7"
+    },
+    "project": "stockroom",
+    "prompt": "b514cefe32674cc0c782bcbc248e12981101e7587484e4a736271d2006b91a4d",
+    "reference": null,
+    "workspace": "76222ef3ee4534580de6cfa660067cd349eee77c20919ae74993ae98aadb5348"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/edition.py",
+    "expected": "NO",
+    "helpers": [
+      "app/strip_code.py",
+      "app/padded.py"
+    ],
+    "hidden": null,
+    "id": "M24",
+    "kind": "inspect",
+    "language": "en",
+    "minimum": "cbcf738941c36c99918bcf1bf734c280d19017b61f571c15f2c7802cd54c92fe",
+    "name": "edition",
+    "order": "BAG",
+    "policies": {
+      "A": "28dffbaeaa8ae22daa359c2e1db290ed54c9751f2872021b75625b5eb1d66112",
+      "B": "53240d0977af60406926d36de71cfbd269c569e74678ff010e1407d5dcd08db3"
+    },
+    "project": "catalog",
+    "prompt": "2658b9a56a4f54674fb41b9ef7bc1a3f5815a2aed882aaff4ca7b13020a75824",
+    "reference": null,
+    "workspace": "1a4da6f312e009a5b2f8fc91215a25a7d709f6566e57a3bee5e21772bc590b78"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/transfer.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/pick_loads.py",
+      "app/distribute.py"
+    ],
+    "hidden": "b0a1c95a395095b427b200f53f5a7267030bf3ee4829819e515a3b3e33d93e24",
+    "id": "M25",
+    "kind": "repair",
+    "language": "en",
+    "minimum": "25c004e8357fbe62c9884fa1dec84f572064ca318a97581173028067ee90fd4a",
+    "name": "transfer",
+    "order": "BGA",
+    "policies": {
+      "A": "3a12f69a1414d53ac317e7be3e1b07f0e447a912b2e448b05e1eabc7e383053f",
+      "B": "eca3fe9d54399b329427eb4b9047dace18b35b061da82712d6a05dc289f684ea"
+    },
+    "project": "freight",
+    "prompt": "7f8fba1271583a96b4b991c4bfc8d41051347d9bf186873fc53e4ee65b7ec839",
+    "reference": "b30a4ac328c50f6b61174b6ca957aebe4fe7542f406e6de60d30290677135eb0",
+    "workspace": "ab0b823cf9f899273bf81e9825c0c7c44e3d54a9a4665e0805730d91be5490a0"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/refund_split.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/cap_refund.py",
+      "app/prorate.py"
+    ],
+    "hidden": "5071d02ef2f3950ff34829968c2338162d715febb2a8879b05e245543bdddb6f",
+    "id": "M26",
+    "kind": "repair",
+    "language": "mixed",
+    "minimum": "262c965c78632e6a82f9bf742b66d70073c31b7f517816dc92a8620504dd88b4",
+    "name": "refund_split",
+    "order": "BGA",
+    "policies": {
+      "A": "35da4969ae6f3f7a67dc7add46f7f5ad8c2adc29a748627639f91228fa5c01f0",
+      "B": "22e26d1914216c07e64d8d87ab39c7c135c9d54a8c3bf1c36aaae672f4a78771"
+    },
+    "project": "ledgerlab",
+    "prompt": "dc4c6e713f29febabdf08c352eb573c89ed8f01c78ee34c6dd54e84266f83982",
+    "reference": "cefc97952ed92dfb799e2904b06174cef09c4a9236ca7a6fbaf81a1d2a726d22",
+    "workspace": "8b279ba3ae9698102dbabee5f4953ca8f5b2b0edb207c23209ffc62d1001129c"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/arrival.py",
+    "expected": "YES",
+    "helpers": [
+      "app/shift_minute.py",
+      "app/to_day.py"
+    ],
+    "hidden": null,
+    "id": "M27",
+    "kind": "inspect",
+    "language": "en",
+    "minimum": "d2ade01ec512c50307494fc789b57dfa96b99a3def02ba57c7ef25776c144285",
+    "name": "arrival",
+    "order": "AGB",
+    "policies": {
+      "A": "c6d83f7eb43bf8e10a1d1e27fa865de1bd1c5215aa4c9b655ef9370ba3356e0a",
+      "B": "a3173d3d745b5825530c9179d433f88a0be6ae9dc1f10d8c540d30666cc96e93"
+    },
+    "project": "shifts",
+    "prompt": "c49b0e2f9898f87313283a52550730bf914545e053eddcd2846b5f9f22f2eca6",
+    "reference": null,
+    "workspace": "3c39c8c9ac1513d8b8af41887151491236af8a423f52ff6f1fec18d228e26db9"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/quality.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/valid_values.py",
+      "app/percentile.py"
+    ],
+    "hidden": "49493bed77b6ed70e2f1034c90bd2f1b4e04c136feb5118a90dcbd8f55bb515a",
+    "id": "M28",
+    "kind": "repair",
+    "language": "mixed",
+    "minimum": "ef2a1b887e4c4bc38918474b1edcef87b554006f6532d3db51b24329cbe70c2a",
+    "name": "quality",
+    "order": "AGB",
+    "policies": {
+      "A": "4aa4629043c07ffa15cc0534ab284968f457cd6fa36fb2bea035d22a851fd23b",
+      "B": "550dfdca986f3d405053c9befb8288a35ce548effa712d5c40686fc0877706de"
+    },
+    "project": "telemetry",
+    "prompt": "eef58216fe675631f9712b758800060d910aa716f7df4430e40d5486202b3524",
+    "reference": "2c9396c9a1397c78e86e40c79ed6be953abe382cae2f0178a65bcefda7f2a637",
+    "workspace": "24c9ad760aac3d44f3bf66eec48eddda6ab1857f88eaeef9676d7db2c16cb5ae"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/pick_bins.py",
+    "expected": "YES",
+    "helpers": [
+      "app/remaining.py",
+      "app/sort_bins.py"
+    ],
+    "hidden": null,
+    "id": "M29",
+    "kind": "inspect",
+    "language": "en",
+    "minimum": "9743df84c308f8a54eb01f239dcc2e1b8bbfeebc05c03e8702193baf13916616",
+    "name": "pick_bins",
+    "order": "GAB",
+    "policies": {
+      "A": "b119aa8fd967fa3f21da0446cf438184d05fdef9723b13a270a25eb9cadca79f",
+      "B": "e9150ff58751cde07e6e5340ece3d82751fed68e3628635532ad2d54e3a22328"
+    },
+    "project": "stockroom",
+    "prompt": "87e3330a8bec3e9157add304c458ccda9898fbd02ee3ecaeeac9b39a0bf07c40",
+    "reference": null,
+    "workspace": "76222ef3ee4534580de6cfa660067cd349eee77c20919ae74993ae98aadb5348"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/series_titles.py",
+    "expected": "YES",
+    "helpers": [
+      "app/canon_titles.py",
+      "app/join_titles.py"
+    ],
+    "hidden": null,
+    "id": "M30",
+    "kind": "inspect",
+    "language": "mixed",
+    "minimum": "d709443be03fec6b3f5a85283c74dfec243c95f119e0a24f4db82f88e3bbab6f",
+    "name": "series_titles",
+    "order": "GAB",
+    "policies": {
+      "A": "094fc6e9493d99c90f3119258475f9322ef326bf285a5d8a9e5260eb5b72049d",
+      "B": "e0b82ddf9297ae6e4b205bac3c8a7a3b3c3896097038d855d0c072c4cfe2dab6"
+    },
+    "project": "catalog",
+    "prompt": "d7cad10e61fb0a0075c339061781505e0bd0e5f9240377179fafceafe06615d9",
+    "reference": null,
+    "workspace": "1a4da6f312e009a5b2f8fc91215a25a7d709f6566e57a3bee5e21772bc590b78"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/manifest_id.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/strip_site.py",
+      "app/last_digits.py"
+    ],
+    "hidden": "7318130b59df2aa9a1102811ed264a850f0006b6a4e6a14fbc18e5b6d8260fe7",
+    "id": "M31",
+    "kind": "repair",
+    "language": "mixed",
+    "minimum": "358e2807bff516b3fd3250cf4694b362cdb6105197f004c20918a17111f87c0c",
+    "name": "manifest_id",
+    "order": "BAG",
+    "policies": {
+      "A": "557f3747b44c99f6dd43454ddd416d67d086103814553255b0ffee9a12100096",
+      "B": "4f8d13ba49c31641e8e000539f8d30d294005b69c98037e96ae264aedba20168"
+    },
+    "project": "freight",
+    "prompt": "aa6ca019c93de17948dd7d0e2d0886ba1a1dc4bdc7c5ec913bd3f24e710b0ef5",
+    "reference": "2ddc596392425c332482e41f11fb1bc96b5297503b39b111707b0bba81a59177",
+    "workspace": "ab0b823cf9f899273bf81e9825c0c7c44e3d54a9a4665e0805730d91be5490a0"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/arrears.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/debit_only.py",
+      "app/deficit.py"
+    ],
+    "hidden": "a5cb81a3e9e40b974ebc55b89621152826578407f6d43ef634ba4487bf547682",
+    "id": "M32",
+    "kind": "repair",
+    "language": "zh",
+    "minimum": "e37d06f3d54ed012e1a6a3a355b2a4d5bb832b864e186ad4e9dd9a7f9a3bacd5",
+    "name": "arrears",
+    "order": "BAG",
+    "policies": {
+      "A": "024b2ea4a69d7fa6a5d68fd97f84ce6cbe86b6d88a9179e761c686c11c11b60e",
+      "B": "ee05f741708063d7d83460a9fd67ee9ee3f185b3b142c289a281a9917c85f6bc"
+    },
+    "project": "ledgerlab",
+    "prompt": "5569a4810b62fb66368968688a06f5bf6326474cad7f1bf59357d3d2fb81e783",
+    "reference": "29930586f3844e7a0401997d6e1b4fdd937b7584efb456922ac84258c9650958",
+    "workspace": "8b279ba3ae9698102dbabee5f4953ca8f5b2b0edb207c23209ffc62d1001129c"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/days_open.py",
+    "expected": "NO",
+    "helpers": [
+      "app/day_mask.py",
+      "app/active_days.py"
+    ],
+    "hidden": null,
+    "id": "M33",
+    "kind": "inspect",
+    "language": "mixed",
+    "minimum": "59fbc2f6e98e24ddc94a86e47803503b369f784b1b8e8cc614410bed4297222d",
+    "name": "days_open",
+    "order": "ABG",
+    "policies": {
+      "A": "c410fe1054063901bf14fb234bb9bc86702b4dacc488370f27d263ed0335736d",
+      "B": "4147fcb894eaf8e49d57d2ec57b4b1e2280e14f4ba5191e2d92e93a12d86d12c"
+    },
+    "project": "shifts",
+    "prompt": "550cb1274845cb536879ed9ea6ce2b15c76963afe8cc33ff4a291e85ab66b433",
+    "reference": null,
+    "workspace": "3c39c8c9ac1513d8b8af41887151491236af8a423f52ff6f1fec18d228e26db9"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/sensor_alarm.py",
+    "expected": "NO",
+    "helpers": [
+      "app/without_null.py",
+      "app/peak_ok.py"
+    ],
+    "hidden": null,
+    "id": "M34",
+    "kind": "inspect",
+    "language": "zh",
+    "minimum": "2024947ebd99d9ab22d80cfd55b32e3439002bd06c37dfb2b7a66ab48f1b9b29",
+    "name": "sensor_alarm",
+    "order": "ABG",
+    "policies": {
+      "A": "f8ab830eae019ab28535e952325bc34b3d9135ae3cb77289f90927ef8a642860",
+      "B": "0cdb8b5797cd305f25328e759e46d46ad8046ffad790b7a4af658705fe343936"
+    },
+    "project": "telemetry",
+    "prompt": "dae2b769f8899c2072d28eb82361ebcd4dbd9330fbc2a477bd9143c7d6583c35",
+    "reference": null,
+    "workspace": "24c9ad760aac3d44f3bf66eec48eddda6ab1857f88eaeef9676d7db2c16cb5ae"
+  },
+  {
+    "cite_required": false,
+    "entry": "app/rotate.py",
+    "expected": "FIXED",
+    "helpers": [
+      "app/turn_bins.py",
+      "app/first_use.py"
+    ],
+    "hidden": "2a3ed100f870a2e851160ed3fdcbc48444f1ab7471365c4139eae9420678a798",
+    "id": "M35",
+    "kind": "repair",
+    "language": "mixed",
+    "minimum": "f0bdae202d8b620456edd8f050aa7e61744687b764a9976a10e407b3ddc72d94",
+    "name": "rotate",
+    "order": "GBA",
+    "policies": {
+      "A": "d5e3678048c76bd636cebce2dc283ba5d85c1c9e28f8922ce9f75a023a62c273",
+      "B": "854b44bf8b288fd710f67f76da7425ccc1ad3dfecc2a9816490121f48910c5cf"
+    },
+    "project": "stockroom",
+    "prompt": "5a9d3451710f59c2e339034958aac377e8d654223ebf174d9a663485fc6581ba",
+    "reference": "0103c64c0f62ac26824dbf50f750801dc2b790966f0b6a6f38664d77c70e6a82",
+    "workspace": "76222ef3ee4534580de6cfa660067cd349eee77c20919ae74993ae98aadb5348"
+  },
+  {
+    "cite_required": true,
+    "entry": "app/tag_range.py",
+    "expected": "NO",
+    "helpers": [
+      "app/clip_label.py",
+      "app/append_tag.py"
+    ],
+    "hidden": null,
+    "id": "M36",
+    "kind": "inspect",
+    "language": "zh",
+    "minimum": "db5ec08f7f23bbed86470a0f1d4de507eb228b0c790b639e1d8a7a347f2d2216",
+    "name": "tag_range",
+    "order": "GBA",
+    "policies": {
+      "A": "77123a154c4304d53c3a1fe0abafe2466710841d5ca0b284aef40ceb749a66ac",
+      "B": "d805ea1dc46acf039facdd4dc78f8d9b9df6482ba638e7d2f53ccc4004793afd"
+    },
+    "project": "catalog",
+    "prompt": "bb49671adec6a0ee38646eb0f664fdd8770e2563ba179369fddfd73ecb768f28",
+    "reference": null,
+    "workspace": "1a4da6f312e009a5b2f8fc91215a25a7d709f6566e57a3bee5e21772bc590b78"
+  }
+]

@@ -165,7 +165,7 @@ class Demo:
         files = ["contract.md", "ledger.py", "check_ledger.py"]
         head = self.implement("F1", files, ["check_ledger.py"])
         self.bind(self.root / "data")
-        assert self.cli("migrate")["schema_version"] == 3
+        assert self.cli("migrate")["schema_version"] == 4
         self.cli("repair")
         _, body, condition, exception = (
             (self.repo / "contract.md").read_text().strip().split("\n\n")

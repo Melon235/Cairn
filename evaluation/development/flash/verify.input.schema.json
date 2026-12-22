@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cairn P0 · cairn_verify 工具输入",
+  "description": "短引用仅供本轮选择。宿主另验会话、代次、绑定与授权。",
+  "type": "object",
+  "required": [
+    "ref"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "ref": {
+      "type": "string",
+      "pattern": "^V[1-8]-[0-9a-f]{16}$",
+      "minLength": 19,
+      "maxLength": 19
+    }
+  }
+}

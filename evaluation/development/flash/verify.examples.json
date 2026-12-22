@@ -1,0 +1,350 @@
+[
+  {
+    "kind": "input",
+    "valid": true,
+    "name": "单个当前引用的结构",
+    "data": {
+      "ref": "V1-a41c8e2d31b40970"
+    }
+  },
+  {
+    "kind": "input",
+    "valid": false,
+    "name": "旧记忆引用",
+    "data": {
+      "ref": "E1"
+    }
+  },
+  {
+    "kind": "input",
+    "valid": false,
+    "name": "无代次区分",
+    "data": {
+      "ref": "V1"
+    }
+  },
+  {
+    "kind": "input",
+    "valid": false,
+    "name": "越界槽位",
+    "data": {
+      "ref": "V9-a41c8e2d31b40970"
+    }
+  },
+  {
+    "kind": "input",
+    "valid": false,
+    "name": "额外路径",
+    "data": {
+      "ref": "V1-a41c8e2d31b40970",
+      "path": "sample.py"
+    }
+  },
+  {
+    "kind": "input",
+    "valid": false,
+    "name": "额外指令",
+    "data": {
+      "ref": "V1-a41c8e2d31b40970",
+      "command": "example"
+    }
+  },
+  {
+    "kind": "output",
+    "valid": true,
+    "name": "限定范围的反证",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "CONTRADICTED",
+      "freshness": "CURRENT",
+      "coverage": {
+        "checked": 3,
+        "expected": 3,
+        "complete": true
+      },
+      "subject": "ChangeRequest.model_validate",
+      "predicate": "accepts_fixture",
+      "reason": "INPUT_REJECTED",
+      "finding": "127、128 项通过，129 项被拒绝。仅覆盖新建操作的 modules 维度。",
+      "evidence": [
+        "src/cairn/changes.py#L44-L49",
+        "fixture:modules-129"
+      ],
+      "action": "REPORT_COUNTEREXAMPLE",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": true,
+    "name": "已通过的三实例示意",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "VERIFIED",
+      "freshness": "CURRENT",
+      "coverage": {
+        "checked": 3,
+        "expected": 3,
+        "complete": true
+      },
+      "subject": "test_limits",
+      "predicate": "test_cases_pass",
+      "reason": "ALL_PRESENT",
+      "finding": "3 个预期实例已在本次运行中全部通过。",
+      "evidence": [
+        "test:limits-a"
+      ],
+      "action": "USE",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": true,
+    "name": "观察过期",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "STALE",
+      "freshness": "STALE",
+      "coverage": {
+        "checked": 3,
+        "expected": 3,
+        "complete": true
+      },
+      "subject": "ChangeRequest.model_validate",
+      "predicate": "accepts_fixture",
+      "reason": "CODE_CHANGED",
+      "finding": "代码已变化，原判断仅供历史对照。",
+      "evidence": [
+        "src/cairn/changes.py#L44-L49",
+        "fixture:modules-129"
+      ],
+      "action": "RECHECK",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": true,
+    "name": "证据不足",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "UNKNOWN",
+      "freshness": "UNDETERMINED",
+      "coverage": {
+        "checked": 0,
+        "expected": null,
+        "complete": false
+      },
+      "subject": "ChangeRequest.model_validate",
+      "predicate": "accepts_fixture",
+      "reason": "NO_OBSERVATION",
+      "finding": "未取得有效观察。",
+      "evidence": [],
+      "action": "RECHECK",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": false,
+    "name": "过期仍验证",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "VERIFIED",
+      "freshness": "STALE",
+      "coverage": {
+        "checked": 3,
+        "expected": 3,
+        "complete": true
+      },
+      "subject": "test_limits",
+      "predicate": "test_cases_pass",
+      "reason": "ALL_PRESENT",
+      "finding": "3 个预期实例已在本次运行中全部通过。",
+      "evidence": [
+        "test:limits-a"
+      ],
+      "action": "USE",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": false,
+    "name": "未覆盖即通过",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "VERIFIED",
+      "freshness": "CURRENT",
+      "coverage": {
+        "checked": 1,
+        "expected": 2,
+        "complete": false
+      },
+      "subject": "test_limits",
+      "predicate": "test_cases_pass",
+      "reason": "ALL_PRESENT",
+      "finding": "3 个预期实例已在本次运行中全部通过。",
+      "evidence": [
+        "test:limits-a"
+      ],
+      "action": "USE",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": false,
+    "name": "零实例通过",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "VERIFIED",
+      "freshness": "CURRENT",
+      "coverage": {
+        "checked": 0,
+        "expected": 0,
+        "complete": true
+      },
+      "subject": "test_limits",
+      "predicate": "test_cases_pass",
+      "reason": "ALL_PRESENT",
+      "finding": "3 个预期实例已在本次运行中全部通过。",
+      "evidence": [
+        "test:limits-a"
+      ],
+      "action": "USE",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": false,
+    "name": "无证据通过",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "VERIFIED",
+      "freshness": "CURRENT",
+      "coverage": {
+        "checked": 3,
+        "expected": 3,
+        "complete": true
+      },
+      "subject": "test_limits",
+      "predicate": "test_cases_pass",
+      "reason": "ALL_PRESENT",
+      "finding": "3 个预期实例已在本次运行中全部通过。",
+      "evidence": [],
+      "action": "USE",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": false,
+    "name": "允许模型自授权",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "VERIFIED",
+      "freshness": "CURRENT",
+      "coverage": {
+        "checked": 3,
+        "expected": 3,
+        "complete": true
+      },
+      "subject": "test_limits",
+      "predicate": "test_cases_pass",
+      "reason": "ALL_PRESENT",
+      "finding": "3 个预期实例已在本次运行中全部通过。",
+      "evidence": [
+        "test:limits-a"
+      ],
+      "action": "USE",
+      "authority": true
+    }
+  },
+  {
+    "kind": "output",
+    "valid": false,
+    "name": "以反例直接放行",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "CONTRADICTED",
+      "freshness": "CURRENT",
+      "coverage": {
+        "checked": 3,
+        "expected": 3,
+        "complete": true
+      },
+      "subject": "ChangeRequest.model_validate",
+      "predicate": "accepts_fixture",
+      "reason": "INPUT_REJECTED",
+      "finding": "127、128 项通过，129 项被拒绝。仅覆盖新建操作的 modules 维度。",
+      "evidence": [
+        "src/cairn/changes.py#L44-L49",
+        "fixture:modules-129"
+      ],
+      "action": "USE",
+      "authority": false
+    }
+  },
+  {
+    "kind": "output",
+    "valid": false,
+    "name": "夹带私有信息字段",
+    "data": {
+      "schema": 1,
+      "ref": "V1-a41c8e2d31b40970",
+      "attempt": 1,
+      "as_of": "32ed7f12a2f3",
+      "status": "CONTRADICTED",
+      "freshness": "CURRENT",
+      "coverage": {
+        "checked": 3,
+        "expected": 3,
+        "complete": true
+      },
+      "subject": "ChangeRequest.model_validate",
+      "predicate": "accepts_fixture",
+      "reason": "INPUT_REJECTED",
+      "finding": "127、128 项通过，129 项被拒绝。仅覆盖新建操作的 modules 维度。",
+      "evidence": [
+        "src/cairn/changes.py#L44-L49",
+        "fixture:modules-129"
+      ],
+      "action": "REPORT_COUNTEREXAMPLE",
+      "authority": false,
+      "stdout": "example"
+    }
+  }
+]

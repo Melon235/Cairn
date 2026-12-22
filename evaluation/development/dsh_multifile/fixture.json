@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "atlas-required": {
+      "direct_ms": 24542.856,
+      "first_ms": 30275.088,
+      "hot_medians_ms": {
+        "embedding_load_ms": 714,
+        "parents_ms": 13,
+        "ranking_ms": 1025,
+        "reranker_load_ms": 604,
+        "search_ms": 598,
+        "total_ms": 2573,
+        "worker_ms": 2567
+      },
+      "primary_prompt_bytes": 12498,
+      "primary_visible": 48,
+      "repeat_ms": 2973.1895,
+      "subsequent_ms": 3007.39,
+      "unrepeated_ms": 3025.513
+    },
+    "lexical": {
+      "direct_ms": 936.493,
+      "first_ms": 443.471,
+      "primary_prompt_bytes": 12312,
+      "primary_visible": 48,
+      "repeat_ms": 382.3925,
+      "subsequent_ms": 388.293,
+      "unrepeated_ms": 396.134
+    },
+    "timing_sha256": "c169e2ba236df476072a6177c917dd9b9a47955b5ff7a9bee110bbaf65e6e8e5"
+  },
+  "cpu": {
+    "atlas-required": {
+      "direct_ms": 22295.147,
+      "first_ms": 21664.56,
+      "hot_medians_ms": {
+        "embedding_load_ms": 720,
+        "parents_ms": 14,
+        "ranking_ms": 1022,
+        "reranker_load_ms": 604,
+        "search_ms": 683,
+        "total_ms": 2647,
+        "worker_ms": 2641
+      },
+      "primary_prompt_bytes": 13512,
+      "primary_visible": 57,
+      "repeat_ms": 2906.9094999999998,
+      "subsequent_ms": 2912.539,
+      "unrepeated_ms": 2952.539
+    },
+    "lexical": {
+      "direct_ms": 545.879,
+      "first_ms": 258.05,
+      "primary_prompt_bytes": 12312,
+      "primary_visible": 48,
+      "repeat_ms": 245.36599999999999,
+      "subsequent_ms": 248.528,
+      "unrepeated_ms": 250.665
+    },
+    "timing_sha256": "4838485bd14c106c6ecb4788d0a74d8465e51029b872d3604d1a27fc85162b9e"
+  },
+  "gpu": {
+    "atlas-required": {
+      "direct_ms": 22168.464,
+      "first_ms": 20039.647,
+      "hot_medians_ms": {
+        "embedding_load_ms": 1,
+        "parents_ms": 14,
+        "ranking_ms": 86,
+        "reranker_load_ms": 1,
+        "search_ms": 157,
+        "total_ms": 285,
+        "worker_ms": 280
+      },
+      "primary_prompt_bytes": 13512,
+      "primary_visible": 57,
+      "repeat_ms": 554.9715,
+      "subsequent_ms": 554.122,
+      "unrepeated_ms": 554.122
+    },
+    "lexical": {
+      "direct_ms": 550.28,
+      "first_ms": 255.447,
+      "primary_prompt_bytes": 12312,
+      "primary_visible": 48,
+      "repeat_ms": 243.2365,
+      "subsequent_ms": 244.341,
+      "unrepeated_ms": 244.341
+    },
+    "timing_sha256": "f9f305818670b99d67aed11c427d2ac736bed23a07fda64b2ac1f259a9327a25"
+  }
+}

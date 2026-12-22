@@ -1,0 +1,44 @@
+[
+  {
+    "pr": 22025,
+    "url": "https://github.com/django/django/pull/22025",
+    "merged": "9e06baf2e4dd17834b5deaf3a3e6ae3bff2fcf26",
+    "merged_at": "2026-09-27T14:39:15Z",
+    "commits": 1
+  },
+  {
+    "pr": 22040,
+    "url": "https://github.com/django/django/pull/22040",
+    "merged": "de37857e23ad9852f0df343ffb38a69683fd0691",
+    "merged_at": "2026-12-10T14:33:38Z",
+    "commits": 2
+  },
+  {
+    "pr": 22177,
+    "url": "https://github.com/django/django/pull/22177",
+    "merged": "6b212c29e7dfa94f92110d5be034033f449a0cf2",
+    "merged_at": "2026-11-02T16:12:29Z",
+    "commits": 1
+  },
+  {
+    "pr": 22331,
+    "url": "https://github.com/django/django/pull/22331",
+    "merged": "5af01c5de62d33bbe407e02ece4c8f8f2b7b5dde",
+    "merged_at": "2026-12-07T12:48:29Z",
+    "commits": 1
+  },
+  {
+    "pr": 21875,
+    "url": "https://github.com/django/django/pull/21875",
+    "merged": "0398417c503e9f32674b36865abc54e575e8bcd7",
+    "merged_at": "2026-09-04T19:43:51Z",
+    "commits": 1
+  },
+  {
+    "pr": 21194,
+    "url": "https://github.com/django/django/pull/21194",
+    "merged": "b8c210089282f3656b4b833cdefa77be4ec45e5b",
+    "merged_at": "2026-12-10T08:12:41Z",
+    "commits": 1
+  }
+]

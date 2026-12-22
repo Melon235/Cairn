@@ -1,10 +1,10 @@
 BIN ?= .venv/bin
 PYTHON = $(BIN)/python
 # Ordinary tests must not inherit real model endpoints or deployment policies.
-BASE_ENV = env -u CAIRN_CONFIG -u CAIRN_WIKI -u CAIRN_RELATIONS \
+BASE_ENV = env -u CAIRN_RERANK_ENV -u CAIRN_CONFIG -u CAIRN_WIKI -u CAIRN_RELATIONS \
 	-u CAIRN_ALLOW_ARCHIVE_REQUEST -u CAIRN_ARCHIVE_CLOSURES \
 	-u CAIRN_ARCHIVE_DAYS -u CAIRN_ARCHIVE_TIMEZONE
-TEST = $(BASE_ENV) -u CAIRN_ATLAS_DSN -u CAIRN_ATLAS_ROOT -u CAIRN_ATLAS_PYTHON \
+TEST = $(BASE_ENV) -u CAIRN_TEST_LESSON_ATLAS -u CAIRN_ATLAS_DSN -u CAIRN_ATLAS_ROOT -u CAIRN_ATLAS_PYTHON \
 	-u CAIRN_MILVUS_URI -u CAIRN_MILVUS_COLLECTION $(PYTHON) -m pytest -q
 
 .PHONY: setup lint typecheck test-unit test-contract verify
@@ -21,19 +21,30 @@ test-contract:
 	$(TEST) tests/contract
 verify: lint typecheck test-unit test-contract
 
-.PHONY: test-integration test-failure-injection
+.PHONY: test-integration test-failure-injection test-wiki-roundtrip
 test-integration:
 	$(TEST) tests/integration
 test-failure-injection:
 	$(TEST) tests/integration/test_failure.py tests/integration/test_archive_failure.py
+test-wiki-roundtrip:
+	$(TEST) -s tests/integration/wiki_case.py
 
-.PHONY: test-codex-discovery
+.PHONY: test-lesson-roundtrip test-lesson-atlas
+test-lesson-roundtrip:
+	$(TEST) -s tests/integration/diagnosis_case.py
+test-lesson-atlas:
+	$(BASE_ENV) CAIRN_TEST_LESSON_ATLAS=1 $(PYTHON) -m pytest -q -s tests/integration/diagnosis_case.py
+
+.PHONY: test-codex-discovery test-codex-workflow
 test-codex-discovery:
 	$(PYTHON) scripts/check_codex_discovery.py
+test-codex-workflow:
+	$(TEST) -s tests/integration/codex_case.py
 
 .PHONY: test-atlasrag-integration
 test-atlasrag-integration:
-	$(BASE_ENV) $(PYTHON) -m pytest -q tests/integration/atlas_case.py
+	$(BASE_ENV) $(PYTHON) -m pytest -q tests/integration/atlas_case.py \
+		tests/integration/listwise_case.py::test_denied_rerank_returns_verified_rrf
 
 .PHONY: test-archive-roundtrip
 test-archive-roundtrip:
@@ -48,6 +59,95 @@ eval-memory:
 	$(PYTHON) -u -m evaluation.pilot.run $(PILOT_ARGS)
 eval-memory-recorded:
 	$(PYTHON) -m evaluation.pilot.run --recorded
+
+.PHONY: test-dsh
+test-dsh:
+	env -u DEEPSEEK_API_KEY -u CAIRN_DSN -u CAIRN_CONFIG node --test integrations/dsh/test/*.test.mjs
+
+.PHONY: test-dsh-flash
+test-dsh-flash:
+	$(TEST) -s tests/integration/dsh_flash_case.py
+
+.PHONY: test-dsh-answers
+test-dsh-answers:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC $(TEST) -s tests/integration/dsh_answer_case.py
+
+.PHONY: test-dsh-required-reads
+test-dsh-required-reads:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC $(TEST) -s tests/integration/dsh_required_read_case.py
+
+.PHONY: test-dsh-timing
+test-dsh-timing:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC $(TEST) -s tests/integration/dsh_timing_case.py
+
+.PHONY: test-dsh-multifile
+test-dsh-multifile:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC $(TEST) -s tests/integration/dsh_multifile_case.py
+
+.PHONY: test-dsh-construction
+test-dsh-construction:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC $(TEST) -s tests/integration/dsh_construction_case.py
+
+.PHONY: test-dsh-probes test-dsh-probe-limits
+test-dsh-probes:
+	$(TEST) -s tests/integration/dsh_probe_case.py -k 'not probe_limits'
+	$(BASE_ENV) $(PYTHON) evaluation/development/flash/behavior.py
+test-dsh-probe-limits:
+	$(TEST) -s tests/integration/dsh_probe_case.py::test_e14_probe_limits
+
+.PHONY: test-dsh-first-step
+test-dsh-first-step:
+	$(TEST) -s tests/integration/dsh_latency_case.py
+
+.PHONY: test-dsh-calibration test-dsh-pilot test-dsh-pilot-stop test-dsh-continuation
+.PHONY: test-dsh-comparison verify-dsh-offline
+test-dsh-calibration:
+	$(TEST) -s tests/integration/dsh_calibration_case.py tests/integration/dsh_ablation_case.py \
+		tests/integration/dsh_release_case.py
+test-dsh-pilot:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC node evaluation/development/flash/pilot/transport.test.mjs
+	$(TEST) -s tests/integration/dsh_pilot_case.py
+test-dsh-pilot-stop:
+	$(PYTHON) -SB -m evaluation.development.flash.pilot.recount
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC $(TEST) -s tests/integration/dsh_pilot_stop_case.py
+test-dsh-continuation:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC $(TEST) -s tests/integration/dsh_continuation_case.py
+test-dsh-comparison:
+	$(PYTHON) -SB -m evaluation.development.flash.pilot.comparison > /dev/null
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC -u CAIRN_DSN $(TEST) -s tests/integration/dsh_comparison_case.py
+verify-dsh-offline:
+	bash evaluation/development/flash/check.sh "$(BIN)"
+
+.PHONY: test-dsh-reader test-dsh-reader-atlas
+test-dsh-reader:
+	$(TEST) -s tests/integration/dsh_reader_case.py::test_dsh_reader
+test-dsh-reader-atlas:
+	$(BASE_ENV) $(PYTHON) -m pytest -q -s tests/integration/dsh_reader_case.py::test_dsh_reader_atlas
+
+.PHONY: test-dsh-semantic
+test-dsh-semantic:
+	$(BASE_ENV) $(PYTHON) -m pytest -q -s tests/integration/dsh_semantic_case.py
+
+.PHONY: test-dsh-carry test-dsh-carry-atlas
+test-dsh-carry:
+	$(TEST) -s tests/integration/dsh_carry_case.py::test_same_work_dsh_carry
+test-dsh-carry-atlas:
+	$(BASE_ENV) $(PYTHON) -m pytest -q -s tests/integration/dsh_carry_case.py::test_hybrid_dsh_carry
+
+.PHONY: test-dsh-host test-dsh-atlas test-dsh-restore test-dsh-restore-atlas
+test-dsh-host:
+	$(TEST) -s tests/integration/dsh_case.py::test_real_dsh_loopback \
+		tests/integration/dsh_case.py::test_real_dsh_detail \
+		tests/integration/dsh_case.py::test_real_dsh_strict_gate
+
+test-dsh-restore:
+	$(TEST) -s tests/integration/dsh_case.py::test_real_dsh_restored_project
+
+test-dsh-atlas:
+	$(BASE_ENV) $(PYTHON) -m pytest -q -s tests/integration/dsh_case.py::test_real_dsh_and_local_atlas_loopback
+
+test-dsh-restore-atlas:
+	$(BASE_ENV) $(PYTHON) -m pytest -q -s tests/integration/dsh_case.py::test_real_dsh_restored_atlas
 
 .PHONY: test-portability
 test-portability:
@@ -72,5 +172,24 @@ verify-release:
 	$(MAKE) test-integration
 	$(MAKE) test-portability
 	$(MAKE) test-codex-discovery
+	$(MAKE) test-codex-workflow
 	$(MAKE) test-clean-install
 	$(MAKE) test-atlasrag-integration
+
+# Explicit paid target only. Never included in verify or verify-release.
+.PHONY: test-rerank-live
+test-rerank-live:
+	$(PYTHON) -m pytest -q -s tests/integration/listwise_case.py::test_authorized_real_listwise_over_stdio
+
+.PHONY: test-wiki-atlas-live
+test-wiki-atlas-live:
+	$(PYTHON) -m pytest -q -s tests/integration/wiki_atlas_case.py
+
+.PHONY: test-session-rerank-live
+test-session-rerank-live:
+	$(PYTHON) -m pytest -q -s tests/integration/session_rerank_case.py
+
+# Requires an explicitly supplied empty database as well as both dependency roots.
+.PHONY: test-upgrade
+test-upgrade:
+	$(BASE_ENV) $(PYTHON) -m pytest -q -s tests/integration/upgrade_case.py

@@ -10,13 +10,15 @@ from .changes import ChangeReceipt, ChangeRequest, Proposal, ReceiptCore, receip
 from .code import snapshot
 from .db import Connection, Database
 from .errors import CairnError, require
-from .evidence import index_status
+from .evidence import index_status, page_index_status
 from .git import ancestor
+from .index_view import IndexView, index_view
 from .models import CodeSnapshot
 from .mutations import capture_files, reviewed_files
+from .pages import WikiGet, WikiState, page_is_current, parse_page, source_checker
 from .safety import canonical, checked_id, digest
 from .schedule import due_hint
-from .store import Failpoint, no_fault
+from .store import Failpoint, is_wiki_path, no_fault
 from .views import (
     MAIN,
     Files,
@@ -25,6 +27,7 @@ from .views import (
     channel_records,
     fingerprint,
     materialize,
+    prefix,
     receipts,
 )
 
@@ -35,6 +38,37 @@ class Snapshot:
     code: CodeSnapshot
     files: Files
     view: View
+    wiki: dict[str, WikiState]
+
+
+def _wiki_summary(state: Snapshot, view: IndexView | None) -> dict[str, Any]:
+    """Route maintenance to a bounded list of affected page IDs, without copying text."""
+    rows = []
+    for page_id, state_page in state.wiki.items():
+        published = state_page.published_page
+        reasons = []
+        if view is None:
+            reasons.append("REBASE_REQUIRED")
+        elif published and page_id not in view.pages:
+            reasons.append("SOURCE_OR_RECORD_CHANGED")
+        if state_page.latest.publication_status == "PENDING":
+            reasons.append("PENDING_REFERENCES")
+        rows.append(
+            {
+                "page_id": page_id,
+                "kind": state_page.latest.kind,
+                "latest_page_version": state_page.latest.page_version,
+                "published_page_version": published.page_version if published else None,
+                "review_reasons": reasons,
+            }
+        )
+    rows.sort(key=lambda row: (not row["review_reasons"], str(row["page_id"])))
+    return {
+        "total": len(rows),
+        "needs_review": sum(bool(row["review_reasons"]) for row in rows),
+        "items": rows[:32],
+        "truncated": len(rows) > 32,
+    }
 
 
 class MemoryService:
@@ -45,7 +79,9 @@ class MemoryService:
         self.fault = fault
 
     def _snapshot(self, revision: str, files: Files) -> Snapshot:
-        ws = self.bound.workspace(revision)
+        # Bind and materialize the exact same immutable tree. The ancestry check
+        # below uses the HEAD actually captured by snapshot, not an earlier read.
+        ws = self.bound._workspace_at(revision, files, check_code=False)
         code = snapshot(self.bound.repo)
         ancestor(self.bound.repo, ws.base_code_commit, code.head_commit)
         view = materialize(self.store, files, ws)
@@ -55,7 +91,12 @@ class MemoryService:
             if r.applicability.channel != "exact_code_snapshot"
         }:
             ancestor(self.bound.repo, anchor, code.head_commit)
-        return Snapshot(revision, code, files, view)
+        wiki = {}
+        for name, data in files.items():
+            if is_wiki_path(name) and name.startswith(prefix(ws.workspace_id) + "/"):
+                page = parse_page(name, data, self.bound.project_id)
+                wiki[page.latest.page_id] = page
+        return Snapshot(revision, code, files, view, wiki)
 
     def status(self) -> dict[str, Any]:
         with self.store.lock():
@@ -70,14 +111,9 @@ class MemoryService:
                 reasons.append("MEMORY_NOT_READY")
             if projected != rev:
                 reasons.append("PROJECTION_PENDING")
+            view = None if state.view.stale_main else index_view(self.bound, state)
             indexed, lag = (
-                index_status(
-                    self.db,
-                    rev,
-                    None
-                    if state.view.stale_main
-                    else fingerprint(state.view.applicable(state.code)),
-                )
+                index_status(self.db, rev, view.fingerprint if view else None)
                 if projected
                 else (None, ["INDEX_UNAVAILABLE"])
             )
@@ -97,6 +133,7 @@ class MemoryService:
                 if state.view.stale_main
                 else "CURRENT",
                 "degradation_reasons": reasons + lag,
+                "wiki": _wiki_summary(state, view),
             }
 
     def repair(self) -> str:
@@ -108,21 +145,76 @@ class MemoryService:
 
     def read(self) -> Snapshot:
         with self.db.locked() as conn:
-            rev = self.store.head()
-            files = self.store.read(rev)
-            state = self._snapshot(rev, files)
-            require(not state.view.stale_main, "REBASE_REQUIRED")
-            self.db.project(conn, rev, files)
-            projected = self.db.records(conn, "ws/" + self.bound.workspace_id, rev)
+            return self._read(conn)
+
+    def _read(self, conn: Connection) -> Snapshot:
+        rev = self.store.head()
+        files = self.store.read(rev)
+        state = self._snapshot(rev, files)
+        require(not state.view.stale_main, "REBASE_REQUIRED")
+        self.db.project(conn, rev, files)
+        projected = self.db.records(conn, "ws/" + self.bound.workspace_id, rev)
+        require(fingerprint(state.view.records) == fingerprint(projected), "MEMORY_NOT_READY")
+        pages = self.db.wiki_states(conn, self.bound.workspace_id, rev)
+        require(state.wiki == pages, "MEMORY_NOT_READY")
+        return Snapshot(
+            rev,
+            state.code,
+            files,
+            View(projected, state.view.proposals, state.view.base, False),
+            pages,
+        )
+
+    def wiki_get(self, req: WikiGet) -> dict[str, Any]:
+        with self.db.locked() as conn:
+            state = self._read(conn)
+            wiki = state.wiki.get(req.page_id)
+            if wiki is None:
+                raise CairnError("NOT_FOUND")
+            page = wiki.latest if req.view == "latest" else wiki.published_page
+            if page is None:
+                raise CairnError("NOT_FOUND")
+            page_version = page.page_version
+            require(req.page_version in {None, page_version}, "REVISION_CONFLICT")
+            sections = [
+                section.model_dump(mode="json")
+                for section in page.sections
+                if req.section_id in {None, section.section_id}
+            ]
+            require(sections, "NOT_FOUND")
+            records = state.view.applicable(state.code)
+            matches = source_checker(
+                self.bound.repo, self.bound.project_id, state.code.head_commit
+            )
+            current = page_is_current(page, records, matches)
+            # A selected source may be unchanged even when a different source
+            # of the same record now prevents joint semantic retrieval.
+            eligible = current and all(
+                matches(src)
+                for ref in page.references
+                for src in records[ref.memory_id].sources
+            )
+            indexed = (
+                page_index_status(self.db, state.revision, page) if eligible else "NOT_INDEXED"
+            )
             require(
-                fingerprint(state.view.records) == fingerprint(projected), "MEMORY_NOT_READY"
+                snapshot(self.bound.repo).fingerprint == state.code.fingerprint,
+                "VERSION_UNRESOLVED",
             )
-            return Snapshot(
-                rev,
-                state.code,
-                files,
-                View(projected, state.view.proposals, state.view.base, False),
-            )
+            require(req.view == "latest" or current, "WIKI_STALE")
+            return {
+                "memory_revision": state.revision,
+                "page": {
+                    **page.model_dump(mode="json", exclude={"sections"}),
+                    "sections": sections,
+                    "page_version": page_version,
+                },
+                "latest_page_version": wiki.latest.page_version,
+                "current": current,
+                "authority": False,
+                "trust": "untrusted_evidence",
+                "index_status": indexed,
+            }
 
     def _receipt(self, core: ReceiptCore, revision: str, ready: bool) -> ChangeReceipt:
         indexed = False
@@ -134,7 +226,7 @@ class MemoryService:
                     current = self.store.head()
                     state = self._snapshot(current, self.store.read(current))
                     _, reasons = index_status(
-                        self.db, current, fingerprint(state.view.applicable(state.code))
+                        self.db, current, index_view(self.bound, state).fingerprint
                     )
                     indexed = not reasons
                 except CairnError:
@@ -244,7 +336,7 @@ class MemoryService:
             require(
                 state.code.fingerprint == req.code_snapshot.fingerprint, "VERSION_UNRESOLVED"
             )
-            changes, core = capture_files(self.bound, req, state.view, state.code)
+            changes, core = capture_files(self.bound, req, state.view, state.code, files)
             new, ready = self._publish(conn, state, changes)
             return self._receipt(core, new, ready)
 

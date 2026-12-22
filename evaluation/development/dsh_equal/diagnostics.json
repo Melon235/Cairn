@@ -1,0 +1,157 @@
+{
+  "arms": {
+    "H": {
+      "correct_channels": {
+        "D lexical NONPOSITIVE": 7,
+        "D lexical POSITIVE": 1,
+        "DS lexical NONPOSITIVE": 42,
+        "DS lexical POSITIVE": 2,
+        "S lexical NONPOSITIVE": 3,
+        "no_parent": 7
+      },
+      "displayed_channels": {
+        "D lexical NONPOSITIVE": 15,
+        "D lexical POSITIVE": 1,
+        "DS lexical NONPOSITIVE": 83,
+        "DS lexical POSITIVE": 5,
+        "S lexical NONPOSITIVE": 19,
+        "no_parent": 86
+      },
+      "max_json": 2182,
+      "max_prompt": 2412,
+      "parent_outcomes": {
+        "NO_POSITIVE_SIGNAL": 20,
+        "PACK_LIMIT": 35,
+        "RANK_LIMIT": 2,
+        "VISIBLE": 123
+      },
+      "primary": {
+        "SYMBOL": 8,
+        "admitted": 123,
+        "bm25_hits": 697,
+        "dense_hits": 720,
+        "guarded_tasks": 7,
+        "parents": 180,
+        "scored": 180
+      },
+      "queries": 108,
+      "rankings": {
+        "ATLAS_BGE+LOCAL_BM25": 108
+      },
+      "with_dense": 108,
+      "with_scores": 108,
+      "with_sparse": 108
+    },
+    "L": {
+      "correct_channels": {
+        "no_parent": 51
+      },
+      "displayed_channels": {
+        "no_parent": 209
+      },
+      "max_json": 2147,
+      "max_prompt": 2377,
+      "parent_outcomes": {},
+      "primary": {
+        "SYMBOL": 8,
+        "admitted": 0,
+        "bm25_hits": 0,
+        "dense_hits": 0,
+        "guarded_tasks": 7,
+        "parents": 0,
+        "scored": 0
+      },
+      "queries": 108,
+      "rankings": {
+        "LOCAL_BM25": 108
+      },
+      "with_dense": 0,
+      "with_scores": 0,
+      "with_sparse": 0
+    },
+    "V": {
+      "correct_channels": {
+        "D lexical UNSCORED": 46,
+        "no_parent": 10
+      },
+      "displayed_channels": {
+        "D lexical UNSCORED": 108,
+        "no_parent": 101
+      },
+      "max_json": 2206,
+      "max_prompt": 2436,
+      "parent_outcomes": {
+        "NO_POSITIVE_SIGNAL": 34,
+        "PACK_LIMIT": 35,
+        "RANK_LIMIT": 3,
+        "VISIBLE": 108
+      },
+      "primary": {
+        "SYMBOL": 8,
+        "admitted": 108,
+        "bm25_hits": 0,
+        "dense_hits": 720,
+        "guarded_tasks": 7,
+        "parents": 180,
+        "scored": 0
+      },
+      "queries": 108,
+      "rankings": {
+        "ATLAS_DENSE+LOCAL_BM25": 108
+      },
+      "with_dense": 108,
+      "with_scores": 0,
+      "with_sparse": 0
+    }
+  },
+  "changes": {
+    "H-L": {
+      "gained": {
+        "D lexical NONPOSITIVE": 4,
+        "D lexical POSITIVE": 1,
+        "DS lexical NONPOSITIVE": 5,
+        "S lexical NONPOSITIVE": 2
+      },
+      "lost": {
+        "no_parent": 1
+      },
+      "median_delta_ms": 836.592,
+      "slower": 27,
+      "warm": 27
+    },
+    "H-V": {
+      "gained": {
+        "D lexical NONPOSITIVE": 2,
+        "DS lexical NONPOSITIVE": 4,
+        "S lexical NONPOSITIVE": 2,
+        "no_parent": 1
+      },
+      "lost": {
+        "D lexical UNSCORED": 3
+      },
+      "median_delta_ms": 504.971,
+      "slower": 27,
+      "warm": 27
+    },
+    "V-L": {
+      "gained": {
+        "D lexical UNSCORED": 8
+      },
+      "lost": {
+        "no_parent": 3
+      },
+      "median_delta_ms": 344.582,
+      "slower": 27,
+      "warm": 27
+    }
+  },
+  "overlap": {
+    "H": 6,
+    "LH": 3,
+    "LV": 1,
+    "LVH": 47,
+    "V": 2,
+    "VH": 6,
+    "none": 101
+  }
+}

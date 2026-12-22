@@ -1,0 +1,40 @@
+{
+  "base": "01af04241b1305e7bdb8687c45381c5638275d2f",
+  "binding_only": [],
+  "counts": {
+    "commit_links": 322,
+    "declared": 52,
+    "package_imports": 500,
+    "source_checked": 209,
+    "without_history": 85
+  },
+  "fact_hash": "d283f101ccb6fc104fa5886f55add0276c9f11b8d0b0ef4be9963d7e1befbafa",
+  "history_hash": "b0014a41f359bdbfa5828184b83a2dcf38492ca46365edf2e4da620746b8615c",
+  "project": "sphinx",
+  "snapshot": "ec510457729d88b88b74a28502fe710912995b4cc741058aee9501dcb609ab59",
+  "with_binding": [
+    "00712f6086ab8068",
+    "0c3c640d53365ee2",
+    "173bc0d357d5df4d",
+    "1a964dc1f9291480",
+    "23b76df89c7cd545",
+    "39b59efaf4461045",
+    "4c0471104553113f",
+    "55dd5bea0ab84170",
+    "63026e0377aeddfd",
+    "6a6473394420bde7",
+    "6dc75ea2b8257c33",
+    "7ccc948b332eaf97",
+    "800bd58dbc0c6d16",
+    "8ce9b969112a74a0",
+    "9c499cf5671a93d3",
+    "ae3d979e8cace8d4",
+    "cf35ef5b8630467f",
+    "cf62144c03b69587",
+    "d1c2f3643a2ebd64",
+    "d541f0e1e4c95358",
+    "d5ef88886b0d6d0a",
+    "e5412383eca82d88",
+    "fc1bb78335f22282"
+  ]
+}

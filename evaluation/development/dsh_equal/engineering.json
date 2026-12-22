@@ -1,0 +1,843 @@
+{
+  "encoder_auto": {
+    "admitted": 3,
+    "bm25_hits": 0,
+    "current": true,
+    "dense_hits": 11,
+    "ordering": "DENSE",
+    "parents": 5,
+    "reasons": [],
+    "requested": "auto",
+    "scored": 0
+  },
+  "fixture": {
+    "cases": {
+      "fixture-01": {
+        "limit": 3,
+        "protected": [
+          {
+            "constant": true,
+            "path": "freight/settings.py",
+            "position": 1,
+            "reason": "SYMBOL"
+          }
+        ],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 3,
+            "dense_hits": 11,
+            "json_bytes": 492,
+            "ordering": "RERANKER",
+            "prompt_bytes": 722,
+            "scored": 5,
+            "shown": 3
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 468,
+            "ordering": "NONE",
+            "prompt_bytes": 698,
+            "scored": 0,
+            "shown": 3
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 494,
+            "ordering": "DENSE",
+            "prompt_bytes": 724,
+            "scored": 0,
+            "shown": 3
+          }
+        }
+      },
+      "fixture-02": {
+        "limit": 6,
+        "protected": [
+          {
+            "constant": false,
+            "path": "freight/lane0.py",
+            "position": 1,
+            "reason": "SYMBOL"
+          },
+          {
+            "constant": false,
+            "path": "freight/gate1.py",
+            "position": 2,
+            "reason": "SYMBOL"
+          }
+        ],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 2,
+            "dense_hits": 11,
+            "json_bytes": 577,
+            "ordering": "RERANKER",
+            "prompt_bytes": 807,
+            "scored": 5,
+            "shown": 6
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 553,
+            "ordering": "NONE",
+            "prompt_bytes": 783,
+            "scored": 0,
+            "shown": 6
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 579,
+            "ordering": "DENSE",
+            "prompt_bytes": 809,
+            "scored": 0,
+            "shown": 6
+          }
+        }
+      },
+      "fixture-03": {
+        "limit": 6,
+        "protected": [],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 11,
+            "dense_hits": 11,
+            "json_bytes": 659,
+            "ordering": "RERANKER",
+            "prompt_bytes": 889,
+            "scored": 5,
+            "shown": 6
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 635,
+            "ordering": "NONE",
+            "prompt_bytes": 865,
+            "scored": 0,
+            "shown": 6
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 661,
+            "ordering": "DENSE",
+            "prompt_bytes": 891,
+            "scored": 0,
+            "shown": 6
+          }
+        }
+      },
+      "fixture-04": {
+        "limit": 2,
+        "protected": [],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 2,
+            "dense_hits": 11,
+            "json_bytes": 290,
+            "ordering": "RERANKER",
+            "prompt_bytes": 520,
+            "scored": 5,
+            "shown": 2
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 266,
+            "ordering": "NONE",
+            "prompt_bytes": 496,
+            "scored": 0,
+            "shown": 2
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 292,
+            "ordering": "DENSE",
+            "prompt_bytes": 522,
+            "scored": 0,
+            "shown": 2
+          }
+        }
+      },
+      "fixture-05": {
+        "limit": 6,
+        "protected": [],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 8,
+            "dense_hits": 11,
+            "json_bytes": 659,
+            "ordering": "RERANKER",
+            "prompt_bytes": 889,
+            "scored": 5,
+            "shown": 6
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 635,
+            "ordering": "NONE",
+            "prompt_bytes": 865,
+            "scored": 0,
+            "shown": 6
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 661,
+            "ordering": "DENSE",
+            "prompt_bytes": 891,
+            "scored": 0,
+            "shown": 6
+          }
+        }
+      },
+      "fixture-06": {
+        "limit": 6,
+        "protected": [
+          {
+            "constant": false,
+            "path": "freight/gate2.py",
+            "position": 1,
+            "reason": "SYMBOL"
+          },
+          {
+            "constant": false,
+            "path": "freight/gate3.py",
+            "position": 2,
+            "reason": "SYMBOL"
+          }
+        ],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 2,
+            "dense_hits": 11,
+            "json_bytes": 577,
+            "ordering": "RERANKER",
+            "prompt_bytes": 807,
+            "scored": 5,
+            "shown": 6
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 553,
+            "ordering": "NONE",
+            "prompt_bytes": 783,
+            "scored": 0,
+            "shown": 6
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 579,
+            "ordering": "DENSE",
+            "prompt_bytes": 809,
+            "scored": 0,
+            "shown": 6
+          }
+        }
+      },
+      "fixture-07": {
+        "limit": 1,
+        "protected": [
+          {
+            "constant": true,
+            "path": "freight/settings.py",
+            "position": 1,
+            "reason": "PATH"
+          }
+        ],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 11,
+            "dense_hits": 11,
+            "json_bytes": 193,
+            "ordering": "RERANKER",
+            "prompt_bytes": 423,
+            "scored": 5,
+            "shown": 1
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 170,
+            "ordering": "NONE",
+            "prompt_bytes": 400,
+            "scored": 0,
+            "shown": 1
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 195,
+            "ordering": "DENSE",
+            "prompt_bytes": 425,
+            "scored": 0,
+            "shown": 1
+          }
+        }
+      },
+      "fixture-08": {
+        "limit": 0,
+        "protected": [],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 11,
+            "dense_hits": 11,
+            "json_bytes": 99,
+            "ordering": "RERANKER",
+            "prompt_bytes": 0,
+            "scored": 5,
+            "shown": 0
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 75,
+            "ordering": "NONE",
+            "prompt_bytes": 0,
+            "scored": 0,
+            "shown": 0
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 101,
+            "ordering": "DENSE",
+            "prompt_bytes": 0,
+            "scored": 0,
+            "shown": 0
+          }
+        }
+      },
+      "fixture-09": {
+        "limit": 6,
+        "protected": [],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 10,
+            "dense_hits": 11,
+            "json_bytes": 741,
+            "ordering": "RERANKER",
+            "prompt_bytes": 971,
+            "scored": 5,
+            "shown": 6
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 717,
+            "ordering": "NONE",
+            "prompt_bytes": 947,
+            "scored": 0,
+            "shown": 6
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 743,
+            "ordering": "DENSE",
+            "prompt_bytes": 973,
+            "scored": 0,
+            "shown": 6
+          }
+        }
+      },
+      "fixture-10": {
+        "limit": 6,
+        "protected": [
+          {
+            "constant": false,
+            "path": "freight/lane0.py",
+            "position": 1,
+            "reason": "SYMBOL"
+          },
+          {
+            "constant": false,
+            "path": "freight/lane1.py",
+            "position": 2,
+            "reason": "SYMBOL"
+          },
+          {
+            "constant": false,
+            "path": "freight/lane2.py",
+            "position": 3,
+            "reason": "SYMBOL"
+          },
+          {
+            "constant": false,
+            "path": "freight/lane3.py",
+            "position": 4,
+            "reason": "SYMBOL"
+          }
+        ],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 4,
+            "dense_hits": 11,
+            "json_bytes": 597,
+            "ordering": "RERANKER",
+            "prompt_bytes": 827,
+            "scored": 5,
+            "shown": 6
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 573,
+            "ordering": "NONE",
+            "prompt_bytes": 803,
+            "scored": 0,
+            "shown": 6
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 599,
+            "ordering": "DENSE",
+            "prompt_bytes": 829,
+            "scored": 0,
+            "shown": 6
+          }
+        }
+      },
+      "fixture-11": {
+        "limit": 6,
+        "protected": [],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 577,
+            "ordering": "RERANKER",
+            "prompt_bytes": 807,
+            "scored": 5,
+            "shown": 6
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 553,
+            "ordering": "NONE",
+            "prompt_bytes": 783,
+            "scored": 0,
+            "shown": 6
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 579,
+            "ordering": "DENSE",
+            "prompt_bytes": 809,
+            "scored": 0,
+            "shown": 6
+          }
+        }
+      },
+      "fixture-12": {
+        "limit": 6,
+        "protected": [
+          {
+            "constant": false,
+            "path": "freight/gate0.py",
+            "position": 1,
+            "reason": "SYMBOL"
+          },
+          {
+            "constant": false,
+            "path": "freight/lane3.py",
+            "position": 2,
+            "reason": "SYMBOL"
+          },
+          {
+            "constant": true,
+            "path": "freight/settings.py",
+            "position": 3,
+            "reason": "SYMBOL"
+          }
+        ],
+        "runs": {
+          "atlas-required": {
+            "bm25_hits": 3,
+            "dense_hits": 11,
+            "json_bytes": 593,
+            "ordering": "RERANKER",
+            "prompt_bytes": 823,
+            "scored": 5,
+            "shown": 6
+          },
+          "lexical": {
+            "bm25_hits": 0,
+            "dense_hits": 0,
+            "json_bytes": 569,
+            "ordering": "NONE",
+            "prompt_bytes": 799,
+            "scored": 0,
+            "shown": 6
+          },
+          "vector": {
+            "bm25_hits": 0,
+            "dense_hits": 11,
+            "json_bytes": 595,
+            "ordering": "DENSE",
+            "prompt_bytes": 825,
+            "scored": 0,
+            "shown": 6
+          }
+        }
+      }
+    },
+    "limits_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "6": 8
+    },
+    "log_sha256": "d66c239f18f22822a5a949775708e322ad5cd53136b4e3fdc1a9bd3fea548176",
+    "protected": 13,
+    "protected_cases": 6,
+    "queries_sha256": "958b0f0dc4ed6dfac3ee4025bb565478d857c54a9fe7679691df583b9e8009f6",
+    "rows": 108,
+    "total_entries": 54
+  },
+  "large_constant": [
+    {
+      "dense_hits": 0,
+      "mode": "lexical",
+      "ordering": "NONE",
+      "scored": 0
+    },
+    {
+      "dense_hits": 2,
+      "mode": "vector",
+      "ordering": "DENSE",
+      "scored": 0
+    },
+    {
+      "dense_hits": 2,
+      "mode": "atlas-required",
+      "ordering": "RERANKER",
+      "scored": 2
+    }
+  ],
+  "legacy_fallback": {
+    "admitted": 3,
+    "bm25_hits": 8,
+    "current": false,
+    "dense_hits": 11,
+    "ordering": "RRF",
+    "parents": 5,
+    "reasons": [
+      "RERANKER_DEGRADED"
+    ],
+    "requested": "atlas-local",
+    "scored": 0
+  },
+  "reader_reuse": [
+    {
+      "display_bytes": 2210,
+      "embedding_load_ms": 12398,
+      "embedding_reused": false,
+      "history_reused": 0,
+      "keep_models": true,
+      "mode": "vector",
+      "ordinal": 1,
+      "parents_ms": 15,
+      "ranking_ms": 0,
+      "reranker_load_ms": 0,
+      "reranker_reused": false,
+      "reused_worker": false,
+      "search_ms": 2405,
+      "total_ms": 17315,
+      "wall_ms": 17661,
+      "worker_ms": 17262
+    },
+    {
+      "display_bytes": 2224,
+      "embedding_load_ms": 1573,
+      "embedding_reused": true,
+      "history_reused": 2,
+      "keep_models": true,
+      "mode": "vector",
+      "ordinal": 2,
+      "parents_ms": 12,
+      "ranking_ms": 0,
+      "reranker_load_ms": 0,
+      "reranker_reused": false,
+      "reused_worker": true,
+      "search_ms": 671,
+      "total_ms": 2472,
+      "wall_ms": 2642,
+      "worker_ms": 2456
+    },
+    {
+      "display_bytes": 2210,
+      "embedding_load_ms": 11058,
+      "embedding_reused": false,
+      "gpu_idle_seconds": 10,
+      "gpu_resident": true,
+      "history_reused": 0,
+      "keep_models": true,
+      "mode": "vector",
+      "ordinal": 1,
+      "parents_ms": 11,
+      "ranking_ms": 0,
+      "reranker_load_ms": 0,
+      "reranker_reused": false,
+      "reused_worker": false,
+      "search_ms": 2707,
+      "total_ms": 15910,
+      "wall_ms": 16252,
+      "worker_ms": 15672
+    },
+    {
+      "display_bytes": 2224,
+      "embedding_load_ms": 1,
+      "embedding_reused": true,
+      "gpu_idle_seconds": 10,
+      "gpu_resident": true,
+      "history_reused": 2,
+      "keep_models": true,
+      "mode": "vector",
+      "ordinal": 2,
+      "parents_ms": 13,
+      "ranking_ms": 0,
+      "reranker_load_ms": 0,
+      "reranker_reused": false,
+      "reused_worker": true,
+      "search_ms": 58,
+      "total_ms": 103,
+      "wall_ms": 282,
+      "worker_ms": 86
+    },
+    {
+      "display_bytes": 2208,
+      "embedding_load_ms": 10075,
+      "embedding_reused": false,
+      "history_reused": 0,
+      "keep_models": true,
+      "mode": "atlas-required",
+      "ordinal": 1,
+      "parents_ms": 23,
+      "ranking_ms": 5522,
+      "reranker_load_ms": 4533,
+      "reranker_reused": false,
+      "reused_worker": false,
+      "search_ms": 1320,
+      "total_ms": 19185,
+      "wall_ms": 19755,
+      "worker_ms": 19076
+    },
+    {
+      "display_bytes": 2222,
+      "embedding_load_ms": 957,
+      "embedding_reused": true,
+      "history_reused": 2,
+      "keep_models": true,
+      "mode": "atlas-required",
+      "ordinal": 2,
+      "parents_ms": 14,
+      "ranking_ms": 1215,
+      "reranker_load_ms": 766,
+      "reranker_reused": true,
+      "reused_worker": true,
+      "search_ms": 718,
+      "total_ms": 3187,
+      "wall_ms": 3404,
+      "worker_ms": 3158
+    },
+    {
+      "display_bytes": 2208,
+      "embedding_load_ms": 9830,
+      "embedding_reused": false,
+      "gpu_idle_seconds": 10,
+      "gpu_resident": true,
+      "history_reused": 0,
+      "keep_models": true,
+      "mode": "atlas-required",
+      "ordinal": 1,
+      "parents_ms": 203,
+      "ranking_ms": 5345,
+      "reranker_load_ms": 4917,
+      "reranker_reused": false,
+      "reused_worker": false,
+      "search_ms": 475,
+      "total_ms": 18166,
+      "wall_ms": 18907,
+      "worker_ms": 17874
+    },
+    {
+      "display_bytes": 2222,
+      "embedding_load_ms": 10,
+      "embedding_reused": true,
+      "gpu_idle_seconds": 10,
+      "gpu_resident": true,
+      "history_reused": 2,
+      "keep_models": true,
+      "mode": "atlas-required",
+      "ordinal": 2,
+      "parents_ms": 18,
+      "ranking_ms": 42,
+      "reranker_load_ms": 1,
+      "reranker_reused": true,
+      "reused_worker": true,
+      "search_ms": 318,
+      "total_ms": 604,
+      "wall_ms": 795,
+      "worker_ms": 573
+    }
+  ],
+  "semantic": {
+    "missing_path": {
+      "bm25_hits": 5,
+      "correct_lesson": false,
+      "dense_hits": 9,
+      "hybrid": 0,
+      "lexical": 0,
+      "scored": 5
+    },
+    "translation": {
+      "bm25_hits": 0,
+      "correct_lesson": true,
+      "dense_hits": 9,
+      "hybrid": 1,
+      "lexical": 0,
+      "scored": 5
+    },
+    "unrelated": {
+      "bm25_hits": 0,
+      "correct_lesson": false,
+      "dense_hits": 9,
+      "hybrid": 0,
+      "lexical": 0,
+      "scored": 5
+    }
+  },
+  "strict_missing_reranker_requests": 0,
+  "strict_stale_requests": 0,
+  "synthetic_carry": {
+    "atlas-required": {
+      "read": {
+        "current": {
+          "batch_bytes": 15804,
+          "calls": 33,
+          "covered_lines": 768,
+          "ranking": "ATLAS_BGE+LOCAL_BM25",
+          "recall_bytes": 71848,
+          "requests": 28,
+          "tests": [
+            "ASSERTION_FAILED",
+            "PASS_SIGNAL"
+          ],
+          "tool_bytes": 780091
+        },
+        "original": {
+          "batch_bytes": 25540,
+          "calls": 33,
+          "covered_lines": 768,
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 100968,
+          "requests": 28,
+          "tests": [
+            "ASSERTION_FAILED",
+            "PASS_SIGNAL"
+          ],
+          "tool_bytes": 1799083
+        }
+      },
+      "shell": {
+        "current": {
+          "batch_bytes": 13304,
+          "calls": 33,
+          "covered_lines": 768,
+          "ranking": "ATLAS_BGE+LOCAL_BM25",
+          "recall_bytes": 71848,
+          "requests": 28,
+          "tests": [
+            "ASSERTION_FAILED",
+            "PASS_SIGNAL"
+          ],
+          "tool_bytes": 874044
+        },
+        "original": {
+          "batch_bytes": 24152,
+          "calls": 33,
+          "covered_lines": 768,
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 100968,
+          "requests": 28,
+          "tests": [
+            "ASSERTION_FAILED",
+            "PASS_SIGNAL"
+          ],
+          "tool_bytes": 1852186
+        }
+      }
+    },
+    "lexical": {
+      "read": {
+        "current": {
+          "batch_bytes": 15816,
+          "calls": 33,
+          "covered_lines": 768,
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 71176,
+          "requests": 28,
+          "tests": [
+            "ASSERTION_FAILED",
+            "PASS_SIGNAL"
+          ],
+          "tool_bytes": 781720
+        },
+        "original": {
+          "batch_bytes": 25552,
+          "calls": 33,
+          "covered_lines": 768,
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 100968,
+          "requests": 28,
+          "tests": [
+            "ASSERTION_FAILED",
+            "PASS_SIGNAL"
+          ],
+          "tool_bytes": 1800256
+        }
+      },
+      "shell": {
+        "current": {
+          "batch_bytes": 13304,
+          "calls": 33,
+          "covered_lines": 768,
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 71176,
+          "requests": 28,
+          "tests": [
+            "ASSERTION_FAILED",
+            "PASS_SIGNAL"
+          ],
+          "tool_bytes": 874400
+        },
+        "original": {
+          "batch_bytes": 24152,
+          "calls": 33,
+          "covered_lines": 768,
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 100968,
+          "requests": 28,
+          "tests": [
+            "ASSERTION_FAILED",
+            "PASS_SIGNAL"
+          ],
+          "tool_bytes": 1852290
+        }
+      }
+    }
+  }
+}

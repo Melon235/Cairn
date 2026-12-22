@@ -131,10 +131,13 @@ def expand(
         if b in priority:
             paths.append((priority[b], a, kind, b, link))
     seen = set()
+    used_links = set()
     result: list[dict[str, Any]] = []
     for _, mid, _, anchor, link in sorted(paths, key=lambda row: row[:4] + (row[4].origin,)):
-        if mid in seen:
+        # Both endpoints can be direct hits. Present the registered edge once.
+        if mid in seen or link in used_links:
             continue
+        used_links.add(link)
         seen.add(mid)
         if len(result) >= NODE_LIMIT:
             continue

@@ -1,0 +1,274 @@
+{
+  "baseline": "94e37460bbdb109cca46471fae95240df1688043",
+  "coverage": {
+    "base": {
+      "consumers": {
+        "compact": 0,
+        "correct": 1,
+        "input_digest": "52e5eec3819369478a6dfc177b52cc49d9a268f6965691cf64b041d42c88052d",
+        "json_bytes": 149,
+        "returned": 1,
+        "static_calls": 0,
+        "targets": 3
+      },
+      "named": {
+        "compact": 0,
+        "correct": 6,
+        "input_digest": "281d51adaf6238a154879620e46e414abb15e3fe3201ec4fd81dbb15b3a9ebec",
+        "json_bytes": 800,
+        "returned": 6,
+        "static_calls": 0,
+        "targets": 8
+      }
+    },
+    "current": {
+      "consumers": {
+        "compact": 0,
+        "correct": 3,
+        "input_digest": "52e5eec3819369478a6dfc177b52cc49d9a268f6965691cf64b041d42c88052d",
+        "json_bytes": 395,
+        "returned": 3,
+        "static_calls": 2,
+        "targets": 3
+      },
+      "named": {
+        "compact": 5,
+        "correct": 8,
+        "input_digest": "281d51adaf6238a154879620e46e414abb15e3fe3201ec4fd81dbb15b3a9ebec",
+        "json_bytes": 1057,
+        "returned": 8,
+        "static_calls": 0,
+        "targets": 8
+      }
+    }
+  },
+  "lexical_micro": {
+    "after_first": {
+      "fresh_ms": 395.181,
+      "reused_ms": 95.807
+    },
+    "definitions": 51200,
+    "files": 1024,
+    "pairs": [
+      {
+        "files_reused": 0,
+        "fresh_ms": 390.724,
+        "query": "312f42b34eb016fe7c06ec1d4339e1ccab4138f417571ae772e9ef08d51e692a",
+        "ranking": "3eb6adddef8975086af10153bd304f5a063d049cfc054a5ce28b992b2b0537d7",
+        "reused_ms": 397.107
+      },
+      {
+        "files_reused": 988,
+        "fresh_ms": 402.528,
+        "query": "40ad3a54e560549b64c04f1394bda5a26414b1b75f710363c8e8286676a2535f",
+        "ranking": "9054a1021acd8278d8f218390473ef7d1191e9bb6936d43c6849c3e267a85800",
+        "reused_ms": 92.762
+      },
+      {
+        "files_reused": 988,
+        "fresh_ms": 399.355,
+        "query": "b1a25d4f1fd940abe22bf018de990eca5c3e546423285bd1dfad0ea9632d048c",
+        "ranking": "1faa4142177be5df112486ef9eb96b49375edc742c812552cad23f23395923fa",
+        "reused_ms": 99.227
+      },
+      {
+        "files_reused": 988,
+        "fresh_ms": 384.163,
+        "query": "68873e4755f2bfa23f32e987214537afb28c80eb78225de40634d997239c5889",
+        "ranking": "2772dff87407178d7c8a5ab2fa851943032296526254b29aa10a946c5d618d7c",
+        "reused_ms": 93.93
+      },
+      {
+        "files_reused": 988,
+        "fresh_ms": 396.439,
+        "query": "c643eb924aec83e4cfca9462958d4035ba736fe53ca739ce723cd5ad07730ab6",
+        "ranking": "c0fb689abf9d81f146fca5d5c0b6d43321f2183d80c2f2b0803c78d9c07a2d13",
+        "reused_ms": 97.573
+      },
+      {
+        "files_reused": 988,
+        "fresh_ms": 382.064,
+        "query": "3f8476abc671f472a9aaf232ba45e1f597cd5755b72c0453910739ab1da7edbb",
+        "ranking": "dc3f8977c6833cd8f684443e1646f765dac423cfc7c2cae7e17a7600fcf34c0d",
+        "reused_ms": 102.027
+      },
+      {
+        "files_reused": 988,
+        "fresh_ms": 402.199,
+        "query": "c19fb181016fb9091fce33bde8e2f67a0f335be478e8ec32eccc2f989c47e936",
+        "ranking": "f54bc6d6b1b899ca61315df195dcb2460bbe22f3f1ce4af71f8023448a11022e",
+        "reused_ms": 93.605
+      },
+      {
+        "files_reused": 988,
+        "fresh_ms": 393.828,
+        "query": "1577c116ad44027799fe9a6bb8aeb3423f10110524716027bd2f651a1acd9e65",
+        "ranking": "abc10c81ed22279c87b25941dbf3e86c9297780fe4cc9d5459e01ead9b925228",
+        "reused_ms": 94.041
+      },
+      {
+        "files_reused": 988,
+        "fresh_ms": 393.923,
+        "query": "055a952636a65d1177626d757fe34f49d9ac8f8782a8ec2d1c9ca194ee11347e",
+        "ranking": "1612b7c694b43e9e5afdb8bcd686be73d756b9b7d4a6a59b4ffdb1b09c5d5922",
+        "reused_ms": 123.358
+      }
+    ]
+  },
+  "product": "894fff8a2b18364632010532cab2aaacad464de9",
+  "synthetic_dsh_reader": [
+    {
+      "display_bytes": 2184,
+      "history_reused": 0,
+      "keep_models": false,
+      "mode": "lexical",
+      "ordinal": 1,
+      "wall_ms": 246
+    },
+    {
+      "display_bytes": 2198,
+      "history_reused": 2,
+      "keep_models": false,
+      "mode": "lexical",
+      "ordinal": 2,
+      "wall_ms": 248
+    },
+    {
+      "display_bytes": 2208,
+      "embedding_load_ms": 9490,
+      "embedding_reused": false,
+      "history_reused": 0,
+      "keep_models": true,
+      "mode": "atlas-required",
+      "ordinal": 1,
+      "parents_ms": 51,
+      "ranking_ms": 12598,
+      "reranker_load_ms": 10868,
+      "reranker_reused": false,
+      "reused_worker": false,
+      "search_ms": 2256,
+      "total_ms": 30625,
+      "wall_ms": 31284,
+      "worker_ms": 30350
+    },
+    {
+      "display_bytes": 2222,
+      "embedding_load_ms": 759,
+      "embedding_reused": true,
+      "history_reused": 2,
+      "keep_models": true,
+      "mode": "atlas-required",
+      "ordinal": 2,
+      "parents_ms": 19,
+      "ranking_ms": 736,
+      "reranker_load_ms": 293,
+      "reranker_reused": true,
+      "reused_worker": true,
+      "search_ms": 1026,
+      "total_ms": 2834,
+      "wall_ms": 3102,
+      "worker_ms": 2812
+    }
+  ],
+  "synthetic_local_atlas": {
+    "encoder_only": {
+      "admitted": 3,
+      "bm25_hits": 8,
+      "current": false,
+      "dense_hits": 11,
+      "ordering": "RRF",
+      "parents": 5,
+      "reasons": [
+        "RERANKER_DEGRADED"
+      ],
+      "requested": "auto",
+      "scored": 0
+    },
+    "incremental": {
+      "built": 1,
+      "preflight": {
+        "admitted": 3,
+        "bm25_hits": 8,
+        "current": true,
+        "dense_hits": 11,
+        "ordering": "RERANKER",
+        "parents": 5,
+        "reasons": [],
+        "requested": "auto",
+        "scored": 5
+      },
+      "reused": 6
+    },
+    "isolated_restore": {
+      "exact_files": 14,
+      "index_rebuilt": 7,
+      "receipt_matched": true,
+      "records": 4,
+      "retrieval": {
+        "admitted": 2,
+        "bm25_hits": 9,
+        "current": true,
+        "dense_hits": 14,
+        "ordering": "RERANKER",
+        "parents": 5,
+        "reasons": [],
+        "requested": "atlas-required",
+        "scored": 5
+      },
+      "wiki_detail_bytes": 8017
+    },
+    "semantic": {
+      "missing_path": {
+        "bm25_hits": 5,
+        "correct_lesson": false,
+        "dense_hits": 9,
+        "hybrid": 0,
+        "lexical": 0,
+        "scored": 5
+      },
+      "translation": {
+        "bm25_hits": 0,
+        "correct_lesson": true,
+        "dense_hits": 9,
+        "hybrid": 1,
+        "lexical": 0,
+        "scored": 5
+      },
+      "unrelated": {
+        "bm25_hits": 0,
+        "correct_lesson": false,
+        "dense_hits": 9,
+        "hybrid": 0,
+        "lexical": 0,
+        "scored": 5
+      }
+    },
+    "strict_blocked_transport_requests": {
+      "no-bge": 0,
+      "stale": 0
+    }
+  },
+  "tests": {
+    "contract": 164,
+    "dsh_node": 37,
+    "host": 3,
+    "host_atlas": 1,
+    "install": {
+      "help_screens": 28,
+      "loaded_plugin": true,
+      "restored": true,
+      "schemas": 24
+    },
+    "integration": 206,
+    "legacy_node": 1,
+    "paired_fixture": {
+      "questions": 2,
+      "unmatched": []
+    },
+    "reader_hosts": 2,
+    "restore": 1,
+    "restore_atlas": 1,
+    "semantic": 1,
+    "unit": 173
+  }
+}

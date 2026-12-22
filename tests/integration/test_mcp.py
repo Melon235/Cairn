@@ -46,6 +46,7 @@ def test_stdio_roundtrip(service, tmp_path, mode, version):
                 "project_status",
                 "memory_get",
                 "memory_query",
+                "wiki_get",
                 "context_get",
                 "change_capture",
                 "change_get",

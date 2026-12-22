@@ -1,0 +1,17 @@
+{
+  "allowed_extra_sessions": 1,
+  "attempt": 43,
+  "hashes": {
+    "P22-A.diagnostic.json": "e1e09e3ec42206b9158854d477cac68ba1e951307678b674e484403d55349ed3",
+    "P22-A.json": "c5742dd3050038b34dba6d42a730a3edfb64887adf55461ecaadd7746120d076",
+    "diagnostics.jsonl": "6a0ed65b12899c39b89a0155fbfb954c9a64fb3af1c0c0a85885f17f5731fb16",
+    "run.json": "fb145f81e96f3459719d0a85d318daf1d8aaa39d6c4c14b262bfab295f07bdf0",
+    "sessions.jsonl": "69e67a78dbb911a5d2e75dd242e5b9f35949a2a08b650106009b09257f4a7189",
+    "summary.json": "c9d3447b581b2303bb61e76dcbe10918d637ddca50d0a25ff074875812848562"
+  },
+  "limit_nusd": 10000000000,
+  "new_session_cap": 73,
+  "revision": "1a71bb5aebd226893d9e3139b8998ac0b59c9506",
+  "slot": "P22-A",
+  "unknown_request_cap_nusd": 786432000
+}

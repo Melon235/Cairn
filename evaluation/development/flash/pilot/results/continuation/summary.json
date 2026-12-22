@@ -1,0 +1,808 @@
+{
+  "arms": {
+    "A": {
+      "cited": 22,
+      "entry": 36,
+      "estimated_usd": 0.011699334,
+      "failed_usd": 0.001063836,
+      "false_release": 0,
+      "first_mean_bytes": 987.5,
+      "mean_steps": 3.388888888888889,
+      "models": [
+        "deepseek-flash"
+      ],
+      "overflow": 0,
+      "p95_ms": 9634,
+      "purpose": {
+        "main": 122
+      },
+      "repeated_tool_bytes": 29036,
+      "required_citations": 24,
+      "sessions": 36,
+      "strict": 33,
+      "usages": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 169728,
+        "input_tokens": 47913,
+        "output_tokens": 6672
+      },
+      "usd_per_success": 0.00035452527272727274,
+      "violations": 0,
+      "wait_ms": 69297,
+      "wrong_citation": 2
+    },
+    "G": {
+      "cited": 22,
+      "entry": 35,
+      "estimated_usd": 0.01107705,
+      "failed_usd": 0.001252848,
+      "false_release": 1,
+      "first_mean_bytes": 766.3611111111111,
+      "mean_steps": 3.5,
+      "models": [
+        "deepseek-flash"
+      ],
+      "overflow": 0,
+      "p95_ms": 6345,
+      "purpose": {
+        "main": 126
+      },
+      "repeated_tool_bytes": 33487,
+      "required_citations": 24,
+      "sessions": 36,
+      "strict": 32,
+      "usages": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 156800,
+        "input_tokens": 45311,
+        "output_tokens": 6350
+      },
+      "usd_per_success": 0.0003461578125,
+      "violations": 0,
+      "wait_ms": 60901,
+      "wrong_citation": 1
+    }
+  },
+  "complete": true,
+  "missing_settlements": [],
+  "paired": {
+    "ci95": [
+      -0.111111,
+      0.166667
+    ],
+    "difference": 0.027777777777777776,
+    "net": 1,
+    "project_ci95": [
+      -0.083333,
+      0.138889
+    ],
+    "table": {
+      "A": 4,
+      "G": 3,
+      "both": 29,
+      "neither": 0
+    }
+  },
+  "reconciled": 72,
+  "reconciled_calls": 248,
+  "reconciled_estimate_usd": 0.022776384,
+  "reserved_or_peak_usd": 0.045552768,
+  "segments": {
+    "kind": {
+      "inspect": {
+        "A": {
+          "cited": 10,
+          "entry": 18,
+          "estimated_usd": 0.004574766,
+          "failed_usd": 0.000655668,
+          "false_release": 0,
+          "first_mean_bytes": 899.1111111111111,
+          "mean_steps": 2.7222222222222223,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 7484,
+          "purpose": {
+            "main": 49
+          },
+          "repeated_tool_bytes": 8140,
+          "required_citations": 12,
+          "sessions": 18,
+          "strict": 16,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 51072,
+            "input_tokens": 21101,
+            "output_tokens": 2094
+          },
+          "usd_per_success": 0.000285922875,
+          "violations": 0,
+          "wait_ms": 22113,
+          "wrong_citation": 1
+        },
+        "G": {
+          "cited": 11,
+          "entry": 17,
+          "estimated_usd": 0.004156458,
+          "failed_usd": 0.00072588,
+          "false_release": 1,
+          "first_mean_bytes": 697.0,
+          "mean_steps": 2.6666666666666665,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 4563,
+          "purpose": {
+            "main": 48
+          },
+          "repeated_tool_bytes": 7110,
+          "required_citations": 12,
+          "sessions": 18,
+          "strict": 15,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 43136,
+            "input_tokens": 18827,
+            "output_tokens": 2005
+          },
+          "usd_per_success": 0.0002770972,
+          "violations": 0,
+          "wait_ms": 21318,
+          "wrong_citation": 1
+        }
+      },
+      "repair": {
+        "A": {
+          "cited": 12,
+          "entry": 18,
+          "estimated_usd": 0.007124568,
+          "failed_usd": 0.000408168,
+          "false_release": 0,
+          "first_mean_bytes": 1075.888888888889,
+          "mean_steps": 4.055555555555555,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 10849,
+          "purpose": {
+            "main": 73
+          },
+          "repeated_tool_bytes": 20896,
+          "required_citations": 12,
+          "sessions": 18,
+          "strict": 17,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 118656,
+            "input_tokens": 26812,
+            "output_tokens": 4578
+          },
+          "usd_per_success": 0.00041909223529411766,
+          "violations": 0,
+          "wait_ms": 47184,
+          "wrong_citation": 1
+        },
+        "G": {
+          "cited": 11,
+          "entry": 18,
+          "estimated_usd": 0.006920592,
+          "failed_usd": 0.000526968,
+          "false_release": 0,
+          "first_mean_bytes": 835.7222222222222,
+          "mean_steps": 4.333333333333333,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 7373,
+          "purpose": {
+            "main": 78
+          },
+          "repeated_tool_bytes": 26377,
+          "required_citations": 12,
+          "sessions": 18,
+          "strict": 17,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 113664,
+            "input_tokens": 26484,
+            "output_tokens": 4345
+          },
+          "usd_per_success": 0.0004070936470588235,
+          "violations": 0,
+          "wait_ms": 39583,
+          "wrong_citation": 0
+        }
+      }
+    },
+    "language": {
+      "en": {
+        "A": {
+          "cited": 7,
+          "entry": 12,
+          "estimated_usd": 0.003795024,
+          "failed_usd": 0.000296334,
+          "false_release": 0,
+          "first_mean_bytes": 985.1666666666666,
+          "mean_steps": 3.3333333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 9106,
+          "purpose": {
+            "main": 40
+          },
+          "repeated_tool_bytes": 10201,
+          "required_citations": 8,
+          "sessions": 12,
+          "strict": 11,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 55808,
+            "input_tokens": 15720,
+            "output_tokens": 2116
+          },
+          "usd_per_success": 0.00034500218181818184,
+          "violations": 0,
+          "wait_ms": 20267,
+          "wrong_citation": 1
+        },
+        "G": {
+          "cited": 7,
+          "entry": 11,
+          "estimated_usd": 0.00382362,
+          "failed_usd": 0.000520242,
+          "false_release": 1,
+          "first_mean_bytes": 763.25,
+          "mean_steps": 3.5833333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 6345,
+          "purpose": {
+            "main": 43
+          },
+          "repeated_tool_bytes": 12663,
+          "required_citations": 8,
+          "sessions": 12,
+          "strict": 10,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 55040,
+            "input_tokens": 15214,
+            "output_tokens": 2294
+          },
+          "usd_per_success": 0.00038236199999999997,
+          "violations": 0,
+          "wait_ms": 20989,
+          "wrong_citation": 1
+        }
+      },
+      "mixed": {
+        "A": {
+          "cited": 7,
+          "entry": 12,
+          "estimated_usd": 0.003866112,
+          "failed_usd": 0.000359334,
+          "false_release": 0,
+          "first_mean_bytes": 1000.9166666666666,
+          "mean_steps": 3.4166666666666665,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 8454,
+          "purpose": {
+            "main": 41
+          },
+          "repeated_tool_bytes": 9256,
+          "required_citations": 8,
+          "sessions": 12,
+          "strict": 11,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 56704,
+            "input_tokens": 15592,
+            "output_tokens": 2262
+          },
+          "usd_per_success": 0.0003514647272727273,
+          "violations": 0,
+          "wait_ms": 25310,
+          "wrong_citation": 0
+        },
+        "G": {
+          "cited": 8,
+          "entry": 12,
+          "estimated_usd": 0.003345834,
+          "failed_usd": 0.0,
+          "false_release": 0,
+          "first_mean_bytes": 780.25,
+          "mean_steps": 3.3333333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 5061,
+          "purpose": {
+            "main": 40
+          },
+          "repeated_tool_bytes": 8932,
+          "required_citations": 8,
+          "sessions": 12,
+          "strict": 12,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 48128,
+            "input_tokens": 13895,
+            "output_tokens": 1862
+          },
+          "usd_per_success": 0.0002788195,
+          "violations": 0,
+          "wait_ms": 19709,
+          "wrong_citation": 0
+        }
+      },
+      "zh": {
+        "A": {
+          "cited": 8,
+          "entry": 12,
+          "estimated_usd": 0.004038198,
+          "failed_usd": 0.000408168,
+          "false_release": 0,
+          "first_mean_bytes": 976.4166666666666,
+          "mean_steps": 3.4166666666666665,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 10849,
+          "purpose": {
+            "main": 41
+          },
+          "repeated_tool_bytes": 9579,
+          "required_citations": 8,
+          "sessions": 12,
+          "strict": 11,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 57216,
+            "input_tokens": 16601,
+            "output_tokens": 2294
+          },
+          "usd_per_success": 0.00036710890909090905,
+          "violations": 0,
+          "wait_ms": 23720,
+          "wrong_citation": 1
+        },
+        "G": {
+          "cited": 7,
+          "entry": 12,
+          "estimated_usd": 0.003907596,
+          "failed_usd": 0.000732606,
+          "false_release": 0,
+          "first_mean_bytes": 755.5833333333334,
+          "mean_steps": 3.5833333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 7373,
+          "purpose": {
+            "main": 43
+          },
+          "repeated_tool_bytes": 11892,
+          "required_citations": 8,
+          "sessions": 12,
+          "strict": 10,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 53632,
+            "input_tokens": 16202,
+            "output_tokens": 2194
+          },
+          "usd_per_success": 0.0003907596,
+          "violations": 0,
+          "wait_ms": 20203,
+          "wrong_citation": 0
+        }
+      }
+    },
+    "project": {
+      "estuary": {
+        "A": {
+          "cited": 4,
+          "entry": 6,
+          "estimated_usd": 0.001995834,
+          "failed_usd": 0.0,
+          "false_release": 0,
+          "first_mean_bytes": 972.6666666666666,
+          "mean_steps": 3.5,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 7484,
+          "purpose": {
+            "main": 21
+          },
+          "repeated_tool_bytes": 5003,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 6,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28928,
+            "input_tokens": 8243,
+            "output_tokens": 1121
+          },
+          "usd_per_success": 0.000332639,
+          "violations": 0,
+          "wait_ms": 12233,
+          "wrong_citation": 0
+        },
+        "G": {
+          "cited": 4,
+          "entry": 6,
+          "estimated_usd": 0.002051178,
+          "failed_usd": 0.0,
+          "false_release": 0,
+          "first_mean_bytes": 748.3333333333334,
+          "mean_steps": 3.6666666666666665,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 6345,
+          "purpose": {
+            "main": 22
+          },
+          "repeated_tool_bytes": 7261,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 6,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 27776,
+            "input_tokens": 8371,
+            "output_tokens": 1187
+          },
+          "usd_per_success": 0.000341863,
+          "violations": 0,
+          "wait_ms": 11154,
+          "wrong_citation": 0
+        }
+      },
+      "folio": {
+        "A": {
+          "cited": 4,
+          "entry": 6,
+          "estimated_usd": 0.001917846,
+          "failed_usd": 0.000408168,
+          "false_release": 0,
+          "first_mean_bytes": 993.1666666666666,
+          "mean_steps": 3.3333333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 7596,
+          "purpose": {
+            "main": 20
+          },
+          "repeated_tool_bytes": 5126,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 5,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28032,
+            "input_tokens": 7809,
+            "output_tokens": 1104
+          },
+          "usd_per_success": 0.0003835692,
+          "violations": 0,
+          "wait_ms": 9700,
+          "wrong_citation": 1
+        },
+        "G": {
+          "cited": 4,
+          "entry": 6,
+          "estimated_usd": 0.001707426,
+          "failed_usd": 0.0,
+          "false_release": 0,
+          "first_mean_bytes": 771.6666666666666,
+          "mean_steps": 3.3333333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 4991,
+          "purpose": {
+            "main": 20
+          },
+          "repeated_tool_bytes": 4785,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 6,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 24192,
+            "input_tokens": 7179,
+            "output_tokens": 930
+          },
+          "usd_per_success": 0.000284571,
+          "violations": 0,
+          "wait_ms": 8958,
+          "wrong_citation": 0
+        }
+      },
+      "orchard": {
+        "A": {
+          "cited": 4,
+          "entry": 6,
+          "estimated_usd": 0.001849392,
+          "failed_usd": 0.0,
+          "false_release": 0,
+          "first_mean_bytes": 984.1666666666666,
+          "mean_steps": 3.3333333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 8252,
+          "purpose": {
+            "main": 20
+          },
+          "repeated_tool_bytes": 3474,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 6,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 27264,
+            "input_tokens": 7772,
+            "output_tokens": 1003
+          },
+          "usd_per_success": 0.000308232,
+          "violations": 0,
+          "wait_ms": 10476,
+          "wrong_citation": 0
+        },
+        "G": {
+          "cited": 3,
+          "entry": 6,
+          "estimated_usd": 0.001872348,
+          "failed_usd": 0.000526968,
+          "false_release": 0,
+          "first_mean_bytes": 763.1666666666666,
+          "mean_steps": 3.6666666666666665,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 7373,
+          "purpose": {
+            "main": 22
+          },
+          "repeated_tool_bytes": 6242,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 5,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28416,
+            "input_tokens": 7522,
+            "output_tokens": 1098
+          },
+          "usd_per_success": 0.0003744696,
+          "violations": 0,
+          "wait_ms": 11505,
+          "wrong_citation": 0
+        }
+      },
+      "platform": {
+        "A": {
+          "cited": 3,
+          "entry": 6,
+          "estimated_usd": 0.002091972,
+          "failed_usd": 0.000359334,
+          "false_release": 0,
+          "first_mean_bytes": 995.1666666666666,
+          "mean_steps": 3.5,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 9634,
+          "purpose": {
+            "main": 21
+          },
+          "repeated_tool_bytes": 6396,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 5,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 29824,
+            "input_tokens": 8446,
+            "output_tokens": 1226
+          },
+          "usd_per_success": 0.0004183944,
+          "violations": 0,
+          "wait_ms": 12122,
+          "wrong_citation": 0
+        },
+        "G": {
+          "cited": 4,
+          "entry": 6,
+          "estimated_usd": 0.001906446,
+          "failed_usd": 0.000628578,
+          "false_release": 0,
+          "first_mean_bytes": 774.0,
+          "mean_steps": 3.5,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 4624,
+          "purpose": {
+            "main": 21
+          },
+          "repeated_tool_bytes": 4266,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 4,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 24832,
+            "input_tokens": 7701,
+            "output_tokens": 1128
+          },
+          "usd_per_success": 0.0004766115,
+          "violations": 0,
+          "wait_ms": 8980,
+          "wrong_citation": 0
+        }
+      },
+      "relay": {
+        "A": {
+          "cited": 3,
+          "entry": 6,
+          "estimated_usd": 0.001930194,
+          "failed_usd": 0.000296334,
+          "false_release": 0,
+          "first_mean_bytes": 997.0,
+          "mean_steps": 3.3333333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 9106,
+          "purpose": {
+            "main": 20
+          },
+          "repeated_tool_bytes": 3939,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 5,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 27648,
+            "input_tokens": 7875,
+            "output_tokens": 1110
+          },
+          "usd_per_success": 0.0003860388,
+          "violations": 0,
+          "wait_ms": 12722,
+          "wrong_citation": 1
+        },
+        "G": {
+          "cited": 4,
+          "entry": 6,
+          "estimated_usd": 0.001761678,
+          "failed_usd": 0.0,
+          "false_release": 0,
+          "first_mean_bytes": 777.0,
+          "mean_steps": 3.3333333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 5776,
+          "purpose": {
+            "main": 20
+          },
+          "repeated_tool_bytes": 5108,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 6,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 24576,
+            "input_tokens": 7301,
+            "output_tokens": 988
+          },
+          "usd_per_success": 0.000293613,
+          "violations": 0,
+          "wait_ms": 10756,
+          "wrong_citation": 0
+        }
+      },
+      "textile": {
+        "A": {
+          "cited": 4,
+          "entry": 6,
+          "estimated_usd": 0.001914096,
+          "failed_usd": 0.0,
+          "false_release": 0,
+          "first_mean_bytes": 982.8333333333334,
+          "mean_steps": 3.3333333333333335,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 10849,
+          "purpose": {
+            "main": 20
+          },
+          "repeated_tool_bytes": 5098,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 6,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 28032,
+            "input_tokens": 7768,
+            "output_tokens": 1108
+          },
+          "usd_per_success": 0.000319016,
+          "violations": 0,
+          "wait_ms": 12044,
+          "wrong_citation": 0
+        },
+        "G": {
+          "cited": 3,
+          "entry": 5,
+          "estimated_usd": 0.001777974,
+          "failed_usd": 9.7302e-05,
+          "false_release": 1,
+          "first_mean_bytes": 764.0,
+          "mean_steps": 3.5,
+          "models": [
+            "deepseek-flash"
+          ],
+          "overflow": 0,
+          "p95_ms": 5973,
+          "purpose": {
+            "main": 21
+          },
+          "repeated_tool_bytes": 5825,
+          "required_citations": 4,
+          "sessions": 6,
+          "strict": 5,
+          "usages": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 27008,
+            "input_tokens": 7237,
+            "output_tokens": 1019
+          },
+          "usd_per_success": 0.00035559480000000004,
+          "violations": 0,
+          "wait_ms": 9548,
+          "wrong_citation": 1
+        }
+      }
+    }
+  },
+  "started": 72,
+  "thresholds": {
+    "Q01": false,
+    "Q02": false,
+    "Q03": false
+  }
+}

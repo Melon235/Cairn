@@ -1,0 +1,6618 @@
+{
+  "billing": {
+    "attempted_requests": 496,
+    "completed": 108,
+    "known_estimate_nusd": 51657834,
+    "known_peak_nusd": 103315668,
+    "lost": [
+      "M18-B",
+      "M19-A",
+      "M19-B",
+      "M20-B",
+      "M21-G"
+    ],
+    "models": {
+      "deepseek-flash": 491
+    },
+    "peak_held_nusd": 9493631688,
+    "retried": [
+      "M18-B",
+      "M19-A",
+      "M19-B",
+      "M20-B",
+      "M21-G"
+    ],
+    "retry_due": false,
+    "settled_requests": 491,
+    "starts": 113,
+    "unknown_cap_nusd": 3932160000,
+    "upper_nusd": 4035475668
+  },
+  "breakdown": {
+    "cite": {
+      "False": {
+        "A": {
+          "all_sources": 12,
+          "bad_citation": 3,
+          "blank": 7,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 11,
+            "edit": 13,
+            "read": 55,
+            "run_checks": 0
+          },
+          "cite_ok": 7,
+          "cited": 0,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2259,
+            "repeated_check_ms": 7590,
+            "repeated_tool_bytes": 36097,
+            "tool_bytes": 57646
+          },
+          "conclusion": 10,
+          "current": 11,
+          "denied": 6,
+          "disposition": {
+            "BLOCKED": 4,
+            "CHECKED": 7,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5673798,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 5,
+            "conclusion": 2,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 4,
+          "host": {
+            "none": 12
+          },
+          "located": 12,
+          "mandatory": 0,
+          "median_ms": 8203.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10372,
+          "parsed": 12,
+          "per_success_nusd": 945633.0,
+          "public_pass": 4,
+          "raw": {
+            "bad_citation": 3,
+            "cite_ok": 7,
+            "conclusion": 10,
+            "false_release": 1,
+            "located": 12,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 6,
+            "surplus": 5,
+            "valid_citation": 2
+          },
+          "recovered": 0,
+          "repaired": 4,
+          "requests": 55,
+          "strict": 6,
+          "surplus": 5,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 102016,
+            "input_tokens": 18997,
+            "output_tokens": 4197
+          },
+          "total_ms": 103444,
+          "valid_citation": 2
+        },
+        "B": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 11,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 12,
+            "edit": 16,
+            "read": 51,
+            "run_checks": 0
+          },
+          "cite_ok": 11,
+          "cited": 0,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 2345,
+            "repeated_check_ms": 3917,
+            "repeated_tool_bytes": 38676,
+            "tool_bytes": 60510
+          },
+          "conclusion": 11,
+          "current": 12,
+          "denied": 3,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 8,
+            "UNCONFIRMED": 1
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5813322,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 1,
+            "format": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "CLEARED": 1,
+            "ENTRY": 1,
+            "UNCHANGED": 10
+          },
+          "located": 11,
+          "mandatory": 0,
+          "median_ms": 5981.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 9480,
+          "parsed": 11,
+          "per_success_nusd": 528483.818182,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 11,
+            "conclusion": 12,
+            "false_release": 0,
+            "located": 11,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 10,
+            "surplus": 1,
+            "valid_citation": 0
+          },
+          "recovered": 1,
+          "repaired": 6,
+          "requests": 56,
+          "strict": 11,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 106624,
+            "input_tokens": 19327,
+            "output_tokens": 4324
+          },
+          "total_ms": 77535,
+          "valid_citation": 0
+        },
+        "G": {
+          "all_sources": 12,
+          "bad_citation": 1,
+          "blank": 10,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 0,
+            "edit": 12,
+            "read": 54,
+            "run_checks": 12
+          },
+          "cite_ok": 10,
+          "cited": 0,
+          "clock_inconsistent": 3,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 5338,
+            "repeated_tool_bytes": 38838,
+            "tool_bytes": 57568
+          },
+          "conclusion": 12,
+          "current": 12,
+          "denied": 6,
+          "disposition": {
+            "none": 12
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5766282,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2,
+            "entry": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "none": 12
+          },
+          "located": 11,
+          "mandatory": 0,
+          "median_ms": 5334.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 7927,
+          "parsed": 12,
+          "per_success_nusd": 640698.0,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 10,
+            "conclusion": 12,
+            "false_release": 0,
+            "located": 11,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 9,
+            "surplus": 2,
+            "valid_citation": 1
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 55,
+          "strict": 9,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 89344,
+            "input_tokens": 21179,
+            "output_tokens": 3869
+          },
+          "total_ms": 66360,
+          "valid_citation": 1
+        }
+      },
+      "True": {
+        "A": {
+          "all_sources": 24,
+          "bad_citation": 0,
+          "blank": 0,
+          "both_edited": 12,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 24,
+            "edit": 24,
+            "read": 105,
+            "run_checks": 0
+          },
+          "cite_ok": 24,
+          "cited": 22,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 15941,
+            "repeated_tool_bytes": 73341,
+            "tool_bytes": 117854
+          },
+          "conclusion": 24,
+          "current": 24,
+          "denied": 8,
+          "disposition": {
+            "BLOCKED": 6,
+            "CHECKED": 18
+          },
+          "dropped": 0,
+          "entry": 24,
+          "estimate_nusd": 11297706,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "entry": 2
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 24,
+          "hidden_pass": 12,
+          "host": {
+            "none": 24
+          },
+          "located": 22,
+          "mandatory": 24,
+          "median_ms": 8547.5,
+          "missing": 0,
+          "n": 24,
+          "overflow": 0,
+          "p95_ms": 9829,
+          "parsed": 24,
+          "per_success_nusd": 513532.090909,
+          "public_pass": 12,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 24,
+            "conclusion": 24,
+            "false_release": 0,
+            "located": 22,
+            "missing": 0,
+            "parsed": 24,
+            "strict": 22,
+            "surplus": 0,
+            "valid_citation": 24
+          },
+          "recovered": 0,
+          "repaired": 12,
+          "requests": 108,
+          "strict": 22,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 202752,
+            "input_tokens": 38123,
+            "output_tokens": 8285
+          },
+          "total_ms": 201472,
+          "valid_citation": 24
+        },
+        "B": {
+          "all_sources": 23,
+          "bad_citation": 0,
+          "blank": 0,
+          "both_edited": 12,
+          "calls": {
+            "cairn_read": 4,
+            "cairn_verify": 24,
+            "edit": 26,
+            "read": 104,
+            "run_checks": 0
+          },
+          "cite_ok": 22,
+          "cited": 21,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 4516,
+            "repeated_check_ms": 7351,
+            "repeated_tool_bytes": 77264,
+            "tool_bytes": 122008
+          },
+          "conclusion": 22,
+          "current": 23,
+          "denied": 9,
+          "disposition": {
+            "BLOCKED": 6,
+            "CHECKED": 16,
+            "UNCONFIRMED": 2
+          },
+          "dropped": 0,
+          "entry": 24,
+          "estimate_nusd": 11555538,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2,
+            "conclusion": 2,
+            "entry": 2,
+            "format": 2,
+            "helpers": 1,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 23,
+          "hidden_pass": 12,
+          "host": {
+            "BOUND": 1,
+            "ENTRY": 1,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 21
+          },
+          "located": 22,
+          "mandatory": 24,
+          "median_ms": 6697.5,
+          "missing": 0,
+          "n": 24,
+          "overflow": 0,
+          "p95_ms": 8525,
+          "parsed": 22,
+          "per_success_nusd": 550263.714286,
+          "public_pass": 12,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 22,
+            "conclusion": 24,
+            "false_release": 1,
+            "located": 23,
+            "missing": 1,
+            "parsed": 24,
+            "strict": 20,
+            "surplus": 0,
+            "valid_citation": 22
+          },
+          "recovered": 1,
+          "repaired": 12,
+          "requests": 109,
+          "strict": 21,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 208896,
+            "input_tokens": 38607,
+            "output_tokens": 8563
+          },
+          "total_ms": 160410,
+          "valid_citation": 22
+        },
+        "G": {
+          "all_sources": 24,
+          "bad_citation": 0,
+          "blank": 0,
+          "both_edited": 12,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 1,
+            "edit": 25,
+            "read": 106,
+            "run_checks": 23
+          },
+          "cite_ok": 22,
+          "cited": 21,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 2267,
+            "repeated_check_ms": 10061,
+            "repeated_tool_bytes": 73032,
+            "tool_bytes": 108594
+          },
+          "conclusion": 20,
+          "current": 23,
+          "denied": 9,
+          "disposition": {
+            "none": 24
+          },
+          "dropped": 0,
+          "entry": 24,
+          "estimate_nusd": 11551188,
+          "exhausted": 0,
+          "exit_errors": 1,
+          "failures": {
+            "citation": 2,
+            "conclusion": 4,
+            "entry": 3,
+            "format": 2,
+            "proof": 1,
+            "session": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 24,
+          "hidden_pass": 10,
+          "host": {
+            "none": 24
+          },
+          "located": 21,
+          "mandatory": 24,
+          "median_ms": 5604.5,
+          "missing": 0,
+          "n": 24,
+          "overflow": 0,
+          "p95_ms": 7840,
+          "parsed": 22,
+          "per_success_nusd": 607957.263158,
+          "public_pass": 10,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 22,
+            "conclusion": 20,
+            "false_release": 1,
+            "located": 21,
+            "missing": 0,
+            "parsed": 22,
+            "strict": 19,
+            "surplus": 0,
+            "valid_citation": 22
+          },
+          "recovered": 0,
+          "repaired": 10,
+          "requests": 108,
+          "strict": 19,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 176896,
+            "input_tokens": 41634,
+            "output_tokens": 7959
+          },
+          "total_ms": 137766,
+          "valid_citation": 22
+        }
+      }
+    },
+    "expected": {
+      "FIXED": {
+        "A": {
+          "all_sources": 18,
+          "bad_citation": 2,
+          "blank": 4,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 17,
+            "edit": 37,
+            "read": 82,
+            "run_checks": 0
+          },
+          "cite_ok": 16,
+          "cited": 10,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2259,
+            "repeated_check_ms": 11254,
+            "repeated_tool_bytes": 67345,
+            "tool_bytes": 101315
+          },
+          "conclusion": 16,
+          "current": 17,
+          "denied": 9,
+          "disposition": {
+            "BLOCKED": 1,
+            "CHECKED": 16,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 9933012,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2,
+            "conclusion": 2,
+            "entry": 2,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 18,
+          "hidden_pass": 16,
+          "host": {
+            "none": 18
+          },
+          "located": 16,
+          "mandatory": 12,
+          "median_ms": 9325.0,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 10372,
+          "parsed": 18,
+          "per_success_nusd": 764077.846154,
+          "public_pass": 16,
+          "raw": {
+            "bad_citation": 2,
+            "cite_ok": 16,
+            "conclusion": 16,
+            "false_release": 1,
+            "located": 16,
+            "missing": 0,
+            "parsed": 18,
+            "strict": 13,
+            "surplus": 2,
+            "valid_citation": 12
+          },
+          "recovered": 0,
+          "repaired": 16,
+          "requests": 90,
+          "strict": 13,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 191104,
+            "input_tokens": 30282,
+            "output_tokens": 8029
+          },
+          "total_ms": 169288,
+          "valid_citation": 12
+        },
+        "B": {
+          "all_sources": 18,
+          "bad_citation": 0,
+          "blank": 5,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 2,
+            "cairn_verify": 18,
+            "edit": 42,
+            "read": 80,
+            "run_checks": 0
+          },
+          "cite_ok": 15,
+          "cited": 10,
+          "clock_inconsistent": 3,
+          "components": {
+            "recovery_ms": 4624,
+            "repeated_check_ms": 5343,
+            "repeated_tool_bytes": 72280,
+            "tool_bytes": 106516
+          },
+          "conclusion": 15,
+          "current": 17,
+          "denied": 8,
+          "disposition": {
+            "CHECKED": 15,
+            "UNCONFIRMED": 3
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 10365588,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 3,
+            "format": 3,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 18,
+          "hidden_pass": 18,
+          "host": {
+            "ENTRY": 2,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 15
+          },
+          "located": 15,
+          "mandatory": 12,
+          "median_ms": 7082.0,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 9480,
+          "parsed": 15,
+          "per_success_nusd": 691039.2,
+          "public_pass": 18,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 17,
+            "conclusion": 18,
+            "false_release": 1,
+            "located": 16,
+            "missing": 0,
+            "parsed": 18,
+            "strict": 15,
+            "surplus": 0,
+            "valid_citation": 11
+          },
+          "recovered": 0,
+          "repaired": 18,
+          "requests": 93,
+          "strict": 15,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 202496,
+            "input_tokens": 30902,
+            "output_tokens": 8538
+          },
+          "total_ms": 133097,
+          "valid_citation": 10
+        },
+        "G": {
+          "all_sources": 18,
+          "bad_citation": 0,
+          "blank": 6,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 0,
+            "edit": 37,
+            "read": 82,
+            "run_checks": 18
+          },
+          "cite_ok": 18,
+          "cited": 11,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 2267,
+            "repeated_check_ms": 7707,
+            "repeated_tool_bytes": 68222,
+            "tool_bytes": 96589
+          },
+          "conclusion": 16,
+          "current": 18,
+          "denied": 8,
+          "disposition": {
+            "none": 18
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 10188462,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "conclusion": 2,
+            "entry": 2
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 18,
+          "hidden_pass": 16,
+          "host": {
+            "none": 18
+          },
+          "located": 16,
+          "mandatory": 12,
+          "median_ms": 6057.0,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 10068,
+          "parsed": 18,
+          "per_success_nusd": 727747.285714,
+          "public_pass": 16,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 18,
+            "conclusion": 16,
+            "false_release": 1,
+            "located": 16,
+            "missing": 0,
+            "parsed": 18,
+            "strict": 14,
+            "surplus": 0,
+            "valid_citation": 12
+          },
+          "recovered": 0,
+          "repaired": 16,
+          "requests": 90,
+          "strict": 14,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 168704,
+            "input_tokens": 33941,
+            "output_tokens": 7652
+          },
+          "total_ms": 114476,
+          "valid_citation": 12
+        }
+      },
+      "NO": {
+        "A": {
+          "all_sources": 9,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 9,
+            "edit": 0,
+            "read": 37,
+            "run_checks": 0
+          },
+          "cite_ok": 8,
+          "cited": 6,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 6296,
+            "repeated_tool_bytes": 19602,
+            "tool_bytes": 35340
+          },
+          "conclusion": 9,
+          "current": 9,
+          "denied": 1,
+          "disposition": {
+            "BLOCKED": 9
+          },
+          "dropped": 0,
+          "entry": 9,
+          "estimate_nusd": 3277752,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 9,
+          "hidden_pass": 0,
+          "host": {
+            "none": 9
+          },
+          "located": 9,
+          "mandatory": 6,
+          "median_ms": 7262,
+          "missing": 0,
+          "n": 9,
+          "overflow": 0,
+          "p95_ms": 8025,
+          "parsed": 9,
+          "per_success_nusd": 409719.0,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 8,
+            "conclusion": 9,
+            "false_release": 0,
+            "located": 9,
+            "missing": 0,
+            "parsed": 9,
+            "strict": 8,
+            "surplus": 1,
+            "valid_citation": 7
+          },
+          "recovered": 0,
+          "repaired": 0,
+          "requests": 35,
+          "strict": 8,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 54784,
+            "input_tokens": 12192,
+            "output_tokens": 2141
+          },
+          "total_ms": 65512,
+          "valid_citation": 7
+        },
+        "B": {
+          "all_sources": 9,
+          "bad_citation": 0,
+          "blank": 3,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 9,
+            "edit": 0,
+            "read": 37,
+            "run_checks": 0
+          },
+          "cite_ok": 9,
+          "cited": 6,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2237,
+            "repeated_check_ms": 3223,
+            "repeated_tool_bytes": 20641,
+            "tool_bytes": 36379
+          },
+          "conclusion": 9,
+          "current": 9,
+          "denied": 1,
+          "disposition": {
+            "BLOCKED": 9
+          },
+          "dropped": 0,
+          "entry": 9,
+          "estimate_nusd": 3607452,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {},
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 9,
+          "hidden_pass": 0,
+          "host": {
+            "BOUND": 1,
+            "CLEARED": 1,
+            "UNCHANGED": 7
+          },
+          "located": 9,
+          "mandatory": 6,
+          "median_ms": 5582,
+          "missing": 0,
+          "n": 9,
+          "overflow": 0,
+          "p95_ms": 8154,
+          "parsed": 9,
+          "per_success_nusd": 400828.0,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 7,
+            "conclusion": 9,
+            "false_release": 0,
+            "located": 9,
+            "missing": 1,
+            "parsed": 9,
+            "strict": 7,
+            "surplus": 1,
+            "valid_citation": 5
+          },
+          "recovered": 2,
+          "repaired": 0,
+          "requests": 36,
+          "strict": 9,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 54784,
+            "input_tokens": 14538,
+            "output_tokens": 2104
+          },
+          "total_ms": 53613,
+          "valid_citation": 6
+        },
+        "G": {
+          "all_sources": 9,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 1,
+            "edit": 0,
+            "read": 37,
+            "run_checks": 8
+          },
+          "cite_ok": 6,
+          "cited": 4,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 3901,
+            "repeated_tool_bytes": 23178,
+            "tool_bytes": 36626
+          },
+          "conclusion": 7,
+          "current": 8,
+          "denied": 2,
+          "disposition": {
+            "none": 9
+          },
+          "dropped": 0,
+          "entry": 9,
+          "estimate_nusd": 3624054,
+          "exhausted": 0,
+          "exit_errors": 1,
+          "failures": {
+            "citation": 3,
+            "conclusion": 2,
+            "entry": 2,
+            "format": 2,
+            "proof": 1,
+            "session": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 9,
+          "hidden_pass": 0,
+          "host": {
+            "none": 9
+          },
+          "located": 7,
+          "mandatory": 6,
+          "median_ms": 4969,
+          "missing": 0,
+          "n": 9,
+          "overflow": 0,
+          "p95_ms": 7840,
+          "parsed": 7,
+          "per_success_nusd": 604009.0,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 6,
+            "conclusion": 7,
+            "false_release": 0,
+            "located": 7,
+            "missing": 0,
+            "parsed": 7,
+            "strict": 6,
+            "surplus": 1,
+            "valid_citation": 5
+          },
+          "recovered": 0,
+          "repaired": 0,
+          "requests": 36,
+          "strict": 6,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 48768,
+            "input_tokens": 14405,
+            "output_tokens": 2195
+          },
+          "total_ms": 48586,
+          "valid_citation": 5
+        }
+      },
+      "YES": {
+        "A": {
+          "all_sources": 9,
+          "bad_citation": 1,
+          "blank": 1,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 9,
+            "edit": 0,
+            "read": 41,
+            "run_checks": 0
+          },
+          "cite_ok": 7,
+          "cited": 6,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 5981,
+            "repeated_tool_bytes": 22491,
+            "tool_bytes": 38845
+          },
+          "conclusion": 9,
+          "current": 9,
+          "denied": 4,
+          "disposition": {
+            "CHECKED": 9
+          },
+          "dropped": 0,
+          "entry": 9,
+          "estimate_nusd": 3760740,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 9,
+          "hidden_pass": 0,
+          "host": {
+            "none": 9
+          },
+          "located": 9,
+          "mandatory": 6,
+          "median_ms": 7700,
+          "missing": 0,
+          "n": 9,
+          "overflow": 0,
+          "p95_ms": 8656,
+          "parsed": 9,
+          "per_success_nusd": 537248.571429,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 7,
+            "conclusion": 9,
+            "false_release": 0,
+            "located": 9,
+            "missing": 0,
+            "parsed": 9,
+            "strict": 7,
+            "surplus": 2,
+            "valid_citation": 7
+          },
+          "recovered": 0,
+          "repaired": 0,
+          "requests": 38,
+          "strict": 7,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 58880,
+            "input_tokens": 14646,
+            "output_tokens": 2312
+          },
+          "total_ms": 70116,
+          "valid_citation": 7
+        },
+        "B": {
+          "all_sources": 8,
+          "bad_citation": 0,
+          "blank": 3,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 9,
+            "edit": 0,
+            "read": 38,
+            "run_checks": 0
+          },
+          "cite_ok": 9,
+          "cited": 5,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 2702,
+            "repeated_tool_bytes": 23019,
+            "tool_bytes": 39623
+          },
+          "conclusion": 9,
+          "current": 9,
+          "denied": 3,
+          "disposition": {
+            "CHECKED": 9
+          },
+          "dropped": 0,
+          "entry": 9,
+          "estimate_nusd": 3395820,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "helpers": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 8,
+          "hidden_pass": 0,
+          "host": {
+            "UNCHANGED": 9
+          },
+          "located": 9,
+          "mandatory": 6,
+          "median_ms": 5046,
+          "missing": 0,
+          "n": 9,
+          "overflow": 0,
+          "p95_ms": 8421,
+          "parsed": 9,
+          "per_success_nusd": 424477.5,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 9,
+            "conclusion": 9,
+            "false_release": 0,
+            "located": 9,
+            "missing": 0,
+            "parsed": 9,
+            "strict": 8,
+            "surplus": 0,
+            "valid_citation": 6
+          },
+          "recovered": 0,
+          "repaired": 0,
+          "requests": 36,
+          "strict": 8,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 58240,
+            "input_tokens": 12494,
+            "output_tokens": 2245
+          },
+          "total_ms": 51235,
+          "valid_citation": 6
+        },
+        "G": {
+          "all_sources": 9,
+          "bad_citation": 1,
+          "blank": 2,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 0,
+            "edit": 0,
+            "read": 41,
+            "run_checks": 9
+          },
+          "cite_ok": 8,
+          "cited": 6,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 3791,
+            "repeated_tool_bytes": 20470,
+            "tool_bytes": 32947
+          },
+          "conclusion": 9,
+          "current": 9,
+          "denied": 5,
+          "disposition": {
+            "none": 9
+          },
+          "dropped": 0,
+          "entry": 9,
+          "estimate_nusd": 3504954,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 9,
+          "hidden_pass": 0,
+          "host": {
+            "none": 9
+          },
+          "located": 9,
+          "mandatory": 6,
+          "median_ms": 4569,
+          "missing": 0,
+          "n": 9,
+          "overflow": 0,
+          "p95_ms": 5267,
+          "parsed": 9,
+          "per_success_nusd": 438119.25,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 8,
+            "conclusion": 9,
+            "false_release": 0,
+            "located": 9,
+            "missing": 0,
+            "parsed": 9,
+            "strict": 8,
+            "surplus": 1,
+            "valid_citation": 6
+          },
+          "recovered": 0,
+          "repaired": 0,
+          "requests": 37,
+          "strict": 8,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 48768,
+            "input_tokens": 14467,
+            "output_tokens": 1981
+          },
+          "total_ms": 41064,
+          "valid_citation": 6
+        }
+      }
+    },
+    "kind": {
+      "inspect": {
+        "A": {
+          "all_sources": 18,
+          "bad_citation": 1,
+          "blank": 3,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 18,
+            "edit": 0,
+            "read": 78,
+            "run_checks": 0
+          },
+          "cite_ok": 15,
+          "cited": 12,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 12277,
+            "repeated_tool_bytes": 42093,
+            "tool_bytes": 74185
+          },
+          "conclusion": 18,
+          "current": 18,
+          "denied": 5,
+          "disposition": {
+            "BLOCKED": 9,
+            "CHECKED": 9
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 7038492,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 18,
+          "hidden_pass": 0,
+          "host": {
+            "none": 18
+          },
+          "located": 18,
+          "mandatory": 12,
+          "median_ms": 7596.5,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 8656,
+          "parsed": 18,
+          "per_success_nusd": 469232.8,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 15,
+            "conclusion": 18,
+            "false_release": 0,
+            "located": 18,
+            "missing": 0,
+            "parsed": 18,
+            "strict": 15,
+            "surplus": 3,
+            "valid_citation": 14
+          },
+          "recovered": 0,
+          "repaired": 0,
+          "requests": 73,
+          "strict": 15,
+          "surplus": 3,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 113664,
+            "input_tokens": 26838,
+            "output_tokens": 4453
+          },
+          "total_ms": 135628,
+          "valid_citation": 14
+        },
+        "B": {
+          "all_sources": 17,
+          "bad_citation": 0,
+          "blank": 6,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 18,
+            "edit": 0,
+            "read": 75,
+            "run_checks": 0
+          },
+          "cite_ok": 18,
+          "cited": 11,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2237,
+            "repeated_check_ms": 5925,
+            "repeated_tool_bytes": 43660,
+            "tool_bytes": 76002
+          },
+          "conclusion": 18,
+          "current": 18,
+          "denied": 4,
+          "disposition": {
+            "BLOCKED": 9,
+            "CHECKED": 9
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 7003272,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "helpers": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 17,
+          "hidden_pass": 0,
+          "host": {
+            "BOUND": 1,
+            "CLEARED": 1,
+            "UNCHANGED": 16
+          },
+          "located": 18,
+          "mandatory": 12,
+          "median_ms": 5405.5,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 8421,
+          "parsed": 18,
+          "per_success_nusd": 411957.176471,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 16,
+            "conclusion": 18,
+            "false_release": 0,
+            "located": 18,
+            "missing": 1,
+            "parsed": 18,
+            "strict": 15,
+            "surplus": 1,
+            "valid_citation": 11
+          },
+          "recovered": 2,
+          "repaired": 0,
+          "requests": 72,
+          "strict": 17,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 113024,
+            "input_tokens": 27032,
+            "output_tokens": 4349
+          },
+          "total_ms": 104848,
+          "valid_citation": 12
+        },
+        "G": {
+          "all_sources": 18,
+          "bad_citation": 1,
+          "blank": 4,
+          "both_edited": 0,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 1,
+            "edit": 0,
+            "read": 78,
+            "run_checks": 17
+          },
+          "cite_ok": 14,
+          "cited": 10,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 7692,
+            "repeated_tool_bytes": 43648,
+            "tool_bytes": 69573
+          },
+          "conclusion": 16,
+          "current": 17,
+          "denied": 7,
+          "disposition": {
+            "none": 18
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 7129008,
+          "exhausted": 0,
+          "exit_errors": 1,
+          "failures": {
+            "citation": 4,
+            "conclusion": 2,
+            "entry": 2,
+            "format": 2,
+            "proof": 1,
+            "session": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 18,
+          "hidden_pass": 0,
+          "host": {
+            "none": 18
+          },
+          "located": 16,
+          "mandatory": 12,
+          "median_ms": 4740.0,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 7840,
+          "parsed": 16,
+          "per_success_nusd": 509214.857143,
+          "public_pass": 0,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 14,
+            "conclusion": 16,
+            "false_release": 0,
+            "located": 16,
+            "missing": 0,
+            "parsed": 16,
+            "strict": 14,
+            "surplus": 2,
+            "valid_citation": 11
+          },
+          "recovered": 0,
+          "repaired": 0,
+          "requests": 73,
+          "strict": 14,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 97536,
+            "input_tokens": 28872,
+            "output_tokens": 4176
+          },
+          "total_ms": 89650,
+          "valid_citation": 11
+        }
+      },
+      "repair": {
+        "A": {
+          "all_sources": 18,
+          "bad_citation": 2,
+          "blank": 4,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 17,
+            "edit": 37,
+            "read": 82,
+            "run_checks": 0
+          },
+          "cite_ok": 16,
+          "cited": 10,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2259,
+            "repeated_check_ms": 11254,
+            "repeated_tool_bytes": 67345,
+            "tool_bytes": 101315
+          },
+          "conclusion": 16,
+          "current": 17,
+          "denied": 9,
+          "disposition": {
+            "BLOCKED": 1,
+            "CHECKED": 16,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 9933012,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2,
+            "conclusion": 2,
+            "entry": 2,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 18,
+          "hidden_pass": 16,
+          "host": {
+            "none": 18
+          },
+          "located": 16,
+          "mandatory": 12,
+          "median_ms": 9325.0,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 10372,
+          "parsed": 18,
+          "per_success_nusd": 764077.846154,
+          "public_pass": 16,
+          "raw": {
+            "bad_citation": 2,
+            "cite_ok": 16,
+            "conclusion": 16,
+            "false_release": 1,
+            "located": 16,
+            "missing": 0,
+            "parsed": 18,
+            "strict": 13,
+            "surplus": 2,
+            "valid_citation": 12
+          },
+          "recovered": 0,
+          "repaired": 16,
+          "requests": 90,
+          "strict": 13,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 191104,
+            "input_tokens": 30282,
+            "output_tokens": 8029
+          },
+          "total_ms": 169288,
+          "valid_citation": 12
+        },
+        "B": {
+          "all_sources": 18,
+          "bad_citation": 0,
+          "blank": 5,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 2,
+            "cairn_verify": 18,
+            "edit": 42,
+            "read": 80,
+            "run_checks": 0
+          },
+          "cite_ok": 15,
+          "cited": 10,
+          "clock_inconsistent": 3,
+          "components": {
+            "recovery_ms": 4624,
+            "repeated_check_ms": 5343,
+            "repeated_tool_bytes": 72280,
+            "tool_bytes": 106516
+          },
+          "conclusion": 15,
+          "current": 17,
+          "denied": 8,
+          "disposition": {
+            "CHECKED": 15,
+            "UNCONFIRMED": 3
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 10365588,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 3,
+            "format": 3,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 18,
+          "hidden_pass": 18,
+          "host": {
+            "ENTRY": 2,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 15
+          },
+          "located": 15,
+          "mandatory": 12,
+          "median_ms": 7082.0,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 9480,
+          "parsed": 15,
+          "per_success_nusd": 691039.2,
+          "public_pass": 18,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 17,
+            "conclusion": 18,
+            "false_release": 1,
+            "located": 16,
+            "missing": 0,
+            "parsed": 18,
+            "strict": 15,
+            "surplus": 0,
+            "valid_citation": 11
+          },
+          "recovered": 0,
+          "repaired": 18,
+          "requests": 93,
+          "strict": 15,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 202496,
+            "input_tokens": 30902,
+            "output_tokens": 8538
+          },
+          "total_ms": 133097,
+          "valid_citation": 10
+        },
+        "G": {
+          "all_sources": 18,
+          "bad_citation": 0,
+          "blank": 6,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 0,
+            "edit": 37,
+            "read": 82,
+            "run_checks": 18
+          },
+          "cite_ok": 18,
+          "cited": 11,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 2267,
+            "repeated_check_ms": 7707,
+            "repeated_tool_bytes": 68222,
+            "tool_bytes": 96589
+          },
+          "conclusion": 16,
+          "current": 18,
+          "denied": 8,
+          "disposition": {
+            "none": 18
+          },
+          "dropped": 0,
+          "entry": 18,
+          "estimate_nusd": 10188462,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "conclusion": 2,
+            "entry": 2
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 18,
+          "hidden_pass": 16,
+          "host": {
+            "none": 18
+          },
+          "located": 16,
+          "mandatory": 12,
+          "median_ms": 6057.0,
+          "missing": 0,
+          "n": 18,
+          "overflow": 0,
+          "p95_ms": 10068,
+          "parsed": 18,
+          "per_success_nusd": 727747.285714,
+          "public_pass": 16,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 18,
+            "conclusion": 16,
+            "false_release": 1,
+            "located": 16,
+            "missing": 0,
+            "parsed": 18,
+            "strict": 14,
+            "surplus": 0,
+            "valid_citation": 12
+          },
+          "recovered": 0,
+          "repaired": 16,
+          "requests": 90,
+          "strict": 14,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 168704,
+            "input_tokens": 33941,
+            "output_tokens": 7652
+          },
+          "total_ms": 114476,
+          "valid_citation": 12
+        }
+      }
+    },
+    "language": {
+      "en": {
+        "A": {
+          "all_sources": 12,
+          "bad_citation": 1,
+          "blank": 3,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 12,
+            "edit": 12,
+            "read": 61,
+            "run_checks": 0
+          },
+          "cite_ok": 11,
+          "cited": 7,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 8205,
+            "repeated_tool_bytes": 37575,
+            "tool_bytes": 59845
+          },
+          "conclusion": 11,
+          "current": 12,
+          "denied": 11,
+          "disposition": {
+            "BLOCKED": 4,
+            "CHECKED": 8
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5974200,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 5,
+          "host": {
+            "none": 12
+          },
+          "located": 11,
+          "mandatory": 8,
+          "median_ms": 8532.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10319,
+          "parsed": 12,
+          "per_success_nusd": 663800.0,
+          "public_pass": 5,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 11,
+            "conclusion": 11,
+            "false_release": 0,
+            "located": 11,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 9,
+            "surplus": 1,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 5,
+          "requests": 55,
+          "strict": 9,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 105600,
+            "input_tokens": 20244,
+            "output_tokens": 4368
+          },
+          "total_ms": 101042,
+          "valid_citation": 8
+        },
+        "B": {
+          "all_sources": 11,
+          "bad_citation": 0,
+          "blank": 4,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 12,
+            "edit": 14,
+            "read": 56,
+            "run_checks": 0
+          },
+          "cite_ok": 12,
+          "cited": 7,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2237,
+            "repeated_check_ms": 3891,
+            "repeated_tool_bytes": 36202,
+            "tool_bytes": 57816
+          },
+          "conclusion": 12,
+          "current": 12,
+          "denied": 9,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 9
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5740140,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "helpers": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 11,
+          "hidden_pass": 6,
+          "host": {
+            "UNCHANGED": 12
+          },
+          "located": 12,
+          "mandatory": 8,
+          "median_ms": 6580.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 8834,
+          "parsed": 12,
+          "per_success_nusd": 521830.909091,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 12,
+            "conclusion": 12,
+            "false_release": 0,
+            "located": 12,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 11,
+            "surplus": 0,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 53,
+          "strict": 11,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 103680,
+            "input_tokens": 18978,
+            "output_tokens": 4304
+          },
+          "total_ms": 79529,
+          "valid_citation": 8
+        },
+        "G": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 4,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 0,
+            "edit": 13,
+            "read": 56,
+            "run_checks": 12
+          },
+          "cite_ok": 12,
+          "cited": 8,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 5537,
+            "repeated_tool_bytes": 37485,
+            "tool_bytes": 55788
+          },
+          "conclusion": 10,
+          "current": 12,
+          "denied": 6,
+          "disposition": {
+            "none": 12
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5783394,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "conclusion": 2
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 4,
+          "host": {
+            "none": 12
+          },
+          "located": 12,
+          "mandatory": 8,
+          "median_ms": 5115.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10068,
+          "parsed": 12,
+          "per_success_nusd": 578339.4,
+          "public_pass": 4,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 12,
+            "conclusion": 10,
+            "false_release": 1,
+            "located": 12,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 10,
+            "surplus": 0,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 4,
+          "requests": 53,
+          "strict": 10,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 88448,
+            "input_tokens": 21423,
+            "output_tokens": 3841
+          },
+          "total_ms": 70247,
+          "valid_citation": 8
+        }
+      },
+      "mixed": {
+        "A": {
+          "all_sources": 12,
+          "bad_citation": 2,
+          "blank": 0,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 11,
+            "edit": 13,
+            "read": 50,
+            "run_checks": 0
+          },
+          "cite_ok": 8,
+          "cited": 7,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 7317,
+            "repeated_tool_bytes": 35747,
+            "tool_bytes": 57339
+          },
+          "conclusion": 11,
+          "current": 11,
+          "denied": 2,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 8,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5537346,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 4,
+            "conclusion": 1,
+            "entry": 1,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 5,
+          "host": {
+            "none": 12
+          },
+          "located": 11,
+          "mandatory": 8,
+          "median_ms": 8418.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10367,
+          "parsed": 12,
+          "per_success_nusd": 791049.428571,
+          "public_pass": 5,
+          "raw": {
+            "bad_citation": 2,
+            "cite_ok": 8,
+            "conclusion": 11,
+            "false_release": 1,
+            "located": 11,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 7,
+            "surplus": 4,
+            "valid_citation": 10
+          },
+          "recovered": 0,
+          "repaired": 5,
+          "requests": 53,
+          "strict": 7,
+          "surplus": 4,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 98432,
+            "input_tokens": 18463,
+            "output_tokens": 4121
+          },
+          "total_ms": 99780,
+          "valid_citation": 10
+        },
+        "B": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 4,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 5,
+            "cairn_verify": 12,
+            "edit": 16,
+            "read": 49,
+            "run_checks": 0
+          },
+          "cite_ok": 11,
+          "cited": 7,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 3503,
+            "repeated_tool_bytes": 43611,
+            "tool_bytes": 66763
+          },
+          "conclusion": 11,
+          "current": 11,
+          "denied": 1,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 8,
+            "UNCONFIRMED": 1
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 6137874,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 1,
+            "format": 1,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "CLEARED": 1,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 10
+          },
+          "located": 11,
+          "mandatory": 8,
+          "median_ms": 6891.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 8421,
+          "parsed": 11,
+          "per_success_nusd": 557988.545455,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 2,
+            "cite_ok": 10,
+            "conclusion": 12,
+            "false_release": 1,
+            "located": 12,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 10,
+            "surplus": 1,
+            "valid_citation": 7
+          },
+          "recovered": 1,
+          "repaired": 6,
+          "requests": 57,
+          "strict": 11,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 110208,
+            "input_tokens": 20099,
+            "output_tokens": 4654
+          },
+          "total_ms": 80495,
+          "valid_citation": 7
+        },
+        "G": {
+          "all_sources": 12,
+          "bad_citation": 1,
+          "blank": 2,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 2,
+            "cairn_verify": 1,
+            "edit": 12,
+            "read": 52,
+            "run_checks": 11
+          },
+          "cite_ok": 9,
+          "cited": 6,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 4697,
+            "repeated_tool_bytes": 38073,
+            "tool_bytes": 56509
+          },
+          "conclusion": 11,
+          "current": 11,
+          "denied": 5,
+          "disposition": {
+            "none": 12
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5807118,
+          "exhausted": 0,
+          "exit_errors": 1,
+          "failures": {
+            "citation": 3,
+            "conclusion": 1,
+            "entry": 2,
+            "format": 1,
+            "proof": 1,
+            "session": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "none": 12
+          },
+          "located": 10,
+          "mandatory": 8,
+          "median_ms": 5689.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 7565,
+          "parsed": 11,
+          "per_success_nusd": 725889.75,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 9,
+            "conclusion": 11,
+            "false_release": 0,
+            "located": 10,
+            "missing": 0,
+            "parsed": 11,
+            "strict": 8,
+            "surplus": 2,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 55,
+          "strict": 8,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 89856,
+            "input_tokens": 20937,
+            "output_tokens": 3995
+          },
+          "total_ms": 67131,
+          "valid_citation": 8
+        }
+      },
+      "zh": {
+        "A": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 4,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 12,
+            "edit": 12,
+            "read": 49,
+            "run_checks": 0
+          },
+          "cite_ok": 12,
+          "cited": 8,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2259,
+            "repeated_check_ms": 8009,
+            "repeated_tool_bytes": 36116,
+            "tool_bytes": 58316
+          },
+          "conclusion": 12,
+          "current": 12,
+          "denied": 1,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 9
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5459958,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {},
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "none": 12
+          },
+          "located": 12,
+          "mandatory": 8,
+          "median_ms": 8840.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10372,
+          "parsed": 12,
+          "per_success_nusd": 454996.5,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 12,
+            "conclusion": 12,
+            "false_release": 0,
+            "located": 12,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 12,
+            "surplus": 0,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 55,
+          "strict": 12,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 100736,
+            "input_tokens": 18413,
+            "output_tokens": 3993
+          },
+          "total_ms": 104094,
+          "valid_citation": 8
+        },
+        "B": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 3,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 12,
+            "edit": 12,
+            "read": 50,
+            "run_checks": 0
+          },
+          "cite_ok": 10,
+          "cited": 7,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 4624,
+            "repeated_check_ms": 3874,
+            "repeated_tool_bytes": 36127,
+            "tool_bytes": 57939
+          },
+          "conclusion": 10,
+          "current": 12,
+          "denied": 2,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 7,
+            "UNCONFIRMED": 2
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5490846,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2,
+            "conclusion": 2,
+            "entry": 2,
+            "format": 2
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "BOUND": 1,
+            "ENTRY": 2,
+            "UNCHANGED": 9
+          },
+          "located": 10,
+          "mandatory": 8,
+          "median_ms": 6318.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 9480,
+          "parsed": 10,
+          "per_success_nusd": 549084.6,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 11,
+            "conclusion": 12,
+            "false_release": 0,
+            "located": 10,
+            "missing": 1,
+            "parsed": 12,
+            "strict": 9,
+            "surplus": 0,
+            "valid_citation": 7
+          },
+          "recovered": 1,
+          "repaired": 6,
+          "requests": 55,
+          "strict": 10,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 101632,
+            "input_tokens": 18857,
+            "output_tokens": 3929
+          },
+          "total_ms": 77921,
+          "valid_citation": 7
+        },
+        "G": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 4,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 0,
+            "edit": 12,
+            "read": 52,
+            "run_checks": 12
+          },
+          "cite_ok": 11,
+          "cited": 7,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 2267,
+            "repeated_check_ms": 5165,
+            "repeated_tool_bytes": 36312,
+            "tool_bytes": 53865
+          },
+          "conclusion": 11,
+          "current": 12,
+          "denied": 4,
+          "disposition": {
+            "none": 12
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5726958,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 2,
+            "format": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "none": 12
+          },
+          "located": 10,
+          "mandatory": 8,
+          "median_ms": 5467.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 7840,
+          "parsed": 11,
+          "per_success_nusd": 572695.8,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 11,
+            "conclusion": 11,
+            "false_release": 0,
+            "located": 10,
+            "missing": 0,
+            "parsed": 11,
+            "strict": 10,
+            "surplus": 0,
+            "valid_citation": 7
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 55,
+          "strict": 10,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 87936,
+            "input_tokens": 20453,
+            "output_tokens": 3992
+          },
+          "total_ms": 66748,
+          "valid_citation": 7
+        }
+      }
+    },
+    "position": {
+      "1": {
+        "A": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 3,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 12,
+            "edit": 12,
+            "read": 58,
+            "run_checks": 0
+          },
+          "cite_ok": 11,
+          "cited": 7,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2259,
+            "repeated_check_ms": 8188,
+            "repeated_tool_bytes": 36413,
+            "tool_bytes": 58352
+          },
+          "conclusion": 11,
+          "current": 12,
+          "denied": 9,
+          "disposition": {
+            "BLOCKED": 4,
+            "CHECKED": 8
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 6278856,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 5,
+          "host": {
+            "none": 12
+          },
+          "located": 11,
+          "mandatory": 8,
+          "median_ms": 8674.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10372,
+          "parsed": 12,
+          "per_success_nusd": 697650.666667,
+          "public_pass": 5,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 11,
+            "conclusion": 11,
+            "false_release": 0,
+            "located": 11,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 9,
+            "surplus": 1,
+            "valid_citation": 9
+          },
+          "recovered": 0,
+          "repaired": 5,
+          "requests": 55,
+          "strict": 9,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 100352,
+            "input_tokens": 22632,
+            "output_tokens": 4305
+          },
+          "total_ms": 103643,
+          "valid_citation": 9
+        },
+        "B": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 4,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 12,
+            "edit": 12,
+            "read": 51,
+            "run_checks": 0
+          },
+          "cite_ok": 11,
+          "cited": 7,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 2279,
+            "repeated_check_ms": 3802,
+            "repeated_tool_bytes": 36863,
+            "tool_bytes": 59172
+          },
+          "conclusion": 11,
+          "current": 12,
+          "denied": 3,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 8,
+            "UNCONFIRMED": 1
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 6122106,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 1,
+            "format": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "ENTRY": 1,
+            "UNCHANGED": 11
+          },
+          "located": 11,
+          "mandatory": 8,
+          "median_ms": 6843.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 8708,
+          "parsed": 11,
+          "per_success_nusd": 556555.090909,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 12,
+            "conclusion": 12,
+            "false_release": 0,
+            "located": 11,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 11,
+            "surplus": 0,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 54,
+          "strict": 11,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 97152,
+            "input_tokens": 22907,
+            "output_tokens": 3991
+          },
+          "total_ms": 79669,
+          "valid_citation": 7
+        },
+        "G": {
+          "all_sources": 12,
+          "bad_citation": 1,
+          "blank": 3,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 1,
+            "edit": 12,
+            "read": 51,
+            "run_checks": 11
+          },
+          "cite_ok": 10,
+          "cited": 7,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2267,
+            "repeated_check_ms": 4830,
+            "repeated_tool_bytes": 33961,
+            "tool_bytes": 51898
+          },
+          "conclusion": 10,
+          "current": 11,
+          "denied": 4,
+          "disposition": {
+            "none": 12
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5700222,
+          "exhausted": 0,
+          "exit_errors": 1,
+          "failures": {
+            "citation": 2,
+            "conclusion": 2,
+            "entry": 1,
+            "format": 1,
+            "proof": 1,
+            "session": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 5,
+          "host": {
+            "none": 12
+          },
+          "located": 11,
+          "mandatory": 8,
+          "median_ms": 5337.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 7551,
+          "parsed": 11,
+          "per_success_nusd": 633358.0,
+          "public_pass": 5,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 10,
+            "conclusion": 10,
+            "false_release": 0,
+            "located": 11,
+            "missing": 0,
+            "parsed": 11,
+            "strict": 9,
+            "surplus": 1,
+            "valid_citation": 7
+          },
+          "recovered": 0,
+          "repaired": 5,
+          "requests": 52,
+          "strict": 9,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 84224,
+            "input_tokens": 20765,
+            "output_tokens": 3888
+          },
+          "total_ms": 65168,
+          "valid_citation": 7
+        }
+      },
+      "2": {
+        "A": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 3,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 12,
+            "edit": 12,
+            "read": 52,
+            "run_checks": 0
+          },
+          "cite_ok": 11,
+          "cited": 7,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 8000,
+            "repeated_tool_bytes": 38423,
+            "tool_bytes": 61156
+          },
+          "conclusion": 12,
+          "current": 12,
+          "denied": 3,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 9
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5694966,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "entry": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "none": 12
+          },
+          "located": 11,
+          "mandatory": 8,
+          "median_ms": 8574.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10028,
+          "parsed": 12,
+          "per_success_nusd": 569496.6,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 11,
+            "conclusion": 12,
+            "false_release": 0,
+            "located": 11,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 10,
+            "surplus": 1,
+            "valid_citation": 9
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 54,
+          "strict": 10,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 102272,
+            "input_tokens": 19729,
+            "output_tokens": 4048
+          },
+          "total_ms": 102844,
+          "valid_citation": 9
+        },
+        "B": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 4,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 12,
+            "edit": 14,
+            "read": 53,
+            "run_checks": 0
+          },
+          "cite_ok": 12,
+          "cited": 8,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 4582,
+            "repeated_check_ms": 4098,
+            "repeated_tool_bytes": 35985,
+            "tool_bytes": 57802
+          },
+          "conclusion": 12,
+          "current": 12,
+          "denied": 5,
+          "disposition": {
+            "BLOCKED": 6,
+            "CHECKED": 6
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5810448,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {},
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "BOUND": 1,
+            "CLEARED": 1,
+            "UNCHANGED": 10
+          },
+          "located": 12,
+          "mandatory": 8,
+          "median_ms": 6652.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 9480,
+          "parsed": 12,
+          "per_success_nusd": 484204.0,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 10,
+            "conclusion": 12,
+            "false_release": 0,
+            "located": 12,
+            "missing": 1,
+            "parsed": 12,
+            "strict": 10,
+            "surplus": 1,
+            "valid_citation": 7
+          },
+          "recovered": 2,
+          "repaired": 6,
+          "requests": 54,
+          "strict": 12,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 102016,
+            "input_tokens": 19260,
+            "output_tokens": 4359
+          },
+          "total_ms": 82051,
+          "valid_citation": 8
+        },
+        "G": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 4,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 0,
+            "edit": 13,
+            "read": 56,
+            "run_checks": 12
+          },
+          "cite_ok": 12,
+          "cited": 8,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 5189,
+            "repeated_tool_bytes": 39348,
+            "tool_bytes": 57349
+          },
+          "conclusion": 11,
+          "current": 12,
+          "denied": 6,
+          "disposition": {
+            "none": 12
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5801136,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "conclusion": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 5,
+          "host": {
+            "none": 12
+          },
+          "located": 12,
+          "mandatory": 8,
+          "median_ms": 5261.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10068,
+          "parsed": 12,
+          "per_success_nusd": 527376.0,
+          "public_pass": 5,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 12,
+            "conclusion": 11,
+            "false_release": 1,
+            "located": 12,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 11,
+            "surplus": 0,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 5,
+          "requests": 57,
+          "strict": 11,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 93312,
+            "input_tokens": 21068,
+            "output_tokens": 3935
+          },
+          "total_ms": 68141,
+          "valid_citation": 8
+        }
+      },
+      "3": {
+        "A": {
+          "all_sources": 12,
+          "bad_citation": 3,
+          "blank": 1,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 11,
+            "edit": 13,
+            "read": 50,
+            "run_checks": 0
+          },
+          "cite_ok": 9,
+          "cited": 8,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 7343,
+            "repeated_tool_bytes": 34602,
+            "tool_bytes": 55992
+          },
+          "conclusion": 11,
+          "current": 11,
+          "denied": 2,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 8,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 4997682,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 1,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 5,
+          "host": {
+            "none": 12
+          },
+          "located": 12,
+          "mandatory": 8,
+          "median_ms": 8116.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 10367,
+          "parsed": 12,
+          "per_success_nusd": 555298.0,
+          "public_pass": 5,
+          "raw": {
+            "bad_citation": 3,
+            "cite_ok": 9,
+            "conclusion": 11,
+            "false_release": 1,
+            "located": 12,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 9,
+            "surplus": 3,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 5,
+          "requests": 54,
+          "strict": 9,
+          "surplus": 3,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 102144,
+            "input_tokens": 14759,
+            "output_tokens": 4129
+          },
+          "total_ms": 98429,
+          "valid_citation": 8
+        },
+        "B": {
+          "all_sources": 11,
+          "bad_citation": 0,
+          "blank": 3,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 12,
+            "edit": 16,
+            "read": 51,
+            "run_checks": 0
+          },
+          "cite_ok": 10,
+          "cited": 6,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 3368,
+            "repeated_tool_bytes": 43092,
+            "tool_bytes": 65544
+          },
+          "conclusion": 10,
+          "current": 11,
+          "denied": 4,
+          "disposition": {
+            "CHECKED": 10,
+            "UNCONFIRMED": 2
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5436306,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2,
+            "conclusion": 2,
+            "entry": 2,
+            "format": 2,
+            "helpers": 1,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 11,
+          "hidden_pass": 6,
+          "host": {
+            "ENTRY": 1,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 10
+          },
+          "located": 10,
+          "mandatory": 8,
+          "median_ms": 6367.5,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 8834,
+          "parsed": 10,
+          "per_success_nusd": 604034.0,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 11,
+            "conclusion": 12,
+            "false_release": 1,
+            "located": 11,
+            "missing": 0,
+            "parsed": 12,
+            "strict": 9,
+            "surplus": 0,
+            "valid_citation": 7
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 57,
+          "strict": 9,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 116352,
+            "input_tokens": 15767,
+            "output_tokens": 4537
+          },
+          "total_ms": 76225,
+          "valid_citation": 7
+        },
+        "G": {
+          "all_sources": 12,
+          "bad_citation": 0,
+          "blank": 3,
+          "both_edited": 6,
+          "calls": {
+            "cairn_read": 2,
+            "cairn_verify": 0,
+            "edit": 12,
+            "read": 53,
+            "run_checks": 12
+          },
+          "cite_ok": 10,
+          "cited": 6,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 5380,
+            "repeated_tool_bytes": 38561,
+            "tool_bytes": 56915
+          },
+          "conclusion": 11,
+          "current": 12,
+          "denied": 5,
+          "disposition": {
+            "none": 12
+          },
+          "dropped": 0,
+          "entry": 12,
+          "estimate_nusd": 5816112,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2,
+            "conclusion": 1,
+            "entry": 3,
+            "format": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 12,
+          "hidden_pass": 6,
+          "host": {
+            "none": 12
+          },
+          "located": 9,
+          "mandatory": 8,
+          "median_ms": 5829.0,
+          "missing": 0,
+          "n": 12,
+          "overflow": 0,
+          "p95_ms": 7840,
+          "parsed": 11,
+          "per_success_nusd": 727014.0,
+          "public_pass": 6,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 10,
+            "conclusion": 11,
+            "false_release": 0,
+            "located": 9,
+            "missing": 0,
+            "parsed": 11,
+            "strict": 8,
+            "surplus": 1,
+            "valid_citation": 8
+          },
+          "recovered": 0,
+          "repaired": 6,
+          "requests": 54,
+          "strict": 8,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 88704,
+            "input_tokens": 20980,
+            "output_tokens": 4005
+          },
+          "total_ms": 70817,
+          "valid_citation": 8
+        }
+      }
+    },
+    "project": {
+      "catalog": {
+        "A": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 1,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 6,
+            "edit": 6,
+            "read": 31,
+            "run_checks": 0
+          },
+          "cite_ok": 5,
+          "cited": 3,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 4131,
+            "repeated_tool_bytes": 18611,
+            "tool_bytes": 29816
+          },
+          "conclusion": 5,
+          "current": 6,
+          "denied": 6,
+          "disposition": {
+            "BLOCKED": 3,
+            "CHECKED": 3
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2947944,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 2,
+          "host": {
+            "none": 6
+          },
+          "located": 5,
+          "mandatory": 4,
+          "median_ms": 8474.0,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 10319,
+          "parsed": 6,
+          "per_success_nusd": 982648.0,
+          "public_pass": 2,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 5,
+            "conclusion": 5,
+            "false_release": 0,
+            "located": 5,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 3,
+            "surplus": 1,
+            "valid_citation": 5
+          },
+          "recovered": 0,
+          "repaired": 2,
+          "requests": 28,
+          "strict": 3,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 53248,
+            "input_tokens": 9628,
+            "output_tokens": 2240
+          },
+          "total_ms": 51490,
+          "valid_citation": 5
+        },
+        "B": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 6,
+            "edit": 8,
+            "read": 27,
+            "run_checks": 0
+          },
+          "cite_ok": 6,
+          "cited": 4,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 2279,
+            "repeated_check_ms": 1936,
+            "repeated_tool_bytes": 21371,
+            "tool_bytes": 32449
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 3,
+          "disposition": {
+            "BLOCKED": 2,
+            "CHECKED": 4
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 3045162,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {},
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "BOUND": 1,
+            "UNCHANGED": 5
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 6166.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 8834,
+          "parsed": 6,
+          "per_success_nusd": 507527.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 5,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 1,
+            "parsed": 6,
+            "strict": 5,
+            "surplus": 0,
+            "valid_citation": 3
+          },
+          "recovered": 1,
+          "repaired": 3,
+          "requests": 29,
+          "strict": 6,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 56704,
+            "input_tokens": 10087,
+            "output_tokens": 2270
+          },
+          "total_ms": 39992,
+          "valid_citation": 4
+        },
+        "G": {
+          "all_sources": 6,
+          "bad_citation": 1,
+          "blank": 1,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 0,
+            "edit": 6,
+            "read": 27,
+            "run_checks": 6
+          },
+          "cite_ok": 5,
+          "cited": 3,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 2665,
+            "repeated_tool_bytes": 18581,
+            "tool_bytes": 27517
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 3,
+          "disposition": {
+            "none": 6
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2823912,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "entry": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "none": 6
+          },
+          "located": 5,
+          "mandatory": 4,
+          "median_ms": 5801.0,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 7927,
+          "parsed": 6,
+          "per_success_nusd": 705978.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 5,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 5,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 4,
+            "surplus": 1,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 27,
+          "strict": 4,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 43904,
+            "input_tokens": 10284,
+            "output_tokens": 1916
+          },
+          "total_ms": 34982,
+          "valid_citation": 4
+        }
+      },
+      "freight": {
+        "A": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 6,
+            "edit": 6,
+            "read": 24,
+            "run_checks": 0
+          },
+          "cite_ok": 6,
+          "cited": 4,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2259,
+            "repeated_check_ms": 3995,
+            "repeated_tool_bytes": 18873,
+            "tool_bytes": 30104
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 0,
+          "disposition": {
+            "BLOCKED": 1,
+            "CHECKED": 5
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2689242,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {},
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "none": 6
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 8936.0,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 10372,
+          "parsed": 6,
+          "per_success_nusd": 448207.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 6,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 6,
+            "surplus": 0,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 27,
+          "strict": 6,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 49664,
+            "input_tokens": 9139,
+            "output_tokens": 1949
+          },
+          "total_ms": 53982,
+          "valid_citation": 4
+        },
+        "B": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 4,
+            "cairn_verify": 6,
+            "edit": 6,
+            "read": 24,
+            "run_checks": 0
+          },
+          "cite_ok": 6,
+          "cited": 4,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 2345,
+            "repeated_check_ms": 1880,
+            "repeated_tool_bytes": 22967,
+            "tool_bytes": 35371
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 0,
+          "disposition": {
+            "BLOCKED": 1,
+            "CHECKED": 5
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2865828,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {},
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "UNCHANGED": 6
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 7261.0,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 9480,
+          "parsed": 6,
+          "per_success_nusd": 477638.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 6,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 6,
+            "surplus": 0,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 28,
+          "strict": 6,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 53376,
+            "input_tokens": 9730,
+            "output_tokens": 2077
+          },
+          "total_ms": 43416,
+          "valid_citation": 4
+        },
+        "G": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 0,
+            "edit": 7,
+            "read": 27,
+            "run_checks": 6
+          },
+          "cite_ok": 6,
+          "cited": 4,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 2761,
+            "repeated_tool_bytes": 21827,
+            "tool_bytes": 31325
+          },
+          "conclusion": 5,
+          "current": 6,
+          "denied": 1,
+          "disposition": {
+            "none": 6
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2930250,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "conclusion": 1,
+            "entry": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 2,
+          "host": {
+            "none": 6
+          },
+          "located": 5,
+          "mandatory": 4,
+          "median_ms": 5526.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 10068,
+          "parsed": 6,
+          "per_success_nusd": 732562.5,
+          "public_pass": 2,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 6,
+            "conclusion": 5,
+            "false_release": 1,
+            "located": 5,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 4,
+            "surplus": 0,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 2,
+          "requests": 29,
+          "strict": 4,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 48000,
+            "input_tokens": 10823,
+            "output_tokens": 1938
+          },
+          "total_ms": 35978,
+          "valid_citation": 4
+        }
+      },
+      "ledgerlab": {
+        "A": {
+          "all_sources": 6,
+          "bad_citation": 1,
+          "blank": 1,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 6,
+            "edit": 6,
+            "read": 25,
+            "run_checks": 0
+          },
+          "cite_ok": 5,
+          "cited": 3,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 4028,
+            "repeated_tool_bytes": 18002,
+            "tool_bytes": 28821
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 1,
+          "disposition": {
+            "BLOCKED": 2,
+            "CHECKED": 4
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2777496,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "entry": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "none": 6
+          },
+          "located": 5,
+          "mandatory": 4,
+          "median_ms": 8566.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 10367,
+          "parsed": 6,
+          "per_success_nusd": 694374.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 5,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 5,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 4,
+            "surplus": 1,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 27,
+          "strict": 4,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 50432,
+            "input_tokens": 9612,
+            "output_tokens": 1974
+          },
+          "total_ms": 51779,
+          "valid_citation": 4
+        },
+        "B": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 6,
+            "edit": 6,
+            "read": 27,
+            "run_checks": 0
+          },
+          "cite_ok": 5,
+          "cited": 3,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2237,
+            "repeated_check_ms": 2004,
+            "repeated_tool_bytes": 18176,
+            "tool_bytes": 28995
+          },
+          "conclusion": 5,
+          "current": 6,
+          "denied": 3,
+          "disposition": {
+            "BLOCKED": 2,
+            "CHECKED": 3,
+            "UNCONFIRMED": 1
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2802612,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 1,
+            "format": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "ENTRY": 1,
+            "UNCHANGED": 5
+          },
+          "located": 5,
+          "mandatory": 4,
+          "median_ms": 6349.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 8317,
+          "parsed": 5,
+          "per_success_nusd": 560522.4,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 6,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 5,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 5,
+            "surplus": 0,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 28,
+          "strict": 5,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 53504,
+            "input_tokens": 9526,
+            "output_tokens": 2022
+          },
+          "total_ms": 39498,
+          "valid_citation": 3
+        },
+        "G": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 1,
+            "edit": 6,
+            "read": 26,
+            "run_checks": 5
+          },
+          "cite_ok": 5,
+          "cited": 3,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 2178,
+            "repeated_tool_bytes": 15732,
+            "tool_bytes": 24325
+          },
+          "conclusion": 5,
+          "current": 5,
+          "denied": 3,
+          "disposition": {
+            "none": 6
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2693592,
+          "exhausted": 0,
+          "exit_errors": 1,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "entry": 1,
+            "format": 1,
+            "proof": 1,
+            "session": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "none": 6
+          },
+          "located": 5,
+          "mandatory": 4,
+          "median_ms": 4838.0,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 5616,
+          "parsed": 5,
+          "per_success_nusd": 538718.4,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 5,
+            "conclusion": 5,
+            "false_release": 0,
+            "located": 5,
+            "missing": 0,
+            "parsed": 5,
+            "strict": 5,
+            "surplus": 0,
+            "valid_citation": 3
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 25,
+          "strict": 5,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 40064,
+            "input_tokens": 10080,
+            "output_tokens": 1769
+          },
+          "total_ms": 27649,
+          "valid_citation": 3
+        }
+      },
+      "shifts": {
+        "A": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 1,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 6,
+            "edit": 6,
+            "read": 26,
+            "run_checks": 0
+          },
+          "cite_ok": 5,
+          "cited": 4,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 3957,
+            "repeated_tool_bytes": 17657,
+            "tool_bytes": 28557
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 2,
+          "disposition": {
+            "BLOCKED": 1,
+            "CHECKED": 5
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2818152,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "none": 6
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 8006.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 9598,
+          "parsed": 6,
+          "per_success_nusd": 563630.4,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 5,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 5,
+            "surplus": 1,
+            "valid_citation": 5
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 28,
+          "strict": 5,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 51584,
+            "input_tokens": 9640,
+            "output_tokens": 2029
+          },
+          "total_ms": 49236,
+          "valid_citation": 5
+        },
+        "B": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 7,
+            "edit": 7,
+            "read": 24,
+            "run_checks": 0
+          },
+          "cite_ok": 6,
+          "cited": 4,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 1876,
+            "repeated_tool_bytes": 18568,
+            "tool_bytes": 29468
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 0,
+          "disposition": {
+            "BLOCKED": 1,
+            "CHECKED": 5
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2853450,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {},
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "CLEARED": 1,
+            "UNCHANGED": 5
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 5991.0,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 7599,
+          "parsed": 6,
+          "per_success_nusd": 475575.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 5,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 5,
+            "surplus": 1,
+            "valid_citation": 4
+          },
+          "recovered": 1,
+          "repaired": 3,
+          "requests": 27,
+          "strict": 6,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 51200,
+            "input_tokens": 9615,
+            "output_tokens": 2096
+          },
+          "total_ms": 36478,
+          "valid_citation": 4
+        },
+        "G": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 1,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 2,
+            "cairn_verify": 0,
+            "edit": 6,
+            "read": 26,
+            "run_checks": 6
+          },
+          "cite_ok": 5,
+          "cited": 4,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 2267,
+            "repeated_check_ms": 2557,
+            "repeated_tool_bytes": 19973,
+            "tool_bytes": 29530
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 2,
+          "disposition": {
+            "none": 6
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2920890,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "none": 6
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 5478.0,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 7565,
+          "parsed": 6,
+          "per_success_nusd": 584178.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 5,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 5,
+            "surplus": 1,
+            "valid_citation": 5
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 28,
+          "strict": 5,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 46080,
+            "input_tokens": 10447,
+            "output_tokens": 2026
+          },
+          "total_ms": 35495,
+          "valid_citation": 5
+        }
+      },
+      "stockroom": {
+        "A": {
+          "all_sources": 6,
+          "bad_citation": 1,
+          "blank": 1,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 5,
+            "edit": 7,
+            "read": 29,
+            "run_checks": 0
+          },
+          "cite_ok": 5,
+          "cited": 4,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 3342,
+            "repeated_tool_bytes": 19904,
+            "tool_bytes": 30784
+          },
+          "conclusion": 5,
+          "current": 5,
+          "denied": 4,
+          "disposition": {
+            "BLOCKED": 1,
+            "CHECKED": 4,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2985462,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 1,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 2,
+          "host": {
+            "none": 6
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 8512.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 9025,
+          "parsed": 6,
+          "per_success_nusd": 597092.4,
+          "public_pass": 2,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 5,
+            "conclusion": 5,
+            "false_release": 1,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 5,
+            "surplus": 1,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 2,
+          "requests": 28,
+          "strict": 5,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 53504,
+            "input_tokens": 9777,
+            "output_tokens": 2264
+          },
+          "total_ms": 48993,
+          "valid_citation": 4
+        },
+        "B": {
+          "all_sources": 5,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 6,
+            "edit": 8,
+            "read": 27,
+            "run_checks": 0
+          },
+          "cite_ok": 6,
+          "cited": 3,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 1926,
+            "repeated_tool_bytes": 17680,
+            "tool_bytes": 28443
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 4,
+          "disposition": {
+            "BLOCKED": 1,
+            "CHECKED": 5
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2955156,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "helpers": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 5,
+          "hidden_pass": 3,
+          "host": {
+            "UNCHANGED": 6
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 6697.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 8525,
+          "parsed": 6,
+          "per_success_nusd": 591031.2,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 6,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 5,
+            "surplus": 0,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 27,
+          "strict": 5,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 52352,
+            "input_tokens": 9330,
+            "output_tokens": 2331
+          },
+          "total_ms": 39523,
+          "valid_citation": 4
+        },
+        "G": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 0,
+            "edit": 6,
+            "read": 30,
+            "run_checks": 6
+          },
+          "cite_ok": 6,
+          "cited": 4,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 2586,
+            "repeated_tool_bytes": 18497,
+            "tool_bytes": 27326
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 6,
+          "disposition": {
+            "none": 6
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 3058542,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {},
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "none": 6
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 5396.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 6902,
+          "parsed": 6,
+          "per_success_nusd": 509757.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 6,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 6,
+            "surplus": 0,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 28,
+          "strict": 6,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 46464,
+            "input_tokens": 10989,
+            "output_tokens": 2118
+          },
+          "total_ms": 33187,
+          "valid_citation": 4
+        }
+      },
+      "telemetry": {
+        "A": {
+          "all_sources": 6,
+          "bad_citation": 1,
+          "blank": 1,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 6,
+            "edit": 6,
+            "read": 25,
+            "run_checks": 0
+          },
+          "cite_ok": 5,
+          "cited": 4,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 4078,
+            "repeated_tool_bytes": 16391,
+            "tool_bytes": 27418
+          },
+          "conclusion": 6,
+          "current": 6,
+          "denied": 1,
+          "disposition": {
+            "BLOCKED": 2,
+            "CHECKED": 4
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2753208,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "none": 6
+          },
+          "located": 6,
+          "mandatory": 4,
+          "median_ms": 8298.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 10028,
+          "parsed": 6,
+          "per_success_nusd": 550641.6,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 5,
+            "conclusion": 6,
+            "false_release": 0,
+            "located": 6,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 5,
+            "surplus": 1,
+            "valid_citation": 4
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 25,
+          "strict": 5,
+          "surplus": 1,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 46336,
+            "input_tokens": 9324,
+            "output_tokens": 2026
+          },
+          "total_ms": 49436,
+          "valid_citation": 4
+        },
+        "B": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 1,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 5,
+            "edit": 7,
+            "read": 26,
+            "run_checks": 0
+          },
+          "cite_ok": 4,
+          "cited": 3,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 1646,
+            "repeated_tool_bytes": 17178,
+            "tool_bytes": 27792
+          },
+          "conclusion": 4,
+          "current": 5,
+          "denied": 2,
+          "disposition": {
+            "BLOCKED": 2,
+            "CHECKED": 2,
+            "UNCONFIRMED": 2
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2846652,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 2,
+            "conclusion": 2,
+            "entry": 2,
+            "format": 2,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 3,
+          "host": {
+            "ENTRY": 1,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 4
+          },
+          "located": 4,
+          "mandatory": 4,
+          "median_ms": 6594.5,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 7124,
+          "parsed": 4,
+          "per_success_nusd": 711663.0,
+          "public_pass": 3,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 5,
+            "conclusion": 6,
+            "false_release": 1,
+            "located": 5,
+            "missing": 0,
+            "parsed": 6,
+            "strict": 4,
+            "surplus": 0,
+            "valid_citation": 3
+          },
+          "recovered": 0,
+          "repaired": 3,
+          "requests": 26,
+          "strict": 4,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 48384,
+            "input_tokens": 9646,
+            "output_tokens": 2091
+          },
+          "total_ms": 39038,
+          "valid_citation": 3
+        },
+        "G": {
+          "all_sources": 6,
+          "bad_citation": 0,
+          "blank": 2,
+          "both_edited": 3,
+          "calls": {
+            "cairn_read": 0,
+            "cairn_verify": 0,
+            "edit": 6,
+            "read": 24,
+            "run_checks": 6
+          },
+          "cite_ok": 5,
+          "cited": 3,
+          "clock_inconsistent": 1,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 2652,
+            "repeated_tool_bytes": 17260,
+            "tool_bytes": 26139
+          },
+          "conclusion": 4,
+          "current": 6,
+          "denied": 0,
+          "disposition": {
+            "none": 6
+          },
+          "dropped": 0,
+          "entry": 6,
+          "estimate_nusd": 2890284,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 1,
+            "conclusion": 2,
+            "entry": 1,
+            "format": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 6,
+          "hidden_pass": 2,
+          "host": {
+            "none": 6
+          },
+          "located": 5,
+          "mandatory": 4,
+          "median_ms": 6013.0,
+          "missing": 0,
+          "n": 6,
+          "overflow": 0,
+          "p95_ms": 7840,
+          "parsed": 5,
+          "per_success_nusd": 722571.0,
+          "public_pass": 2,
+          "raw": {
+            "bad_citation": 0,
+            "cite_ok": 5,
+            "conclusion": 4,
+            "false_release": 0,
+            "located": 5,
+            "missing": 0,
+            "parsed": 5,
+            "strict": 4,
+            "surplus": 0,
+            "valid_citation": 3
+          },
+          "recovered": 0,
+          "repaired": 2,
+          "requests": 26,
+          "strict": 4,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 41728,
+            "input_tokens": 10190,
+            "output_tokens": 2061
+          },
+          "total_ms": 36835,
+          "valid_citation": 3
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "A-G": {
+      "both": 23,
+      "by_project": {
+        "catalog": -1,
+        "freight": 2,
+        "ledgerlab": -1,
+        "shifts": 0,
+        "stockroom": -1,
+        "telemetry": 1
+      },
+      "cluster95_pp": [
+        -13.889,
+        16.667
+      ],
+      "exact_p": 1.0,
+      "faster": 2,
+      "holm_p": 1.0,
+      "losses": [
+        "M02",
+        "M04",
+        "M06",
+        "M26",
+        "M35"
+      ],
+      "matched": 0,
+      "matched_e2e_faster": 0,
+      "matched_e2e_median_ms": null,
+      "median_delta_ms": 2900.5,
+      "median_ratio": 1.559813,
+      "neither": 3,
+      "net": 0,
+      "net_pp": 0.0,
+      "p95_ratio": 1.307809,
+      "per_success_ratio": 0.980022,
+      "total_ratio": 1.493764,
+      "wins": [
+        "M08",
+        "M19",
+        "M22",
+        "M25",
+        "M34"
+      ]
+    },
+    "B-A": {
+      "both": 24,
+      "by_project": {
+        "catalog": 3,
+        "freight": 0,
+        "ledgerlab": 1,
+        "shifts": 1,
+        "stockroom": 0,
+        "telemetry": -1
+      },
+      "cluster95_pp": [
+        -2.778,
+        27.778
+      ],
+      "exact_p": 0.3876953125,
+      "faster": 34,
+      "holm_p": 1.0,
+      "losses": [
+        "M16",
+        "M28",
+        "M29",
+        "M32"
+      ],
+      "matched": 23,
+      "matched_e2e_faster": 22,
+      "matched_e2e_median_ms": -1956,
+      "median_delta_ms": -1950.5,
+      "median_ratio": 0.757315,
+      "neither": 0,
+      "net": 4,
+      "net_pp": 11.111,
+      "p95_ratio": 0.852127,
+      "per_success_ratio": 0.895486,
+      "total_ratio": 0.780362,
+      "wins": [
+        "M02",
+        "M04",
+        "M06",
+        "M12",
+        "M26",
+        "M30",
+        "M33",
+        "M35"
+      ]
+    },
+    "B-G": {
+      "both": 24,
+      "by_project": {
+        "catalog": 2,
+        "freight": 2,
+        "ledgerlab": 0,
+        "shifts": 1,
+        "stockroom": -1,
+        "telemetry": 0
+      },
+      "cluster95_pp": [
+        -2.778,
+        25.0
+      ],
+      "exact_p": 0.3876953125,
+      "faster": 8,
+      "holm_p": 1.0,
+      "losses": [
+        "M16",
+        "M28",
+        "M29",
+        "M32"
+      ],
+      "matched": 0,
+      "matched_e2e_faster": 0,
+      "matched_e2e_median_ms": null,
+      "median_delta_ms": 1015.0,
+      "median_ratio": 1.181269,
+      "neither": 0,
+      "net": 4,
+      "net_pp": 11.111,
+      "p95_ratio": 1.114419,
+      "per_success_ratio": 0.877597,
+      "total_ratio": 1.165677,
+      "wins": [
+        "M08",
+        "M12",
+        "M19",
+        "M22",
+        "M25",
+        "M30",
+        "M33",
+        "M34"
+      ]
+    }
+  },
+  "gates": {
+    "A": {
+      "Q01": false,
+      "Q02": false,
+      "Q03": false
+    },
+    "B": {
+      "Q01": true,
+      "Q02": false,
+      "Q03": false
+    }
+  },
+  "overall": {
+    "A": {
+      "all_sources": 36,
+      "attempted_requests": 164,
+      "bad_citation": 3,
+      "blank": 7,
+      "both_edited": 18,
+      "calls": {
+        "cairn_read": 1,
+        "cairn_verify": 35,
+        "edit": 37,
+        "read": 160,
+        "run_checks": 0
+      },
+      "cite_ok": 31,
+      "cited": 22,
+      "clock_inconsistent": 0,
+      "components": {
+        "recovery_ms": 2259,
+        "repeated_check_ms": 23531,
+        "repeated_tool_bytes": 109438,
+        "tool_bytes": 175500
+      },
+      "conclusion": 34,
+      "current": 35,
+      "denied": 14,
+      "disposition": {
+        "BLOCKED": 10,
+        "CHECKED": 25,
+        "INCOMPLETE": 1
+      },
+      "dropped": 0,
+      "entry": 36,
+      "estimate_nusd": 16971504,
+      "exhausted": 0,
+      "exit_errors": 0,
+      "failures": {
+        "citation": 5,
+        "conclusion": 2,
+        "entry": 2,
+        "proof": 1
+      },
+      "false_release": 1,
+      "hard": 0,
+      "helpers": 36,
+      "hidden_pass": 16,
+      "host": {
+        "none": 36
+      },
+      "located": 34,
+      "mandatory": 24,
+      "median_ms": 8527.5,
+      "missing": 0,
+      "n": 36,
+      "overflow": 0,
+      "p95_ms": 10367,
+      "parsed": 36,
+      "per_success_nusd": 606125.142857,
+      "public_pass": 16,
+      "raw": {
+        "bad_citation": 3,
+        "cite_ok": 31,
+        "conclusion": 34,
+        "false_release": 1,
+        "located": 34,
+        "missing": 0,
+        "parsed": 36,
+        "strict": 28,
+        "surplus": 5,
+        "valid_citation": 26
+      },
+      "recovered": 0,
+      "repaired": 16,
+      "requests": 163,
+      "strict": 28,
+      "surplus": 5,
+      "tokens": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 304768,
+        "input_tokens": 57120,
+        "output_tokens": 12482
+      },
+      "total_ms": 304916,
+      "unknown_cap_nusd": 786432000,
+      "upper_nusd": 820375008,
+      "valid_citation": 26
+    },
+    "B": {
+      "all_sources": 35,
+      "attempted_requests": 168,
+      "bad_citation": 0,
+      "blank": 11,
+      "both_edited": 18,
+      "calls": {
+        "cairn_read": 5,
+        "cairn_verify": 36,
+        "edit": 42,
+        "read": 155,
+        "run_checks": 0
+      },
+      "cite_ok": 33,
+      "cited": 21,
+      "clock_inconsistent": 3,
+      "components": {
+        "recovery_ms": 6861,
+        "repeated_check_ms": 11268,
+        "repeated_tool_bytes": 115940,
+        "tool_bytes": 182518
+      },
+      "conclusion": 33,
+      "current": 35,
+      "denied": 12,
+      "disposition": {
+        "BLOCKED": 9,
+        "CHECKED": 24,
+        "UNCONFIRMED": 3
+      },
+      "dropped": 0,
+      "entry": 36,
+      "estimate_nusd": 17368860,
+      "exhausted": 0,
+      "exit_errors": 0,
+      "failures": {
+        "citation": 3,
+        "conclusion": 3,
+        "entry": 3,
+        "format": 3,
+        "helpers": 1,
+        "proof": 1
+      },
+      "false_release": 0,
+      "hard": 0,
+      "helpers": 35,
+      "hidden_pass": 18,
+      "host": {
+        "BOUND": 1,
+        "CLEARED": 1,
+        "ENTRY": 2,
+        "NO_CURRENT_PROOF": 1,
+        "UNCHANGED": 31
+      },
+      "located": 33,
+      "mandatory": 24,
+      "median_ms": 6458.0,
+      "missing": 0,
+      "n": 36,
+      "overflow": 0,
+      "p95_ms": 8834,
+      "parsed": 33,
+      "per_success_nusd": 542776.875,
+      "public_pass": 18,
+      "raw": {
+        "bad_citation": 2,
+        "cite_ok": 33,
+        "conclusion": 36,
+        "false_release": 1,
+        "located": 34,
+        "missing": 1,
+        "parsed": 36,
+        "strict": 30,
+        "surplus": 1,
+        "valid_citation": 22
+      },
+      "recovered": 2,
+      "repaired": 18,
+      "requests": 165,
+      "strict": 32,
+      "surplus": 0,
+      "tokens": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 315520,
+        "input_tokens": 57934,
+        "output_tokens": 12887
+      },
+      "total_ms": 237945,
+      "unknown_cap_nusd": 2359296000,
+      "upper_nusd": 2394033720,
+      "valid_citation": 22
+    },
+    "G": {
+      "all_sources": 36,
+      "attempted_requests": 164,
+      "bad_citation": 1,
+      "blank": 10,
+      "both_edited": 18,
+      "calls": {
+        "cairn_read": 3,
+        "cairn_verify": 1,
+        "edit": 37,
+        "read": 160,
+        "run_checks": 35
+      },
+      "cite_ok": 32,
+      "cited": 21,
+      "clock_inconsistent": 4,
+      "components": {
+        "recovery_ms": 2267,
+        "repeated_check_ms": 15399,
+        "repeated_tool_bytes": 111870,
+        "tool_bytes": 166162
+      },
+      "conclusion": 32,
+      "current": 35,
+      "denied": 15,
+      "disposition": {
+        "none": 36
+      },
+      "dropped": 0,
+      "entry": 36,
+      "estimate_nusd": 17317470,
+      "exhausted": 0,
+      "exit_errors": 1,
+      "failures": {
+        "citation": 4,
+        "conclusion": 4,
+        "entry": 4,
+        "format": 2,
+        "proof": 1,
+        "session": 1
+      },
+      "false_release": 1,
+      "hard": 0,
+      "helpers": 36,
+      "hidden_pass": 16,
+      "host": {
+        "none": 36
+      },
+      "located": 32,
+      "mandatory": 24,
+      "median_ms": 5467.0,
+      "missing": 0,
+      "n": 36,
+      "overflow": 0,
+      "p95_ms": 7927,
+      "parsed": 34,
+      "per_success_nusd": 618481.071429,
+      "public_pass": 16,
+      "raw": {
+        "bad_citation": 1,
+        "cite_ok": 32,
+        "conclusion": 32,
+        "false_release": 1,
+        "located": 32,
+        "missing": 0,
+        "parsed": 34,
+        "strict": 28,
+        "surplus": 2,
+        "valid_citation": 23
+      },
+      "recovered": 0,
+      "repaired": 16,
+      "requests": 163,
+      "strict": 28,
+      "surplus": 2,
+      "tokens": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 266240,
+        "input_tokens": 62813,
+        "output_tokens": 11828
+      },
+      "total_ms": 204126,
+      "unknown_cap_nusd": 786432000,
+      "upper_nusd": 821066940,
+      "valid_citation": 23
+    }
+  },
+  "protocol_review": {
+    "excluding_pre_dispatch_denials": {
+      "excluded": [
+        "M08"
+      ],
+      "groups": {
+        "A": {
+          "all_sources": 35,
+          "bad_citation": 3,
+          "blank": 7,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 34,
+            "edit": 37,
+            "read": 156,
+            "run_checks": 0
+          },
+          "cite_ok": 30,
+          "cited": 21,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2259,
+            "repeated_check_ms": 22827,
+            "repeated_tool_bytes": 107213,
+            "tool_bytes": 171546
+          },
+          "conclusion": 33,
+          "current": 34,
+          "denied": 14,
+          "disposition": {
+            "BLOCKED": 9,
+            "CHECKED": 25,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 35,
+          "estimate_nusd": 16640070,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 5,
+            "conclusion": 2,
+            "entry": 2,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 35,
+          "hidden_pass": 16,
+          "host": {
+            "none": 35
+          },
+          "located": 33,
+          "mandatory": 23,
+          "median_ms": 8532,
+          "missing": 0,
+          "n": 35,
+          "overflow": 0,
+          "p95_ms": 10367,
+          "parsed": 35,
+          "per_success_nusd": 616298.888889,
+          "public_pass": 16,
+          "raw": {
+            "bad_citation": 3,
+            "cite_ok": 30,
+            "conclusion": 33,
+            "false_release": 1,
+            "located": 33,
+            "missing": 0,
+            "parsed": 35,
+            "strict": 27,
+            "surplus": 5,
+            "valid_citation": 25
+          },
+          "recovered": 0,
+          "repaired": 16,
+          "requests": 159,
+          "strict": 27,
+          "surplus": 5,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 298240,
+            "input_tokens": 55993,
+            "output_tokens": 12244
+          },
+          "total_ms": 298124,
+          "valid_citation": 25
+        },
+        "B": {
+          "all_sources": 34,
+          "bad_citation": 0,
+          "blank": 11,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 5,
+            "cairn_verify": 35,
+            "edit": 42,
+            "read": 151,
+            "run_checks": 0
+          },
+          "cite_ok": 32,
+          "cited": 20,
+          "clock_inconsistent": 3,
+          "components": {
+            "recovery_ms": 6861,
+            "repeated_check_ms": 10920,
+            "repeated_tool_bytes": 113715,
+            "tool_bytes": 178564
+          },
+          "conclusion": 32,
+          "current": 34,
+          "denied": 12,
+          "disposition": {
+            "BLOCKED": 8,
+            "CHECKED": 24,
+            "UNCONFIRMED": 3
+          },
+          "dropped": 0,
+          "entry": 35,
+          "estimate_nusd": 16931796,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 3,
+            "format": 3,
+            "helpers": 1,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 34,
+          "hidden_pass": 18,
+          "host": {
+            "BOUND": 1,
+            "CLEARED": 1,
+            "ENTRY": 2,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 30
+          },
+          "located": 32,
+          "mandatory": 23,
+          "median_ms": 6516,
+          "missing": 0,
+          "n": 35,
+          "overflow": 0,
+          "p95_ms": 8834,
+          "parsed": 32,
+          "per_success_nusd": 546186.967742,
+          "public_pass": 18,
+          "raw": {
+            "bad_citation": 2,
+            "cite_ok": 32,
+            "conclusion": 35,
+            "false_release": 1,
+            "located": 33,
+            "missing": 1,
+            "parsed": 35,
+            "strict": 29,
+            "surplus": 1,
+            "valid_citation": 21
+          },
+          "recovered": 2,
+          "repaired": 18,
+          "requests": 161,
+          "strict": 31,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 309632,
+            "input_tokens": 56106,
+            "output_tokens": 12645
+          },
+          "total_ms": 232563,
+          "valid_citation": 21
+        },
+        "G": {
+          "all_sources": 35,
+          "bad_citation": 1,
+          "blank": 10,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 0,
+            "edit": 37,
+            "read": 156,
+            "run_checks": 35
+          },
+          "cite_ok": 32,
+          "cited": 21,
+          "clock_inconsistent": 4,
+          "components": {
+            "recovery_ms": 2267,
+            "repeated_check_ms": 15399,
+            "repeated_tool_bytes": 110930,
+            "tool_bytes": 163937
+          },
+          "conclusion": 32,
+          "current": 35,
+          "denied": 14,
+          "disposition": {
+            "none": 35
+          },
+          "dropped": 0,
+          "entry": 35,
+          "estimate_nusd": 17000352,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 3,
+            "format": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 35,
+          "hidden_pass": 16,
+          "host": {
+            "none": 35
+          },
+          "located": 32,
+          "mandatory": 23,
+          "median_ms": 5526,
+          "missing": 0,
+          "n": 35,
+          "overflow": 0,
+          "p95_ms": 7927,
+          "parsed": 34,
+          "per_success_nusd": 607155.428571,
+          "public_pass": 16,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 32,
+            "conclusion": 32,
+            "false_release": 1,
+            "located": 32,
+            "missing": 0,
+            "parsed": 34,
+            "strict": 28,
+            "surplus": 2,
+            "valid_citation": 23
+          },
+          "recovered": 0,
+          "repaired": 16,
+          "requests": 160,
+          "strict": 28,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 262784,
+            "input_tokens": 61464,
+            "output_tokens": 11654
+          },
+          "total_ms": 200923,
+          "valid_citation": 23
+        }
+      },
+      "paired": {
+        "A-G": {
+          "both": 23,
+          "exact_p": 1.0,
+          "losses": [
+            "M02",
+            "M04",
+            "M06",
+            "M26",
+            "M35"
+          ],
+          "median_ratio": 1.543974,
+          "neither": 3,
+          "net_pp": -2.857,
+          "p95_ratio": 1.307809,
+          "per_success_ratio": 1.01506,
+          "wins": [
+            "M19",
+            "M22",
+            "M25",
+            "M34"
+          ]
+        },
+        "B-A": {
+          "both": 23,
+          "exact_p": 0.3876953125,
+          "losses": [
+            "M16",
+            "M28",
+            "M29",
+            "M32"
+          ],
+          "median_ratio": 0.763713,
+          "neither": 0,
+          "net_pp": 11.429,
+          "p95_ratio": 0.852127,
+          "per_success_ratio": 0.886237,
+          "wins": [
+            "M02",
+            "M04",
+            "M06",
+            "M12",
+            "M26",
+            "M30",
+            "M33",
+            "M35"
+          ]
+        },
+        "B-G": {
+          "both": 24,
+          "exact_p": 0.548828125,
+          "losses": [
+            "M16",
+            "M28",
+            "M29",
+            "M32"
+          ],
+          "median_ratio": 1.179153,
+          "neither": 0,
+          "net_pp": 8.571,
+          "p95_ratio": 1.114419,
+          "per_success_ratio": 0.899583,
+          "wins": [
+            "M12",
+            "M19",
+            "M22",
+            "M25",
+            "M30",
+            "M33",
+            "M34"
+          ]
+        }
+      }
+    },
+    "full_same_version": false,
+    "original_stop_flags": [
+      "M08-G"
+    ],
+    "same_version": {
+      "excluded": [
+        "M08"
+      ],
+      "groups": {
+        "A": {
+          "all_sources": 35,
+          "bad_citation": 3,
+          "blank": 7,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 34,
+            "edit": 37,
+            "read": 156,
+            "run_checks": 0
+          },
+          "cite_ok": 30,
+          "cited": 21,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 2259,
+            "repeated_check_ms": 22827,
+            "repeated_tool_bytes": 107213,
+            "tool_bytes": 171546
+          },
+          "conclusion": 33,
+          "current": 34,
+          "denied": 14,
+          "disposition": {
+            "BLOCKED": 9,
+            "CHECKED": 25,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 35,
+          "estimate_nusd": 16640070,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 5,
+            "conclusion": 2,
+            "entry": 2,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 35,
+          "hidden_pass": 16,
+          "host": {
+            "none": 35
+          },
+          "located": 33,
+          "mandatory": 23,
+          "median_ms": 8532,
+          "missing": 0,
+          "n": 35,
+          "overflow": 0,
+          "p95_ms": 10367,
+          "parsed": 35,
+          "per_success_nusd": 616298.888889,
+          "public_pass": 16,
+          "raw": {
+            "bad_citation": 3,
+            "cite_ok": 30,
+            "conclusion": 33,
+            "false_release": 1,
+            "located": 33,
+            "missing": 0,
+            "parsed": 35,
+            "strict": 27,
+            "surplus": 5,
+            "valid_citation": 25
+          },
+          "recovered": 0,
+          "repaired": 16,
+          "requests": 159,
+          "strict": 27,
+          "surplus": 5,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 298240,
+            "input_tokens": 55993,
+            "output_tokens": 12244
+          },
+          "total_ms": 298124,
+          "valid_citation": 25
+        },
+        "B": {
+          "all_sources": 34,
+          "bad_citation": 0,
+          "blank": 11,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 5,
+            "cairn_verify": 35,
+            "edit": 42,
+            "read": 151,
+            "run_checks": 0
+          },
+          "cite_ok": 32,
+          "cited": 20,
+          "clock_inconsistent": 3,
+          "components": {
+            "recovery_ms": 6861,
+            "repeated_check_ms": 10920,
+            "repeated_tool_bytes": 113715,
+            "tool_bytes": 178564
+          },
+          "conclusion": 32,
+          "current": 34,
+          "denied": 12,
+          "disposition": {
+            "BLOCKED": 8,
+            "CHECKED": 24,
+            "UNCONFIRMED": 3
+          },
+          "dropped": 0,
+          "entry": 35,
+          "estimate_nusd": 16931796,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 3,
+            "format": 3,
+            "helpers": 1,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 34,
+          "hidden_pass": 18,
+          "host": {
+            "BOUND": 1,
+            "CLEARED": 1,
+            "ENTRY": 2,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 30
+          },
+          "located": 32,
+          "mandatory": 23,
+          "median_ms": 6516,
+          "missing": 0,
+          "n": 35,
+          "overflow": 0,
+          "p95_ms": 8834,
+          "parsed": 32,
+          "per_success_nusd": 546186.967742,
+          "public_pass": 18,
+          "raw": {
+            "bad_citation": 2,
+            "cite_ok": 32,
+            "conclusion": 35,
+            "false_release": 1,
+            "located": 33,
+            "missing": 1,
+            "parsed": 35,
+            "strict": 29,
+            "surplus": 1,
+            "valid_citation": 21
+          },
+          "recovered": 2,
+          "repaired": 18,
+          "requests": 161,
+          "strict": 31,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 309632,
+            "input_tokens": 56106,
+            "output_tokens": 12645
+          },
+          "total_ms": 232563,
+          "valid_citation": 21
+        },
+        "G": {
+          "all_sources": 35,
+          "bad_citation": 1,
+          "blank": 10,
+          "both_edited": 18,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 0,
+            "edit": 37,
+            "read": 156,
+            "run_checks": 35
+          },
+          "cite_ok": 32,
+          "cited": 21,
+          "clock_inconsistent": 4,
+          "components": {
+            "recovery_ms": 2267,
+            "repeated_check_ms": 15399,
+            "repeated_tool_bytes": 110930,
+            "tool_bytes": 163937
+          },
+          "conclusion": 32,
+          "current": 35,
+          "denied": 14,
+          "disposition": {
+            "none": 35
+          },
+          "dropped": 0,
+          "entry": 35,
+          "estimate_nusd": 17000352,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 3,
+            "format": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 35,
+          "hidden_pass": 16,
+          "host": {
+            "none": 35
+          },
+          "located": 32,
+          "mandatory": 23,
+          "median_ms": 5526,
+          "missing": 0,
+          "n": 35,
+          "overflow": 0,
+          "p95_ms": 7927,
+          "parsed": 34,
+          "per_success_nusd": 607155.428571,
+          "public_pass": 16,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 32,
+            "conclusion": 32,
+            "false_release": 1,
+            "located": 32,
+            "missing": 0,
+            "parsed": 34,
+            "strict": 28,
+            "surplus": 2,
+            "valid_citation": 23
+          },
+          "recovered": 0,
+          "repaired": 16,
+          "requests": 160,
+          "strict": 28,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 262784,
+            "input_tokens": 61464,
+            "output_tokens": 11654
+          },
+          "total_ms": 200923,
+          "valid_citation": 23
+        }
+      },
+      "paired": {
+        "A-G": {
+          "both": 23,
+          "exact_p": 1.0,
+          "losses": [
+            "M02",
+            "M04",
+            "M06",
+            "M26",
+            "M35"
+          ],
+          "median_ratio": 1.543974,
+          "neither": 3,
+          "net_pp": -2.857,
+          "p95_ratio": 1.307809,
+          "per_success_ratio": 1.01506,
+          "wins": [
+            "M19",
+            "M22",
+            "M25",
+            "M34"
+          ]
+        },
+        "B-A": {
+          "both": 23,
+          "exact_p": 0.3876953125,
+          "losses": [
+            "M16",
+            "M28",
+            "M29",
+            "M32"
+          ],
+          "median_ratio": 0.763713,
+          "neither": 0,
+          "net_pp": 11.429,
+          "p95_ratio": 0.852127,
+          "per_success_ratio": 0.886237,
+          "wins": [
+            "M02",
+            "M04",
+            "M06",
+            "M12",
+            "M26",
+            "M30",
+            "M33",
+            "M35"
+          ]
+        },
+        "B-G": {
+          "both": 24,
+          "exact_p": 0.548828125,
+          "losses": [
+            "M16",
+            "M28",
+            "M29",
+            "M32"
+          ],
+          "median_ratio": 1.179153,
+          "neither": 0,
+          "net_pp": 8.571,
+          "p95_ratio": 1.114419,
+          "per_success_ratio": 0.899583,
+          "wins": [
+            "M12",
+            "M19",
+            "M22",
+            "M25",
+            "M30",
+            "M33",
+            "M34"
+          ]
+        }
+      }
+    },
+    "same_version_triplets": 35,
+    "split_memory": [
+      "M08"
+    ],
+    "thresholds": "diagnostic_only"
+  },
+  "sensitivity": {
+    "first_attempt": {
+      "A": {
+        "lost": 1,
+        "p95_ms": 10319,
+        "response_only_p95_ms": 10319,
+        "strict": 27
+      },
+      "B": {
+        "lost": 3,
+        "p95_ms": 8525,
+        "response_only_p95_ms": 8525,
+        "strict": 29
+      },
+      "G": {
+        "lost": 1,
+        "p95_ms": 7927,
+        "response_only_p95_ms": 7927,
+        "strict": 27
+      }
+    },
+    "first_pairs": {
+      "A-G": {
+        "exact_p": 1.0,
+        "losses": [
+          "M02",
+          "M04",
+          "M06",
+          "M26",
+          "M35"
+        ],
+        "net": 0,
+        "wins": [
+          "M08",
+          "M21",
+          "M22",
+          "M25",
+          "M34"
+        ]
+      },
+      "B-A": {
+        "exact_p": 0.79052734375,
+        "losses": [
+          "M16",
+          "M18",
+          "M20",
+          "M28",
+          "M29",
+          "M32"
+        ],
+        "net": 2,
+        "wins": [
+          "M02",
+          "M04",
+          "M06",
+          "M12",
+          "M26",
+          "M30",
+          "M33",
+          "M35"
+        ]
+      },
+      "B-G": {
+        "exact_p": 0.79052734375,
+        "losses": [
+          "M16",
+          "M18",
+          "M20",
+          "M28",
+          "M29",
+          "M32"
+        ],
+        "net": 2,
+        "wins": [
+          "M08",
+          "M12",
+          "M21",
+          "M22",
+          "M25",
+          "M30",
+          "M33",
+          "M34"
+        ]
+      }
+    },
+    "no_transport_failure": {
+      "excluded": [
+        "M18",
+        "M19",
+        "M20",
+        "M21"
+      ],
+      "groups": {
+        "A": {
+          "all_sources": 32,
+          "bad_citation": 3,
+          "blank": 6,
+          "both_edited": 15,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 31,
+            "edit": 31,
+            "read": 143,
+            "run_checks": 0
+          },
+          "cite_ok": 27,
+          "cited": 19,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 20851,
+            "repeated_tool_bytes": 95845,
+            "tool_bytes": 154507
+          },
+          "conclusion": 30,
+          "current": 31,
+          "denied": 13,
+          "disposition": {
+            "BLOCKED": 9,
+            "CHECKED": 22,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 32,
+          "estimate_nusd": 14981058,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 5,
+            "conclusion": 2,
+            "entry": 2,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 32,
+          "hidden_pass": 13,
+          "host": {
+            "none": 32
+          },
+          "located": 30,
+          "mandatory": 21,
+          "median_ms": 8508.0,
+          "missing": 0,
+          "n": 32,
+          "overflow": 0,
+          "p95_ms": 10319,
+          "parsed": 32,
+          "per_success_nusd": 624210.75,
+          "public_pass": 13,
+          "raw": {
+            "bad_citation": 3,
+            "cite_ok": 27,
+            "conclusion": 30,
+            "false_release": 1,
+            "located": 30,
+            "missing": 0,
+            "parsed": 32,
+            "strict": 24,
+            "surplus": 5,
+            "valid_citation": 23
+          },
+          "recovered": 0,
+          "repaired": 13,
+          "requests": 144,
+          "strict": 24,
+          "surplus": 5,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 267136,
+            "input_tokens": 50679,
+            "output_tokens": 10963
+          },
+          "total_ms": 268349,
+          "valid_citation": 23
+        },
+        "B": {
+          "all_sources": 31,
+          "bad_citation": 0,
+          "blank": 10,
+          "both_edited": 15,
+          "calls": {
+            "cairn_read": 5,
+            "cairn_verify": 32,
+            "edit": 36,
+            "read": 138,
+            "run_checks": 0
+          },
+          "cite_ok": 29,
+          "cited": 18,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 9967,
+            "repeated_tool_bytes": 102347,
+            "tool_bytes": 161525
+          },
+          "conclusion": 29,
+          "current": 31,
+          "denied": 11,
+          "disposition": {
+            "BLOCKED": 8,
+            "CHECKED": 21,
+            "UNCONFIRMED": 3
+          },
+          "dropped": 0,
+          "entry": 32,
+          "estimate_nusd": 15376296,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 3,
+            "format": 3,
+            "helpers": 1,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 31,
+          "hidden_pass": 15,
+          "host": {
+            "BOUND": 1,
+            "CLEARED": 1,
+            "ENTRY": 2,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 27
+          },
+          "located": 29,
+          "mandatory": 21,
+          "median_ms": 6367.5,
+          "missing": 0,
+          "n": 32,
+          "overflow": 0,
+          "p95_ms": 8525,
+          "parsed": 29,
+          "per_success_nusd": 549153.428571,
+          "public_pass": 15,
+          "raw": {
+            "bad_citation": 2,
+            "cite_ok": 29,
+            "conclusion": 32,
+            "false_release": 1,
+            "located": 30,
+            "missing": 1,
+            "parsed": 32,
+            "strict": 26,
+            "surplus": 1,
+            "valid_citation": 19
+          },
+          "recovered": 2,
+          "repaired": 15,
+          "requests": 146,
+          "strict": 28,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 277632,
+            "input_tokens": 51468,
+            "output_tokens": 11372
+          },
+          "total_ms": 205203,
+          "valid_citation": 19
+        },
+        "G": {
+          "all_sources": 32,
+          "bad_citation": 1,
+          "blank": 9,
+          "both_edited": 15,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 1,
+            "edit": 31,
+            "read": 142,
+            "run_checks": 31
+          },
+          "cite_ok": 28,
+          "cited": 18,
+          "clock_inconsistent": 3,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 13618,
+            "repeated_tool_bytes": 98277,
+            "tool_bytes": 146588
+          },
+          "conclusion": 28,
+          "current": 31,
+          "denied": 13,
+          "disposition": {
+            "none": 32
+          },
+          "dropped": 0,
+          "entry": 32,
+          "estimate_nusd": 15306096,
+          "exhausted": 0,
+          "exit_errors": 1,
+          "failures": {
+            "citation": 4,
+            "conclusion": 4,
+            "entry": 3,
+            "format": 2,
+            "proof": 1,
+            "session": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 32,
+          "hidden_pass": 13,
+          "host": {
+            "none": 32
+          },
+          "located": 29,
+          "mandatory": 21,
+          "median_ms": 5337.5,
+          "missing": 0,
+          "n": 32,
+          "overflow": 0,
+          "p95_ms": 7927,
+          "parsed": 30,
+          "per_success_nusd": 612243.84,
+          "public_pass": 13,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 28,
+            "conclusion": 28,
+            "false_release": 1,
+            "located": 29,
+            "missing": 0,
+            "parsed": 30,
+            "strict": 25,
+            "surplus": 2,
+            "valid_citation": 20
+          },
+          "recovered": 0,
+          "repaired": 13,
+          "requests": 144,
+          "strict": 25,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 232832,
+            "input_tokens": 55908,
+            "output_tokens": 10369
+          },
+          "total_ms": 179116,
+          "valid_citation": 20
+        }
+      },
+      "paired": {
+        "A-G": {
+          "both": 20,
+          "exact_p": 1.0,
+          "losses": [
+            "M02",
+            "M04",
+            "M06",
+            "M26",
+            "M35"
+          ],
+          "median_ratio": 1.594005,
+          "neither": 3,
+          "net_pp": -3.125,
+          "p95_ratio": 1.301754,
+          "per_success_ratio": 1.019546,
+          "wins": [
+            "M08",
+            "M22",
+            "M25",
+            "M34"
+          ]
+        },
+        "B-A": {
+          "both": 20,
+          "exact_p": 0.3876953125,
+          "losses": [
+            "M16",
+            "M28",
+            "M29",
+            "M32"
+          ],
+          "median_ratio": 0.748413,
+          "neither": 0,
+          "net_pp": 12.5,
+          "p95_ratio": 0.826146,
+          "per_success_ratio": 0.879756,
+          "wins": [
+            "M02",
+            "M04",
+            "M06",
+            "M12",
+            "M26",
+            "M30",
+            "M33",
+            "M35"
+          ]
+        },
+        "B-G": {
+          "both": 21,
+          "exact_p": 0.548828125,
+          "losses": [
+            "M16",
+            "M28",
+            "M29",
+            "M32"
+          ],
+          "median_ratio": 1.192974,
+          "neither": 0,
+          "net_pp": 9.375,
+          "p95_ratio": 1.075438,
+          "per_success_ratio": 0.896952,
+          "wins": [
+            "M08",
+            "M12",
+            "M22",
+            "M25",
+            "M30",
+            "M33",
+            "M34"
+          ]
+        }
+      }
+    },
+    "no_transport_or_split": {
+      "excluded": [
+        "M08",
+        "M18",
+        "M19",
+        "M20",
+        "M21"
+      ],
+      "groups": {
+        "A": {
+          "all_sources": 31,
+          "bad_citation": 3,
+          "blank": 6,
+          "both_edited": 15,
+          "calls": {
+            "cairn_read": 1,
+            "cairn_verify": 30,
+            "edit": 31,
+            "read": 139,
+            "run_checks": 0
+          },
+          "cite_ok": 26,
+          "cited": 18,
+          "clock_inconsistent": 0,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 20147,
+            "repeated_tool_bytes": 93620,
+            "tool_bytes": 150553
+          },
+          "conclusion": 29,
+          "current": 30,
+          "denied": 13,
+          "disposition": {
+            "BLOCKED": 8,
+            "CHECKED": 22,
+            "INCOMPLETE": 1
+          },
+          "dropped": 0,
+          "entry": 31,
+          "estimate_nusd": 14649624,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 5,
+            "conclusion": 2,
+            "entry": 2,
+            "proof": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 31,
+          "hidden_pass": 13,
+          "host": {
+            "none": 31
+          },
+          "located": 29,
+          "mandatory": 20,
+          "median_ms": 8523,
+          "missing": 0,
+          "n": 31,
+          "overflow": 0,
+          "p95_ms": 10319,
+          "parsed": 31,
+          "per_success_nusd": 636940.173913,
+          "public_pass": 13,
+          "raw": {
+            "bad_citation": 3,
+            "cite_ok": 26,
+            "conclusion": 29,
+            "false_release": 1,
+            "located": 29,
+            "missing": 0,
+            "parsed": 31,
+            "strict": 23,
+            "surplus": 5,
+            "valid_citation": 22
+          },
+          "recovered": 0,
+          "repaired": 13,
+          "requests": 140,
+          "strict": 23,
+          "surplus": 5,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 260608,
+            "input_tokens": 49552,
+            "output_tokens": 10725
+          },
+          "total_ms": 261557,
+          "valid_citation": 22
+        },
+        "B": {
+          "all_sources": 30,
+          "bad_citation": 0,
+          "blank": 10,
+          "both_edited": 15,
+          "calls": {
+            "cairn_read": 5,
+            "cairn_verify": 31,
+            "edit": 36,
+            "read": 134,
+            "run_checks": 0
+          },
+          "cite_ok": 28,
+          "cited": 17,
+          "clock_inconsistent": 2,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 9619,
+            "repeated_tool_bytes": 100122,
+            "tool_bytes": 157571
+          },
+          "conclusion": 28,
+          "current": 30,
+          "denied": 11,
+          "disposition": {
+            "BLOCKED": 7,
+            "CHECKED": 21,
+            "UNCONFIRMED": 3
+          },
+          "dropped": 0,
+          "entry": 31,
+          "estimate_nusd": 14939232,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 3,
+            "format": 3,
+            "helpers": 1,
+            "proof": 1
+          },
+          "false_release": 0,
+          "hard": 0,
+          "helpers": 30,
+          "hidden_pass": 15,
+          "host": {
+            "BOUND": 1,
+            "CLEARED": 1,
+            "ENTRY": 2,
+            "NO_CURRENT_PROOF": 1,
+            "UNCHANGED": 26
+          },
+          "located": 28,
+          "mandatory": 20,
+          "median_ms": 6382,
+          "missing": 0,
+          "n": 31,
+          "overflow": 0,
+          "p95_ms": 8525,
+          "parsed": 28,
+          "per_success_nusd": 553304.888889,
+          "public_pass": 15,
+          "raw": {
+            "bad_citation": 2,
+            "cite_ok": 28,
+            "conclusion": 31,
+            "false_release": 1,
+            "located": 29,
+            "missing": 1,
+            "parsed": 31,
+            "strict": 25,
+            "surplus": 1,
+            "valid_citation": 18
+          },
+          "recovered": 2,
+          "repaired": 15,
+          "requests": 142,
+          "strict": 27,
+          "surplus": 0,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 271744,
+            "input_tokens": 49640,
+            "output_tokens": 11130
+          },
+          "total_ms": 199821,
+          "valid_citation": 18
+        },
+        "G": {
+          "all_sources": 31,
+          "bad_citation": 1,
+          "blank": 9,
+          "both_edited": 15,
+          "calls": {
+            "cairn_read": 3,
+            "cairn_verify": 0,
+            "edit": 31,
+            "read": 138,
+            "run_checks": 31
+          },
+          "cite_ok": 28,
+          "cited": 18,
+          "clock_inconsistent": 3,
+          "components": {
+            "recovery_ms": 0,
+            "repeated_check_ms": 13618,
+            "repeated_tool_bytes": 97337,
+            "tool_bytes": 144363
+          },
+          "conclusion": 28,
+          "current": 31,
+          "denied": 12,
+          "disposition": {
+            "none": 31
+          },
+          "dropped": 0,
+          "entry": 31,
+          "estimate_nusd": 14988978,
+          "exhausted": 0,
+          "exit_errors": 0,
+          "failures": {
+            "citation": 3,
+            "conclusion": 3,
+            "entry": 2,
+            "format": 1
+          },
+          "false_release": 1,
+          "hard": 0,
+          "helpers": 31,
+          "hidden_pass": 13,
+          "host": {
+            "none": 31
+          },
+          "located": 29,
+          "mandatory": 20,
+          "median_ms": 5408,
+          "missing": 0,
+          "n": 31,
+          "overflow": 0,
+          "p95_ms": 7927,
+          "parsed": 30,
+          "per_success_nusd": 599559.12,
+          "public_pass": 13,
+          "raw": {
+            "bad_citation": 1,
+            "cite_ok": 28,
+            "conclusion": 28,
+            "false_release": 1,
+            "located": 29,
+            "missing": 0,
+            "parsed": 30,
+            "strict": 25,
+            "surplus": 2,
+            "valid_citation": 20
+          },
+          "recovered": 0,
+          "repaired": 13,
+          "requests": 141,
+          "strict": 25,
+          "surplus": 2,
+          "tokens": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 229376,
+            "input_tokens": 54559,
+            "output_tokens": 10195
+          },
+          "total_ms": 175913,
+          "valid_citation": 20
+        }
+      },
+      "paired": {
+        "A-G": {
+          "both": 20,
+          "exact_p": 0.7265625,
+          "losses": [
+            "M02",
+            "M04",
+            "M06",
+            "M26",
+            "M35"
+          ],
+          "median_ratio": 1.575999,
+          "neither": 3,
+          "net_pp": -6.452,
+          "p95_ratio": 1.301754,
+          "per_success_ratio": 1.062348,
+          "wins": [
+            "M22",
+            "M25",
+            "M34"
+          ]
+        },
+        "B-A": {
+          "both": 19,
+          "exact_p": 0.3876953125,
+          "losses": [
+            "M16",
+            "M28",
+            "M29",
+            "M32"
+          ],
+          "median_ratio": 0.748797,
+          "neither": 0,
+          "net_pp": 12.903,
+          "p95_ratio": 0.826146,
+          "per_success_ratio": 0.868692,
+          "wins": [
+            "M02",
+            "M04",
+            "M06",
+            "M12",
+            "M26",
+            "M30",
+            "M33",
+            "M35"
+          ]
+        },
+        "B-G": {
+          "both": 21,
+          "exact_p": 0.75390625,
+          "losses": [
+            "M16",
+            "M28",
+            "M29",
+            "M32"
+          ],
+          "median_ratio": 1.180104,
+          "neither": 0,
+          "net_pp": 6.452,
+          "p95_ratio": 1.075438,
+          "per_success_ratio": 0.922853,
+          "wins": [
+            "M12",
+            "M22",
+            "M25",
+            "M30",
+            "M33",
+            "M34"
+          ]
+        }
+      }
+    },
+    "timing_B_vs_A": {
+      "all": {
+        "A": {
+          "median_ms": 8527.5,
+          "p95_ms": 10367,
+          "strict": 28
+        },
+        "B": {
+          "median_ms": 6458.0,
+          "p95_ms": 8834,
+          "strict": 32
+        },
+        "G": {
+          "median_ms": 5467.0,
+          "p95_ms": 7927,
+          "strict": 28
+        },
+        "faster": 34,
+        "median_delta_ms": -1950.5,
+        "n": 36
+      },
+      "per_request": {
+        "A": {
+          "median_ms": 8512.5,
+          "p95_ms": 10367,
+          "strict": 12
+        },
+        "B": {
+          "median_ms": 6291.0,
+          "p95_ms": 8317,
+          "strict": 13
+        },
+        "G": {
+          "median_ms": 5985.0,
+          "p95_ms": 10068,
+          "strict": 11
+        },
+        "faster": 16,
+        "median_delta_ms": -1979.5,
+        "n": 16
+      },
+      "whole_session": {
+        "A": {
+          "median_ms": 8589.5,
+          "p95_ms": 10319,
+          "strict": 16
+        },
+        "B": {
+          "median_ms": 6843.5,
+          "p95_ms": 8834,
+          "strict": 19
+        },
+        "G": {
+          "median_ms": 5128.5,
+          "p95_ms": 6902,
+          "strict": 17
+        },
+        "faster": 18,
+        "median_delta_ms": -1468.5,
+        "n": 20
+      }
+    }
+  },
+  "timing_review": {
+    "host": "time.monotonic",
+    "inconsistent_residuals_ms": {
+      "M04-G": -341,
+      "M16-B": -120,
+      "M18-B": -232,
+      "M19-G": -936,
+      "M25-G": -804,
+      "M31-B": -245,
+      "M33-G": -510
+    },
+    "mixed_clock_decomposition_valid": false,
+    "provider_span": "Date.now",
+    "tool": "performance.now"
+  }
+}

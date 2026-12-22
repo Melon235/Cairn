@@ -1,0 +1,63 @@
+{
+  "atlas-required": {
+    "bytes": {
+      "degraded": 2,
+      "entries": 129,
+      "evidence": 2136,
+      "links": 72,
+      "more": 219,
+      "partial": 4,
+      "ranking": 22,
+      "rules": 2,
+      "wiki": 428
+    },
+    "facts": {
+      "Regression in JSONIn.resolve_expression_parameter": [
+        176,
+        2
+      ],
+      "django/db/models/fields/json.py": [
+        39,
+        1
+      ],
+      "django/db/models/lookups.py": [
+        352,
+        2
+      ],
+      "django/db/models/sql/query.py": [
+        295,
+        2
+      ]
+    }
+  },
+  "lexical": {
+    "bytes": {
+      "entries": 129,
+      "evidence": 2427,
+      "links": 72,
+      "more": 210,
+      "partial": 4,
+      "ranking": 12,
+      "rules": 2,
+      "wiki": 428
+    },
+    "facts": {
+      "Regression in JSONIn.resolve_expression_parameter": [
+        176,
+        2
+      ],
+      "django/db/models/fields/json.py": [
+        329,
+        2
+      ],
+      "django/db/models/lookups.py": [
+        352,
+        2
+      ],
+      "django/db/models/sql/query.py": [
+        295,
+        2
+      ]
+    }
+  }
+}

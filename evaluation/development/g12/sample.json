@@ -1,0 +1,289 @@
+{
+  "excluded": 105,
+  "g11": {
+    "by_case": {
+      "H01": {
+        "files": 1,
+        "lines": 121
+      },
+      "H02": {
+        "files": 1,
+        "lines": 32
+      },
+      "H03": {
+        "files": 1,
+        "lines": 72
+      },
+      "H04": {
+        "files": 1,
+        "lines": 99
+      },
+      "H05": {
+        "files": 3,
+        "lines": 43
+      },
+      "H06": {
+        "files": 1,
+        "lines": 91
+      },
+      "X01": {
+        "files": 3,
+        "lines": 72
+      },
+      "X02": {
+        "files": 2,
+        "lines": 38
+      },
+      "X03": {
+        "files": 2,
+        "lines": 139
+      },
+      "X04": {
+        "files": 2,
+        "lines": 120
+      },
+      "X05": {
+        "files": 2,
+        "lines": 74
+      },
+      "X06": {
+        "files": 2,
+        "lines": 86
+      }
+    },
+    "median_files": 2.0,
+    "median_lines": 80.0,
+    "multi_file": 7
+  },
+  "g12": {
+    "by_case": {
+      "H01": {
+        "files": 1,
+        "lines": 31
+      },
+      "H02": {
+        "files": 1,
+        "lines": 92
+      },
+      "H03": {
+        "files": 1,
+        "lines": 46
+      },
+      "H04": {
+        "files": 2,
+        "lines": 42
+      },
+      "H05": {
+        "files": 1,
+        "lines": 40
+      },
+      "H06": {
+        "files": 2,
+        "lines": 60
+      },
+      "X01": {
+        "files": 1,
+        "lines": 60
+      },
+      "X02": {
+        "files": 1,
+        "lines": 39
+      },
+      "X03": {
+        "files": 1,
+        "lines": 44
+      },
+      "X04": {
+        "files": 2,
+        "lines": 38
+      },
+      "X05": {
+        "files": 2,
+        "lines": 43
+      },
+      "X06": {
+        "files": 2,
+        "lines": 62
+      }
+    },
+    "median_files": 1.0,
+    "median_lines": 43.5,
+    "multi_file": 5
+  },
+  "overlap": {
+    "H01": {
+      "blind_test_lines": 209,
+      "faults": 4,
+      "files_checked": 1,
+      "history_also_old": false,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 91,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/mcp/local_runtime.py": 0
+      },
+      "start_source_also_at": []
+    },
+    "H02": {
+      "blind_test_lines": 191,
+      "faults": 4,
+      "files_checked": 1,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 101,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/runtime/coordinator.py": 0
+      },
+      "start_source_also_at": []
+    },
+    "H03": {
+      "blind_test_lines": 230,
+      "faults": 4,
+      "files_checked": 1,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 91,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/services/local_evidence/parent_context.py": 45
+      },
+      "start_source_also_at": []
+    },
+    "H04": {
+      "blind_test_lines": 318,
+      "faults": 6,
+      "files_checked": 2,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 145,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/services/cache/policy.py": 41,
+        "src/atlasrag/services/cache/session.py": 38
+      },
+      "start_source_also_at": []
+    },
+    "H05": {
+      "blind_test_lines": 132,
+      "faults": 4,
+      "files_checked": 1,
+      "history_also_old": false,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 63,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/services/sync/planner.py": 79
+      },
+      "start_source_also_at": []
+    },
+    "H06": {
+      "blind_test_lines": 211,
+      "faults": 6,
+      "files_checked": 2,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 73,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "benchmarks/alignment/gold.py": 71,
+        "benchmarks/metrics/retrieval.py": 70
+      },
+      "start_source_also_at": []
+    },
+    "X01": {
+      "blind_test_lines": 139,
+      "faults": 4,
+      "files_checked": 1,
+      "history_also_old": false,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 59,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/mcp/parsers.py": 0
+      },
+      "start_source_also_at": []
+    },
+    "X02": {
+      "blind_test_lines": 152,
+      "faults": 3,
+      "files_checked": 1,
+      "history_also_old": false,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 59,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/services/ingestion/chunking.py": 83
+      },
+      "start_source_also_at": []
+    },
+    "X03": {
+      "blind_test_lines": 191,
+      "faults": 4,
+      "files_checked": 1,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 74,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/runtime/resources.py": 52
+      },
+      "start_source_also_at": []
+    },
+    "X04": {
+      "blind_test_lines": 254,
+      "faults": 6,
+      "files_checked": 2,
+      "history_also_old": false,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 79,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/services/rag_core/query.py": 73,
+        "src/atlasrag/services/rag_core/routing.py": 75
+      },
+      "start_source_also_at": []
+    },
+    "X05": {
+      "blind_test_lines": 180,
+      "faults": 4,
+      "files_checked": 2,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 51,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/application/rag_core.py": 65,
+        "src/atlasrag/domain/observation.py": 64
+      },
+      "start_source_also_at": []
+    },
+    "X06": {
+      "blind_test_lines": 365,
+      "faults": 6,
+      "files_checked": 2,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "probe_lines": 100,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_files_seen": {
+        "src/atlasrag/graphs/local_evidence/subgraph.py": 64,
+        "src/atlasrag/services/local_evidence/sufficiency.py": 78
+      },
+      "start_source_also_at": []
+    }
+  },
+  "points": 13
+}

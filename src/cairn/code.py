@@ -1,6 +1,8 @@
 """Capture code identity without persisting patches or untracked content."""
 
 import hashlib
+import io
+from collections.abc import Iterator, Mapping
 from pathlib import Path
 
 from .errors import require
@@ -49,6 +51,56 @@ def snapshot(root: Path) -> CodeSnapshot:
         dirty_patch_sha256=digest([sha(staged), sha(unstaged)]) if staged or unstaged else None,
         untracked_manifest_sha256=digest(sorted(untracked)) if untracked else None,
     )
+
+
+def read_blobs(
+    root: Path, entries: Mapping[str, tuple[str, int]]
+) -> Iterator[tuple[str, bytes]]:
+    """Read ls-tree objects in bounded batches. Match every blob header to its entry."""
+    pending: list[tuple[str, str, int]] = []
+    total = 0
+
+    def read() -> Iterator[tuple[str, bytes]]:
+        batch = "".join(oid + "\n" for _, oid, _ in pending).encode()
+        raw = git(root, "cat-file", "--batch", data=batch, error="SOURCE_UNVERIFIED")
+        stream = io.BytesIO(raw)
+        for path, oid, size in pending:
+            require(stream.readline() == f"{oid} blob {size}\n".encode(), "SOURCE_UNVERIFIED")
+            data = stream.read(size)
+            require(len(data) == size and stream.read(1) == b"\n", "SOURCE_UNVERIFIED")
+            yield path, data
+        require(not stream.read(1), "SOURCE_UNVERIFIED")
+
+    for name, (oid, size) in sorted(entries.items()):
+        require(0 <= size <= MAX_FILE, "SOURCE_UNVERIFIED")
+        if len(pending) >= 256 or total + size > 4 * MAX_FILE:
+            yield from read()
+            pending.clear()
+            total = 0
+        pending.append((name, check_oid(oid), size))
+        total += size
+    if pending:
+        yield from read()
+
+
+def source_digests(root: Path, code_commit: str, paths: set[str]) -> dict[str, str]:
+    """Committed regular files only. Missing or ineligible entries stay absent."""
+    verify_repo(root)
+    require_commit(root, code_commit)
+    names = sorted(relative(name) for name in paths)
+    entries: dict[str, tuple[str, int]] = {}
+    for i in range(0, len(names), 128):
+        part = names[i : i + 128]
+        wanted = {p.encode() for p in part}
+        raw = git(root, "ls-tree", "-lz", code_commit, "--", *part, error="SOURCE_UNVERIFIED")
+        for item in raw.split(b"\0"):
+            meta, _, name = item.partition(b"\t")
+            if name not in wanted or not meta.startswith((b"100644 blob ", b"100755 blob ")):
+                continue
+            _, _, oid, size = meta.split()
+            if size.isdigit() and int(size) <= MAX_FILE:
+                entries[name.decode()] = (check_oid(oid.decode()), int(size))
+    return {path: sha(blob) for path, blob in read_blobs(root, entries)}
 
 
 def source_digest(root: Path, code_commit: str, name: str) -> str:

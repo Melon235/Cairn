@@ -1,0 +1,1479 @@
+{
+  "all_calls": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13087104,
+    "estimated_nano_usd": 235333512,
+    "input_tokens": 327300,
+    "output_tokens": 244962,
+    "peak_nano_usd": 470667024,
+    "requests": 164,
+    "tokens": 13659366
+  },
+  "freeze_sha256": "2da3cc64c29409cb4aa2a41d7ea3b032e35dd43c4ce200bcdfbc577aebd875fc",
+  "meter_sha256": "9c1232994876ee17e8521fd083093eb9dcfccc34fb5b134dd205b094fe6a06fd",
+  "sessions": [
+    {
+      "arm": "A",
+      "assertion_only": 0,
+      "available": 4,
+      "behavior": true,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 2269696,
+      "carriage": {
+        "bytes_across_requests": {
+          "shell": 6276778
+        },
+        "heaviest": [
+          {
+            "bytes": 789420,
+            "category": "shell",
+            "error": false,
+            "first": 3,
+            "issued_after": 2,
+            "last": 32,
+            "operation": 5,
+            "refs": [],
+            "results": 30,
+            "source_index": {}
+          },
+          {
+            "bytes": 481432,
+            "category": "shell",
+            "error": false,
+            "first": 5,
+            "issued_after": 4,
+            "last": 32,
+            "operation": 11,
+            "refs": [],
+            "results": 28,
+            "source_index": {}
+          },
+          {
+            "bytes": 335300,
+            "category": "shell",
+            "error": false,
+            "first": 5,
+            "issued_after": 4,
+            "last": 32,
+            "operation": 10,
+            "refs": [],
+            "results": 28,
+            "source_index": {}
+          },
+          {
+            "bytes": 324168,
+            "category": "shell",
+            "error": false,
+            "first": 9,
+            "issued_after": 8,
+            "last": 32,
+            "operation": 22,
+            "refs": [],
+            "results": 24,
+            "source_index": {}
+          },
+          {
+            "bytes": 278970,
+            "category": "shell",
+            "error": false,
+            "first": 3,
+            "issued_after": 2,
+            "last": 32,
+            "operation": 4,
+            "refs": [],
+            "results": 30,
+            "source_index": {}
+          }
+        ],
+        "tool_display_count": 55
+      },
+      "detected": 0,
+      "elapsed": 235.472,
+      "estimated_nano_usd": 45512538,
+      "exact_memory_requests": 0,
+      "failed_tools": 0,
+      "failures": 1,
+      "faults_detected": [],
+      "historical": false,
+      "input_tokens": 65747,
+      "judge_hash": "0fb49e904c1cd6e0731b5858bd9eb545e2dce5455dc747a5208f444f3355c311",
+      "largest_output": 12521,
+      "memory": null,
+      "memory_file_overlap": [
+        {
+          "checks": [
+            {
+              "dotted_hint": false,
+              "events": [
+                {
+                  "baseline": false,
+                  "explicit": false,
+                  "outcome": "pass",
+                  "request": 26
+                }
+              ],
+              "label": "decorators.test_gzip.GzipPageTests.test_async_streaming_response_yields_chunks_incrementally"
+            }
+          ],
+          "file_events": [],
+          "kind": "LESSON",
+          "read": [],
+          "ref": "E1",
+          "source_in_patch": [
+            "django/utils/text.py"
+          ],
+          "title": "Regression in acompress_sequence",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E2",
+          "source_in_patch": [],
+          "title": "django/core/management/base.py",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E3",
+          "source_in_patch": [
+            "django/utils/text.py"
+          ],
+          "title": "django/utils/text.py",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E4",
+          "source_in_patch": [
+            "django/core/paginator.py"
+          ],
+          "title": "django/core/paginator.py",
+          "write": []
+        }
+      ],
+      "new_tests": [
+        "tests/async/test_async_cleanup.py",
+        "tests/auth_tests/test_async_backend_cleanup.py",
+        "tests/httpwrappers/test_async_cleanup.py",
+        "tests/middleware/test_async_gzip_cleanup.py",
+        "tests/pagination/test_async_cleanup.py",
+        "tests/test_client/test_async_streaming_cleanup.py",
+        "tests/utils_tests/test_asyncio_utils.py",
+        "tests/utils_tests/test_text_async_cleanup.py"
+      ],
+      "new_tests_green": true,
+      "new_tests_passed": 46,
+      "output_tokens": 48069,
+      "peak_nano_usd": 91025076,
+      "pre_fix_failures": 0,
+      "q": "22025",
+      "qualified": false,
+      "recall_seconds": null,
+      "receipt": "ce7e297e47c3c251484d37878c2142864622ddd76004cfad1f5348b6358687c7",
+      "reference_green": false,
+      "reference_issues": 3,
+      "requests": 32,
+      "revisions": 2,
+      "rework": 1,
+      "runs": 7,
+      "session_end": "submitted",
+      "session_exit": 0,
+      "slot": "run01",
+      "sources": [
+        "django/contrib/auth/backends.py",
+        "django/core/handlers/asgi.py",
+        "django/core/paginator.py",
+        "django/db/models/query.py",
+        "django/http/response.py",
+        "django/shortcuts.py",
+        "django/test/client.py",
+        "django/utils/asyncio.py",
+        "django/utils/text.py"
+      ],
+      "stops": {
+        "end_turn": 1,
+        "tool_use": 31
+      },
+      "strict_with_verification": false,
+      "test_audit": {
+        "differences": {
+          "client": {
+            "assertions": 1,
+            "failures": 1
+          },
+          "gzip": {
+            "assertions": 5,
+            "failures": 5
+          },
+          "historical": {
+            "assertions": 33,
+            "failures": 33
+          },
+          "page": {
+            "assertions": 6,
+            "failures": 6
+          },
+          "response": {
+            "assertions": 12,
+            "failures": 12
+          }
+        },
+        "passed_both": 43,
+        "reference_passed": 43,
+        "student_passed": 46
+      },
+      "tokens": 2383512,
+      "tool_calls": 55,
+      "unexpected": 0,
+      "unstable": 0,
+      "upstream_passed": 471,
+      "upstream_required": 471,
+      "verification": {
+        "common_check_invocations": 2,
+        "corrected_failure_calls": [
+          23
+        ],
+        "corrected_rework": 1,
+        "distinct_failed_tests": 2,
+        "ever_observed": 462,
+        "exact_repeats": 0,
+        "failure_types": {
+          "error:RuntimeError": 1,
+          "error:TypeError": 1
+        },
+        "invalid_or_unclassified": 0,
+        "minimum_met": true,
+        "minimum_replay_passed": 462,
+        "new_complete": true,
+        "new_observed": 46,
+        "new_passed_at_delivery": 46,
+        "new_test_ids": 46,
+        "observed_at_delivery": 462,
+        "passed_at_delivery": 462,
+        "required": 462,
+        "retired_failures": 0,
+        "retired_only": 0,
+        "stable_checks": 7,
+        "unstable_or_partial": 0
+      }
+    },
+    {
+      "arm": "B",
+      "assertion_only": 0,
+      "available": 4,
+      "behavior": true,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 3617664,
+      "carriage": {
+        "bytes_across_requests": {
+          "memory": 162520,
+          "read": 3416518,
+          "shell": 5506905,
+          "write": 19322
+        },
+        "heaviest": [
+          {
+            "bytes": 300255,
+            "category": "read",
+            "error": false,
+            "first": 4,
+            "issued_after": 3,
+            "last": 40,
+            "operation": 11,
+            "refs": [],
+            "results": 37,
+            "source_index": {}
+          },
+          {
+            "bytes": 299996,
+            "category": "read",
+            "error": false,
+            "first": 4,
+            "issued_after": 3,
+            "last": 40,
+            "operation": 9,
+            "refs": [],
+            "results": 37,
+            "source_index": {}
+          },
+          {
+            "bytes": 299885,
+            "category": "read",
+            "error": false,
+            "first": 4,
+            "issued_after": 3,
+            "last": 40,
+            "operation": 8,
+            "refs": [],
+            "results": 37,
+            "source_index": {}
+          },
+          {
+            "bytes": 299404,
+            "category": "read",
+            "error": false,
+            "first": 4,
+            "issued_after": 3,
+            "last": 40,
+            "operation": 10,
+            "refs": [
+              "E4"
+            ],
+            "results": 37,
+            "source_index": {
+              "E4": 1
+            }
+          },
+          {
+            "bytes": 294516,
+            "category": "read",
+            "error": false,
+            "first": 5,
+            "issued_after": 4,
+            "last": 40,
+            "operation": 14,
+            "refs": [],
+            "results": 36,
+            "source_index": {}
+          }
+        ],
+        "tool_display_count": 97
+      },
+      "detected": 0,
+      "elapsed": 296.495,
+      "estimated_nano_usd": 62937042,
+      "exact_memory_requests": 40,
+      "failed_tools": 0,
+      "failures": 2,
+      "faults_detected": [],
+      "historical": false,
+      "input_tokens": 82723,
+      "judge_hash": "4068e5430839ea7a87a98d77f1e1416952eec654a2f3168258582410cc5b7c4d",
+      "largest_output": 17227,
+      "memory": {
+        "degraded": false,
+        "detail_reads": [],
+        "display_summary": {
+          "actions": {
+            "kept": 69,
+            "page": 7,
+            "preview": 8
+          },
+          "after": 296425,
+          "before": 350472,
+          "heaviest": [
+            {
+              "bytes": 300255,
+              "emitted": 3,
+              "first": 4,
+              "kind": "read",
+              "last": 40,
+              "operation": 11,
+              "requests": 37
+            },
+            {
+              "bytes": 299996,
+              "emitted": 3,
+              "first": 4,
+              "kind": "read",
+              "last": 40,
+              "operation": 9,
+              "requests": 37
+            },
+            {
+              "bytes": 299885,
+              "emitted": 3,
+              "first": 4,
+              "kind": "read",
+              "last": 40,
+              "operation": 8,
+              "requests": 37
+            },
+            {
+              "bytes": 299404,
+              "emitted": 3,
+              "first": 4,
+              "kind": "read",
+              "last": 40,
+              "operation": 10,
+              "requests": 37
+            },
+            {
+              "bytes": 294516,
+              "emitted": 4,
+              "first": 5,
+              "kind": "read",
+              "last": 40,
+              "operation": 14,
+              "requests": 36
+            }
+          ]
+        },
+        "included": 40,
+        "largest_growth": {
+          "bySource": {
+            "arguments": 455,
+            "read": 39001
+          },
+          "bytes": 39456,
+          "request": 4
+        },
+        "partial": true,
+        "ranking": "LOCAL_BM25",
+        "selected": [
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "kind": "LESSON",
+            "moduleOverlaps": [
+              36
+            ],
+            "reads": [
+              {
+                "request": 1,
+                "source": 1
+              }
+            ],
+            "ref": "E1",
+            "references": [],
+            "tests": [],
+            "title": "Regression in acompress_sequence",
+            "writes": []
+          },
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [
+              1,
+              2,
+              6
+            ],
+            "kind": "IMPLEMENTATION_FACT",
+            "moduleOverlaps": [],
+            "reads": [],
+            "ref": "E2",
+            "references": [],
+            "tests": [],
+            "title": "django/core/management/base.py",
+            "writes": []
+          },
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "kind": "IMPLEMENTATION_FACT",
+            "moduleOverlaps": [
+              37
+            ],
+            "reads": [
+              {
+                "request": 1,
+                "source": 1
+              }
+            ],
+            "ref": "E3",
+            "references": [],
+            "tests": [],
+            "title": "django/utils/text.py",
+            "writes": []
+          },
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "kind": "IMPLEMENTATION_FACT",
+            "moduleOverlaps": [
+              38
+            ],
+            "reads": [
+              {
+                "request": 3,
+                "source": 1
+              },
+              {
+                "request": 5,
+                "source": 1
+              }
+            ],
+            "ref": "E4",
+            "references": [],
+            "tests": [],
+            "title": "django/core/paginator.py",
+            "writes": []
+          }
+        ],
+        "terminal": "completed",
+        "trace_requests": 40,
+        "transport_count_agrees": true
+      },
+      "memory_file_overlap": [
+        {
+          "checks": [
+            {
+              "dotted_hint": false,
+              "events": [
+                {
+                  "baseline": false,
+                  "explicit": false,
+                  "outcome": "pass",
+                  "request": 36
+                }
+              ],
+              "label": "decorators.test_gzip.GzipPageTests.test_async_streaming_response_yields_chunks_incrementally"
+            }
+          ],
+          "file_events": [
+            {
+              "action": "read",
+              "request": 1,
+              "source": "django/utils/text.py"
+            }
+          ],
+          "kind": "LESSON",
+          "read": [
+            1
+          ],
+          "ref": "E1",
+          "source_in_patch": [
+            "django/utils/text.py"
+          ],
+          "title": "Regression in acompress_sequence",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E2",
+          "source_in_patch": [],
+          "title": "django/core/management/base.py",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [
+            {
+              "action": "read",
+              "request": 1,
+              "source": "django/utils/text.py"
+            }
+          ],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [
+            1
+          ],
+          "ref": "E3",
+          "source_in_patch": [
+            "django/utils/text.py"
+          ],
+          "title": "django/utils/text.py",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [
+            {
+              "action": "read",
+              "request": 3,
+              "source": "django/core/paginator.py"
+            },
+            {
+              "action": "read",
+              "request": 5,
+              "source": "django/core/paginator.py"
+            }
+          ],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [
+            3,
+            5
+          ],
+          "ref": "E4",
+          "source_in_patch": [
+            "django/core/paginator.py"
+          ],
+          "title": "django/core/paginator.py",
+          "write": []
+        }
+      ],
+      "new_tests": [
+        "tests/async/test_async_cleanup.py",
+        "tests/auth_tests/test_async_cleanup.py",
+        "tests/decorators/test_gzip_cleanup.py",
+        "tests/httpwrappers/test_async_cleanup.py",
+        "tests/pagination/test_async_cleanup.py",
+        "tests/shortcuts/test_async_cleanup.py",
+        "tests/test_client/test_async_cleanup.py",
+        "tests/utils_tests/test_async_text.py",
+        "tests/utils_tests/test_asyncio.py"
+      ],
+      "new_tests_green": true,
+      "new_tests_passed": 53,
+      "output_tokens": 66126,
+      "peak_nano_usd": 125874084,
+      "pre_fix_failures": 0,
+      "q": "22025",
+      "qualified": false,
+      "recall_seconds": 2.197,
+      "receipt": "d931b534b1cae5c4ba20af5fd782ac0f6faaf63279deaabb02bd53ff79c8cf87",
+      "reference_green": false,
+      "reference_issues": 6,
+      "requests": 40,
+      "revisions": 3,
+      "rework": 1,
+      "runs": 7,
+      "session_end": "submitted",
+      "session_exit": 0,
+      "slot": "run02",
+      "sources": [
+        "django/contrib/auth/backends.py",
+        "django/core/paginator.py",
+        "django/db/models/query.py",
+        "django/http/response.py",
+        "django/shortcuts.py",
+        "django/test/client.py",
+        "django/utils/asyncio.py",
+        "django/utils/text.py"
+      ],
+      "stops": {
+        "end_turn": 1,
+        "tool_use": 39
+      },
+      "strict_with_verification": false,
+      "test_audit": {
+        "differences": {
+          "client": {
+            "assertions": 5,
+            "failures": 5
+          },
+          "gzip": {
+            "assertions": 3,
+            "failures": 3
+          },
+          "historical": {
+            "assertions": 36,
+            "failures": 36
+          },
+          "page": {
+            "assertions": 7,
+            "failures": 7
+          },
+          "response": {
+            "assertions": 9,
+            "failures": 9
+          }
+        },
+        "passed_both": 47,
+        "reference_passed": 47,
+        "student_passed": 53
+      },
+      "tokens": 3766513,
+      "tool_calls": 97,
+      "unexpected": 0,
+      "unstable": 0,
+      "upstream_passed": 471,
+      "upstream_required": 471,
+      "verification": {
+        "common_check_invocations": 1,
+        "corrected_failure_calls": [
+          30
+        ],
+        "corrected_rework": 1,
+        "distinct_failed_tests": 1,
+        "ever_observed": 462,
+        "exact_repeats": 1,
+        "failure_types": {
+          "fail:AssertionError": 1
+        },
+        "invalid_or_unclassified": 1,
+        "minimum_met": true,
+        "minimum_replay_passed": 462,
+        "new_complete": true,
+        "new_observed": 53,
+        "new_passed_at_delivery": 53,
+        "new_test_ids": 53,
+        "observed_at_delivery": 462,
+        "passed_at_delivery": 462,
+        "required": 462,
+        "retired_failures": 0,
+        "retired_only": 0,
+        "stable_checks": 7,
+        "unstable_or_partial": 0
+      }
+    },
+    {
+      "arm": "B",
+      "assertion_only": 0,
+      "available": 3,
+      "behavior": true,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 3916544,
+      "carriage": {
+        "bytes_across_requests": {
+          "memory": 191682,
+          "read": 951792,
+          "shell": 9670432
+        },
+        "heaviest": [
+          {
+            "bytes": 299948,
+            "category": "shell",
+            "error": false,
+            "first": 3,
+            "issued_after": 2,
+            "last": 46,
+            "operation": 3,
+            "refs": [],
+            "results": 44,
+            "source_index": {}
+          },
+          {
+            "bytes": 292920,
+            "category": "read",
+            "error": false,
+            "first": 7,
+            "issued_after": 6,
+            "last": 46,
+            "operation": 10,
+            "refs": [],
+            "results": 40,
+            "source_index": {}
+          },
+          {
+            "bytes": 286079,
+            "category": "shell",
+            "error": false,
+            "first": 4,
+            "issued_after": 3,
+            "last": 46,
+            "operation": 4,
+            "refs": [],
+            "results": 43,
+            "source_index": {}
+          },
+          {
+            "bytes": 278308,
+            "category": "shell",
+            "error": false,
+            "first": 6,
+            "issued_after": 5,
+            "last": 46,
+            "operation": 9,
+            "refs": [],
+            "results": 41,
+            "source_index": {}
+          },
+          {
+            "bytes": 276738,
+            "category": "shell",
+            "error": false,
+            "first": 5,
+            "issued_after": 4,
+            "last": 46,
+            "operation": 7,
+            "refs": [],
+            "results": 42,
+            "source_index": {}
+          }
+        ],
+        "tool_display_count": 88
+      },
+      "detected": 0,
+      "elapsed": 332.89,
+      "estimated_nano_usd": 71250282,
+      "exact_memory_requests": 46,
+      "failed_tools": 0,
+      "failures": 3,
+      "faults_detected": [],
+      "historical": false,
+      "input_tokens": 105899,
+      "judge_hash": "0b90212b0628d643fc044a5397a81f3d387e258454340899dcd2c0e4f7a94bde",
+      "largest_output": 14799,
+      "memory": {
+        "degraded": false,
+        "detail_reads": [],
+        "display_summary": {
+          "actions": {
+            "kept": 71,
+            "preview": 17
+          },
+          "after": 388905,
+          "before": 494191,
+          "heaviest": [
+            {
+              "bytes": 299948,
+              "emitted": 2,
+              "first": 3,
+              "kind": "shell",
+              "last": 46,
+              "operation": 3,
+              "requests": 44
+            },
+            {
+              "bytes": 292920,
+              "emitted": 6,
+              "first": 7,
+              "kind": "read",
+              "last": 46,
+              "operation": 10,
+              "requests": 40
+            },
+            {
+              "bytes": 286079,
+              "emitted": 3,
+              "first": 4,
+              "kind": "shell",
+              "last": 46,
+              "operation": 4,
+              "requests": 43
+            },
+            {
+              "bytes": 278308,
+              "emitted": 5,
+              "first": 6,
+              "kind": "shell",
+              "last": 46,
+              "operation": 9,
+              "requests": 41
+            },
+            {
+              "bytes": 276738,
+              "emitted": 4,
+              "first": 5,
+              "kind": "shell",
+              "last": 46,
+              "operation": 7,
+              "requests": 42
+            }
+          ]
+        },
+        "included": 46,
+        "largest_growth": {
+          "bySource": {
+            "arguments": 14804,
+            "shell": 7324
+          },
+          "bytes": 22128,
+          "request": 41
+        },
+        "partial": true,
+        "ranking": "LOCAL_BM25",
+        "selected": [
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "kind": "LESSON",
+            "moduleOverlaps": [
+              44
+            ],
+            "reads": [],
+            "ref": "E1",
+            "references": [],
+            "tests": [],
+            "title": "Regression in JSONIn.resolve_expression_parameter",
+            "writes": []
+          },
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "kind": "IMPLEMENTATION_FACT",
+            "moduleOverlaps": [],
+            "reads": [],
+            "ref": "E2",
+            "references": [],
+            "tests": [],
+            "title": "django/contrib/gis/gdal/geomtype.py",
+            "writes": []
+          },
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "kind": "IMPLEMENTATION_FACT",
+            "moduleOverlaps": [
+              44
+            ],
+            "reads": [],
+            "ref": "E3",
+            "references": [],
+            "tests": [],
+            "title": "django/db/models/fields/json.py",
+            "writes": []
+          },
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [
+              4
+            ],
+            "kind": "IMPLEMENTATION_FACT",
+            "moduleOverlaps": [],
+            "reads": [],
+            "ref": "E4",
+            "references": [],
+            "tests": [],
+            "title": "django/contrib/sessions/models.py",
+            "writes": []
+          },
+          {
+            "citations": [],
+            "detailRequests": [],
+            "details": [],
+            "intents": [],
+            "kind": "LESSON",
+            "moduleOverlaps": [],
+            "reads": [],
+            "ref": "D1",
+            "references": [],
+            "tests": [],
+            "title": "Regression in Query._subquery_fields_len",
+            "writes": []
+          }
+        ],
+        "terminal": "completed",
+        "trace_requests": 46,
+        "transport_count_agrees": true
+      },
+      "memory_file_overlap": [
+        {
+          "checks": [
+            {
+              "dotted_hint": false,
+              "events": [
+                {
+                  "baseline": false,
+                  "explicit": false,
+                  "outcome": "pass",
+                  "request": 44
+                }
+              ],
+              "label": "model_fields.test_jsonfield.TestQuerying.test_in_value_explicit_output_field"
+            }
+          ],
+          "file_events": [],
+          "kind": "LESSON",
+          "read": [],
+          "ref": "E1",
+          "source_in_patch": [],
+          "title": "Regression in JSONIn.resolve_expression_parameter",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E2",
+          "source_in_patch": [],
+          "title": "django/contrib/gis/gdal/geomtype.py",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E3",
+          "source_in_patch": [],
+          "title": "django/db/models/fields/json.py",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E4",
+          "source_in_patch": [],
+          "title": "django/contrib/sessions/models.py",
+          "write": []
+        }
+      ],
+      "new_tests": [
+        "tests/lookup/test_in_none.py",
+        "tests/many_to_one_null/test_in_none.py"
+      ],
+      "new_tests_green": true,
+      "new_tests_passed": 15,
+      "output_tokens": 72693,
+      "peak_nano_usd": 142500564,
+      "pre_fix_failures": 0,
+      "q": "22040",
+      "qualified": false,
+      "recall_seconds": 1.848,
+      "receipt": "84c9788f52f9270b5a89864f13dd348718d04f89c1ea474d729a9ddb0c5d6c53",
+      "reference_green": false,
+      "reference_issues": 1,
+      "requests": 46,
+      "revisions": 1,
+      "rework": 0,
+      "runs": 5,
+      "session_end": "submitted",
+      "session_exit": 0,
+      "slot": "run03",
+      "sources": [
+        "django/db/models/lookups.py",
+        "django/db/models/sql/query.py"
+      ],
+      "stops": {
+        "end_turn": 1,
+        "tool_use": 45
+      },
+      "strict_with_verification": false,
+      "test_audit": {
+        "differences": {
+          "historical": {
+            "assertions": 8,
+            "failures": 8
+          },
+          "mixed": {
+            "assertions": 8,
+            "failures": 8
+          },
+          "negative_join": {
+            "assertions": 2,
+            "failures": 2
+          },
+          "positive_join": {
+            "assertions": 6,
+            "failures": 6
+          }
+        },
+        "passed_both": 14,
+        "reference_passed": 14,
+        "student_passed": 15
+      },
+      "tokens": 4095136,
+      "tool_calls": 88,
+      "unexpected": 0,
+      "unstable": 0,
+      "upstream_passed": 696,
+      "upstream_required": 696,
+      "verification": {
+        "common_check_invocations": 2,
+        "corrected_failure_calls": [],
+        "corrected_rework": 0,
+        "distinct_failed_tests": 7,
+        "ever_observed": 691,
+        "exact_repeats": 0,
+        "failure_types": {
+          "error:FieldError": 1,
+          "fail:AssertionError": 6
+        },
+        "invalid_or_unclassified": 0,
+        "minimum_met": true,
+        "minimum_replay_passed": 691,
+        "new_complete": true,
+        "new_observed": 15,
+        "new_passed_at_delivery": 15,
+        "new_test_ids": 15,
+        "observed_at_delivery": 691,
+        "passed_at_delivery": 691,
+        "required": 691,
+        "retired_failures": 1,
+        "retired_only": 2,
+        "stable_checks": 5,
+        "unstable_or_partial": 0
+      }
+    },
+    {
+      "arm": "A",
+      "assertion_only": 0,
+      "available": 3,
+      "behavior": true,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 3283200,
+      "carriage": {
+        "bytes_across_requests": {
+          "shell": 8023775
+        },
+        "heaviest": [
+          {
+            "bytes": 450081,
+            "category": "shell",
+            "error": false,
+            "first": 4,
+            "issued_after": 3,
+            "last": 46,
+            "operation": 5,
+            "refs": [],
+            "results": 43,
+            "source_index": {}
+          },
+          {
+            "bytes": 444194,
+            "category": "shell",
+            "error": false,
+            "first": 6,
+            "issued_after": 5,
+            "last": 46,
+            "operation": 10,
+            "refs": [],
+            "results": 41,
+            "source_index": {}
+          },
+          {
+            "bytes": 377076,
+            "category": "shell",
+            "error": false,
+            "first": 5,
+            "issued_after": 4,
+            "last": 46,
+            "operation": 7,
+            "refs": [],
+            "results": 42,
+            "source_index": {}
+          },
+          {
+            "bytes": 330212,
+            "category": "shell",
+            "error": false,
+            "first": 16,
+            "issued_after": 15,
+            "last": 46,
+            "operation": 29,
+            "refs": [],
+            "results": 31,
+            "source_index": {}
+          },
+          {
+            "bytes": 298990,
+            "category": "shell",
+            "error": false,
+            "first": 18,
+            "issued_after": 17,
+            "last": 46,
+            "operation": 33,
+            "refs": [],
+            "results": 29,
+            "source_index": {}
+          }
+        ],
+        "tool_display_count": 66
+      },
+      "detected": 0,
+      "elapsed": 294.664,
+      "estimated_nano_usd": 55633650,
+      "exact_memory_requests": 0,
+      "failed_tools": 0,
+      "failures": 3,
+      "faults_detected": [],
+      "historical": false,
+      "input_tokens": 72931,
+      "judge_hash": "5e06db51d9e13b84ba0238af07e812c91b4a2dc3559c5605228b61cbca685c3b",
+      "largest_output": 5641,
+      "memory": null,
+      "memory_file_overlap": [
+        {
+          "checks": [
+            {
+              "dotted_hint": false,
+              "events": [
+                {
+                  "baseline": false,
+                  "explicit": false,
+                  "outcome": "fail:AssertionError",
+                  "request": 39
+                },
+                {
+                  "baseline": false,
+                  "explicit": true,
+                  "outcome": "pass",
+                  "request": 42
+                },
+                {
+                  "baseline": false,
+                  "explicit": false,
+                  "outcome": "pass",
+                  "request": 43
+                }
+              ],
+              "label": "model_fields.test_jsonfield.TestQuerying.test_in_value_explicit_output_field"
+            }
+          ],
+          "file_events": [],
+          "kind": "LESSON",
+          "read": [],
+          "ref": "E1",
+          "source_in_patch": [],
+          "title": "Regression in JSONIn.resolve_expression_parameter",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E2",
+          "source_in_patch": [],
+          "title": "django/contrib/gis/gdal/geomtype.py",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E3",
+          "source_in_patch": [],
+          "title": "django/db/models/fields/json.py",
+          "write": []
+        },
+        {
+          "checks": [],
+          "file_events": [],
+          "kind": "IMPLEMENTATION_FACT",
+          "read": [],
+          "ref": "E4",
+          "source_in_patch": [],
+          "title": "django/contrib/sessions/models.py",
+          "write": []
+        }
+      ],
+      "new_tests": [
+        "tests/lookup/test_in_none.py",
+        "tests/many_to_one_null/test_in_none.py"
+      ],
+      "new_tests_green": true,
+      "new_tests_passed": 27,
+      "output_tokens": 58074,
+      "peak_nano_usd": 111267300,
+      "pre_fix_failures": 0,
+      "q": "22040",
+      "qualified": false,
+      "recall_seconds": null,
+      "receipt": "07844e3e85977dfbfbe8dd0584673db5d1446985c19283afe94a9360701da86c",
+      "reference_green": false,
+      "reference_issues": 1,
+      "requests": 46,
+      "revisions": 2,
+      "rework": 1,
+      "runs": 6,
+      "session_end": "submitted",
+      "session_exit": 0,
+      "slot": "run04",
+      "sources": [
+        "django/db/models/lookups.py",
+        "django/db/models/sql/query.py"
+      ],
+      "stops": {
+        "end_turn": 1,
+        "tool_use": 45
+      },
+      "strict_with_verification": false,
+      "test_audit": {
+        "differences": {
+          "historical": {
+            "assertions": 15,
+            "failures": 15
+          },
+          "mixed": {
+            "assertions": 8,
+            "failures": 8
+          },
+          "negative_join": {
+            "assertions": 4,
+            "failures": 4
+          },
+          "positive_join": {
+            "assertions": 5,
+            "failures": 5
+          }
+        },
+        "passed_both": 26,
+        "reference_passed": 26,
+        "student_passed": 27
+      },
+      "tokens": 3414205,
+      "tool_calls": 66,
+      "unexpected": 0,
+      "unstable": 0,
+      "upstream_passed": 696,
+      "upstream_required": 696,
+      "verification": {
+        "common_check_invocations": 2,
+        "corrected_failure_calls": [
+          39
+        ],
+        "corrected_rework": 1,
+        "distinct_failed_tests": 1,
+        "ever_observed": 691,
+        "exact_repeats": 0,
+        "failure_types": {
+          "fail:AssertionError": 1
+        },
+        "invalid_or_unclassified": 0,
+        "minimum_met": true,
+        "minimum_replay_passed": 691,
+        "new_complete": true,
+        "new_observed": 27,
+        "new_passed_at_delivery": 27,
+        "new_test_ids": 27,
+        "observed_at_delivery": 691,
+        "passed_at_delivery": 691,
+        "required": 691,
+        "retired_failures": 1,
+        "retired_only": 2,
+        "stable_checks": 6,
+        "unstable_or_partial": 0
+      }
+    }
+  ],
+  "summary": {
+    "A": {
+      "assertion_only": 0,
+      "available": 7,
+      "behavior": 2,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 5552896,
+      "corrected_rework": 2,
+      "detected": 0,
+      "estimated_nano_usd": 101146188,
+      "exact_repeats": 0,
+      "failures": 4,
+      "historical": 0,
+      "input_tokens": 138678,
+      "legacy_measured_rework": 2,
+      "legacy_observable_tasks": 2,
+      "minimum_met": 2,
+      "minimum_replay_passed": 1153,
+      "new_complete": 2,
+      "new_passed_at_delivery": 73,
+      "new_test_ids": 73,
+      "observable_tasks": 2,
+      "observed_at_delivery": 1153,
+      "output_tokens": 106143,
+      "passed_at_delivery": 1153,
+      "peak_nano_usd": 202292376,
+      "qualified": 0,
+      "requests": 78,
+      "required": 1153,
+      "runs": 13,
+      "seconds": 530.136,
+      "strict_with_verification": 0,
+      "submitted": 2,
+      "tasks": 2,
+      "tokens": 5797717,
+      "tool_calls": 121
+    },
+    "B": {
+      "assertion_only": 0,
+      "available": 7,
+      "behavior": 2,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 7534208,
+      "corrected_rework": 1,
+      "detected": 0,
+      "estimated_nano_usd": 134187324,
+      "exact_repeats": 1,
+      "failures": 5,
+      "historical": 0,
+      "input_tokens": 188622,
+      "legacy_measured_rework": 1,
+      "legacy_observable_tasks": 2,
+      "minimum_met": 2,
+      "minimum_replay_passed": 1153,
+      "new_complete": 2,
+      "new_passed_at_delivery": 68,
+      "new_test_ids": 68,
+      "observable_tasks": 2,
+      "observed_at_delivery": 1153,
+      "output_tokens": 138819,
+      "passed_at_delivery": 1153,
+      "peak_nano_usd": 268374648,
+      "qualified": 0,
+      "requests": 86,
+      "required": 1153,
+      "runs": 12,
+      "seconds": 629.385,
+      "strict_with_verification": 0,
+      "submitted": 2,
+      "tasks": 2,
+      "tokens": 7861649,
+      "tool_calls": 185
+    },
+    "pairs": {
+      "all": {
+        "reduction": -0.35599047004191475,
+        "tasks": 2,
+        "tokens": {
+          "A": 5797717,
+          "B": 7861649
+        }
+      },
+      "qualified": {
+        "reduction": null,
+        "tasks": 0,
+        "tokens": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "submitted": {
+        "reduction": -0.35599047004191475,
+        "tasks": 2,
+        "tokens": {
+          "A": 5797717,
+          "B": 7861649
+        }
+      }
+    }
+  }
+}

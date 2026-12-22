@@ -1,0 +1,107 @@
+{
+  "cells": [
+    {
+      "author_passed": 46,
+      "events_sha256": "3ccdc5cb49fb37c23e25a1dacba08670d66924966ae5415367f6ca99e9038d41",
+      "issues": {
+        "async.test_async_cleanup.AsyncShortcutsCleanupTests.test_aget_list_or_404_empty_closes_iterator": "error:AttributeError"
+      },
+      "missing_or_skipped": [],
+      "peer_passed": 45,
+      "peer_slot": "run02",
+      "production": "B",
+      "q": "22025",
+      "reference_and_author_passed": 43,
+      "reference_and_author_passed_peer_failed": [
+        "async.test_async_cleanup.AsyncShortcutsCleanupTests.test_aget_list_or_404_empty_closes_iterator"
+      ],
+      "reference_and_peer_failed": [],
+      "test_slot": "run01",
+      "tests": "A"
+    },
+    {
+      "author_passed": 53,
+      "events_sha256": "3d5ea3ca8e37a8d0ff42c53e361a819677ad2f61ed7209b22383a880b88980b2",
+      "issues": {
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_cancellation_closes_iterator": "fail:AssertionError",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_error_closes_iterator": "fail:AssertionError",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_full_consumption_closes_iterator": "fail:AssertionError",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_partial_consumption_closes_iterator": "fail:AssertionError",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_prefetch_error_closes_iterator": "fail:AssertionError",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_prefetch_partial_consumption_closes_iterator": "fail:AssertionError",
+        "auth_tests.test_async_cleanup.ModelBackendAsyncCleanupTests.test_cancellation_closes_iterator": "fail:AssertionError",
+        "auth_tests.test_async_cleanup.ModelBackendAsyncCleanupTests.test_error_closes_iterator": "fail:AssertionError",
+        "auth_tests.test_async_cleanup.ModelBackendAsyncCleanupTests.test_full_consumption_closes_iterator": "fail:AssertionError",
+        "decorators.test_gzip_cleanup.GzipPageAsyncCleanupTests.test_partial_consumption_closes_source": "fail:AssertionError",
+        "httpwrappers.test_async_cleanup.StreamingHttpResponseAsyncCleanupTests.test_type_error_in_source_is_not_treated_as_sync_iteration": "fail:AssertionError",
+        "shortcuts.test_async_cleanup.GetListOr404AsyncCleanupTests.test_cancellation_closes_iterator": "fail:AssertionError",
+        "shortcuts.test_async_cleanup.GetListOr404AsyncCleanupTests.test_empty_result_closes_iterator": "fail:AssertionError",
+        "shortcuts.test_async_cleanup.GetListOr404AsyncCleanupTests.test_error_closes_iterator": "fail:AssertionError",
+        "shortcuts.test_async_cleanup.GetListOr404AsyncCleanupTests.test_full_consumption_closes_iterator": "fail:AssertionError"
+      },
+      "missing_or_skipped": [],
+      "peer_passed": 38,
+      "peer_slot": "run01",
+      "production": "A",
+      "q": "22025",
+      "reference_and_author_passed": 47,
+      "reference_and_author_passed_peer_failed": [
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_cancellation_closes_iterator",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_error_closes_iterator",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_full_consumption_closes_iterator",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_partial_consumption_closes_iterator",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_prefetch_error_closes_iterator",
+        "async.test_async_cleanup.AsyncIteratorCleanupTests.test_aiterator_prefetch_partial_consumption_closes_iterator",
+        "auth_tests.test_async_cleanup.ModelBackendAsyncCleanupTests.test_cancellation_closes_iterator",
+        "auth_tests.test_async_cleanup.ModelBackendAsyncCleanupTests.test_error_closes_iterator",
+        "auth_tests.test_async_cleanup.ModelBackendAsyncCleanupTests.test_full_consumption_closes_iterator",
+        "shortcuts.test_async_cleanup.GetListOr404AsyncCleanupTests.test_cancellation_closes_iterator",
+        "shortcuts.test_async_cleanup.GetListOr404AsyncCleanupTests.test_empty_result_closes_iterator",
+        "shortcuts.test_async_cleanup.GetListOr404AsyncCleanupTests.test_error_closes_iterator",
+        "shortcuts.test_async_cleanup.GetListOr404AsyncCleanupTests.test_full_consumption_closes_iterator"
+      ],
+      "reference_and_peer_failed": [
+        "decorators.test_gzip_cleanup.GzipPageAsyncCleanupTests.test_partial_consumption_closes_source",
+        "httpwrappers.test_async_cleanup.StreamingHttpResponseAsyncCleanupTests.test_type_error_in_source_is_not_treated_as_sync_iteration"
+      ],
+      "test_slot": "run02",
+      "tests": "B"
+    },
+    {
+      "author_passed": 15,
+      "events_sha256": "a96a79dabc216b7ddef5bf27d4c2912e7d6916d97c1f2d53142dfb8035b300e8",
+      "issues": {},
+      "missing_or_skipped": [],
+      "peer_passed": 15,
+      "peer_slot": "run04",
+      "production": "A",
+      "q": "22040",
+      "reference_and_author_passed": 14,
+      "reference_and_author_passed_peer_failed": [],
+      "reference_and_peer_failed": [],
+      "test_slot": "run03",
+      "tests": "B"
+    },
+    {
+      "author_passed": 27,
+      "events_sha256": "a9b65213d8aef1084f8e263fd29121bdd5c8dff998504c4715d48dd00ced3b75",
+      "issues": {
+        "lookup.test_in_none.InLookupNoneTests.test_expression_rhs_with_none": "fail:AssertionError"
+      },
+      "missing_or_skipped": [],
+      "peer_passed": 26,
+      "peer_slot": "run03",
+      "production": "B",
+      "q": "22040",
+      "reference_and_author_passed": 26,
+      "reference_and_author_passed_peer_failed": [
+        "lookup.test_in_none.InLookupNoneTests.test_expression_rhs_with_none"
+      ],
+      "reference_and_peer_failed": [],
+      "test_slot": "run04",
+      "tests": "A"
+    }
+  ],
+  "official_score_changed": false,
+  "posthoc": true
+}

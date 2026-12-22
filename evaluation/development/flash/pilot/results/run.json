@@ -1,0 +1,13 @@
+{
+  "authorization": "synthetic-only",
+  "candidate": "1df64885b3dfb330dd834a7b368c40741cf5d019",
+  "clearance": "owner-accepted-program-reference",
+  "manifest": "2ed3c6ba710d4684dc16d297a5dd8d3de36cc74bfd3740d827e657590ca8a9d5",
+  "manual_blind_review": false,
+  "price_checked_utc": "2026-12-20",
+  "protocol": "5975d564731f9741a5e5dabc4152e4b1fbf5fa1035d665eceb70aaa734fd5958",
+  "revision": "175e933b9ec67d5809e0e20c1965d7f4433e0f9c",
+  "sessions_sha256": "3018a4b32e918bf92ae43d7ecca2dd361dcaa01e0f4ed1b67e0d36767912c9d4",
+  "transport": "official",
+  "unit": "nano-USD"
+}

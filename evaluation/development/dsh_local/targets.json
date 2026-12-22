@@ -1,0 +1,32 @@
+{
+  "22025": {
+    "primary": [
+      "django/utils/asyncio.py",
+      "django/http/response.py",
+      "django/test/client.py",
+      "django/core/paginator.py",
+      "django/utils/text.py",
+      "django/db/models/query.py",
+      "django/contrib/auth/backends.py",
+      "django/shortcuts.py"
+    ],
+    "adjacent": [
+      "django/db/models/fields/related_descriptors.py"
+    ],
+    "distractors": ["django/core/management/base.py"]
+  },
+  "22040": {
+    "primary": [
+      "django/db/models/lookups.py",
+      "django/db/models/sql/query.py"
+    ],
+    "adjacent": [
+      "django/db/models/fields/related_lookups.py",
+      "django/db/models/fields/json.py"
+    ],
+    "distractors": [
+      "django/contrib/sessions/models.py",
+      "django/contrib/gis/gdal/geomtype.py"
+    ]
+  }
+}

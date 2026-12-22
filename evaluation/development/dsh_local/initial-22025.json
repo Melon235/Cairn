@@ -1,0 +1,65 @@
+{
+  "adjacent": [],
+  "all_primary": [
+    "django/http/response.py",
+    "django/utils/asyncio.py",
+    "django/utils/text.py"
+  ],
+  "atlas_positions": {
+    "E3": 4,
+    "E4": 1,
+    "E5": 3
+  },
+  "deferred": [
+    "Regression in ForwardManyToOneDescriptor.get_prefetch_qu",
+    "django/core/paginator.py",
+    "django/contrib/admin/forms.py"
+  ],
+  "distractors": [],
+  "facts": [
+    "django/utils/asyncio.py",
+    "django/utils/text.py",
+    "django/contrib/auth/__init__.py",
+    "django/http/response.py"
+  ],
+  "hits": 2,
+  "json_bytes": 3211,
+  "labels": [
+    "decorators.test_gzip.GzipPageTests.test_async_streaming_response_yields_chunks_incrementally"
+  ],
+  "lessons": [
+    "Regression in acompress_sequence"
+  ],
+  "links": 1,
+  "loopback_requests": 4,
+  "mode": "atlas-required",
+  "partial": true,
+  "primary_count": 8,
+  "question": "22025",
+  "ranking": "ATLAS_BGE+LOCAL_BM25",
+  "recall_bytes": 3527,
+  "retrieval": {
+    "admitted": 3,
+    "bm25_hits": 20,
+    "current": true,
+    "dense_hits": 20,
+    "ordering": "RERANKER",
+    "parents": 5,
+    "query_bytes": 653,
+    "reasons": [],
+    "requested": "atlas-required",
+    "scored": 5,
+    "task_bytes": 1949
+  },
+  "rules": 0,
+  "scripted_reads": [
+    "W1",
+    "E1",
+    "D1"
+  ],
+  "shown": 3,
+  "start": "4fab678a0739d54401ccee7eb587553657c9f76e",
+  "wiki": [
+    "Fixed #36293 -- Avoided buffering streaming responses in GZipMiddleware."
+  ]
+}

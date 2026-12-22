@@ -1,0 +1,19 @@
+{
+  "pytest": {
+    "omitted": 4,
+    "gaps": {}
+  },
+  "matplotlib": {
+    "omitted": 11,
+    "gaps": {}
+  },
+  "sklearn": {
+    "omitted": 59,
+    "gaps": {
+      "sklearn/metrics/cluster/__init__.py": {
+        "importable_definitions": 0,
+        "eligible_commits": 0
+      }
+    }
+  }
+}

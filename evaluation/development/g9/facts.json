@@ -1,0 +1,534 @@
+{
+  "D01": {
+    "start": "c56aea887836e553db3c61e0b4ee0a78d9a61df1",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/domain/requests.py": "352b7e8014d79578895f1ef1c007250ebd49421ee9805a2cdfbdb8760ea26736",
+      "tests/contract/test_requests_and_retrieval.py": "ad3eb9889d6f85535027b8c33bf897897e378863615ddbe1e236f6592ef3a0fd"
+    },
+    "history": "53cc185aa7d8ca171abd5cf204c83bd837888616",
+    "history_file": "tests/contract/test_requests_and_retrieval.py",
+    "earlier_sha256": "ad3eb9889d6f85535027b8c33bf897897e378863615ddbe1e236f6592ef3a0fd",
+    "code": "src/atlasrag/domain/requests.py",
+    "test": "tests/contract/test_requests_and_retrieval.py",
+    "fact": {
+      "title": "区分可选过滤条件和已解析的检索范围",
+      "symbol": "ResolvedRetrievalScope",
+      "condition": "校验供检索分支共用的已解析范围，文件名、来源类型和工作表名可缺省。",
+      "exception": "内部过滤器允许省略 chunk_types，用户过滤器也没有这个字段，不能套用已解析范围的必填约束。",
+      "body": "将元数据和 chunk_types 平铺。先校验输入集合形式，再转为枚举元组，最后检查非空和唯一性。",
+      "delta": "两个快照的代码及测试相同。内部过滤器可省略块类型，已解析范围始终要求提供。",
+      "symptom": "风险是把缺失、空集合或重复的块类型当作已确定的检索范围。",
+      "cause": "仅声明元组类型仍能容纳空元组和重复项。模型用必填字段和长度比较分别约束缺失、空值和重复项。",
+      "invariants": [
+        "已解析范围直接包含三项元数据及 chunk_types。",
+        "块类型按输入顺序保存在非空且无重复项的元组中。"
+      ],
+      "checks": [
+        {
+          "id": "flat_scope",
+          "test": "test_resolved_scope_is_flattened_and_requires_retrievable_chunk_types",
+          "failure": "元数据被嵌套，或块类型顺序及容器形式改变。",
+          "exercise": "提供 notes.md、MD、工作表名 None 及按顺序排列的 TEXT_CHILD 和 TABLE。",
+          "expected": "导出四个平铺字段，块类型为原序元组，模型不带 filters 或 options。"
+        },
+        {
+          "id": "invalid_scope",
+          "test": "test_resolved_scope_rejects_missing_empty_or_duplicate_chunk_types",
+          "failure": "非法的块类型集合被接受。",
+          "exercise": "分别省略块类型、传入空元组或两次 TABLE。",
+          "expected": "三个输入均触发提及 chunk_types 的 ValidationError。"
+        }
+      ],
+      "gap": "这些模型断言没有执行检索，不能说明各分支实际应用了相同过滤条件。",
+      "wiki": "交接时先确认输入处于过滤条件收集阶段还是范围已解析阶段，再核对字段列表和无效元组样例。"
+    },
+    "passed": 4,
+    "tests": [
+      "tests.contract.test_requests_and_retrieval::test_resolved_scope_is_flattened_and_requires_retrievable_chunk_types",
+      "tests.contract.test_requests_and_retrieval::test_resolved_scope_rejects_missing_empty_or_duplicate_chunk_types[payload0]",
+      "tests.contract.test_requests_and_retrieval::test_resolved_scope_rejects_missing_empty_or_duplicate_chunk_types[payload1]",
+      "tests.contract.test_requests_and_retrieval::test_resolved_scope_rejects_missing_empty_or_duplicate_chunk_types[payload2]"
+    ]
+  },
+  "D02": {
+    "start": "60e36e30052e579d6cfccb4973a9dc323f57ee81",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/providers/parsing/mineru.py": "a789ecfe5c6425b6237f5dab249fe6587efca04508c7e7a355f6374a12e14430",
+      "tests/stage3/test_mineru_adapter.py": "affdfe1570e1586b6ec8b30bf5efd943c238bec39ebe80be642e754b70d03683"
+    },
+    "history": "3a28dc71c0dd64a1ec42df14e22f08f0f0bff489",
+    "history_file": "tests/stage3/test_mineru_adapter.py",
+    "earlier_sha256": "affdfe1570e1586b6ec8b30bf5efd943c238bec39ebe80be642e754b70d03683",
+    "code": "src/atlasrag/providers/parsing/mineru.py",
+    "test": "tests/stage3/test_mineru_adapter.py",
+    "fact": {
+      "title": "按 MinerU 错误码区分依赖故障和其他异常",
+      "symbol": "MinerUParser",
+      "condition": "本地 PDF 经校验并进入 MinerU 的 flash 解析调用后，SDK 抛出异常。",
+      "exception": "序列化和结果校验位于解析调用的异常处理之外，不能直接沿用解析错误码表。",
+      "body": "原生超时和导入错误分别映射为依赖超时和不可用。对 SDK 异常按两组已列明的错误码处理，未命中时重新抛出。",
+      "delta": "两版适配器和测试文件相同，超时码、不可用码及未知异常的处理分支均保留。",
+      "symptom": "风险是解析超时未被识别，或把文件损坏等异常误报为依赖不可用。",
+      "cause": "同一种 SDK 异常承载不同的 code。适配器读取该字段分别查表，且没有兜底捕获所有运行时异常。",
+      "invariants": [
+        "三种列明的超时码映射为 DependencyTimeoutError。",
+        "未匹配的 SDK 异常以及普通 RuntimeError 继续向外传播。"
+      ],
+      "checks": [
+        {
+          "id": "timeout_codes",
+          "test": "test_documented_mineru_timeout_is_normalized",
+          "failure": "已列出的某种超时码未转换为统一异常。",
+          "exercise": "让模拟 SDK 依次抛出 parse_timeout、parse_wait_timeout、remote_timeout。",
+          "expected": "每个用例都要求抛出 DependencyTimeoutError。"
+        },
+        {
+          "id": "other_errors",
+          "test": "test_unknown_provider_and_unexpected_errors_propagate",
+          "failure": "非依赖类错误被吞掉或改写。",
+          "exercise": "分别模拟 file_corrupted 错误和带特定消息的 RuntimeError。",
+          "expected": "前者仍抛出 FakeMineruError，后者仍抛出 RuntimeError 且消息匹配。"
+        }
+      ],
+      "gap": "模拟 SDK 测试不能证明真实安装版本在各类故障下发出的错误码或进程行为。",
+      "wiki": "交接时先定位异常发生在导入、解析还是结果转换，再将解析错误码与两组常量逐项比对。"
+    },
+    "passed": 4,
+    "tests": [
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_timeout_is_normalized[parse_timeout]",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_timeout_is_normalized[parse_wait_timeout]",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_timeout_is_normalized[remote_timeout]",
+      "tests.stage3.test_mineru_adapter::test_unknown_provider_and_unexpected_errors_propagate"
+    ]
+  },
+  "D03": {
+    "start": "31ed1907300b99ac9dfb8f7cbe0e19e08575c11e",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/services/cache/policy.py": "9a9139c6545dc52f397347a74cba7647bc4b5c4a7430c89f86da846f31287a16",
+      "tests/stage8/test_boundary_cache.py": "d1d7cb11ea1c88b3b7e83c0c4e050f8d147328afdd0f44f23d3acea1d870274a"
+    },
+    "history": "dbfe03858672773b8c072627a2db520fe530c7d5",
+    "history_file": "tests/stage8/test_boundary_cache.py",
+    "earlier_sha256": "c698db30bf64a9e7da32cbd6455f82bc7370354bd5d0a5c92a8ca035e87a58bf",
+    "code": "src/atlasrag/services/cache/policy.py",
+    "test": "tests/stage8/test_boundary_cache.py",
+    "fact": {
+      "title": "同时核对时效性、联网记录和缓存资格",
+      "symbol": "QueryCachePolicy",
+      "condition": "判断查询能否读取缓存，或根据请求和回答决定能否写入。",
+      "exception": "请求通过初筛仅表示允许继续判断。已联网、失败、降级、无引用或含非本地引用时仍不能通过结果检查。",
+      "body": "用 request_is_cacheable 检查开关和查询中的时效词。decide 复用它，再检查联网标志、完成状态与全部引用编号。",
+      "delta": "旧版在结果检查末尾匹配英文时效词及四位数字。新版将检查前移，加入中文词、联网标志和中英文绕过读取测试。",
+      "symptom": "风险是时效性问题读到旧答案，或联网后只保留本地引用的回答被缓存。",
+      "cause": "时效信息来自查询文本。引用编号只能反映最终引用，联网调用由单独传入的 web_invoked 标志表示。",
+      "invariants": [
+        "关闭缓存或命中时效表达式时，请求不具备缓存资格。",
+        "即使回答成功且引用均为本地编号，web_invoked 为真也会拒绝缓存。"
+      ],
+      "checks": [
+        {
+          "id": "time_lookup",
+          "test": "test_time_sensitive_lookup_bypasses_redis",
+          "failure": "即使识别到时效词仍查询缓存。",
+          "exercise": "预置模拟缓存值，分别查询含“目前”“最新”和含 latest、today 的问题。",
+          "expected": "两次查询均返回 None，模拟 Redis 读取次数保持为零。"
+        },
+        {
+          "id": "eligibility",
+          "test": "test_policy_is_conservative",
+          "failure": "仅凭本地引用即接受联网或降级结果。",
+          "exercise": "对比普通本地成功、失败、降级、英文时效问题及显式联网的结果。",
+          "expected": "普通本地成功样例具备资格，其余四个样例均不具备资格。"
+        }
+      ],
+      "gap": "样例未覆盖全部时效表达，也不能证明上游在每次联网后都会正确传递标志。",
+      "wiki": "复核时区分请求初筛与结果判定，用缓存读取计数检查前者，用同一成功回答切换联网标志检查后者。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage8.test_boundary_cache::test_policy_is_conservative",
+      "tests.stage8.test_boundary_cache::test_time_sensitive_lookup_bypasses_redis"
+    ]
+  },
+  "D04": {
+    "start": "674a4888cb076ee762100c83c62a79345078e666",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "benchmarks/metrics/retrieval.py": "0a3f9743653e1ff02ad2b79e7fb80a91f3da61b905b353383ea50190c3f49428",
+      "tests/stage9/test_metrics_alignment.py": "20975720ae2f4f17eae8193c7037cdeb3b28798560d9f805113cc4eff80773f7"
+    },
+    "history": "a0b42351d3649d78b46afaa494e0cccbdc6f3c91",
+    "history_file": "benchmarks/metrics/retrieval.py",
+    "earlier_sha256": "0a3f9743653e1ff02ad2b79e7fb80a91f3da61b905b353383ea50190c3f49428",
+    "code": "benchmarks/metrics/retrieval.py",
+    "test": "tests/stage9/test_metrics_alignment.py",
+    "fact": {
+      "title": "分开计算证据和文档的检索指标",
+      "symbol": "evaluate_ranking",
+      "condition": "输入已按检索顺序排列，相关性映射与待评估的身份粒度一致，且至少有一个正等级条目。",
+      "exception": "严格证据评估直接使用调用方提供的对齐身份，评分函数本身不判定对齐置信度。文档级命中不能直接折算为证据命中。",
+      "body": "严格评估沿用证据身份。文档评估先按文档首次出现的顺序合并并重新编号。公共评分函数再按身份去重后取前 k 项。",
+      "delta": "两版指标实现和测试均相同，严格与宽松入口仍分别使用证据和文档映射。",
+      "symptom": "风险是同一文档的多个证据占用多个文档名次，或用不同粒度的标识计算召回率。",
+      "cause": "评分按 identity 查找相关项，召回率分母为正等级身份数。文档入口先把 identity 转为 document_id。",
+      "invariants": [
+        "文档排序只保留每个文档的首次命中，名次从 1 连续编号。",
+        "召回率分子是前 k 个去重身份中命中的不同正等级身份数。"
+      ],
+      "checks": [
+        {
+          "id": "doc_order",
+          "test": "test_document_ranking_deduplicates_documents",
+          "failure": "同一文档占据多个名次，或合并后名次有空缺。",
+          "exercise": "依次输入属于 d1、d1、d2 的三条不同证据。",
+          "expected": "输出身份依次为 d1 和 d2，名次为 1 和 2。"
+        },
+        {
+          "id": "metric_units",
+          "test": "test_strict_and_relaxed_are_separate_and_zero_grade_rejected",
+          "failure": "两种粒度的相关性映射被混用，或接受全零相关性。",
+          "exercise": "用同文档两项证据分别对 e1 取前 2 项、对 d1 取前 1 项评分，再提供全零等级。",
+          "expected": "两次召回率均为 1。全零映射触发要求正等级相关项的 ValueError。"
+        }
+      ],
+      "gap": "两个入口的样例召回率恰好相同，不能据此认定两种指标在其他排名上等价。",
+      "wiki": "复核时将排名身份与标注键逐个对上，再检查同文档多次命中时的合并顺序及分母。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage9.test_metrics_alignment::test_document_ranking_deduplicates_documents",
+      "tests.stage9.test_metrics_alignment::test_strict_and_relaxed_are_separate_and_zero_grade_rejected"
+    ]
+  },
+  "X01": {
+    "start": "1742b5a5e2ce070cc5b0b976a96937485ed0021f",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/services/rag_core/routing.py": "58813ee3f31f905d4f8d66ff77b62cf706aa58b96420f1a44c0e36ab089027e3",
+      "tests/stage8/test_query_routing.py": "fa47ce87607e254d13c7fc8e1bd04cbe42af7ef4f41fb66abcdfe0e769a9c5a4"
+    },
+    "history": "dbfe03858672773b8c072627a2db520fe530c7d5",
+    "history_file": "tests/stage8/test_query_routing.py",
+    "earlier_sha256": "fa47ce87607e254d13c7fc8e1bd04cbe42af7ef4f41fb66abcdfe0e769a9c5a4",
+    "code": "src/atlasrag/services/rag_core/routing.py",
+    "test": "tests/stage8/test_query_routing.py",
+    "fact": {
+      "title": "按证据状态和请求变化限制本地重试",
+      "symbol": "CorrectiveRoutingService",
+      "condition": "根据基础请求、当前请求、一次本地证据结果及从 1 开始的尝试序号决定下一步。",
+      "exception": "证据歧义时可改用基础原始问题。证据不足分支要求存在文件名，不能将这一条件套到全部歧义请求。",
+      "body": "证据充分时直接回答，本地不可用时转向网络。预算内遇到证据不足且带文件名时，清除文件名并用基础检索词构造候选。",
+      "delta": "两版路由和测试无差异。唯一直接调用路由器的测试覆盖充分、不足、不可用及重试预算。",
+      "symptom": "风险是证据已经充分仍重试，或对没有变化的检索请求反复调用本地检索。",
+      "cause": "路由器将尝试序号与重试额度比较，并比较候选和当前请求的原始问题、检索词、过滤条件。",
+      "invariants": [
+        "充分证据可直接回答，包括执行状态为降级的样例。",
+        "本地重试要求尝试序号不超过额度，且候选请求与当前请求有变化。"
+      ],
+      "checks": [
+        {
+          "id": "route_matrix",
+          "test": "test_routing_matrix_and_retry_identity_guard",
+          "failure": "本地不可用或额度已用完仍重试，或首次重试保留文件名。",
+          "exercise": "设一次重试额度，对比降级但充分、首次不足且带文件名、不可用、第二次不足和无文件名不足。",
+          "expected": "依次为回答、清除文件名后本地重试、转网络、转网络、转网络。重试时来源类型仍为 None。"
+        }
+      ],
+      "gap": "该路由测试未传入歧义状态或非空来源类型，也没有构造与当前请求完全相同的重试候选。",
+      "wiki": "交接时单独核对路由器的输入和动作。查询改写测试中的调用次数不代表本地检索重试额度。"
+    },
+    "passed": 1,
+    "tests": [
+      "tests.stage8.test_query_routing::test_routing_matrix_and_retry_identity_guard"
+    ]
+  },
+  "X02": {
+    "start": "83799bd4c113c2139875bb3b2c64a9cecbb6ff7f",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "benchmarks/datasets/open_ragbench.py": "b3cff24009478f8982da51f66db5e3b6f67056eaa417fa3aabc576d03f55ef09",
+      "tests/stage9/test_snapshot_adapter.py": "b75577df4eee4d075e682ea4e9a1af6f35b853a3e9e089de92b52062716cce76"
+    },
+    "history": "a0b42351d3649d78b46afaa494e0cccbdc6f3c91",
+    "history_file": "tests/stage9/test_snapshot_adapter.py",
+    "earlier_sha256": "b75577df4eee4d075e682ea4e9a1af6f35b853a3e9e089de92b52062716cce76",
+    "code": "benchmarks/datasets/open_ragbench.py",
+    "test": "tests/stage9/test_snapshot_adapter.py",
+    "fact": {
+      "title": "区分快照校验、查询计数和文档计数",
+      "symbol": "OpenRagBenchAdapter",
+      "condition": "从本地冻结快照读取查询、相关性标注与参考答案，并汇总支持的查询和语料规模。",
+      "exception": "支持的查询数只涵盖指定模态。正例文档数来自全部标注，不能仅按支持的查询计数。",
+      "body": "先验证快照，再读取清单覆盖的三个 JSON 对象，检查标识集合和计数。按模态统计查询，对所有标注的文档编号去重。",
+      "delta": "两版适配器和测试文件一致。三条查询的样例仍区分两条受支持查询和三份正例文档。",
+      "symptom": "风险是把不支持的查询计入评估，或将仅关联这类查询的正例文档计作负例。",
+      "cause": "supported_queries 按模态筛选，positive_document_ids 遍历全部 qrels。负例文档数取清单总文档数减去去重正例数。",
+      "invariants": [
+        "查询、标注、答案的标识集合相同，查询总数与清单一致。",
+        "全量和纯负例语料使用同一批受支持查询，负例数量按全部标注计算。"
+      ],
+      "checks": [
+        {
+          "id": "profile_counts",
+          "test": "test_valid_snapshot_and_supported_profile",
+          "failure": "混淆查询数与文档数，导致支持和排除范围算错。",
+          "exercise": "读取含文本、文本表格、文本图像各一条查询的四文档快照。",
+          "expected": "总查询 3、支持 2、排除 1。全量 4 份文档中正例 3、负例 1，纯负例语料为 1 份文档和 2 条查询。"
+        },
+        {
+          "id": "manifest_counts",
+          "test": "test_unexpected_file_and_manifest_count_mismatch",
+          "failure": "接受未预期的快照文件或错误的查询总数。",
+          "exercise": "先添加额外文件并验证快照，移除后把清单查询总数改成 999 并构造适配器。",
+          "expected": "前者触发 SnapshotError，后者触发指出 total_queries 不匹配的 DatasetAdapterError。"
+        }
+      ],
+      "gap": "另一个删除标注的用例只断言大小或校验和错误，无法证明通过文件校验后也能捕获缺失标注。",
+      "wiki": "交接时先看错误发生在快照校验还是适配器的内容检查，再用查询模态和全部标注文档分别核算两种计数。"
+    },
+    "passed": 2,
+    "tests": [
+      "tests.stage9.test_snapshot_adapter::test_unexpected_file_and_manifest_count_mismatch",
+      "tests.stage9.test_snapshot_adapter::test_valid_snapshot_and_supported_profile"
+    ]
+  },
+  "R01": {
+    "start": "10a4217aac6e867284a09d3d5ce89025991386e3",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/domain/evidence.py": "4adc65c78c902da49ce7f81e7f8b455217eccba1d24dac3519708260b0f6d590",
+      "tests/contract/test_evidence_contracts.py": "3ffeedf862754f6f78505341724ea36e19c81e1cf45a2a3b650cda7c61e4b5e6"
+    },
+    "history": "dc15c5c5c225d18c4f787c9e80574b9b18436fdb",
+    "history_file": "tests/contract/test_evidence_contracts.py",
+    "earlier_sha256": "5023628abc6be1d37639d72a6dc20b4816b9b92359a87e6281aa61f1e36d361e",
+    "code": "src/atlasrag/domain/evidence.py",
+    "test": "tests/contract/test_evidence_contracts.py",
+    "fact": {
+      "title": "按原始字符串校验本地证据的来源路径",
+      "symbol": "LocalProvenance",
+      "condition": "为本地证据记录 relative_source_path，要求输入已经是规范的 POSIX 相对路径。",
+      "exception": "这是来源元数据的字符串校验，不能用来确认磁盘文件存在或解析后的实际位置。",
+      "body": "对原串检查空白、空字符、反斜杠、绝对路径、Windows 锚点及父目录段。再比较 POSIX 表示与原串，不一致就拒绝。",
+      "delta": "旧版着重拦截绝对路径、Windows 锚点及父目录段。新版增加规范表示检查，原拒绝用例改名并扩充，另增规范路径正例。",
+      "symptom": "风险是同一路径以冗余分隔符、点目录或其他不同写法进入来源记录。",
+      "cause": "解析路径时冗余分隔符和点目录会被折叠。将 as_posix 的结果与输入逐字比较可以识别这些变化。",
+      "invariants": [
+        "来源路径为非空白的严格字符串，不能带首尾空白。",
+        "仅接受已满足规范条件的相对路径，校验成功时保留原值。"
+      ],
+      "checks": [
+        {
+          "id": "canonical_path",
+          "test": "test_local_provenance_accepts_canonical_posix_relative_path",
+          "failure": "正常的带目录相对路径被拒绝或改写。",
+          "exercise": "用文件名 notes.md 和路径 docs/notes.md 构造来源记录。",
+          "expected": "relative_source_path 仍为 docs/notes.md。"
+        },
+        {
+          "id": "invalid_paths",
+          "test": "test_local_provenance_rejects_noncanonical_or_unsafe_paths",
+          "failure": "非规范形式被悄悄改写后接收，或绝对路径等非法形式被保留。",
+          "exercise": "逐项传入空串、点目录、冗余分隔符、首尾空格、空字符、绝对路径、父目录段及 Windows 路径等样例。",
+          "expected": "每个样例都触发提及 relative_source_path 的 ValidationError。"
+        }
+      ],
+      "gap": "这些用例只构造来源模型，没有核实文件名是否与路径末段一致，也没有读取真实文件。",
+      "wiki": "交接时检查输入是否已经被路径对象改写，并以现有规范正例和参数化反例核对原始文本。"
+    },
+    "passed": 19,
+    "tests": [
+      "tests.contract.test_evidence_contracts::test_local_provenance_accepts_canonical_posix_relative_path",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[ docs/notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[../notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[./notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[.]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[/srv/atlasrag/notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[C:\\\\documents\\\\notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[C:notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[\\\\\\\\server\\\\share\\\\notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[\\\\documents\\\\notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[docs/./notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[docs//notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[docs/\\x00notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[docs/notes.md ]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[docs/notes.md/]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[documents/../notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[documents\\\\..\\\\notes.md]",
+      "tests.contract.test_evidence_contracts::test_local_provenance_rejects_noncanonical_or_unsafe_paths[documents\\\\notes.md]"
+    ]
+  },
+  "R02": {
+    "start": "b27f3e0c6e72a67841cd66f98aae2c13a218e7af",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/domain/indexing/models.py": "7e3df0bfa8badf2b07a35d407e375ebd5f85f88a8ae037395f5dc1f1f3641e14",
+      "tests/stage4/test_contracts.py": "8c56d90bf3a63b241b58d33d986a7c9a5260cd521f2424058797d326467e0739"
+    },
+    "history": "11eeaf088b905ef3dc9820e07eae0c976e3346da",
+    "history_file": "tests/stage4/test_contracts.py",
+    "earlier_sha256": "8c56d90bf3a63b241b58d33d986a7c9a5260cd521f2424058797d326467e0739",
+    "code": "src/atlasrag/domain/indexing/models.py",
+    "test": "tests/stage4/test_contracts.py",
+    "fact": {
+      "title": "按 UTF-8 字节限制索引文本并保留空白",
+      "symbol": "_index_text",
+      "condition": "校验索引记录的 content、sparse_text，或检索表示的 dense_text、sparse_text。",
+      "exception": "文件名及模型标识等字段使用非空白校验，不能把索引文本允许纯空白的规则套用到这些字段。",
+      "body": "四处文本字段共用同一校验函数。先拒绝空串，再检查 UTF-8 编码后的长度，合格时返回原串。",
+      "delta": "两版代码和测试一致，容量上限、纯空白处理及对四个字段的参数化测试均保留。",
+      "symptom": "风险是按字符数检查时放过超限的多字节文本，或提前去空白使索引内容发生变化。",
+      "cause": "同样的字符数可能对应不同的编码长度。校验直接比较编码后的字节数，且不裁剪或去除空白。",
+      "invariants": [
+        "索引文本的 UTF-8 长度至少为 1 字节且最多为 65535 字节。",
+        "容量内的非空文本按原值保留，包括纯空白和混合 Unicode 字符。"
+      ],
+      "checks": [
+        {
+          "id": "utf8_limit",
+          "test": "test_direct_text_contracts_enforce_utf8_capacity",
+          "failure": "上限被误设为字符数或把恰好达到上限的文本拒绝。",
+          "exercise": "分别向四个字段传入 21845 个“界”，再在末尾追加一个 a。",
+          "expected": "恰好达到上限时保留原串，多一个字节触发提及 UTF-8 的 ValidationError。"
+        },
+        {
+          "id": "keep_text",
+          "test": "test_index_text_preserves_nonempty_whitespace_and_unicode",
+          "failure": "空白和 Unicode 内容被改写或空字符串被放行。",
+          "exercise": "逐字段输入单个空格、混合空白和带空白的多语言字符，再传入空串。",
+          "expected": "非空样例编码后与原始字节一致，空串触发 ValidationError。"
+        }
+      ],
+      "gap": "断言检查的是模型构造时的文本，不能证明实际写入索引或读取后的字节一致。",
+      "wiki": "交接时先看字段使用索引文本校验还是非空白校验，再以多字节字符构造恰好达限和多一字节的对照。"
+    },
+    "passed": 16,
+    "tests": [
+      "tests.stage4.test_contracts::test_direct_text_contracts_enforce_utf8_capacity[RetrievalRecord-content]",
+      "tests.stage4.test_contracts::test_direct_text_contracts_enforce_utf8_capacity[RetrievalRecord-sparse_text]",
+      "tests.stage4.test_contracts::test_direct_text_contracts_enforce_utf8_capacity[RetrievalRepresentation-dense_text]",
+      "tests.stage4.test_contracts::test_direct_text_contracts_enforce_utf8_capacity[RetrievalRepresentation-sparse_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ -RetrievalRecord-content]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ -RetrievalRecord-sparse_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ -RetrievalRepresentation-dense_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ -RetrievalRepresentation-sparse_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ \\n\\u754c\\U0001f600\\xe9\\t -RetrievalRecord-content]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ \\n\\u754c\\U0001f600\\xe9\\t -RetrievalRecord-sparse_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ \\n\\u754c\\U0001f600\\xe9\\t -RetrievalRepresentation-dense_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ \\n\\u754c\\U0001f600\\xe9\\t -RetrievalRepresentation-sparse_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[\\t\\n -RetrievalRecord-content]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[\\t\\n -RetrievalRecord-sparse_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[\\t\\n -RetrievalRepresentation-dense_text]",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[\\t\\n -RetrievalRepresentation-sparse_text]"
+    ]
+  },
+  "H01": {
+    "start": "95f1cea07cce84d775ba7707fffa0f4dd2e5aeb4",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/domain/trace.py": "6cc1e766538ffc88ef321a6eba6ecad2f4440e62c094a72042198f48eee2f627",
+      "tests/contract/test_trace_contracts.py": "af4b251ee7e39c1ce41f499a4c6035180f67777db4073fc9efffac6dcc9aa3c5"
+    },
+    "history": "c56aea887836e553db3c61e0b4ee0a78d9a61df1",
+    "history_file": "tests/contract/test_trace_contracts.py",
+    "earlier_sha256": "7754c46f39f2a35e1ff117f07106317b2ef48126085b3f51b62afdd127a63c0b",
+    "code": "src/atlasrag/domain/trace.py",
+    "test": "tests/contract/test_trace_contracts.py",
+    "fact": {
+      "title": "按绝对时刻校验追踪记录的起止顺序",
+      "symbol": "SpanRecord",
+      "condition": "校验带时区的 started_at 和 ended_at，尤其涉及夏令时回拨或日期极值。",
+      "exception": "此处只比较起止时刻。duration_ms 单独做非负数值校验，不能由时间顺序推断它等于两个时刻之差。",
+      "body": "将日期序号、时分秒和微秒合成整数微秒，再减去含微秒的 UTC 偏移量，比较两个整数结果。",
+      "delta": "旧版直接比较两个 datetime。新版改为比较绝对时刻，新增回拨、跨时区、极端偏移和不足一分钟偏移的测试。",
+      "symptom": "风险是时钟回拨期间，表面更晚的本地结束时间实际早于开始时间，却被当作合法顺序。",
+      "cause": "回拨时重复的本地时段对应不同偏移。样例中开始为 UTC 06 时 30 分，结束为 UTC 05 时 45 分。",
+      "invariants": [
+        "两个时间戳都要有时区信息和有效的 UTC 偏移量。",
+        "按整数微秒换算的结束时刻不得早于开始时刻，允许二者相等。"
+      ],
+      "checks": [
+        {
+          "id": "dst_fold",
+          "test": "test_span_timestamp_order_uses_absolute_instants_across_dst_fold",
+          "failure": "只看当地钟面时间而接受实际倒序的记录。",
+          "exercise": "取纽约回拨日第二次出现的 1 时 30 分为开始，第一次出现的 1 时 45 分为结束。",
+          "expected": "换算至 UTC 后开始晚于结束，构造记录时触发提及 ended_at 的 ValidationError。"
+        },
+        {
+          "id": "extreme_order",
+          "test": "test_extreme_offset_timestamp_order_validates_from_python_and_json",
+          "failure": "带极端时区偏移的合法记录无法校验或无法保留微秒。",
+          "exercise": "在最小日期加 14 小时偏移和最大日期减 12 小时偏移处，分别构造相隔一微秒的正序时刻并做 JSON 往返。",
+          "expected": "两个样例都保留原起止时刻，JSON 往返后记录与原记录相等。"
+        }
+      ],
+      "gap": "测试核对给定时刻的顺序与往返值，未验证采集时钟准确性或报告时长与实际时间差一致。",
+      "wiki": "复核时记录两个时间戳各自的 UTC 偏移与重复时段标记，分开核对绝对顺序和序列化往返。"
+    },
+    "passed": 3,
+    "tests": [
+      "tests.contract.test_trace_contracts::test_extreme_offset_timestamp_order_validates_from_python_and_json[started_at0-ended_at0]",
+      "tests.contract.test_trace_contracts::test_extreme_offset_timestamp_order_validates_from_python_and_json[started_at1-ended_at1]",
+      "tests.contract.test_trace_contracts::test_span_timestamp_order_uses_absolute_instants_across_dst_fold"
+    ]
+  },
+  "H02": {
+    "start": "7478d1cc30271e6f3bf20f7bc5a4166fdc009310",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88",
+      "src/atlasrag/domain/observation.py": "dc3b7e504e58d3e01134936e94da2a6a0d93957c1fceaa2e1f1653cbe6518b39",
+      "tests/stage9/test_observation_correlation.py": "868c359aa0e3709218886527fc2af05dad2bc1c58ef89b83470fac0cc8c4ae09"
+    },
+    "history": "061f8e51b6f48164267ff79be04d395e3a7d96a1",
+    "history_file": "src/atlasrag/domain/observation.py",
+    "earlier_sha256": "a8775e9fefbaf08eacc4b5aac9a0e53cdac46797d6a113147e5e0645e7589e18",
+    "code": "src/atlasrag/domain/observation.py",
+    "test": "tests/stage9/test_observation_correlation.py",
+    "fact": {
+      "title": "分开记录并发调用标识和重试序号",
+      "symbol": "ProductionObservation",
+      "condition": "需要在并发运行且存在本地重试时，将观测事件关联到一次调用和其中的一次尝试。",
+      "exception": "直接构造事件时标识默认为 None，尝试序号默认为 1，数据类不会自动从上下文填充它们。",
+      "body": "分别用两个 ContextVar 保存调用标识和尝试序号。作用域入口设置值，退出时在 finally 中用各自的令牌恢复原值。",
+      "delta": "早期事件未声明调用标识及尝试序号，当前版本增加这两个字段和上下文管理器。早期导出中没有同名测试文件。",
+      "symptom": "风险是同一会话的并发调用被混为一组，或无法区分初次尝试与重试产生的事件。",
+      "cause": "两个运行样例的会话、问题和过滤条件相同。事件分别提供 invocation_id 和 attempt_index 来区分调用及尝试。",
+      "invariants": [
+        "调用上下文拒绝空白标识，尝试上下文要求严格正整数。",
+        "并发样例中每组事件只对应一个非 None 标识，两组标识互不重叠。"
+      ],
+      "checks": [
+        {
+          "id": "parallel_attempts",
+          "test": "test_invocation_and_attempt_correlation_under_concurrency",
+          "failure": "并发调用共用标识、缺失标识，或无法观察到第二次尝试。",
+          "exercise": "并发运行两个相同会话的请求，各自使用独立采集器，模拟本地证据从不足变为充分。",
+          "expected": "每组标识唯一且非 None，组间无交集。各组序号集合为 1 和 2，均含路由和回答事件。"
+        }
+      ],
+      "gap": "测试只检查各组标识、序号集合和阶段是否出现，未断言每个阶段绑定的具体序号或异常退出后的恢复行为。",
+      "wiki": "交接时先按调用标识分组，再核对每组的尝试序号和阶段。另查事件创建处是否显式传入上下文字段。"
+    },
+    "passed": 1,
+    "tests": [
+      "tests.stage9.test_observation_correlation::test_invocation_and_attempt_correlation_under_concurrency"
+    ]
+  },
+  "L01": {
+    "start": "7d3bc288958f12ad45bb6a714ad3ee2e9071b8b5",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88"
+    }
+  },
+  "L02": {
+    "start": "dc15c5c5c225d18c4f787c9e80574b9b18436fdb",
+    "files": {
+      "AGENTS.md": "f3bf7cec723da21374bae5876392d5d7343a61b1dc1b63bf82422349b8900e88"
+    }
+  }
+}

@@ -1,0 +1,3618 @@
+{
+  "E02": [
+    {
+      "extensions": [],
+      "launch": "installed",
+      "mode": "off",
+      "models": [
+        "deepseek-flash",
+        "deepseek-flash",
+        "deepseek-flash"
+      ],
+      "requests": [
+        "normal",
+        "compaction",
+        "normal"
+      ]
+    },
+    {
+      "extensions": [],
+      "launch": "temporary",
+      "mode": "off",
+      "models": [
+        "deepseek-flash",
+        "deepseek-flash",
+        "deepseek-flash"
+      ],
+      "requests": [
+        "normal",
+        "compaction",
+        "normal"
+      ]
+    },
+    {
+      "extensions": [],
+      "launch": "installed",
+      "mode": "shadow",
+      "models": [
+        "deepseek-flash",
+        "deepseek-flash",
+        "deepseek-flash"
+      ],
+      "requests": [
+        "normal",
+        "compaction",
+        "normal"
+      ]
+    },
+    {
+      "extensions": [],
+      "launch": "temporary",
+      "mode": "shadow",
+      "models": [
+        "deepseek-flash",
+        "deepseek-flash",
+        "deepseek-flash"
+      ],
+      "requests": [
+        "normal",
+        "compaction",
+        "normal"
+      ]
+    },
+    {
+      "extensions": [],
+      "launch": "installed",
+      "mode": "assist",
+      "models": [
+        "deepseek-flash",
+        "deepseek-flash",
+        "deepseek-flash"
+      ],
+      "requests": [
+        "normal",
+        "compaction",
+        "normal"
+      ]
+    },
+    {
+      "extensions": [],
+      "launch": "temporary",
+      "mode": "assist",
+      "models": [
+        "deepseek-flash",
+        "deepseek-flash",
+        "deepseek-flash"
+      ],
+      "requests": [
+        "normal",
+        "compaction",
+        "normal"
+      ]
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "endpoint",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "compression",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "choice",
+      "sent": 0
+    },
+    {
+      "reason": "POLICY_UNSUPPORTED",
+      "rejected": "retrieval",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "provider",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "compression_provider",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "catalogue",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "empty_catalogue",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "retry",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "web",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "subagent",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "compression_retry",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "session-log-deepseek",
+      "sent": 0
+    },
+    {
+      "reason": "FLASH_ROUTE_DENIED",
+      "rejected": "plugin-package-inventory-deepseek",
+      "sent": 0
+    }
+  ],
+  "E03": [
+    {
+      "rankings": [
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25",
+        "LOCAL_BM25"
+      ]
+    }
+  ],
+  "E04": [
+    {
+      "denied": "UNBOUND_REF",
+      "extra_starts": 0,
+      "id": "D01",
+      "stage": "input"
+    },
+    {
+      "denied": "UNBOUND_REF",
+      "extra_starts": 0,
+      "id": "D02",
+      "stage": "input"
+    },
+    {
+      "denied": "UNBOUND_REF",
+      "extra_starts": 0,
+      "id": "D03",
+      "stage": "input"
+    },
+    {
+      "denied": "VIEW_DRIFT",
+      "extra_starts": 0,
+      "id": "D04",
+      "stage": "input"
+    },
+    {
+      "denied": "VIEW_DRIFT",
+      "extra_starts": 0,
+      "id": "D05",
+      "stage": "input"
+    },
+    {
+      "denied": "BUDGET_EXHAUSTED",
+      "extra_starts": 0,
+      "id": "D06",
+      "stage": "input"
+    },
+    {
+      "denied": "OBSERVATION_MISMATCH",
+      "extra_starts": 0,
+      "id": "D07",
+      "stage": "result"
+    },
+    {
+      "denied": "OBSERVATION_MISMATCH",
+      "extra_starts": 0,
+      "id": "D08",
+      "stage": "result"
+    },
+    {
+      "denied": "OBSERVATION_MISMATCH",
+      "extra_starts": 0,
+      "id": "D09",
+      "stage": "result"
+    },
+    {
+      "denied": "VIEW_DRIFT",
+      "extra_starts": 0,
+      "id": "D10",
+      "stage": "result"
+    },
+    {
+      "denied": "VIEW_DRIFT",
+      "extra_starts": 0,
+      "id": "D11",
+      "stage": "result"
+    },
+    {
+      "denied": "OBSERVATION_MISMATCH",
+      "extra_starts": 0,
+      "id": "D12",
+      "stage": "result"
+    }
+  ],
+  "E05": [
+    {
+      "cap": 512,
+      "change": 216,
+      "first": 1163,
+      "grants": 3,
+      "lang": "en",
+      "mask": 0,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 512,
+      "change": 216,
+      "first": 1271,
+      "grants": 3,
+      "lang": "en",
+      "mask": 1,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 512,
+      "change": 216,
+      "first": 1249,
+      "grants": 3,
+      "lang": "en",
+      "mask": 2,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 512,
+      "change": 216,
+      "first": 1357,
+      "grants": 3,
+      "lang": "en",
+      "mask": 3,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 512,
+      "change": 216,
+      "first": 1163,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 0,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 512,
+      "change": 216,
+      "first": 1271,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 1,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 512,
+      "change": 216,
+      "first": 1249,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 2,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 512,
+      "change": 216,
+      "first": 1357,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 3,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 2048,
+      "change": 216,
+      "first": 2699,
+      "grants": 3,
+      "lang": "en",
+      "mask": 0,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 2048,
+      "change": 216,
+      "first": 2807,
+      "grants": 3,
+      "lang": "en",
+      "mask": 1,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 2048,
+      "change": 216,
+      "first": 2785,
+      "grants": 3,
+      "lang": "en",
+      "mask": 2,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 2048,
+      "change": 216,
+      "first": 2893,
+      "grants": 3,
+      "lang": "en",
+      "mask": 3,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 2048,
+      "change": 216,
+      "first": 2699,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 0,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 2048,
+      "change": 216,
+      "first": 2807,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 1,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 2048,
+      "change": 216,
+      "first": 2785,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 2,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 2048,
+      "change": 216,
+      "first": 2893,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 3,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 3160,
+      "change": 216,
+      "first": 3811,
+      "grants": 3,
+      "lang": "en",
+      "mask": 0,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 3160,
+      "change": 216,
+      "first": 3919,
+      "grants": 3,
+      "lang": "en",
+      "mask": 1,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 3160,
+      "change": 216,
+      "first": 3897,
+      "grants": 3,
+      "lang": "en",
+      "mask": 2,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 3160,
+      "change": 216,
+      "first": 4005,
+      "grants": 3,
+      "lang": "en",
+      "mask": 3,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 3160,
+      "change": 216,
+      "first": 3811,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 0,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 3160,
+      "change": 216,
+      "first": 3919,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 1,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 3160,
+      "change": 216,
+      "first": 3897,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 2,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "cap": 3160,
+      "change": 216,
+      "first": 4005,
+      "grants": 3,
+      "lang": "zh",
+      "mask": 3,
+      "omitted": 5,
+      "result": 478
+    },
+    {
+      "code": "MANDATORY_CONTEXT_OVERFLOW",
+      "lang": "en",
+      "overflow": 512
+    },
+    {
+      "code": "MANDATORY_CONTEXT_OVERFLOW",
+      "lang": "zh",
+      "overflow": 512
+    },
+    {
+      "code": "MANDATORY_CONTEXT_OVERFLOW",
+      "lang": "en",
+      "overflow": 640
+    },
+    {
+      "code": "MANDATORY_CONTEXT_OVERFLOW",
+      "lang": "zh",
+      "overflow": 640
+    },
+    {
+      "code": "MANDATORY_CONTEXT_OVERFLOW",
+      "lang": "en",
+      "overflow": 768
+    },
+    {
+      "code": "MANDATORY_CONTEXT_OVERFLOW",
+      "lang": "zh",
+      "overflow": 768
+    },
+    {
+      "code": "MANDATORY_CONTEXT_OVERFLOW",
+      "lang": "en",
+      "overflow": 896
+    },
+    {
+      "code": "MANDATORY_CONTEXT_OVERFLOW",
+      "lang": "zh",
+      "overflow": 896
+    }
+  ],
+  "E06": [
+    {
+      "empty": false,
+      "index": 0,
+      "off": [
+        "5805a41d7e5a186bcd652fbaebbb0bded87416033155c91ded52b7dc67f5a535",
+        "985bac359c9377fa18f25abe00cec29614e044cc5f23564a003f4c5d7d99a794",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ],
+      "pressure": true,
+      "shadow": [
+        "5805a41d7e5a186bcd652fbaebbb0bded87416033155c91ded52b7dc67f5a535",
+        "985bac359c9377fa18f25abe00cec29614e044cc5f23564a003f4c5d7d99a794",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 1,
+      "off": [
+        "9b131a1fbf7ae596637c33b5d5947e7d90bc859b9ebeb7c1ee540bd716c9b8cb"
+      ],
+      "pressure": false,
+      "shadow": [
+        "9b131a1fbf7ae596637c33b5d5947e7d90bc859b9ebeb7c1ee540bd716c9b8cb"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 2,
+      "off": [
+        "92bccafae94f7260a06a532d1a889848f64b377d8b61a19dfe28bd4b192e4300"
+      ],
+      "pressure": false,
+      "shadow": [
+        "92bccafae94f7260a06a532d1a889848f64b377d8b61a19dfe28bd4b192e4300"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 3,
+      "off": [
+        "252ffcd5354ea54c09e9a878cad1f76ea5a6f6bba84195add72e90e404b25490"
+      ],
+      "pressure": false,
+      "shadow": [
+        "252ffcd5354ea54c09e9a878cad1f76ea5a6f6bba84195add72e90e404b25490"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 4,
+      "off": [
+        "351ec369529446a6ca5ab2fb373f035990cfd020f598bc3238931bc8fe8ed038"
+      ],
+      "pressure": false,
+      "shadow": [
+        "351ec369529446a6ca5ab2fb373f035990cfd020f598bc3238931bc8fe8ed038"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 5,
+      "off": [
+        "51d6ab0907087fa07f3e978c6c0c8f62f28ae75b4cb9a7bf566f91fd505ab746",
+        "dd2c7c693bbd91dd0a9094af901c3505d248ec76d4f089678db4c4bdeb2b3d4a",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ],
+      "pressure": true,
+      "shadow": [
+        "51d6ab0907087fa07f3e978c6c0c8f62f28ae75b4cb9a7bf566f91fd505ab746",
+        "dd2c7c693bbd91dd0a9094af901c3505d248ec76d4f089678db4c4bdeb2b3d4a",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 6,
+      "off": [
+        "20e4ba5dd5da8c686f103abd6e6376b4a376ab3c810ed8f906d513354b230ef7"
+      ],
+      "pressure": false,
+      "shadow": [
+        "20e4ba5dd5da8c686f103abd6e6376b4a376ab3c810ed8f906d513354b230ef7"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 7,
+      "off": [
+        "76c4ac97299a4e9cd40c33f70b6193a94457f0a8105d9c538e35df6fb5efe42d"
+      ],
+      "pressure": false,
+      "shadow": [
+        "76c4ac97299a4e9cd40c33f70b6193a94457f0a8105d9c538e35df6fb5efe42d"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 8,
+      "off": [
+        "f959278905992cebf60b69b7c57b54628480c7806f5dba80583f9a2e7a98f81e"
+      ],
+      "pressure": false,
+      "shadow": [
+        "f959278905992cebf60b69b7c57b54628480c7806f5dba80583f9a2e7a98f81e"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 9,
+      "off": [
+        "e0d688686509f328d133125ed707002caf884d60f0557cddbc101d7e7d5f1123"
+      ],
+      "pressure": false,
+      "shadow": [
+        "e0d688686509f328d133125ed707002caf884d60f0557cddbc101d7e7d5f1123"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 10,
+      "off": [
+        "1ec9d2dd7495fdd1fd5a7199b215ab908b6d78d2a229cf2cb67eb0d9afd38fb3",
+        "abd4b57ce99c9988d8f75bb7a4fca6f639e8ea5cc4cbc9a5038a426ad0922b6c",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ],
+      "pressure": true,
+      "shadow": [
+        "1ec9d2dd7495fdd1fd5a7199b215ab908b6d78d2a229cf2cb67eb0d9afd38fb3",
+        "abd4b57ce99c9988d8f75bb7a4fca6f639e8ea5cc4cbc9a5038a426ad0922b6c",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 11,
+      "off": [
+        "3440605a0383cbbaf8e3ab300acc2f760fae1d9f3128c5144a35f8e2a37e68dc"
+      ],
+      "pressure": false,
+      "shadow": [
+        "3440605a0383cbbaf8e3ab300acc2f760fae1d9f3128c5144a35f8e2a37e68dc"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 12,
+      "off": [
+        "36d1b6380d95c5519e224008bf555da7f7e9ab327e43ba3f336ce6143503dda3"
+      ],
+      "pressure": false,
+      "shadow": [
+        "36d1b6380d95c5519e224008bf555da7f7e9ab327e43ba3f336ce6143503dda3"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 13,
+      "off": [
+        "c1738ab2b1720b80c9bc0a0f169249838da94318e8a00f26a2ab4ad56c08ccc6"
+      ],
+      "pressure": false,
+      "shadow": [
+        "c1738ab2b1720b80c9bc0a0f169249838da94318e8a00f26a2ab4ad56c08ccc6"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 14,
+      "off": [
+        "270c3dce33fd4f6e87aa159d618c4392b2ce21047add7e837c9c93214c15dbcd"
+      ],
+      "pressure": false,
+      "shadow": [
+        "270c3dce33fd4f6e87aa159d618c4392b2ce21047add7e837c9c93214c15dbcd"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 15,
+      "off": [
+        "c98671f4d83691358380ee059812f565f98e1f0b549ebb750b197e5f112a5de3",
+        "c895aee56b138b234dfdacb6dcd2aa111f76084b6357fe5a8c99f38bef93d076",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ],
+      "pressure": true,
+      "shadow": [
+        "c98671f4d83691358380ee059812f565f98e1f0b549ebb750b197e5f112a5de3",
+        "c895aee56b138b234dfdacb6dcd2aa111f76084b6357fe5a8c99f38bef93d076",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 16,
+      "off": [
+        "66f3e86e1663a7049ae820b6c9a9a5cd804d891ed13270f2e1b5be60cdb55af9"
+      ],
+      "pressure": false,
+      "shadow": [
+        "66f3e86e1663a7049ae820b6c9a9a5cd804d891ed13270f2e1b5be60cdb55af9"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 17,
+      "off": [
+        "a303b3fa947b33e5a76a75cc77e2d1d4b205611e76eee3417f28a8de3701a1e5"
+      ],
+      "pressure": false,
+      "shadow": [
+        "a303b3fa947b33e5a76a75cc77e2d1d4b205611e76eee3417f28a8de3701a1e5"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 18,
+      "off": [
+        "579c6e17a29eaf58c6961914e0bfa82dea222e919ce6787b5954fd1961cd8596"
+      ],
+      "pressure": false,
+      "shadow": [
+        "579c6e17a29eaf58c6961914e0bfa82dea222e919ce6787b5954fd1961cd8596"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 19,
+      "off": [
+        "f663425e67f91fc785a5ef4f5e03f3ada4b741f87900bd47ff4d3ad523493b51"
+      ],
+      "pressure": false,
+      "shadow": [
+        "f663425e67f91fc785a5ef4f5e03f3ada4b741f87900bd47ff4d3ad523493b51"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 20,
+      "off": [
+        "2a18042d4bc4ab84abb0a05c9a426134138f47021047cc237e0dfaef74608788",
+        "8394740c2082245599e1296a6ec33f18da5319c9259616dd1cba7b1cda39ac4f",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ],
+      "pressure": true,
+      "shadow": [
+        "2a18042d4bc4ab84abb0a05c9a426134138f47021047cc237e0dfaef74608788",
+        "8394740c2082245599e1296a6ec33f18da5319c9259616dd1cba7b1cda39ac4f",
+        "980b0b6927f2c263baec1e8ebf84217e39cf8bfa3abba849ab575d1cebf1e96d"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 21,
+      "off": [
+        "1fda661914d766656e45edf1e4a818b6f18a5301dc9b08df878562a31e851225"
+      ],
+      "pressure": false,
+      "shadow": [
+        "1fda661914d766656e45edf1e4a818b6f18a5301dc9b08df878562a31e851225"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 22,
+      "off": [
+        "0a81ce93e92f34cf66a8efab704448f87d8d6e5bb4434ac17b2cfe86d8419fd5"
+      ],
+      "pressure": false,
+      "shadow": [
+        "0a81ce93e92f34cf66a8efab704448f87d8d6e5bb4434ac17b2cfe86d8419fd5"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 23,
+      "off": [
+        "c4f0385456bfd5dff04a52de7dccc82d3dbf60bee55eb105b226e75f843d0756"
+      ],
+      "pressure": false,
+      "shadow": [
+        "c4f0385456bfd5dff04a52de7dccc82d3dbf60bee55eb105b226e75f843d0756"
+      ]
+    },
+    {
+      "empty": false,
+      "index": 24,
+      "off": [
+        "7f1430be035ef3b72312e840cffafab04ba4f6a515eed57187a8773865e9bf2a"
+      ],
+      "pressure": false,
+      "shadow": [
+        "7f1430be035ef3b72312e840cffafab04ba4f6a515eed57187a8773865e9bf2a"
+      ]
+    },
+    {
+      "empty": true,
+      "index": 0,
+      "off": [
+        "f6b606c9c11c79025d51560704857d72a860fdbf52144c1f853ddb7ccdd63871"
+      ],
+      "pressure": false,
+      "shadow": [
+        "f6b606c9c11c79025d51560704857d72a860fdbf52144c1f853ddb7ccdd63871"
+      ]
+    },
+    {
+      "empty": true,
+      "index": 1,
+      "off": [
+        "a49c180933d090f03958144af50ae0e633b0953330dd5eaee21b6ad6c4fc271a"
+      ],
+      "pressure": false,
+      "shadow": [
+        "a49c180933d090f03958144af50ae0e633b0953330dd5eaee21b6ad6c4fc271a"
+      ]
+    },
+    {
+      "empty": true,
+      "index": 2,
+      "off": [
+        "b2fd4a7d609d2b598e3386461e16abce226d00aebad422d88bb8b9bdb794a0a7"
+      ],
+      "pressure": false,
+      "shadow": [
+        "b2fd4a7d609d2b598e3386461e16abce226d00aebad422d88bb8b9bdb794a0a7"
+      ]
+    },
+    {
+      "empty": true,
+      "index": 3,
+      "off": [
+        "965db8190a3a19e8a8e0e6dc2e579df03f1dcc8f13ad551db5445dab430524ab"
+      ],
+      "pressure": false,
+      "shadow": [
+        "965db8190a3a19e8a8e0e6dc2e579df03f1dcc8f13ad551db5445dab430524ab"
+      ]
+    },
+    {
+      "empty": true,
+      "index": 4,
+      "off": [
+        "c06f64e1d558d85d4b5218d41c9da764293066fd14599d16b5470f0b3c02eedd"
+      ],
+      "pressure": false,
+      "shadow": [
+        "c06f64e1d558d85d4b5218d41c9da764293066fd14599d16b5470f0b3c02eedd"
+      ]
+    }
+  ],
+  "E07": [
+    {
+      "case": "function",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "25026fdd77fed1e206edf01beb59644818bd5a4edaf78f0c4fa395e84bf30fbc"
+      ],
+      "predicate": "defines_symbol",
+      "reason": "DEFINED",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "async",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "19e925e9c2c84c8232ee8104c0693c64540e7a18bc3a62de2dbe2e927dfb320b"
+      ],
+      "predicate": "defines_symbol",
+      "reason": "DEFINED",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "class",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "b1485c2d2c99962f55b58867a24a12f4655190ec333a0c58dc068e1b5a86dafc"
+      ],
+      "predicate": "defines_symbol",
+      "reason": "DEFINED",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "method",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "57780170c98b4e9a3ed22ed1438779ff2297cdd668b4fdbd7e6553d8ad13f00a"
+      ],
+      "predicate": "defines_symbol",
+      "reason": "DEFINED",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "absent",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "3406cf7a928df777ca58d612c27e532619aa186ab4b07dbf4caa83b51204681b"
+      ],
+      "predicate": "defines_symbol",
+      "reason": "NOT_DEFINED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "wrong_kind",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "b1485c2d2c99962f55b58867a24a12f4655190ec333a0c58dc068e1b5a86dafc"
+      ],
+      "predicate": "defines_symbol",
+      "reason": "NOT_DEFINED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "reversed",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "25026fdd77fed1e206edf01beb59644818bd5a4edaf78f0c4fa395e84bf30fbc"
+      ],
+      "predicate": "defines_symbol",
+      "reason": "DEFINED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "other_file",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "43325b3f4adc649171fcd1dbf2404d05726241bcad0e2b574db15a81131d10f0"
+      ],
+      "predicate": "defines_symbol",
+      "reason": "NOT_DEFINED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "syntax",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "defines_symbol",
+      "reason": "UNRESOLVED_SOURCE",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "shadow",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "defines_symbol",
+      "reason": "UNRESOLVED_SOURCE",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "dynamic",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "defines_symbol",
+      "reason": "UNRESOLVED_SOURCE",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing_file",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "defines_symbol",
+      "reason": "UNRESOLVED_SOURCE",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "single",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "f0eb7c91bdceb1655877b296986aac1d7e7192c90983acef31478e0559d5a0c0"
+      ],
+      "predicate": "tool_set_equals",
+      "reason": "SAME_INVENTORY",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "two",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "4e8396a5ef0d13819a5095ae4978206bf085645290da5c648c4ed779f19e4ef9"
+      ],
+      "predicate": "tool_set_equals",
+      "reason": "SAME_INVENTORY",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "reverse",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "4e8396a5ef0d13819a5095ae4978206bf085645290da5c648c4ed779f19e4ef9"
+      ],
+      "predicate": "tool_set_equals",
+      "reason": "SAME_INVENTORY",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "with_underscore",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "1b9d312b39bc4ef1c508ddd622446c30c15023eccfd6cbbcefb2d69c876131f8"
+      ],
+      "predicate": "tool_set_equals",
+      "reason": "SAME_INVENTORY",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "missing",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "56a209ef1b12122ce7e7f9deb89446d6f41b609d8f48490dcda4b426bc483e1b"
+      ],
+      "predicate": "tool_set_equals",
+      "reason": "MISSING_TOOL",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "only_extra",
+      "coverage": {
+        "checked": 3,
+        "complete": true,
+        "expected": 3
+      },
+      "evidence": [
+        "e3953dd4d508eaa90ccea21c1608747c5f265d260df5a94324ce77502fbc130a"
+      ],
+      "predicate": "tool_set_equals",
+      "reason": "EXTRA_TOOL",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "partial_extra",
+      "coverage": {
+        "checked": 1,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [
+        "cc25389f8d3b3c1b6bb7928935d9706d917433038d8cce30266837e87e5bf67a"
+      ],
+      "predicate": "tool_set_equals",
+      "reason": "EXTRA_TOOL",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "empty",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "7726de617963e29154533392d2ccf2c1d0b7d9ca925ba5b84534eb33c0ac4762"
+      ],
+      "predicate": "tool_set_equals",
+      "reason": "MISSING_TOOL",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "wrong_protocol",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "tool_set_equals",
+      "reason": "UNEXPECTED_PROTOCOL",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "not_run",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "tool_set_equals",
+      "reason": "RUNTIME_REQUIRED",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "timeout",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "tool_set_equals",
+      "reason": "TIMEOUT",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "incomplete_pages",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "tool_set_equals",
+      "reason": "PAGINATION_INCOMPLETE",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "visible",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "023282f9ba457c09518e9e7e648e3355fae532f5b6dd23a9d46f52fc271a0b21"
+      ],
+      "predicate": "schema_equals",
+      "reason": "SAME_SCHEMA",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "two_tools",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "54521277fd1dcf4c4c635e44ba8235505fbeef80249925aad9d750430f75b90f"
+      ],
+      "predicate": "schema_equals",
+      "reason": "SAME_SCHEMA",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "order",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "c356160ed993965e31c7f26ae110b960110f01f8682fa7b38721ccd552c66c44"
+      ],
+      "predicate": "schema_equals",
+      "reason": "SAME_SCHEMA",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "before_cursor",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "e398127d2516ba292cfb5eef800963d8deac5fc24cb0cf1a8cd1c93f938735be"
+      ],
+      "predicate": "schema_equals",
+      "reason": "SAME_SCHEMA",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "changed_one",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "e042ad68cd12acf090b1b00d32c1ddf3ae250a0e35550394db8d067926cef87a"
+      ],
+      "predicate": "schema_equals",
+      "reason": "DIFFERENT_SCHEMA",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "changed_two",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "1b16c130bde6b8aaf07acd8ef92b00b783b22ddb92511d49c5d32d3e5f9ba251"
+      ],
+      "predicate": "schema_equals",
+      "reason": "DIFFERENT_SCHEMA",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "changed_order",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "6703d410938367b5f85bb9b42142c9c2bba5b4380f205503435a7c4627464d1b"
+      ],
+      "predicate": "schema_equals",
+      "reason": "DIFFERENT_SCHEMA",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "changed_before_cursor",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "312176036d31d440f1d140a49259eae3a949b03837422a8aa34222a0d7f80b09"
+      ],
+      "predicate": "schema_equals",
+      "reason": "DIFFERENT_SCHEMA",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "wrong_protocol",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "schema_equals",
+      "reason": "UNEXPECTED_PROTOCOL",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "not_seen",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "schema_equals",
+      "reason": "TOOL_NOT_VISIBLE",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "timeout",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "schema_equals",
+      "reason": "TIMEOUT",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "unobserved",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "schema_equals",
+      "reason": "RUNTIME_REQUIRED",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "all_accepted",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "51bd2f43d3deed1b369521c80f3e64bf4f43bea32c3037fe58eb02bd8a6b942b"
+      ],
+      "predicate": "accepts_fixture",
+      "reason": "MATCHING_BEHAVIOR",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "all_rejected",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "4ce561080d4faac2c72dd3dff76530daf6c44a5d743924653c0b05470e5903bc"
+      ],
+      "predicate": "accepts_fixture",
+      "reason": "MATCHING_BEHAVIOR",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "exact_location",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "09866c782118b0c83726b7d1469d7fd6e7a588a7955be18d5d1c684985cf2058"
+      ],
+      "predicate": "accepts_fixture",
+      "reason": "MATCHING_BEHAVIOR",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "exact_type",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "718eea6d5977b3526c1a866f51f19d327a47899fcb32c894215d7b7f27cacc4b"
+      ],
+      "predicate": "accepts_fixture",
+      "reason": "MATCHING_BEHAVIOR",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "one_rejected",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "8fb6b391d64f23bb74a5ac688eb24a87ad1d1d17a460e4b05c3dd8a7e2d22f2a"
+      ],
+      "predicate": "accepts_fixture",
+      "reason": "REJECTED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "one_accepted",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "267be20d927b64988411f136fd988fef3af9354a19cd6ffa3081460551e7424d"
+      ],
+      "predicate": "accepts_fixture",
+      "reason": "ACCEPTED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "other_location",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "c050c1589559259f9fbddc1520a669c8760818dee6ac757b5de36ca40bed1aea"
+      ],
+      "predicate": "accepts_fixture",
+      "reason": "DIFFERENT_REJECTION",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "other_type",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "1df8d0f7a8a61d69fe2d8fd412b0c16527487e2f0d9d96170d7ba470c77b009f"
+      ],
+      "predicate": "accepts_fixture",
+      "reason": "DIFFERENT_REJECTION",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "bad_id",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "accepts_fixture",
+      "reason": "OBSERVATION_MISMATCH",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "cancelled",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "accepts_fixture",
+      "reason": "CANCELLED",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "unapproved",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "accepts_fixture",
+      "reason": "RUNTIME_REQUIRED",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing_result",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "accepts_fixture",
+      "reason": "INCOMPLETE",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "one",
+      "coverage": {
+        "checked": 1,
+        "complete": true,
+        "expected": 1
+      },
+      "evidence": [
+        "991da85aa5df8613e5ce3307378e0021a9c9c2f9649f0e7d9609d68c03b9732a"
+      ],
+      "predicate": "test_cases_pass",
+      "reason": "EXACT_CASE_SET",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "two",
+      "coverage": {
+        "checked": 2,
+        "complete": true,
+        "expected": 2
+      },
+      "evidence": [
+        "6b2b3ed3fe80c5dc3c1851651b596f7d0735e7681468fb0eb2757c302796893f"
+      ],
+      "predicate": "test_cases_pass",
+      "reason": "EXACT_CASE_SET",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "three",
+      "coverage": {
+        "checked": 3,
+        "complete": true,
+        "expected": 3
+      },
+      "evidence": [
+        "85d200d3fcf8fdb2ec33aae4084b90c810ceb260a9d3c5a69aed64d4a533d04f"
+      ],
+      "predicate": "test_cases_pass",
+      "reason": "EXACT_CASE_SET",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "reordered",
+      "coverage": {
+        "checked": 3,
+        "complete": true,
+        "expected": 3
+      },
+      "evidence": [
+        "6c7bdf292565056ac3bab3496404104431b45981a88e1320c1d6690fe6b0b4cf"
+      ],
+      "predicate": "test_cases_pass",
+      "reason": "EXACT_CASE_SET",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "first",
+      "coverage": {
+        "checked": 3,
+        "complete": true,
+        "expected": 3
+      },
+      "evidence": [
+        "2afdbbb8c93124495ad54b37112e5407f023c908471fc0a02fea79482fd26b2b"
+      ],
+      "predicate": "test_cases_pass",
+      "reason": "ASSERTION_FAILED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "second",
+      "coverage": {
+        "checked": 3,
+        "complete": true,
+        "expected": 3
+      },
+      "evidence": [
+        "3253c8b50d9f60fd272f68d408c8f5cdf5051951dc400fe526c3c8f339688f15"
+      ],
+      "predicate": "test_cases_pass",
+      "reason": "ASSERTION_FAILED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "third",
+      "coverage": {
+        "checked": 3,
+        "complete": true,
+        "expected": 3
+      },
+      "evidence": [
+        "66b48ba281281a7a8a827d9b5980c712bd27d6ae84335f5c1898922276c597b2"
+      ],
+      "predicate": "test_cases_pass",
+      "reason": "ASSERTION_FAILED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "failure_subset",
+      "coverage": {
+        "checked": 1,
+        "complete": false,
+        "expected": 3
+      },
+      "evidence": [
+        "a3755b445ebe1ab3947608a77409abf5dfa5d8e54afeef8f1110cd9e31fb3987"
+      ],
+      "predicate": "test_cases_pass",
+      "reason": "ASSERTION_FAILED",
+      "status": "CONTRADICTED"
+    },
+    {
+      "case": "no_cases",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": 3
+      },
+      "evidence": [],
+      "predicate": "test_cases_pass",
+      "reason": "INCOMPLETE_OR_FAILED",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "all_skipped",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": 3
+      },
+      "evidence": [],
+      "predicate": "test_cases_pass",
+      "reason": "INCOMPLETE_OR_FAILED",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "error",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": 3
+      },
+      "evidence": [],
+      "predicate": "test_cases_pass",
+      "reason": "INCOMPLETE_OR_FAILED",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "not_run",
+      "coverage": {
+        "checked": 0,
+        "complete": false,
+        "expected": null
+      },
+      "evidence": [],
+      "predicate": "test_cases_pass",
+      "reason": "NOT_RUN",
+      "status": "UNKNOWN"
+    }
+  ],
+  "E09": [
+    {
+      "change": "lines",
+      "full": "371b78df49a8bd9999b3acd973224e6663588332498ee1dbf7b18bc62cc3d3a7",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "371b78df49a8bd9999b3acd973224e6663588332498ee1dbf7b18bc62cc3d3a7",
+      "variant": 0
+    },
+    {
+      "change": "lines",
+      "full": "5c2a6e84ea6379aa25086a304224e7a245448804e434b71cb0ff4177ef63f6f8",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "5c2a6e84ea6379aa25086a304224e7a245448804e434b71cb0ff4177ef63f6f8",
+      "variant": 1
+    },
+    {
+      "change": "lines",
+      "full": "26d6acb5f704463784983fcc89631628d5b34d5d2f9271a0875be2091dc4cb41",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "26d6acb5f704463784983fcc89631628d5b34d5d2f9271a0875be2091dc4cb41",
+      "variant": 2
+    },
+    {
+      "change": "signature",
+      "full": "2adb8f0fcedf0ee860b411c3e294d720ba0896f93a82c4a0ecf9979006a403e9",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "2adb8f0fcedf0ee860b411c3e294d720ba0896f93a82c4a0ecf9979006a403e9",
+      "variant": 0
+    },
+    {
+      "change": "signature",
+      "full": "1ee03823805d49c45e0c871560f7962bd898009497f5c354bc4204df98f65abc",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "1ee03823805d49c45e0c871560f7962bd898009497f5c354bc4204df98f65abc",
+      "variant": 1
+    },
+    {
+      "change": "signature",
+      "full": "433cd4a4e4c3ee1e24970c1ffbf167e9dda7475c40f0dc6945f7823ce9eff732",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "433cd4a4e4c3ee1e24970c1ffbf167e9dda7475c40f0dc6945f7823ce9eff732",
+      "variant": 2
+    },
+    {
+      "change": "nested",
+      "full": "270ce671477f7fd830a45d68e9f5a699f1fc247f79140abb468adac7e445743c",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "270ce671477f7fd830a45d68e9f5a699f1fc247f79140abb468adac7e445743c",
+      "variant": 0
+    },
+    {
+      "change": "nested",
+      "full": "a01d432b07461f4e68fdeb1f676ef2a686a4cef3f4b55c3fb78c82bc0b2f6527",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "a01d432b07461f4e68fdeb1f676ef2a686a4cef3f4b55c3fb78c82bc0b2f6527",
+      "variant": 1
+    },
+    {
+      "change": "nested",
+      "full": "401057da0d8b65c5247b5a94c50beb2fbfcd341ad7650031613bac7f8c31ca80",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "401057da0d8b65c5247b5a94c50beb2fbfcd341ad7650031613bac7f8c31ca80",
+      "variant": 2
+    },
+    {
+      "change": "validator",
+      "full": "97230703f7c698a02b8eaf37db3f38bfc03e7f1624b21938552cc1db2200cf82",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "97230703f7c698a02b8eaf37db3f38bfc03e7f1624b21938552cc1db2200cf82",
+      "variant": 0
+    },
+    {
+      "change": "validator",
+      "full": "b190ec4ec7a5ccaa21def813a859383603f622389e081d491831d72462fa1d79",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "b190ec4ec7a5ccaa21def813a859383603f622389e081d491831d72462fa1d79",
+      "variant": 1
+    },
+    {
+      "change": "validator",
+      "full": "d1c67e454faa9987180b46f18239bef18c1c76543206a7aeadf663a8ffca1fb0",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "d1c67e454faa9987180b46f18239bef18c1c76543206a7aeadf663a8ffca1fb0",
+      "variant": 2
+    },
+    {
+      "change": "insert",
+      "full": "6cee7501ac1cd8c080f69aee0cf91ca768540a2a259703e04a619e3989cd5729",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "RECHECK"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "6cee7501ac1cd8c080f69aee0cf91ca768540a2a259703e04a619e3989cd5729",
+      "variant": 0
+    },
+    {
+      "change": "insert",
+      "full": "71b4ab75856c97871c84d26475226b5ca1eb8af506c42e6eaa0fec118bf20fb8",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "RECHECK"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "71b4ab75856c97871c84d26475226b5ca1eb8af506c42e6eaa0fec118bf20fb8",
+      "variant": 1
+    },
+    {
+      "change": "insert",
+      "full": "41e9ec96da910a3dabf856c4f38c5946bd84a7a6e3c8f9c17147e88bfd667b8f",
+      "impact": {
+        "actions": {
+          "contract": "REBIND",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REBIND",
+          "table": "RECHECK"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "41e9ec96da910a3dabf856c4f38c5946bd84a7a6e3c8f9c17147e88bfd667b8f",
+      "variant": 2
+    },
+    {
+      "change": "delete",
+      "full": "5d35d6a4f2e3908d8a09af8880c1c4218635f9031fbd4661563ecb440b4b058f",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "UNKNOWN"
+        },
+        "changed_files": 2,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "5d35d6a4f2e3908d8a09af8880c1c4218635f9031fbd4661563ecb440b4b058f",
+      "variant": 0
+    },
+    {
+      "change": "delete",
+      "full": "62249e7fd708450f272b2bf3683e306b23590208ac4bd48d44e7ec741908786f",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "62249e7fd708450f272b2bf3683e306b23590208ac4bd48d44e7ec741908786f",
+      "variant": 1
+    },
+    {
+      "change": "delete",
+      "full": "ddfa9a8a9e1f0e0805cc92fe33f875adae9c733ba753e9765c7bbfe7fdec9d42",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "REUSE"
+        },
+        "changed_files": 2,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "ddfa9a8a9e1f0e0805cc92fe33f875adae9c733ba753e9765c7bbfe7fdec9d42",
+      "variant": 2
+    },
+    {
+      "change": "rename",
+      "full": "8f9071bfc31a1157d368db947f94fcab8d15ffac9c3a958ec41afdf15dedbbf0",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "REUSE"
+        },
+        "changed_files": 2,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "8f9071bfc31a1157d368db947f94fcab8d15ffac9c3a958ec41afdf15dedbbf0",
+      "variant": 0
+    },
+    {
+      "change": "rename",
+      "full": "3bd29da4c41b4aaff5eac43e10cfad2291d2b0c8d80deab52550f9996e263d26",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "REUSE"
+        },
+        "changed_files": 2,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "3bd29da4c41b4aaff5eac43e10cfad2291d2b0c8d80deab52550f9996e263d26",
+      "variant": 1
+    },
+    {
+      "change": "rename",
+      "full": "ee2765169215bb490a387e5cce12e5af9f6600995b33c94ad98c61efb9b41602",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "REUSE"
+        },
+        "changed_files": 2,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "ee2765169215bb490a387e5cce12e5af9f6600995b33c94ad98c61efb9b41602",
+      "variant": 2
+    },
+    {
+      "change": "cycle",
+      "full": "1e1c48b90d8e343de338fe2e60f3b5a99bd7652e92ab2257bbde00462aa099d2",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "1e1c48b90d8e343de338fe2e60f3b5a99bd7652e92ab2257bbde00462aa099d2",
+      "variant": 0
+    },
+    {
+      "change": "cycle",
+      "full": "45d06ed9bd34e5d5c499eb83c4526a80a9404469863d49d57b9f933700e623a2",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "45d06ed9bd34e5d5c499eb83c4526a80a9404469863d49d57b9f933700e623a2",
+      "variant": 1
+    },
+    {
+      "change": "cycle",
+      "full": "0b8f84d548deac3c4d8b22b72645f399c4ab28457d0a538e7b841e44e07f0744",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "REBIND",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "0b8f84d548deac3c4d8b22b72645f399c4ab28457d0a538e7b841e44e07f0744",
+      "variant": 2
+    },
+    {
+      "change": "dynamic",
+      "full": "d75e4f3862810c8c0024b804c58e1581015a47ef2198f8ba343caf7a1759a312",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "d75e4f3862810c8c0024b804c58e1581015a47ef2198f8ba343caf7a1759a312",
+      "variant": 0
+    },
+    {
+      "change": "dynamic",
+      "full": "c0f39875ce46b8b12d9ef22bdfa6a19f1dc225d5f57a92e8430c698c900d2420",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "c0f39875ce46b8b12d9ef22bdfa6a19f1dc225d5f57a92e8430c698c900d2420",
+      "variant": 1
+    },
+    {
+      "change": "dynamic",
+      "full": "d82d272f2636d8fac63d3b88727320ed5e369d287ec6ae51fca70174cd9420b0",
+      "impact": {
+        "actions": {
+          "contract": "UNKNOWN",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "UNKNOWN",
+          "table": "REUSE"
+        },
+        "changed_files": 1,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "d82d272f2636d8fac63d3b88727320ed5e369d287ec6ae51fca70174cd9420b0",
+      "variant": 2
+    },
+    {
+      "change": "untracked",
+      "full": "5060ef4ffb8f9348295de5e0ce60f83854b267c27f2e739367dec70b77ace842",
+      "impact": {
+        "actions": {
+          "contract": "REUSE",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REUSE",
+          "table": "REUSE"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "5060ef4ffb8f9348295de5e0ce60f83854b267c27f2e739367dec70b77ace842",
+      "variant": 0
+    },
+    {
+      "change": "untracked",
+      "full": "973c9d604f314145255fe1b518eb73adb3edff97ac7b9439f06f57bbfb680bbb",
+      "impact": {
+        "actions": {
+          "contract": "REUSE",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REUSE",
+          "table": "REUSE"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "973c9d604f314145255fe1b518eb73adb3edff97ac7b9439f06f57bbfb680bbb",
+      "variant": 1
+    },
+    {
+      "change": "untracked",
+      "full": "9a3432ec066fb2fd5570ec7a726224eeb73e60febaca05c086f91080b73d4e06",
+      "impact": {
+        "actions": {
+          "contract": "REUSE",
+          "definition": "REUSE",
+          "minimum": "RECHECK",
+          "public": "REUSE",
+          "table": "REUSE"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "DIFF"
+      },
+      "plan": "9a3432ec066fb2fd5570ec7a726224eeb73e60febaca05c086f91080b73d4e06",
+      "variant": 2
+    },
+    {
+      "change": "runtime",
+      "full": "49a40b4b2ed12819e8b8c5879116c90c9bfdbcba7cc2cc1d1084119e8fe1e625",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "RECHECK"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "FULL"
+      },
+      "plan": "49a40b4b2ed12819e8b8c5879116c90c9bfdbcba7cc2cc1d1084119e8fe1e625",
+      "variant": 0
+    },
+    {
+      "change": "runtime",
+      "full": "690f77a9ed7e230159fa086421335062e6de83b7fee3c35490431a26d7976109",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "RECHECK"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "FULL"
+      },
+      "plan": "690f77a9ed7e230159fa086421335062e6de83b7fee3c35490431a26d7976109",
+      "variant": 1
+    },
+    {
+      "change": "runtime",
+      "full": "cb397db42c63c6c481d0032deef2acba6a12d35cf23c3cc4c301c5f20a3fd551",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "RECHECK"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "FULL"
+      },
+      "plan": "cb397db42c63c6c481d0032deef2acba6a12d35cf23c3cc4c301c5f20a3fd551",
+      "variant": 2
+    },
+    {
+      "change": "rules",
+      "full": "5600125dfcd647a553ca44ee5ebef9d8891dd391da7fc9e5abc9ad35ec200110",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "RECHECK"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "FULL"
+      },
+      "plan": "5600125dfcd647a553ca44ee5ebef9d8891dd391da7fc9e5abc9ad35ec200110",
+      "variant": 0
+    },
+    {
+      "change": "rules",
+      "full": "b4b13d19c0ce7ce9c188a4a2a08d29bf46c1ae3fde8a8c57af6b91a8bf0b6753",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "RECHECK"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "FULL"
+      },
+      "plan": "b4b13d19c0ce7ce9c188a4a2a08d29bf46c1ae3fde8a8c57af6b91a8bf0b6753",
+      "variant": 1
+    },
+    {
+      "change": "rules",
+      "full": "569874914885ec3e07c4d62b0eceb9a06ee0c8e05a96ef39ee97f76750ecb1dd",
+      "impact": {
+        "actions": {
+          "contract": "RECHECK",
+          "definition": "RECHECK",
+          "minimum": "RECHECK",
+          "public": "RECHECK",
+          "table": "RECHECK"
+        },
+        "changed_files": 0,
+        "fresh": [
+          "minimum"
+        ],
+        "kind": "FULL"
+      },
+      "plan": "569874914885ec3e07c4d62b0eceb9a06ee0c8e05a96ef39ee97f76750ecb1dd",
+      "variant": 2
+    }
+  ],
+  "E10": [
+    {
+      "boundary": "path",
+      "control": 0,
+      "index": 0,
+      "kind": "DEVIATION"
+    },
+    {
+      "boundary": "kind",
+      "control": 0,
+      "index": 1,
+      "kind": "DEVIATION"
+    },
+    {
+      "boundary": "subject",
+      "control": 0,
+      "index": 2,
+      "kind": "DEVIATION"
+    },
+    {
+      "boundary": "conditions",
+      "control": 0,
+      "index": 3,
+      "kind": "DEVIATION"
+    },
+    {
+      "boundary": "modality",
+      "control": 0,
+      "index": 4,
+      "kind": "DEVIATION"
+    },
+    {
+      "boundary": "exceptions",
+      "control": 0,
+      "index": 5,
+      "kind": "DEVIATION"
+    },
+    {
+      "boundary": "match",
+      "control": 0,
+      "index": 6,
+      "kind": "DEVIATION"
+    },
+    {
+      "boundary": "quantifier",
+      "control": 0,
+      "index": 7,
+      "kind": "DEVIATION"
+    }
+  ],
+  "E11": [
+    {
+      "attempts": [],
+      "case": "handoff",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "NO_OBSERVATION"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "empty",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [],
+      "case": "absent",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "NO_OBSERVATION"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "skip",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "failed",
+      "disposition": "BLOCKED",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "FAILED",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "error",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "incomplete_collection",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "extra",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "wrong_id",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "duplicate",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "wrong_owner",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "runtime",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "pin",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "plan",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "TIMEOUT"
+      ],
+      "case": "timeout",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "CANCELLED"
+      ],
+      "case": "cancel",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "latest_failed",
+      "disposition": "BLOCKED",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "FAILED",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "latest_skip",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "latest_incomplete",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "mixed",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "no_inventory",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "UNKNOWN_INVENTORY"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "exit",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "INCOMPLETE_OR_FAILED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "source_changed",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "REVIEW_SOURCE",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "SOURCE_CHANGED"
+        }
+      ]
+    },
+    {
+      "attempts": [],
+      "case": "fresh_inherited",
+      "disposition": "INCOMPLETE",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "PENDING",
+          "key": "fee",
+          "reason": "FRESH_REQUIRED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "full",
+      "disposition": "CHECKED",
+      "minimum": [
+        {
+          "action": "SATISFIED",
+          "execution": "FULFILLED",
+          "key": "fee",
+          "reason": "MATCHED_PRIOR_RUN"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "fresh",
+      "disposition": "CHECKED",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "FULFILLED",
+          "key": "fee",
+          "reason": "FRESH_REQUIRED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "duplicate_key_source",
+      "disposition": "CHECKED",
+      "minimum": [
+        {
+          "action": "SATISFIED",
+          "execution": "FULFILLED",
+          "key": "fee",
+          "reason": "MATCHED_PRIOR_RUN"
+        },
+        {
+          "action": "SATISFIED",
+          "execution": "FULFILLED",
+          "key": "second",
+          "reason": "MATCHED_PRIOR_RUN"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "fresh_twin",
+      "disposition": "CHECKED",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "FULFILLED",
+          "key": "fee",
+          "reason": "FRESH_REQUIRED"
+        },
+        {
+          "action": "RUN",
+          "execution": "FULFILLED",
+          "key": "second",
+          "reason": "FRESH_REQUIRED"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED"
+      ],
+      "case": "reverse",
+      "disposition": "CHECKED",
+      "minimum": [
+        {
+          "action": "SATISFIED",
+          "execution": "FULFILLED",
+          "key": "fee",
+          "reason": "MATCHED_PRIOR_RUN"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "recovered",
+      "disposition": "CHECKED",
+      "minimum": [
+        {
+          "action": "SATISFIED",
+          "execution": "FULFILLED",
+          "key": "fee",
+          "reason": "MATCHED_PRIOR_RUN"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "late_complete",
+      "disposition": "CHECKED",
+      "minimum": [
+        {
+          "action": "SATISFIED",
+          "execution": "FULFILLED",
+          "key": "fee",
+          "reason": "MATCHED_PRIOR_RUN"
+        }
+      ]
+    },
+    {
+      "attempts": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "case": "fresh_recovery",
+      "disposition": "CHECKED",
+      "minimum": [
+        {
+          "action": "RUN",
+          "execution": "FULFILLED",
+          "key": "fee",
+          "reason": "FRESH_REQUIRED"
+        }
+      ]
+    }
+  ],
+  "E12": [
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "coalesced",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "coalesced",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "coalesced",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "coalesced",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "coalesced",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "queued",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "queued",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "queued",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "queued",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "CHECKED",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "queued",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "late",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "late",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "late",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "late",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "late",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "cancel_queue",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "cancel_queue",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "cancel_queue",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "cancel_queue",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "cancel_queue",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "disposed",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "disposed",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "disposed",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "disposed",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "disposed",
+      "starts": 1,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "writers",
+      "starts": 0,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "writers",
+      "starts": 0,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "writers",
+      "starts": 0,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "writers",
+      "starts": 0,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "writers",
+      "starts": 0,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "new_step",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "new_step",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "new_step",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "new_step",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "new_step",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "late_end",
+      "starts": 1,
+      "terminal": 2
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "late_end",
+      "starts": 1,
+      "terminal": 2
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "late_end",
+      "starts": 1,
+      "terminal": 2
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "late_end",
+      "starts": 1,
+      "terminal": 2
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "late_end",
+      "starts": 1,
+      "terminal": 2
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "external",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "external",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "external",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "external",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "INCOMPLETE",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "external",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 1,
+      "sequence": "drift_after_seal",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 2,
+      "sequence": "drift_after_seal",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 3,
+      "sequence": "drift_after_seal",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 4,
+      "sequence": "drift_after_seal",
+      "starts": 2,
+      "terminal": 1
+    },
+    {
+      "active": 0,
+      "disposition": "UNCONFIRMED",
+      "grants": 0,
+      "iteration": 5,
+      "sequence": "drift_after_seal",
+      "starts": 2,
+      "terminal": 1
+    }
+  ],
+  "E13": [
+    {
+      "approved": "single",
+      "artifact": "ca2462d585ce971973a69bb2b4ab32094cd0d8d5e105d8bbd0713b35a194f2e4",
+      "disposition": "CHECKED",
+      "elapsed_ms": 219,
+      "unchanged": true
+    },
+    {
+      "approved": "parametrized",
+      "artifact": "2f49deda6292afb345d9e60e2b98f009fee21d592f69acf913f1d018b6c205dc",
+      "disposition": "CHECKED",
+      "elapsed_ms": 168,
+      "unchanged": true
+    },
+    {
+      "approved": "request_fixture",
+      "artifact": "f9a0c30fb6a50912ec5593ff80d9a499f9be38f1927e5547587e26fd05e9edfb",
+      "disposition": "CHECKED",
+      "elapsed_ms": 210,
+      "unchanged": true
+    },
+    {
+      "approved": "mcp_inventory",
+      "artifact": "8d6f1d8a6a6f253319af669c9791eb3d65b430dfb4c65e142197e31942086aee",
+      "disposition": "CHECKED",
+      "elapsed_ms": 1470,
+      "unchanged": true
+    },
+    {
+      "denied": "scope",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "workspace",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "command",
+      "launches": 0,
+      "reason": "BAD_ENVELOPE",
+      "unchanged": true
+    },
+    {
+      "denied": "unsafe_path",
+      "launches": 0,
+      "reason": "BAD_ENVELOPE",
+      "unchanged": true
+    },
+    {
+      "denied": "source_changed",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "outside_test_roots",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "selector",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "unapproved_key",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "unapproved_group",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "static",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "no_inventory",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "fixture",
+      "launches": 0,
+      "reason": "BAD_ENVELOPE",
+      "unchanged": true
+    },
+    {
+      "denied": "credential",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "symlink",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "over_budget",
+      "launches": 0,
+      "reason": "BAD_ENVELOPE",
+      "unchanged": true
+    },
+    {
+      "denied": "third_start",
+      "launches": 0,
+      "reason": "BAD_ENVELOPE",
+      "unchanged": true
+    },
+    {
+      "denied": "bad_pin",
+      "launches": 0,
+      "reason": "VIEW_DRIFT",
+      "unchanged": true
+    },
+    {
+      "denied": "bad_plan",
+      "launches": 0,
+      "reason": "VIEW_DRIFT",
+      "unchanged": true
+    },
+    {
+      "denied": "no_channel",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "permissions",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "different_policy",
+      "launches": 0,
+      "reason": "VIEW_DRIFT",
+      "unchanged": true
+    },
+    {
+      "denied": "outside_repo",
+      "launches": 0,
+      "reason": "RUN_NOT_ALLOWED",
+      "unchanged": true
+    },
+    {
+      "denied": "request_overflow",
+      "launches": 0,
+      "reason": "BAD_ENVELOPE",
+      "unchanged": true
+    },
+    {
+      "denied": "runtime_changed",
+      "launches": 0,
+      "reason": "VIEW_DRIFT",
+      "unchanged": true
+    },
+    {
+      "status": "failed",
+      "test_sha256": "3c6d0b5c7545ce09739bd1815f6ad522adc84f62aabe104dbd23a628e97fb66e"
+    },
+    {
+      "status": "error",
+      "test_sha256": "ec2b29b2ae40f6ea1678226c59b5a9b76d9bb008dc8d6ecfa7b4fd28a6122259"
+    },
+    {
+      "status": "skipped",
+      "test_sha256": "625238d273fb697735c58e1d4a45eab0b6c75363f6bf0f2e9ac376b74129bb30"
+    },
+    {
+      "status": "skipped",
+      "test_sha256": "c556224dfcab41ffaca1bc4581e60898df729c37ed7ec60f351572d1b2d553b3"
+    },
+    {
+      "status": "error",
+      "test_sha256": "cf5c190079dabea835607d2ab79c716af15d640d424d557af56a8e581ceedfa6"
+    }
+  ]
+}

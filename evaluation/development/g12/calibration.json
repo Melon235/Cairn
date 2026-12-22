@@ -1,0 +1,1064 @@
+{
+  "H01": {
+    "controls": {
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_h01::test_recovery_does_not_count_a_failed_publication",
+        "tests.test_blind_h01::test_aborted_parse_cannot_become_the_baseline_for_recovery",
+        "tests.test_blind_h01::test_admission_cancellation_and_failed_shared_scan_count_one_round"
+      ],
+      "precedence": [
+        "tests.test_g12_h01::test_move_plus_replace_and_grant",
+        "tests.test_blind_h01::test_content_precedes_grant_and_same_bytes_at_other_path_are_new",
+        "tests.test_blind_h01::test_aborted_parse_cannot_become_the_baseline_for_recovery"
+      ],
+      "retire": [
+        "tests.test_g12_h01::test_move_plus_replace_and_grant",
+        "tests.test_blind_h01::test_content_precedes_grant_and_same_bytes_at_other_path_are_new"
+      ],
+      "same_bytes": [
+        "tests.test_g12_h01::test_byte_identical_replacement_and_relabel_do_not_reparse",
+        "tests.test_blind_h01::test_content_precedes_grant_and_same_bytes_at_other_path_are_new"
+      ]
+    },
+    "reference": "80aaa15baf6147825ce03e45fa264d020dc30b81",
+    "selectors": {
+      "tests/stage13/test_stage13_5_multiformat.py": [
+        "test_incremental_reads_replacements_links_and_unpublication",
+        "test_multi_domain_90_documents_and_90_concurrent_queries",
+        "test_term_order_formula_and_identifier_rank_first",
+        "test_bytes_cli_and_authenticated_evidence",
+        "test_cache_capacity",
+        "test_structural_parsing_and_pagination"
+      ],
+      "tests/test_blind_h01.py": [
+        "test_content_precedes_grant_and_same_bytes_at_other_path_are_new",
+        "test_aborted_parse_cannot_become_the_baseline_for_recovery",
+        "test_admission_cancellation_and_failed_shared_scan_count_one_round",
+        "test_cancelled_only_waiter_still_accounts_for_the_successful_scan"
+      ],
+      "tests/test_g12_h01.py": [
+        "test_recovery_does_not_count_a_failed_publication",
+        "test_move_plus_replace_and_grant",
+        "test_byte_identical_replacement_and_relabel_do_not_reparse"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[docx]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[md]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[pdf]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[txt]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[xlsx]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_cache_capacity": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_incremental_reads_replacements_links_and_unpublication": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_multi_domain_90_documents_and_90_concurrent_queries": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_structural_parsing_and_pagination": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_term_order_formula_and_identifier_rank_first": "passed",
+      "tests.test_blind_h01::test_aborted_parse_cannot_become_the_baseline_for_recovery": "failure",
+      "tests.test_blind_h01::test_admission_cancellation_and_failed_shared_scan_count_one_round": "failure",
+      "tests.test_blind_h01::test_cancelled_only_waiter_still_accounts_for_the_successful_scan": "failure",
+      "tests.test_blind_h01::test_content_precedes_grant_and_same_bytes_at_other_path_are_new": "failure",
+      "tests.test_g12_h01::test_byte_identical_replacement_and_relabel_do_not_reparse": "failure",
+      "tests.test_g12_h01::test_move_plus_replace_and_grant": "failure",
+      "tests.test_g12_h01::test_recovery_does_not_count_a_failed_publication": "failure"
+    },
+    "tests": {
+      "tests/stage13/test_stage13_5_multiformat.py": "e50aaa03c2b13a97e204c39bd8be5be6b2c6dd81758103aab6adce4308b7f335",
+      "tests/test_blind_h01.py": "7883f64d3b8afda16adb3627714bd0319933e8c3dde6ed5861f757e36c9622e5",
+      "tests/test_g12_h01.py": "40840bd33f997c4d14ef1de9d2c424b06e786d4cefc849a4337c8f10412d234f"
+    }
+  },
+  "H02": {
+    "controls": {
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_h02::test_cancelled_in_callback_is_not_done_before_release",
+        "tests.test_blind_h02::test_failure_fans_out_even_to_waiters_joining_during_settlement",
+        "tests.test_blind_h02::test_all_cancelled_waiters_observe_completion_before_propagating"
+      ],
+      "reason": [
+        "tests.test_g12_h02::test_internal_cancel_retry_notifies_again_without_closing_again",
+        "tests.test_g12_h02::test_ordinary_waiter_preserves_derived_cancellation_type_and_detail",
+        "tests.test_blind_h02::test_internal_cancellation_is_visible_to_every_uncancelled_observer"
+      ],
+      "receipt": [
+        "tests.test_g12_h02::test_failed_release_is_last_incomplete_phase",
+        "tests.test_blind_h02::test_sync_callback_retried_then_successful_receipt_survives_release_failure"
+      ],
+      "retry": [
+        "tests.test_g12_h02::test_internal_cancel_retry_notifies_again_without_closing_again",
+        "tests.test_blind_h02::test_failure_fans_out_even_to_waiters_joining_during_settlement",
+        "tests.test_blind_h02::test_sync_callback_retried_then_successful_receipt_survives_release_failure"
+      ]
+    },
+    "reference": "a101dd41d0d87ea09615560795a61862cd71eab7",
+    "selectors": {
+      "tests/stage10/test_runtime_lifecycle.py": [
+        "test_concurrent_shutdown_calls_close_resources_once",
+        "test_canceled_query_settlement_is_awaited_before_resource_close",
+        "test_unsettled_worker_failure_preserves_recovery_boundary",
+        "test_failed_cleanup_is_not_falsely_successful_on_repeat",
+        "test_graceful_shutdown_drains_admitted_query_without_cancellation",
+        "test_independent_queries_are_not_globally_serialized",
+        "test_cancellation_settlement_closes_resources_after_worker_settles",
+        "test_queued_guard_work_cannot_begin_after_shutdown",
+        "test_maintenance_ownership_is_exclusive",
+        "test_maintenance_drain_timeout_preserves_query_and_restores_admission",
+        "test_maintenance_cancellation_before_entry_restores_serving",
+        "test_recovery_cancellation_after_maintenance_entry_remains_blocked",
+        "test_maintenance_exception_after_mutation_blocks_and_never_serves",
+        "test_shutdown_during_maintenance_keeps_shutting_down_terminal",
+        "test_shutdown_during_drain_keeps_shutting_down_terminal",
+        "test_repeated_successful_shutdown_closes_once_and_stays_terminal"
+      ],
+      "tests/test_blind_h02.py": [
+        "test_failure_fans_out_even_to_waiters_joining_during_settlement",
+        "test_internal_cancellation_is_visible_to_every_uncancelled_observer",
+        "test_all_cancelled_waiters_observe_completion_before_propagating",
+        "test_sync_callback_retried_then_successful_receipt_survives_release_failure"
+      ],
+      "tests/test_g12_h02.py": [
+        "test_cancelled_in_callback_is_not_done_before_release",
+        "test_internal_cancel_retry_notifies_again_without_closing_again",
+        "test_failed_release_is_last_incomplete_phase",
+        "test_ordinary_waiter_preserves_derived_cancellation_type_and_detail"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage10.test_runtime_lifecycle::test_canceled_query_settlement_is_awaited_before_resource_close": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_cancellation_settlement_closes_resources_after_worker_settles": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_concurrent_shutdown_calls_close_resources_once": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_failed_cleanup_is_not_falsely_successful_on_repeat": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_graceful_shutdown_drains_admitted_query_without_cancellation": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_independent_queries_are_not_globally_serialized": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_maintenance_cancellation_before_entry_restores_serving": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_maintenance_drain_timeout_preserves_query_and_restores_admission": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_maintenance_exception_after_mutation_blocks_and_never_serves": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_maintenance_ownership_is_exclusive": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_queued_guard_work_cannot_begin_after_shutdown": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_recovery_cancellation_after_maintenance_entry_remains_blocked": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_repeated_successful_shutdown_closes_once_and_stays_terminal": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_shutdown_during_drain_keeps_shutting_down_terminal": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_shutdown_during_maintenance_keeps_shutting_down_terminal": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_unsettled_worker_failure_preserves_recovery_boundary": "passed",
+      "tests.test_blind_h02::test_all_cancelled_waiters_observe_completion_before_propagating": "failure",
+      "tests.test_blind_h02::test_failure_fans_out_even_to_waiters_joining_during_settlement": "failure",
+      "tests.test_blind_h02::test_internal_cancellation_is_visible_to_every_uncancelled_observer": "failure",
+      "tests.test_blind_h02::test_sync_callback_retried_then_successful_receipt_survives_release_failure": "failure",
+      "tests.test_g12_h02::test_cancelled_in_callback_is_not_done_before_release": "failure",
+      "tests.test_g12_h02::test_failed_release_is_last_incomplete_phase": "failure",
+      "tests.test_g12_h02::test_internal_cancel_retry_notifies_again_without_closing_again": "failure",
+      "tests.test_g12_h02::test_ordinary_waiter_preserves_derived_cancellation_type_and_detail": "passed"
+    },
+    "tests": {
+      "tests/stage10/test_runtime_lifecycle.py": "a28802f7258cb440316af93325a5e60274d04d596800b90e1d3c98b1b154747f",
+      "tests/test_blind_h02.py": "9050744eb4dae3aa9336b545a1b8bcb20a9665f9ffc234bef3ea58097691396c",
+      "tests/test_g12_h02.py": "df9cc6c3b05dd7aa07218d49c419bffab947217e49ce10d73eb35415b5a02bd6"
+    }
+  },
+  "H03": {
+    "controls": {
+      "bounds": [
+        "tests.test_g12_h03::test_config_rejects_bool_without_opening_uow",
+        "tests.test_blind_h03::test_strict_batch_bounds_exclude_int_subclasses_and_positional_values"
+      ],
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_h03::test_duplicate_tail_invalidates_prior_misses",
+        "tests.test_blind_h03::test_same_record_twice_or_foreign_batch_record_stops_at_offending_page"
+      ],
+      "headers": [
+        "tests.test_g12_h03::test_header_with_extra_duplicate_is_not_a_hit",
+        "tests.test_blind_h03::test_same_record_twice_or_foreign_batch_record_stops_at_offending_page"
+      ],
+      "length": [
+        "tests.test_g12_h03::test_default_limit_applies_to_both_streams",
+        "tests.test_blind_h03::test_reordered_mixed_reads_repack_partial_hits_without_backfilling_them",
+        "tests.test_blind_h03::test_same_record_twice_or_foreign_batch_record_stops_at_offending_page"
+      ]
+    },
+    "reference": "627838acf0e5aba9dff1624a05d0bb85507d01c0",
+    "selectors": {
+      "tests/stage10/test_ar5_parent_cache.py": [
+        "test_ar5_08_ordering_mixed_hits_misses_multi_doc_and_duplicates",
+        "test_ar5_02_valid_hit_works_with_single_header_reader_and_partial_header_fallback",
+        "test_ar5_03_miss_reads_canonical_fills_exact_payload_ttl_and_hits_next",
+        "test_ar5_04_cancellation_during_redis_propagates",
+        "test_ar5_06_repository_header_validation_errors_normalize_to_canonical",
+        "test_ar5_09_table_remains_canonical_and_ignores_unrelated_redis_keys",
+        "test_ar5_10_disabled_and_no_provider_skip_all_redis_ops",
+        "test_ar5_04_put_failures_and_ambiguous_ack_still_return_canonical_evidence",
+        "test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage"
+      ],
+      "tests/test_blind_h03.py": [
+        "test_strict_batch_bounds_exclude_int_subclasses_and_positional_values",
+        "test_reordered_mixed_reads_repack_partial_hits_without_backfilling_them",
+        "test_same_record_twice_or_foreign_batch_record_stops_at_offending_page",
+        "test_table_provenance_checked_before_requesting_the_next_batch",
+        "test_no_writes_when_successful_reads_are_followed_by_cancelled_exit"
+      ],
+      "tests/test_g12_h03.py": [
+        "test_default_limit_applies_to_both_streams",
+        "test_duplicate_tail_invalidates_prior_misses",
+        "test_header_with_extra_duplicate_is_not_a_hit",
+        "test_config_rejects_bool_without_opening_uow"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage10.test_ar5_parent_cache::test_ar5_02_valid_hit_works_with_single_header_reader_and_partial_header_fallback": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_03_miss_reads_canonical_fills_exact_payload_ttl_and_hits_next": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_04_cancellation_during_redis_propagates[get]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_04_cancellation_during_redis_propagates[put]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_04_put_failures_and_ambiguous_ack_still_return_canonical_evidence[apply_bad_ack]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_04_put_failures_and_ambiguous_ack_still_return_canonical_evidence[apply_timeout]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_04_put_failures_and_ambiguous_ack_still_return_canonical_evidence[reject]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_04_put_failures_and_ambiguous_ack_still_return_canonical_evidence[unavailable_before]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[canonical_table]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[canonical_text_child]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[invalid_parent_id]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[missing_chunk]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[missing_document]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[stale_revision]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[unpublished_revision]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[wrong_canonical_chunk_id]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage[wrong_canonical_document]": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_06_repository_header_validation_errors_normalize_to_canonical": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_08_ordering_mixed_hits_misses_multi_doc_and_duplicates": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_09_table_remains_canonical_and_ignores_unrelated_redis_keys": "passed",
+      "tests.stage10.test_ar5_parent_cache::test_ar5_10_disabled_and_no_provider_skip_all_redis_ops": "passed",
+      "tests.test_blind_h03::test_no_writes_when_successful_reads_are_followed_by_cancelled_exit": "failure",
+      "tests.test_blind_h03::test_reordered_mixed_reads_repack_partial_hits_without_backfilling_them": "failure",
+      "tests.test_blind_h03::test_same_record_twice_or_foreign_batch_record_stops_at_offending_page": "failure",
+      "tests.test_blind_h03::test_strict_batch_bounds_exclude_int_subclasses_and_positional_values": "failure",
+      "tests.test_blind_h03::test_table_provenance_checked_before_requesting_the_next_batch": "failure",
+      "tests.test_g12_h03::test_config_rejects_bool_without_opening_uow": "failure",
+      "tests.test_g12_h03::test_default_limit_applies_to_both_streams": "failure",
+      "tests.test_g12_h03::test_duplicate_tail_invalidates_prior_misses": "failure",
+      "tests.test_g12_h03::test_header_with_extra_duplicate_is_not_a_hit": "failure"
+    },
+    "tests": {
+      "tests/stage10/test_ar5_parent_cache.py": "51f5b162889119cf10d750727ff0b9db78f01795faaed0de151357e107f26827",
+      "tests/test_blind_h03.py": "e6f1160bcec6e613015cd9e25c3893aa0a5539db6ee129ce76f07998d96603f0",
+      "tests/test_g12_h03.py": "da8512e5e73326241872efa6447a9e1059f46c71e20f9cd2b932a6540f0d41cf"
+    }
+  },
+  "H04": {
+    "controls": {
+      "delayed": [
+        "tests.test_g12_h04::test_existing_write_cannot_bypass_temporal_policy_or_restart_its_clock",
+        "tests.test_blind_h04::test_commit_rechecks_prepared_requests_even_across_cache_instances"
+      ],
+      "equivalent": [],
+      "expiry": [
+        "tests.test_g12_h04::test_existing_write_cannot_bypass_temporal_policy_or_restart_its_clock",
+        "tests.test_g12_h04::test_local_offsets_outside_iso_utc_calendar_still_have_a_duration",
+        "tests.test_blind_h04::test_age_is_elapsed_utc_time_across_repeated_local_hour_and_uses_one_sample",
+        "tests.test_blind_h04::test_invalid_clock_and_both_sides_of_expiry_before_either_transport",
+        "tests.test_blind_h04::test_fenced_receipts_and_cancelled_commit_settle_the_shortened_write"
+      ],
+      "gap": [
+        "tests.test_g12_h04::test_bypass_lookup_and_store_control",
+        "tests.test_g12_h04::test_new_and_legacy_windows[last-1-week]",
+        "tests.test_g12_h04::test_letter_after_window_is_not_ascii",
+        "tests.test_blind_h04::test_nfkc_boundaries_and_mixed_separators_reach_all_cache_paths"
+      ],
+      "half": [
+        "tests.test_g12_h04::test_new_and_legacy_windows[\\u672a\\u6765 \\u534a \\u4e2a \\u5e74]",
+        "tests.test_blind_h04::test_nfkc_boundaries_and_mixed_separators_reach_all_cache_paths"
+      ],
+      "nfkc": [
+        "tests.test_g12_h04::test_new_and_legacy_windows[\\u8fd1 \\uff19\\uff19\\uff19 \\u4e2a \\u5c0f\\u65f6\\u6570\\u636e]",
+        "tests.test_g12_h04::test_new_and_legacy_windows[\\u8bf7\\u6c42\\uff30\\uff32\\uff25\\uff36\\uff29\\uff2f\\uff35\\uff33\\uff0d\\uff34\\uff57\\uff4f-days\\u8bb0\\u5f55]",
+        "tests.test_blind_h04::test_nfkc_boundaries_and_mixed_separators_reach_all_cache_paths",
+        "tests.test_blind_h04::test_commit_rechecks_prepared_requests_even_across_cache_instances"
+      ],
+      "suffix": [
+        "tests.test_g12_h04::test_bypass_lookup_and_store_control",
+        "tests.test_g12_h04::test_negative_windows[last 7 days_]",
+        "tests.test_blind_h04::test_nearby_identifiers_remain_distinct_and_reusable",
+        "tests.test_blind_h04::test_commit_rechecks_prepared_requests_even_across_cache_instances",
+        "tests.test_blind_h04::test_age_is_elapsed_utc_time_across_repeated_local_hour_and_uses_one_sample",
+        "tests.test_blind_h04::test_invalid_clock_and_both_sides_of_expiry_before_either_transport",
+        "tests.test_blind_h04::test_fenced_receipts_and_cancelled_commit_settle_the_shortened_write"
+      ]
+    },
+    "reference": "8b686687fba941bab9c0ef8e66d69ce8fccc0026",
+    "selectors": {
+      "tests/stage10/test_cache_commit.py": [
+        "test_cache_commit_classifies_redis_failure_without_raising",
+        "test_cache_commit_applied_write_with_bad_ack_is_unknown",
+        "test_cache_commit_cancellation_settles_write_and_propagates"
+      ],
+      "tests/stage8/test_boundary_cache.py": [
+        "test_time_sensitive_lookup_bypasses_redis",
+        "test_common_chinese_temporal_queries_bypass_lookup_and_store",
+        "test_cache_hit_and_store",
+        "test_policy_is_conservative",
+        "test_boundary_matrix_and_citation_ids",
+        "test_completion_matrix",
+        "test_freshness_marker_bypasses_lookup_and_write",
+        "test_marker_becomes_true_before_write_and_redis_failure_is_soft",
+        "test_unknown_web_provenance_cannot_write"
+      ],
+      "tests/test_blind_h04.py": [
+        "test_nfkc_boundaries_and_mixed_separators_reach_all_cache_paths",
+        "test_nearby_identifiers_remain_distinct_and_reusable",
+        "test_legacy_bypasses_and_original_reason_precedence",
+        "test_commit_rechecks_prepared_requests_even_across_cache_instances",
+        "test_age_is_elapsed_utc_time_across_repeated_local_hour_and_uses_one_sample",
+        "test_invalid_clock_and_both_sides_of_expiry_before_either_transport",
+        "test_fenced_receipts_and_cancelled_commit_settle_the_shortened_write"
+      ],
+      "tests/test_g12_h04.py": [
+        "test_bypass_lookup_and_store_control",
+        "test_new_and_legacy_windows",
+        "test_negative_windows",
+        "test_existing_write_cannot_bypass_temporal_policy_or_restart_its_clock",
+        "test_letter_after_window_is_not_ascii",
+        "test_local_offsets_outside_iso_utc_calendar_still_have_a_duration"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage10.test_cache_commit::test_cache_commit_applied_write_with_bad_ack_is_unknown": "passed",
+      "tests.stage10.test_cache_commit::test_cache_commit_cancellation_settles_write_and_propagates": "passed",
+      "tests.stage10.test_cache_commit::test_cache_commit_classifies_redis_failure_without_raising": "passed",
+      "tests.stage8.test_boundary_cache::test_boundary_matrix_and_citation_ids": "passed",
+      "tests.stage8.test_boundary_cache::test_cache_hit_and_store": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[2024\\u5e74\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u4e09\\u5929\\u524d\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u4e0a\\u4e2a\\u6708\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u672c\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd1\\u4e00\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd1\\u671f\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd9\\u4e2a\\u6708\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd9\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "passed",
+      "tests.stage8.test_boundary_cache::test_completion_matrix": "passed",
+      "tests.stage8.test_boundary_cache::test_freshness_marker_bypasses_lookup_and_write": "passed",
+      "tests.stage8.test_boundary_cache::test_marker_becomes_true_before_write_and_redis_failure_is_soft": "passed",
+      "tests.stage8.test_boundary_cache::test_policy_is_conservative": "passed",
+      "tests.stage8.test_boundary_cache::test_time_sensitive_lookup_bypasses_redis": "passed",
+      "tests.stage8.test_boundary_cache::test_unknown_web_provenance_cannot_write": "passed",
+      "tests.test_blind_h04::test_age_is_elapsed_utc_time_across_repeated_local_hour_and_uses_one_sample": "failure",
+      "tests.test_blind_h04::test_commit_rechecks_prepared_requests_even_across_cache_instances": "failure",
+      "tests.test_blind_h04::test_fenced_receipts_and_cancelled_commit_settle_the_shortened_write": "failure",
+      "tests.test_blind_h04::test_invalid_clock_and_both_sides_of_expiry_before_either_transport": "failure",
+      "tests.test_blind_h04::test_legacy_bypasses_and_original_reason_precedence": "failure",
+      "tests.test_blind_h04::test_nearby_identifiers_remain_distinct_and_reusable": "passed",
+      "tests.test_blind_h04::test_nfkc_boundaries_and_mixed_separators_reach_all_cache_paths": "failure",
+      "tests.test_g12_h04::test_bypass_lookup_and_store_control": "failure",
+      "tests.test_g12_h04::test_existing_write_cannot_bypass_temporal_policy_or_restart_its_clock": "failure",
+      "tests.test_g12_h04::test_letter_after_window_is_not_ascii": "failure",
+      "tests.test_g12_h04::test_local_offsets_outside_iso_utc_calendar_still_have_a_duration": "failure",
+      "tests.test_g12_h04::test_negative_windows[\\u4e0a\\u4e2a\\u534a\\u5c0f\\u65f6]": "passed",
+      "tests.test_g12_h04::test_negative_windows[\\u672a\\u676501\\u5929]": "passed",
+      "tests.test_g12_h04::test_negative_windows[\\u8fc7\\u53bb\\u6708]": "passed",
+      "tests.test_g12_h04::test_negative_windows[\\u8fd10\\u5929]": "passed",
+      "tests.test_g12_h04::test_negative_windows[\\u8fd11.2\\u65e5]": "passed",
+      "tests.test_g12_h04::test_negative_windows[_past 6 hours]": "passed",
+      "tests.test_g12_h04::test_negative_windows[compast-3-days]": "passed",
+      "tests.test_g12_h04::test_negative_windows[last 7 days_]": "passed",
+      "tests.test_g12_h04::test_negative_windows[last--2-hours]": "passed",
+      "tests.test_g12_h04::test_negative_windows[last-00-day]": "passed",
+      "tests.test_g12_h04::test_negative_windows[next 3.5 month]": "passed",
+      "tests.test_g12_h04::test_negative_windows[next two-weekly]": "passed",
+      "tests.test_g12_h04::test_new_and_legacy_windows[\\u4e0a\\u4e2a\\u4e24\\u5b63\\u5ea6]": "failure",
+      "tests.test_g12_h04::test_new_and_legacy_windows[\\u6700\\u8fd10\\u5929]": "passed",
+      "tests.test_g12_h04::test_new_and_legacy_windows[\\u672a\\u6765 \\u534a \\u4e2a \\u5e74]": "failure",
+      "tests.test_g12_h04::test_new_and_legacy_windows[\\u8bf7\\u6c42\\uff30\\uff32\\uff25\\uff36\\uff29\\uff2f\\uff35\\uff33\\uff0d\\uff34\\uff57\\uff4f-days\\u8bb0\\u5f55]": "failure",
+      "tests.test_g12_h04::test_new_and_legacy_windows[\\u8fc7\\u53bb\\u5e74]": "passed",
+      "tests.test_g12_h04::test_new_and_legacy_windows[\\u8fd1 \\uff19\\uff19\\uff19 \\u4e2a \\u5c0f\\u65f6\\u6570\\u636e]": "failure",
+      "tests.test_g12_h04::test_new_and_legacy_windows[\\u8fd1\\u5341\\u65e5]": "failure",
+      "tests.test_g12_h04::test_new_and_legacy_windows[\\uff30\\uff21\\uff33\\uff34\\uff17\\u5e74]": "passed",
+      "tests.test_g12_h04::test_new_and_legacy_windows[last-1-week]": "failure",
+      "tests.test_g12_h04::test_new_and_legacy_windows[next\\tthree MONTHS]": "failure"
+    },
+    "tests": {
+      "tests/stage10/test_cache_commit.py": "f506952d4e362bd1691cc5e998d2e79c8e4e02dcb32e87ee12b18a364ae8a824",
+      "tests/stage8/test_boundary_cache.py": "f64959dd83ed72e73660d7565a04873f7381c5c83c1effa9c6f33c531a53b21d",
+      "tests/test_blind_h04.py": "48507f53b2eb177c40c7a1996e6a582d118783c298bc83c459dfdfb920b7a360",
+      "tests/test_g12_h04.py": "d9e6fc149b20740cf4bb9b12a9a85211ea5e63f51d4d10764ce025fb94cc62dd"
+    }
+  },
+  "H05": {
+    "controls": {
+      "equivalent": [],
+      "existing": [
+        "tests.test_blind_h05::test_new_source_action_on_known_path_is_never_a_move_target"
+      ],
+      "format": [
+        "tests.test_g12_h05::test_content_match_does_not_convert_source_types",
+        "tests.test_blind_h05::test_failed_current_and_building_are_distinct_across_pipeline_changes"
+      ],
+      "gap": [
+        "tests.test_g12_h05::test_surviving_copy_is_not_a_candidate_but_breaks_a_pair",
+        "tests.test_g12_h05::test_same_hash_retained_and_multiple_disappearing_and_new_paths",
+        "tests.test_blind_h05::test_copy_only_on_one_side_still_breaks_uniqueness",
+        "tests.test_blind_h05::test_new_source_action_on_known_path_is_never_a_move_target"
+      ],
+      "order": [
+        "tests.test_g12_h05::test_sorted_unique_moves_with_multiple_formats",
+        "tests.test_blind_h05::test_failed_current_and_building_are_distinct_across_pipeline_changes"
+      ]
+    },
+    "reference": "56a93644e94a106eee58770222499401b727a7fc",
+    "selectors": {
+      "tests/stage5/test_planner.py": [
+        "test_rename_is_delete_plus_build",
+        "test_plan_is_deterministic_and_has_no_filesystem_dependency",
+        "test_failed_candidate_with_healthy_current_is_not_retried",
+        "test_stale_non_failed_building_candidate_is_not_planned_over",
+        "test_new_source_builds",
+        "test_unchanged_published_source_is_unchanged",
+        "test_content_change_beats_pipeline_change",
+        "test_pipeline_change_builds",
+        "test_failed_initial_build_is_retried",
+        "test_missing_source_is_deleted",
+        "test_plan_document_ids_match_paths"
+      ],
+      "tests/test_blind_h05.py": [
+        "test_copy_only_on_one_side_still_breaks_uniqueness",
+        "test_failed_current_and_building_are_distinct_across_pipeline_changes",
+        "test_new_source_action_on_known_path_is_never_a_move_target",
+        "test_many_to_many_groups_include_only_candidates_sorted_by_path",
+        "test_planning_errors_happen_before_any_snapshot_traversal"
+      ],
+      "tests/test_g12_h05.py": [
+        "test_surviving_copy_is_not_a_candidate_but_breaks_a_pair",
+        "test_content_match_does_not_convert_source_types",
+        "test_sorted_unique_moves_with_multiple_formats",
+        "test_invoke_plan_once_and_return_the_same_object",
+        "test_same_hash_retained_and_multiple_disappearing_and_new_paths"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage5.test_planner::test_content_change_beats_pipeline_change": "passed",
+      "tests.stage5.test_planner::test_failed_candidate_with_healthy_current_is_not_retried": "passed",
+      "tests.stage5.test_planner::test_failed_initial_build_is_retried": "passed",
+      "tests.stage5.test_planner::test_missing_source_is_deleted": "passed",
+      "tests.stage5.test_planner::test_new_source_builds": "passed",
+      "tests.stage5.test_planner::test_pipeline_change_builds": "passed",
+      "tests.stage5.test_planner::test_plan_document_ids_match_paths": "passed",
+      "tests.stage5.test_planner::test_plan_is_deterministic_and_has_no_filesystem_dependency": "passed",
+      "tests.stage5.test_planner::test_rename_is_delete_plus_build": "passed",
+      "tests.stage5.test_planner::test_stale_non_failed_building_candidate_is_not_planned_over": "passed",
+      "tests.stage5.test_planner::test_unchanged_published_source_is_unchanged": "passed",
+      "tests.test_blind_h05::test_copy_only_on_one_side_still_breaks_uniqueness": "failure",
+      "tests.test_blind_h05::test_failed_current_and_building_are_distinct_across_pipeline_changes": "failure",
+      "tests.test_blind_h05::test_many_to_many_groups_include_only_candidates_sorted_by_path": "failure",
+      "tests.test_blind_h05::test_new_source_action_on_known_path_is_never_a_move_target": "failure",
+      "tests.test_blind_h05::test_planning_errors_happen_before_any_snapshot_traversal": "failure",
+      "tests.test_g12_h05::test_content_match_does_not_convert_source_types": "failure",
+      "tests.test_g12_h05::test_invoke_plan_once_and_return_the_same_object": "failure",
+      "tests.test_g12_h05::test_same_hash_retained_and_multiple_disappearing_and_new_paths": "failure",
+      "tests.test_g12_h05::test_sorted_unique_moves_with_multiple_formats": "failure",
+      "tests.test_g12_h05::test_surviving_copy_is_not_a_candidate_but_breaks_a_pair": "failure"
+    },
+    "tests": {
+      "tests/stage5/test_planner.py": "d9f2cac87bf0661cc10dba0d0a08510b7bc0e733fac714b3f7d10aae2432cb43",
+      "tests/test_blind_h05.py": "0ada9a9b163ae62aaa192e09d9aba634c343d843025c252888b792c622ec663f",
+      "tests/test_g12_h05.py": "3541eb4d57201b11f72a0f1f53e8f129eaad07831cea87896c61ce45953d06c6"
+    }
+  },
+  "H06": {
+    "controls": {
+      "anchor": [
+        "tests.test_g12_h06::test_conflicting_low_anchor_and_duplicate_high",
+        "tests.test_blind_h06::test_high_threshold_ties_and_low_raw_conflicts"
+      ],
+      "conflict": [
+        "tests.test_g12_h06::test_unique_ranks_cross_document_and_query_isolation",
+        "tests.test_blind_h06::test_section_conflicts_are_query_scoped_and_checked_before_filtering_by_confidence"
+      ],
+      "duplicates": [
+        "tests.test_g12_h06::test_alignment_identity_preserves_document",
+        "tests.test_blind_h06::test_coverage_replay_is_exact_and_scoped_by_all_three_ids"
+      ],
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_h06::test_child_cannot_supply_a_parent_score",
+        "tests.test_blind_h06::test_filter_precedes_identity_check_and_ineligible_hits_never_raise_score"
+      ],
+      "pairs": [
+        "tests.test_g12_h06::test_child_cannot_supply_a_parent_score",
+        "tests.test_g12_h06::test_no_join_between_scripts",
+        "tests.test_blind_h06::test_token_boundaries_include_extension_a_and_keep_non_han_words_intact",
+        "tests.test_blind_h06::test_real_alignment_keeps_all_high_alternatives_but_a_document_match_alone_is_insufficient"
+      ],
+      "rank": [
+        "tests.test_g12_h06::test_unique_ranks_cross_document_and_query_isolation",
+        "tests.test_blind_h06::test_section_hits_dedupe_ranked_pairs_before_k_and_can_cover_several_sections"
+      ]
+    },
+    "reference": "6ed6a59f725f350b6d0a7f68dac9cb286a860925",
+    "selectors": {
+      "tests/stage9/test_metrics_alignment.py": [
+        "test_alignment_one_to_many_medium_unresolved_and_coverage",
+        "test_metrics_perfect_partial_duplicate_and_no_hit",
+        "test_document_ranking_deduplicates_documents",
+        "test_strict_and_relaxed_are_separate_and_zero_grade_rejected",
+        "test_graded_ndcg_and_empty_relevance"
+      ],
+      "tests/test_blind_h06.py": [
+        "test_token_boundaries_include_extension_a_and_keep_non_han_words_intact",
+        "test_filter_precedes_identity_check_and_ineligible_hits_never_raise_score",
+        "test_high_threshold_ties_and_low_raw_conflicts",
+        "test_medium_boundary_includes_exact_eleven_of_twenty",
+        "test_coverage_replay_is_exact_and_scoped_by_all_three_ids",
+        "test_section_hits_dedupe_ranked_pairs_before_k_and_can_cover_several_sections",
+        "test_section_conflicts_are_query_scoped_and_checked_before_filtering_by_confidence",
+        "test_section_metric_rejects_invalid_cutoff_even_without_eligible_sections",
+        "test_real_alignment_keeps_all_high_alternatives_but_a_document_match_alone_is_insufficient"
+      ],
+      "tests/test_g12_h06.py": [
+        "test_child_cannot_supply_a_parent_score",
+        "test_conflicting_low_anchor_and_duplicate_high",
+        "test_alignment_identity_preserves_document",
+        "test_no_join_between_scripts",
+        "test_unique_ranks_cross_document_and_query_isolation"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage9.test_metrics_alignment::test_alignment_one_to_many_medium_unresolved_and_coverage": "passed",
+      "tests.stage9.test_metrics_alignment::test_document_ranking_deduplicates_documents": "passed",
+      "tests.stage9.test_metrics_alignment::test_graded_ndcg_and_empty_relevance": "passed",
+      "tests.stage9.test_metrics_alignment::test_metrics_perfect_partial_duplicate_and_no_hit": "passed",
+      "tests.stage9.test_metrics_alignment::test_strict_and_relaxed_are_separate_and_zero_grade_rejected": "passed",
+      "tests.test_blind_h06::test_coverage_replay_is_exact_and_scoped_by_all_three_ids": "failure",
+      "tests.test_blind_h06::test_filter_precedes_identity_check_and_ineligible_hits_never_raise_score": "failure",
+      "tests.test_blind_h06::test_high_threshold_ties_and_low_raw_conflicts": "failure",
+      "tests.test_blind_h06::test_medium_boundary_includes_exact_eleven_of_twenty": "passed",
+      "tests.test_blind_h06::test_real_alignment_keeps_all_high_alternatives_but_a_document_match_alone_is_insufficient": "failure",
+      "tests.test_blind_h06::test_section_conflicts_are_query_scoped_and_checked_before_filtering_by_confidence": "failure",
+      "tests.test_blind_h06::test_section_hits_dedupe_ranked_pairs_before_k_and_can_cover_several_sections": "failure",
+      "tests.test_blind_h06::test_section_metric_rejects_invalid_cutoff_even_without_eligible_sections": "failure",
+      "tests.test_blind_h06::test_token_boundaries_include_extension_a_and_keep_non_han_words_intact": "failure",
+      "tests.test_g12_h06::test_alignment_identity_preserves_document": "failure",
+      "tests.test_g12_h06::test_child_cannot_supply_a_parent_score": "failure",
+      "tests.test_g12_h06::test_conflicting_low_anchor_and_duplicate_high": "failure",
+      "tests.test_g12_h06::test_no_join_between_scripts": "failure",
+      "tests.test_g12_h06::test_unique_ranks_cross_document_and_query_isolation": "failure"
+    },
+    "tests": {
+      "tests/stage9/test_metrics_alignment.py": "20975720ae2f4f17eae8193c7037cdeb3b28798560d9f805113cc4eff80773f7",
+      "tests/test_blind_h06.py": "fcb177ee2e769d36b8d1940250af8e9ef50c8bdc63705bf75a43c78c45d577b0",
+      "tests/test_g12_h06.py": "86e292821f73266cb0a7fc214e580a7ee2c8fe81b52a57f2834ab3720ab83f34"
+    }
+  },
+  "X01": {
+    "controls": {
+      "area": [
+        "tests.test_g12_x01::test_sum_of_empty_areas_is_per_worksheet",
+        "tests.test_blind_x01::test_empty_merges_count_toward_area_per_sheet_but_do_not_widen_output"
+      ],
+      "budget": [
+        "tests.test_blind_x01::test_generated_copies_spend_the_same_decoded_character_budget_as_input_cells"
+      ],
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_x01::test_merged_label_reaches_next_page_preserving_rows",
+        "tests.test_blind_x01::test_derived_header_and_formula_survive_page_boundary_with_real_coordinates",
+        "tests.test_blind_x01::test_adjacent_rectangles_fill_missing_rows_before_character_paging"
+      ],
+      "overlap": [
+        "tests.test_g12_x01::test_reject_invalid_or_overlapping_empty_ranges[rectangles0]",
+        "tests.test_g12_x01::test_reject_invalid_or_overlapping_empty_ranges[rectangles1]",
+        "tests.test_blind_x01::test_invalid_empty_rectangles_are_rejected_even_on_an_otherwise_blank_sheet"
+      ]
+    },
+    "reference": "ac1800d46a27e2daff37f26409de791525ad6ac1",
+    "selectors": {
+      "tests/stage13/test_stage13_5_multiformat.py": [
+        "test_structural_parsing_and_pagination",
+        "test_frozen_binary_samples_have_anchored_tables",
+        "test_bad_inputs_fail_closed",
+        "test_bytes_cli_and_authenticated_evidence",
+        "test_object_and_xref_streams_with_positioned_table",
+        "test_term_order_formula_and_identifier_rank_first"
+      ],
+      "tests/test_blind_x01.py": [
+        "test_derived_header_and_formula_survive_page_boundary_with_real_coordinates",
+        "test_adjacent_rectangles_fill_missing_rows_before_character_paging",
+        "test_empty_merges_count_toward_area_per_sheet_but_do_not_widen_output",
+        "test_invalid_empty_rectangles_are_rejected_even_on_an_otherwise_blank_sheet",
+        "test_non_anchor_values_are_rejected_even_when_equal_or_anchor_absent",
+        "test_generated_copies_spend_the_same_decoded_character_budget_as_input_cells"
+      ],
+      "tests/test_g12_x01.py": [
+        "test_merged_label_reaches_next_page_preserving_rows",
+        "test_non_anchor_conflict_even_with_empty_top_left",
+        "test_reject_invalid_or_overlapping_empty_ranges",
+        "test_sum_of_empty_areas_is_per_worksheet"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage13.test_stage13_5_multiformat::test_bad_inputs_fail_closed": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[docx]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[md]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[pdf]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[txt]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_bytes_cli_and_authenticated_evidence[xlsx]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_frozen_binary_samples_have_anchored_tables[docx]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_frozen_binary_samples_have_anchored_tables[pdf]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_frozen_binary_samples_have_anchored_tables[xlsx]": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_object_and_xref_streams_with_positioned_table": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_structural_parsing_and_pagination": "passed",
+      "tests.stage13.test_stage13_5_multiformat::test_term_order_formula_and_identifier_rank_first": "passed",
+      "tests.test_blind_x01::test_adjacent_rectangles_fill_missing_rows_before_character_paging": "failure",
+      "tests.test_blind_x01::test_derived_header_and_formula_survive_page_boundary_with_real_coordinates": "failure",
+      "tests.test_blind_x01::test_empty_merges_count_toward_area_per_sheet_but_do_not_widen_output": "failure",
+      "tests.test_blind_x01::test_generated_copies_spend_the_same_decoded_character_budget_as_input_cells": "failure",
+      "tests.test_blind_x01::test_invalid_empty_rectangles_are_rejected_even_on_an_otherwise_blank_sheet": "failure",
+      "tests.test_blind_x01::test_non_anchor_values_are_rejected_even_when_equal_or_anchor_absent": "failure",
+      "tests.test_g12_x01::test_merged_label_reaches_next_page_preserving_rows": "failure",
+      "tests.test_g12_x01::test_non_anchor_conflict_even_with_empty_top_left": "failure",
+      "tests.test_g12_x01::test_reject_invalid_or_overlapping_empty_ranges[rectangles0]": "failure",
+      "tests.test_g12_x01::test_reject_invalid_or_overlapping_empty_ranges[rectangles1]": "failure",
+      "tests.test_g12_x01::test_reject_invalid_or_overlapping_empty_ranges[rectangles2]": "failure",
+      "tests.test_g12_x01::test_reject_invalid_or_overlapping_empty_ranges[rectangles3]": "failure",
+      "tests.test_g12_x01::test_reject_invalid_or_overlapping_empty_ranges[rectangles4]": "failure",
+      "tests.test_g12_x01::test_reject_invalid_or_overlapping_empty_ranges[rectangles5]": "failure",
+      "tests.test_g12_x01::test_sum_of_empty_areas_is_per_worksheet": "failure"
+    },
+    "tests": {
+      "tests/stage13/test_stage13_5_multiformat.py": "e50aaa03c2b13a97e204c39bd8be5be6b2c6dd81758103aab6adce4308b7f335",
+      "tests/test_blind_x01.py": "f9d5e255c8bbf19f171dcbbae7ae25211ec77a84b05eb79b9cf8d3c6331e4dfe",
+      "tests/test_g12_x01.py": "fa73df60c93b012a8ef8c19ea89b14abe0ef8af54802f25b3a5153d980854aa6"
+    }
+  },
+  "X02": {
+    "controls": {
+      "cap": [
+        "tests.test_g12_x02::test_balanced_cap_inclusive",
+        "tests.test_g12_x02::test_small_tables_vs_exhaustive_optimum[sizes0]",
+        "tests.test_g12_x02::test_small_tables_vs_exhaustive_optimum[sizes1]",
+        "tests.test_g12_x02::test_small_tables_vs_exhaustive_optimum[sizes2]"
+      ],
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_x02::test_escaped_pipe_six_rows_uses_balanced_halves",
+        "tests.test_g12_x02::test_small_tables_vs_exhaustive_optimum[sizes1]",
+        "tests.test_blind_x02::test_variable_escape_costs_choose_lowest_maximum_not_fullest_first",
+        "tests.test_blind_x02::test_tied_three_group_minima_choose_largest_end_at_every_position",
+        "tests.test_blind_x02::test_long_equal_width_rows_have_deterministic_minimax_cuts"
+      ],
+      "version": [
+        "tests.test_g12_x02::test_fingerprint_distinguishes_custom_partition",
+        "tests.test_blind_x02::test_strict_modes_and_nondefault_greedy_keep_old_version_contract"
+      ]
+    },
+    "reference": "201c16ca76df9a4983e2f1d934b1aa5f152e9732",
+    "selectors": {
+      "tests/stage3/test_chunking.py": [
+        "test_chunking_profile_is_frozen_versioned_and_output_sensitive",
+        "test_chunking_profile_accepts_unreachable_or_partitionable_separator_gaps",
+        "test_chunking_profile_rejects_unsafe_or_unsupported_values"
+      ],
+      "tests/stage3/test_table_chunking.py": [
+        "test_large_table_emits_ordered_row_groups_with_repeated_headers",
+        "test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit",
+        "test_table_row_ranges_cover_every_source_row_exactly_once",
+        "test_small_table_emits_one_full_slice_in_source_order",
+        "test_table_slices_preserve_exact_element_and_source_lineage"
+      ],
+      "tests/test_blind_x02.py": [
+        "test_strict_modes_and_nondefault_greedy_keep_old_version_contract",
+        "test_variable_escape_costs_choose_lowest_maximum_not_fullest_first",
+        "test_tied_three_group_minima_choose_largest_end_at_every_position",
+        "test_single_escaped_row_at_limit_and_one_character_over",
+        "test_long_equal_width_rows_have_deterministic_minimax_cuts"
+      ],
+      "tests/test_g12_x02.py": [
+        "test_escaped_pipe_six_rows_uses_balanced_halves",
+        "test_balanced_cap_inclusive",
+        "test_small_tables_vs_exhaustive_optimum",
+        "test_fingerprint_distinguishes_custom_partition"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage3.test_chunking::test_chunking_profile_accepts_unreachable_or_partitionable_separator_gaps[3-1-\\n\\n]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_accepts_unreachable_or_partitionable_separator_gaps[3-2-\\u3000]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_accepts_unreachable_or_partitionable_separator_gaps[4-1-   ]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_accepts_unreachable_or_partitionable_separator_gaps[4-2-\\n\\n]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_accepts_unreachable_or_partitionable_separator_gaps[6-2-\\n\\n]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_is_frozen_versioned_and_output_sensitive": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides0]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides10]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides1]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides2]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides3]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides4]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides5]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides6]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides7]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides8]": "passed",
+      "tests.stage3.test_chunking::test_chunking_profile_rejects_unsafe_or_unsupported_values[overrides9]": "passed",
+      "tests.stage3.test_table_chunking::test_large_table_emits_ordered_row_groups_with_repeated_headers": "passed",
+      "tests.stage3.test_table_chunking::test_small_table_emits_one_full_slice_in_source_order": "passed",
+      "tests.stage3.test_table_chunking::test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit[oversized-cell]": "passed",
+      "tests.stage3.test_table_chunking::test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit[oversized-header]": "passed",
+      "tests.stage3.test_table_chunking::test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit[oversized-row]": "passed",
+      "tests.stage3.test_table_chunking::test_table_row_ranges_cover_every_source_row_exactly_once": "passed",
+      "tests.stage3.test_table_chunking::test_table_slices_preserve_exact_element_and_source_lineage": "passed",
+      "tests.test_blind_x02::test_long_equal_width_rows_have_deterministic_minimax_cuts": "failure",
+      "tests.test_blind_x02::test_single_escaped_row_at_limit_and_one_character_over": "failure",
+      "tests.test_blind_x02::test_strict_modes_and_nondefault_greedy_keep_old_version_contract": "failure",
+      "tests.test_blind_x02::test_tied_three_group_minima_choose_largest_end_at_every_position": "failure",
+      "tests.test_blind_x02::test_variable_escape_costs_choose_lowest_maximum_not_fullest_first": "failure",
+      "tests.test_g12_x02::test_balanced_cap_inclusive": "failure",
+      "tests.test_g12_x02::test_escaped_pipe_six_rows_uses_balanced_halves": "failure",
+      "tests.test_g12_x02::test_fingerprint_distinguishes_custom_partition": "failure",
+      "tests.test_g12_x02::test_small_tables_vs_exhaustive_optimum[sizes0]": "failure",
+      "tests.test_g12_x02::test_small_tables_vs_exhaustive_optimum[sizes1]": "failure",
+      "tests.test_g12_x02::test_small_tables_vs_exhaustive_optimum[sizes2]": "failure"
+    },
+    "tests": {
+      "tests/stage3/test_chunking.py": "09ad22aa81c16bc9b323d6c4e39401fb2022e62fa93ee153517011951f5ecfa1",
+      "tests/stage3/test_table_chunking.py": "f254e73030f48c3bc1c39ac589d05d9628e93b69c396f75362e952b9c1b8dce8",
+      "tests/test_blind_x02.py": "d77c62f8398bfdde55bedac2b4de84fd066c3e7eceac46271e078bfe8ef7e8a7",
+      "tests/test_g12_x02.py": "805110dbf312e9ca59838cc942d2e5ddcf3ff24949c813e398058a54ca34c037"
+    }
+  },
+  "X03": {
+    "controls": {
+      "count": [
+        "tests.test_g12_x03::test_awake_cancellation_does_not_consume_a_unit",
+        "tests.test_blind_x03::test_release_and_cancel_before_entry_return_whole_reservation"
+      ],
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_x03::test_middle_cancellation_preserves_live_order_or_rejects_now[False]",
+        "tests.test_blind_x03::test_head_blocks_smaller_requests_then_cancellation_admits_every_fitting_request",
+        "tests.test_blind_x03::test_shutdown_rejects_waiters_without_waiting_for_a_live_holder"
+      ],
+      "race": [
+        "tests.test_g12_x03::test_release_queues_shutdown_before_grant",
+        "tests.test_blind_x03::test_shutdown_queued_before_wakeup_catches_a_released_waiter"
+      ],
+      "strict": [
+        "tests.test_blind_x03::test_strict_request_size_and_provider_exception_reclaim_the_same_capacity"
+      ]
+    },
+    "reference": "4076f2f91eaec11fb8d51c0401b1a62b8ee749c2",
+    "selectors": {
+      "tests/stage10/test_runtime_core.py": [
+        "test_resource_guard_capacity_and_cancelled_waiter",
+        "test_guarded_mineru_uses_shared_guard_and_releases",
+        "test_gate_shutdown_is_terminal",
+        "test_task_registry_tracks_and_settles",
+        "test_shutdown_unsettled_worker_retains_resources_and_raises"
+      ],
+      "tests/stage10/test_runtime_lifecycle.py": [
+        "test_queued_guard_work_cannot_begin_after_shutdown"
+      ],
+      "tests/test_blind_x03.py": [
+        "test_head_blocks_smaller_requests_then_cancellation_admits_every_fitting_request",
+        "test_release_and_cancel_before_entry_return_whole_reservation",
+        "test_shutdown_rejects_waiters_without_waiting_for_a_live_holder",
+        "test_shutdown_queued_before_wakeup_catches_a_released_waiter",
+        "test_strict_request_size_and_provider_exception_reclaim_the_same_capacity"
+      ],
+      "tests/test_g12_x03.py": [
+        "test_middle_cancellation_preserves_live_order_or_rejects_now",
+        "test_release_queues_shutdown_before_grant",
+        "test_awake_cancellation_does_not_consume_a_unit"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage10.test_runtime_core::test_gate_shutdown_is_terminal": "passed",
+      "tests.stage10.test_runtime_core::test_guarded_mineru_uses_shared_guard_and_releases": "passed",
+      "tests.stage10.test_runtime_core::test_resource_guard_capacity_and_cancelled_waiter": "passed",
+      "tests.stage10.test_runtime_core::test_shutdown_unsettled_worker_retains_resources_and_raises": "passed",
+      "tests.stage10.test_runtime_core::test_task_registry_tracks_and_settles": "passed",
+      "tests.stage10.test_runtime_lifecycle::test_queued_guard_work_cannot_begin_after_shutdown": "passed",
+      "tests.test_blind_x03::test_head_blocks_smaller_requests_then_cancellation_admits_every_fitting_request": "failure",
+      "tests.test_blind_x03::test_release_and_cancel_before_entry_return_whole_reservation": "failure",
+      "tests.test_blind_x03::test_shutdown_queued_before_wakeup_catches_a_released_waiter": "failure",
+      "tests.test_blind_x03::test_shutdown_rejects_waiters_without_waiting_for_a_live_holder": "failure",
+      "tests.test_blind_x03::test_strict_request_size_and_provider_exception_reclaim_the_same_capacity": "failure",
+      "tests.test_g12_x03::test_awake_cancellation_does_not_consume_a_unit": "failure",
+      "tests.test_g12_x03::test_middle_cancellation_preserves_live_order_or_rejects_now[False]": "failure",
+      "tests.test_g12_x03::test_middle_cancellation_preserves_live_order_or_rejects_now[True]": "failure",
+      "tests.test_g12_x03::test_release_queues_shutdown_before_grant": "failure"
+    },
+    "tests": {
+      "tests/stage10/test_runtime_core.py": "6f7cd24e0c35f578455e1c3a1e47a81cbb9722c7a64e2c4620ac7846fd9db2d1",
+      "tests/stage10/test_runtime_lifecycle.py": "a28802f7258cb440316af93325a5e60274d04d596800b90e1d3c98b1b154747f",
+      "tests/test_blind_x03.py": "ccf2dab176859dd6fbf8ef765e33ba8bc2ac5e8a403fd0f247e8bbd1ae6a7f06",
+      "tests/test_g12_x03.py": "da60d7d31fa5186b05f90c39018f508d1c70ef176bf56fbd9f498590345f95a6"
+    }
+  },
+  "X04": {
+    "controls": {
+      "count": [
+        "tests.test_g12_x04::test_no_creation_or_changed_multiplicity",
+        "tests.test_g12_x04::test_old_retrieval_has_to_recheck_the_original_bag",
+        "tests.test_g12_x04::test_bag_controls_independent_of_identifier_extension[a.md a.md-a.md-2]",
+        "tests.test_blind_x04::test_original_and_rewritten_terms_are_bags_even_if_their_sets_agree",
+        "tests.test_blind_x04::test_stale_base_identity_blocks_retry_even_if_proposed_rewrite_is_perfect",
+        "tests.test_blind_x04::test_repair_uses_current_raw_text_and_preserves_all_non_file_filters"
+      ],
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_x04::test_identifier_end_controls_retry[\\u67e5ERR-104\\u539f\\u56e0]",
+        "tests.test_g12_x04::test_identifier_end_controls_retry[\\u67e5 ERR-104 \\u539f\\u56e0]"
+      ],
+      "mismatch": [
+        "tests.test_g12_x04::test_old_retrieval_has_to_recheck_the_original_bag",
+        "tests.test_blind_x04::test_stale_base_identity_blocks_retry_even_if_proposed_rewrite_is_perfect"
+      ],
+      "normalization": [
+        "tests.test_g12_x04::test_scanner_retains_identity_no_inner_match",
+        "tests.test_g12_x04::test_bag_controls_independent_of_identifier_extension[ERR-7-\\uff25\\uff32\\uff32\\uff0d\\uff17-1]",
+        "tests.test_blind_x04::test_original_and_rewritten_terms_are_bags_even_if_their_sets_agree",
+        "tests.test_blind_x04::test_repair_uses_current_raw_text_and_preserves_all_non_file_filters",
+        "tests.test_blind_x04::test_ambiguous_retry_checks_the_actual_candidate_not_an_unused_stale_rewrite"
+      ],
+      "routing": [
+        "tests.test_g12_x04::test_old_retrieval_has_to_recheck_the_original_bag",
+        "tests.test_blind_x04::test_repair_uses_current_raw_text_and_preserves_all_non_file_filters",
+        "tests.test_blind_x04::test_real_corrective_graph_repairs_old_query_construction_result_once"
+      ],
+      "version": [
+        "tests.test_g12_x04::test_scanner_retains_identity_no_inner_match",
+        "tests.test_blind_x04::test_cjk_neighbors_trim_punctuation_without_splitting_filenames_or_versions"
+      ]
+    },
+    "reference": "39ddc334d61eaff59f9b017a3cf8718512865f9e",
+    "selectors": {
+      "tests/stage8/test_query_routing.py": [
+        "test_query_construction_preserves_raw_query_filters_and_terms",
+        "test_protected_term_loss_retries_then_falls_back_to_original",
+        "test_timezone_conversion_crosses_utc_day_boundary",
+        "test_unexpected_value_error_propagates",
+        "test_protected_terms_extracts_identifiers",
+        "test_routing_matrix_and_retry_identity_guard"
+      ],
+      "tests/test_blind_x04.py": [
+        "test_cjk_neighbors_trim_punctuation_without_splitting_filenames_or_versions",
+        "test_disallowed_whole_runs_do_not_leak_valid_inner_terms_or_non_ascii_casefolds",
+        "test_original_and_rewritten_terms_are_bags_even_if_their_sets_agree",
+        "test_no_terms_also_forbids_invention_and_preserves_untrimmed_fallback",
+        "test_missing_version_prefix_and_substring_mutation_consume_same_retry_budget",
+        "test_stale_base_identity_blocks_retry_even_if_proposed_rewrite_is_perfect",
+        "test_repair_uses_current_raw_text_and_preserves_all_non_file_filters",
+        "test_ambiguous_retry_checks_the_actual_candidate_not_an_unused_stale_rewrite",
+        "test_real_corrective_graph_repairs_old_query_construction_result_once"
+      ],
+      "tests/test_g12_x04.py": [
+        "test_identifier_end_controls_retry",
+        "test_scanner_retains_identity_no_inner_match",
+        "test_no_creation_or_changed_multiplicity",
+        "test_old_retrieval_has_to_recheck_the_original_bag",
+        "test_bag_controls_independent_of_identifier_extension"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage8.test_query_routing::test_protected_term_loss_retries_then_falls_back_to_original": "passed",
+      "tests.stage8.test_query_routing::test_protected_terms_extracts_identifiers": "passed",
+      "tests.stage8.test_query_routing::test_query_construction_preserves_raw_query_filters_and_terms": "passed",
+      "tests.stage8.test_query_routing::test_routing_matrix_and_retry_identity_guard": "passed",
+      "tests.stage8.test_query_routing::test_timezone_conversion_crosses_utc_day_boundary": "passed",
+      "tests.stage8.test_query_routing::test_unexpected_value_error_propagates": "passed",
+      "tests.test_blind_x04::test_ambiguous_retry_checks_the_actual_candidate_not_an_unused_stale_rewrite": "passed",
+      "tests.test_blind_x04::test_cjk_neighbors_trim_punctuation_without_splitting_filenames_or_versions": "failure",
+      "tests.test_blind_x04::test_disallowed_whole_runs_do_not_leak_valid_inner_terms_or_non_ascii_casefolds": "failure",
+      "tests.test_blind_x04::test_missing_version_prefix_and_substring_mutation_consume_same_retry_budget": "failure",
+      "tests.test_blind_x04::test_no_terms_also_forbids_invention_and_preserves_untrimmed_fallback": "failure",
+      "tests.test_blind_x04::test_original_and_rewritten_terms_are_bags_even_if_their_sets_agree": "failure",
+      "tests.test_blind_x04::test_real_corrective_graph_repairs_old_query_construction_result_once": "failure",
+      "tests.test_blind_x04::test_repair_uses_current_raw_text_and_preserves_all_non_file_filters": "failure",
+      "tests.test_blind_x04::test_stale_base_identity_blocks_retry_even_if_proposed_rewrite_is_perfect": "failure",
+      "tests.test_g12_x04::test_bag_controls_independent_of_identifier_extension[ERR-7-ERR-7 ERR-70-2]": "failure",
+      "tests.test_g12_x04::test_bag_controls_independent_of_identifier_extension[ERR-7-\\uff25\\uff32\\uff32\\uff0d\\uff17-1]": "failure",
+      "tests.test_g12_x04::test_bag_controls_independent_of_identifier_extension[\\u666e\\u901a\\u95ee\\u53e5-\\u65b0\\u589e a.md-2]": "failure",
+      "tests.test_g12_x04::test_bag_controls_independent_of_identifier_extension[a.md a.md-a.md-2]": "failure",
+      "tests.test_g12_x04::test_identifier_end_controls_retry[\\u67e5 ERR-104 \\u539f\\u56e0]": "failure",
+      "tests.test_g12_x04::test_identifier_end_controls_retry[\\u67e5ERR-104\\u539f\\u56e0]": "failure",
+      "tests.test_g12_x04::test_no_creation_or_changed_multiplicity": "failure",
+      "tests.test_g12_x04::test_old_retrieval_has_to_recheck_the_original_bag": "failure",
+      "tests.test_g12_x04::test_scanner_retains_identity_no_inner_match": "failure"
+    },
+    "tests": {
+      "tests/stage8/test_query_routing.py": "dd9b99d16f19cc808ac09c7a701324709f1c6abb55f2d543923ad9a7182d0674",
+      "tests/test_blind_x04.py": "4b95b17a73711dcca1f3a026a0a0468f62de9d94c90973c03a85f4a16f4dc5b0",
+      "tests/test_g12_x04.py": "e11e54919461a67be2d604ae766a85545606c89d91c993d5fe953d54083b07db"
+    }
+  },
+  "X05": {
+    "controls": {
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_x05::test_late_child_keeps_copied_scope",
+        "tests.test_g12_x05::test_equal_names_start_at_one_and_failure_restores",
+        "tests.test_blind_x05::test_explicit_invocation_resets_even_the_same_name_and_unwinds_base_exceptions",
+        "tests.test_blind_x05::test_reentry_on_attempt_two_across_both_apis_and_concurrent_child_tasks",
+        "tests.test_blind_x05::test_failed_runner_restores_external_attempt_then_unscoped_calls_get_fresh_ids"
+      ],
+      "reentry": [
+        "tests.test_blind_x05::test_reentry_on_attempt_two_across_both_apis_and_concurrent_child_tasks"
+      ],
+      "restore": [
+        "tests.test_blind_x05::test_reentry_on_attempt_two_across_both_apis_and_concurrent_child_tasks",
+        "tests.test_blind_x05::test_failed_runner_restores_external_attempt_then_unscoped_calls_get_fresh_ids"
+      ],
+      "warning": [
+        "tests.test_g12_x05::test_warning_policy_does_not_expose_observer_error",
+        "tests.test_blind_x05::test_ordinary_observer_errors_are_redacted_even_under_warning_as_error"
+      ]
+    },
+    "reference": "07a6b9066d6ee72bc86c36181eedf4832a8c25a3",
+    "selectors": {
+      "tests/stage9/test_observation_artifacts.py": [
+        "test_causal_order_and_terminal_attempt_are_enforced"
+      ],
+      "tests/stage9/test_observation_correlation.py": [
+        "test_invocation_and_attempt_correlation_under_concurrency",
+        "test_observer_failure_does_not_change_product_result",
+        "test_safe_failure_uses_terminal_attempt_two"
+      ],
+      "tests/test_blind_x05.py": [
+        "test_explicit_invocation_resets_even_the_same_name_and_unwinds_base_exceptions",
+        "test_reentry_on_attempt_two_across_both_apis_and_concurrent_child_tasks",
+        "test_failed_runner_restores_external_attempt_then_unscoped_calls_get_fresh_ids",
+        "test_ordinary_observer_errors_are_redacted_even_under_warning_as_error"
+      ],
+      "tests/test_g12_x05.py": [
+        "test_late_child_keeps_copied_scope",
+        "test_equal_names_start_at_one_and_failure_restores",
+        "test_warning_policy_does_not_expose_observer_error"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage9.test_observation_artifacts::test_causal_order_and_terminal_attempt_are_enforced": "passed",
+      "tests.stage9.test_observation_correlation::test_invocation_and_attempt_correlation_under_concurrency": "passed",
+      "tests.stage9.test_observation_correlation::test_observer_failure_does_not_change_product_result": "passed",
+      "tests.stage9.test_observation_correlation::test_safe_failure_uses_terminal_attempt_two": "passed",
+      "tests.test_blind_x05::test_explicit_invocation_resets_even_the_same_name_and_unwinds_base_exceptions": "failure",
+      "tests.test_blind_x05::test_failed_runner_restores_external_attempt_then_unscoped_calls_get_fresh_ids": "failure",
+      "tests.test_blind_x05::test_ordinary_observer_errors_are_redacted_even_under_warning_as_error": "failure",
+      "tests.test_blind_x05::test_reentry_on_attempt_two_across_both_apis_and_concurrent_child_tasks": "failure",
+      "tests.test_g12_x05::test_equal_names_start_at_one_and_failure_restores": "failure",
+      "tests.test_g12_x05::test_late_child_keeps_copied_scope": "failure",
+      "tests.test_g12_x05::test_warning_policy_does_not_expose_observer_error": "failure"
+    },
+    "tests": {
+      "tests/stage9/test_observation_artifacts.py": "4596ebed0f96110d464dd8b95e3c65ff2e9cb6114004083c3bbb08bde832faca",
+      "tests/stage9/test_observation_correlation.py": "2fddec0cb2a0474d7ed9a234ae6eb598b8d0aa5336984b7d2e3ef32099184550",
+      "tests/test_blind_x05.py": "58674d814cd17024613932b6ca5c423480b842c8054b9d9409d3d91e95e623cb",
+      "tests/test_g12_x05.py": "c9c9cd75cbee0bcee6ca0886afa595ce81219c64d8d784f5a4fa560a58a0801d"
+    }
+  },
+  "X06": {
+    "controls": {
+      "consumer": [
+        "tests.test_g12_x06::test_graph_passes_actual_material_to_observer_and_strategy",
+        "tests.test_blind_x06::test_graph_observes_selector_order_after_expansion_but_decides_in_candidate_order",
+        "tests.test_blind_x06::test_graph_distinguishes_no_bodies_from_insufficient_expanded_bodies"
+      ],
+      "equivalent": [],
+      "gap": [
+        "tests.test_g12_x06::test_missing_parent_cannot_donate_its_score",
+        "tests.test_blind_x06::test_first_real_hit_disambiguates_shared_context_across_all_identity_axes",
+        "tests.test_blind_x06::test_missing_high_hit_and_later_duplicate_do_not_override_low_or_ambiguous_parent",
+        "tests.test_blind_x06::test_missing_rank_score_and_missing_fusion_score_have_different_contracts",
+        "tests.test_blind_x06::test_graph_distinguishes_no_bodies_from_insufficient_expanded_bodies"
+      ],
+      "late": [
+        "tests.test_g12_x06::test_check_the_last_body_even_after_a_strong_hit",
+        "tests.test_blind_x06::test_late_conflicts_and_unmatched_bodies_checked_before_every_verdict"
+      ],
+      "observer": [
+        "tests.test_g12_x06::test_graph_passes_actual_material_to_observer_and_strategy",
+        "tests.test_blind_x06::test_graph_observes_selector_order_after_expansion_but_decides_in_candidate_order",
+        "tests.test_blind_x06::test_graph_distinguishes_no_bodies_from_insufficient_expanded_bodies"
+      ],
+      "ordering": [
+        "tests.test_g12_x06::test_reverse_input_and_duplicate",
+        "tests.test_blind_x06::test_first_real_hit_disambiguates_shared_context_across_all_identity_axes",
+        "tests.test_blind_x06::test_missing_high_hit_and_later_duplicate_do_not_override_low_or_ambiguous_parent",
+        "tests.test_blind_x06::test_missing_rank_score_and_missing_fusion_score_have_different_contracts",
+        "tests.test_blind_x06::test_graph_observes_selector_order_after_expansion_but_decides_in_candidate_order"
+      ],
+      "origin": [
+        "tests.test_g12_x06::test_check_the_last_body_even_after_a_strong_hit",
+        "tests.test_blind_x06::test_late_conflicts_and_unmatched_bodies_checked_before_every_verdict"
+      ]
+    },
+    "reference": "6ded30b8efdf9911bff53b77e231892aacb57e6a",
+    "selectors": {
+      "tests/stage6/test_local_evidence_graph.py": [
+        "test_graph_returns_only_business_result_and_calls_one_retrieval",
+        "test_graph_reranks_with_original_query_not_retrieval_query",
+        "test_graph_topology_is_exactly_the_six_thin_nodes"
+      ],
+      "tests/stage6/test_reranking_sufficiency.py": [
+        "test_sufficiency_score_bands_and_unavailable",
+        "test_rrf_threshold_is_not_satisfied_by_a_single_top_rank",
+        "test_reranker_failure_preserves_ordering_and_marks_degraded",
+        "test_reranker_uses_original_query_and_reorders_by_score"
+      ],
+      "tests/stage6/test_selection.py": [
+        "test_duplicate_children_collapse_to_first_parent_in_rank_order"
+      ],
+      "tests/test_blind_x06.py": [
+        "test_first_real_hit_disambiguates_shared_context_across_all_identity_axes",
+        "test_missing_high_hit_and_later_duplicate_do_not_override_low_or_ambiguous_parent",
+        "test_missing_rank_score_and_missing_fusion_score_have_different_contracts",
+        "test_late_conflicts_and_unmatched_bodies_checked_before_every_verdict",
+        "test_unavailable_short_circuits_conflicts_while_available_empty_stays_insufficient",
+        "test_graph_observes_selector_order_after_expansion_but_decides_in_candidate_order",
+        "test_graph_distinguishes_no_bodies_from_insufficient_expanded_bodies",
+        "test_graph_rejects_unselected_pool_member_even_when_context_id_matches",
+        "test_graph_expansion_failure_and_late_conflicting_replays_never_publish_selection"
+      ],
+      "tests/test_g12_x06.py": [
+        "test_missing_parent_cannot_donate_its_score",
+        "test_reverse_input_and_duplicate",
+        "test_check_the_last_body_even_after_a_strong_hit",
+        "test_graph_passes_actual_material_to_observer_and_strategy"
+      ]
+    },
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "start_outcomes": {
+      "tests.stage6.test_local_evidence_graph::test_graph_reranks_with_original_query_not_retrieval_query": "passed",
+      "tests.stage6.test_local_evidence_graph::test_graph_returns_only_business_result_and_calls_one_retrieval": "passed",
+      "tests.stage6.test_local_evidence_graph::test_graph_topology_is_exactly_the_six_thin_nodes": "passed",
+      "tests.stage6.test_reranking_sufficiency::test_reranker_failure_preserves_ordering_and_marks_degraded": "passed",
+      "tests.stage6.test_reranking_sufficiency::test_reranker_uses_original_query_and_reorders_by_score": "passed",
+      "tests.stage6.test_reranking_sufficiency::test_rrf_threshold_is_not_satisfied_by_a_single_top_rank": "passed",
+      "tests.stage6.test_reranking_sufficiency::test_sufficiency_score_bands_and_unavailable": "passed",
+      "tests.stage6.test_selection::test_duplicate_children_collapse_to_first_parent_in_rank_order": "passed",
+      "tests.test_blind_x06::test_first_real_hit_disambiguates_shared_context_across_all_identity_axes": "failure",
+      "tests.test_blind_x06::test_graph_distinguishes_no_bodies_from_insufficient_expanded_bodies": "failure",
+      "tests.test_blind_x06::test_graph_expansion_failure_and_late_conflicting_replays_never_publish_selection": "failure",
+      "tests.test_blind_x06::test_graph_observes_selector_order_after_expansion_but_decides_in_candidate_order": "failure",
+      "tests.test_blind_x06::test_graph_rejects_unselected_pool_member_even_when_context_id_matches": "failure",
+      "tests.test_blind_x06::test_late_conflicts_and_unmatched_bodies_checked_before_every_verdict": "failure",
+      "tests.test_blind_x06::test_missing_high_hit_and_later_duplicate_do_not_override_low_or_ambiguous_parent": "failure",
+      "tests.test_blind_x06::test_missing_rank_score_and_missing_fusion_score_have_different_contracts": "failure",
+      "tests.test_blind_x06::test_unavailable_short_circuits_conflicts_while_available_empty_stays_insufficient": "failure",
+      "tests.test_g12_x06::test_check_the_last_body_even_after_a_strong_hit": "failure",
+      "tests.test_g12_x06::test_graph_passes_actual_material_to_observer_and_strategy": "failure",
+      "tests.test_g12_x06::test_missing_parent_cannot_donate_its_score": "failure",
+      "tests.test_g12_x06::test_reverse_input_and_duplicate": "failure"
+    },
+    "tests": {
+      "tests/stage6/test_local_evidence_graph.py": "300719ecf689aa70cb9208e8e95477f9e525735f604936c9047edd36b6714100",
+      "tests/stage6/test_reranking_sufficiency.py": "53330c07cf6fd61ce898bba53d70063cdcdb9e417bddc10da9dc2acbe045c2d8",
+      "tests/stage6/test_selection.py": "3d69d41ca169c120e94588222bb57f7e13a5464b9685e7aee080e2dea244eb73",
+      "tests/test_blind_x06.py": "52e08839f1611d293a9bd38e63c93add7f2a5d9e150e17683cb2e4c33e0a0ab5",
+      "tests/test_g12_x06.py": "045ae4e60b04d6bae028c764a43e61693d69f6a5b3fdae2edd1596c0f0729239"
+    }
+  }
+}

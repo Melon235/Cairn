@@ -2,6 +2,7 @@
 
 import json
 import os
+from collections.abc import Mapping
 from pathlib import Path
 
 from .code import snapshot, verify_repo
@@ -9,7 +10,7 @@ from .errors import CairnError, require
 from .git import ancestor, commit
 from .models import ProjectBinding, WorkspaceBinding, now
 from .safety import atomic_write, canonical, checked_id, digest, private_dir, safe_path
-from .store import Store
+from .store import Store, is_binding_path
 from .views import MAIN, channel_records
 
 
@@ -47,6 +48,13 @@ class Binding(ProjectBinding):
     def workspace(
         self, revision: str | None = None, *, check_code: bool = True
     ) -> WorkspaceBinding:
+        rev = revision or self.store.head()
+        return self._workspace_at(rev, self.store.read(rev), check_code=check_code)
+
+    def _workspace_at(
+        self, rev: str, files: Mapping[str, bytes], *, check_code: bool
+    ) -> WorkspaceBinding:
+        """Only accepts the immutable files just read by the owning service at rev."""
         root = self.repo
         verify_repo(root)
         public_file = safe_path(root / ".cairn" / "project.yaml")
@@ -55,8 +63,6 @@ class Binding(ProjectBinding):
             "PROJECT_NOT_BOUND",
         )
         store = self.store
-        rev = revision or store.head()
-        files = store.read(rev)
         require(json.loads(files["project.json"])["project_id"] == self.project_id)
         name = binding_name(self.workspace_id)
         require(name in files, "PROJECT_NOT_BOUND")
@@ -142,7 +148,7 @@ def bind(
             anchors = [
                 WorkspaceBinding.model_validate_json(value).base_code_commit
                 for key, value in files.items()
-                if key.endswith("/binding.json")
+                if is_binding_path(key)
             ]
             if anchors:
                 ancestor(root, anchors[0], initial.head_commit)

@@ -104,6 +104,7 @@ class Verification(Model):
     golden_queries: dict[str, Digest]
     edges_sha256: Digest
     receipts_sha256: Digest
+    wiki_pages: int | None = Field(default=None, ge=1, exclude_if=lambda v: v is None)
     projection: Literal["REBUILT_AND_COMPARED"] = "REBUILT_AND_COMPARED"
     semantic_index: Literal["REBUILD_REQUIRED"] = "REBUILD_REQUIRED"
     code_compatibility: Literal["RECHECK_ON_BIND"] = "RECHECK_ON_BIND"

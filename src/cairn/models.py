@@ -113,6 +113,54 @@ class Relation(Model):
     source_ids: tuple[Id, ...] = Field(min_length=1, max_length=32)
 
 
+class LessonCheck(Model):
+    """One observable failure and how to distinguish it, never a shell command."""
+
+    check_id: Id
+    failure_mode: Label
+    exercise: Label
+    expected: Label
+    test_source_id: Id | None = Field(default=None, exclude_if=lambda v: v is None)
+    runner: Literal["pytest", "node_test", "unittest"] | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
+    gap: Label | None = Field(default=None, exclude_if=lambda v: v is None)
+
+    @model_validator(mode="after")
+    def check_locator(self) -> Self:
+        if bool(self.runner) != bool(self.test_source_id) or bool(self.runner) == bool(
+            self.gap
+        ):
+            raise ValueError(
+                "supply either a test source and runner, or a missing evidence note"
+            )
+        return self
+
+
+class VerificationPlan(Model):
+    """Conditional advice for a human or host to review in the current checkout."""
+
+    invariants: tuple[Label, ...] = Field(min_length=1, max_length=6)
+    checks: tuple[LessonCheck, ...] = Field(min_length=1, max_length=8)
+
+    @model_validator(mode="after")
+    def distinct_checks(self) -> Self:
+        if len({check.check_id for check in self.checks}) != len(self.checks):
+            raise ValueError("check IDs must be unique within a plan")
+        return self
+
+
+class Diagnosis(Model):
+    """A sourced explanation, never an assertion that a test has passed."""
+
+    symptom: Text
+    cause: Text
+    regression: Text
+    cause_source_id: Id
+    test_source_id: Id
+    verification: VerificationPlan | None = Field(default=None, exclude_if=lambda v: v is None)
+
+
 class Draft(Model):
     kind: Kind
     title: Label
@@ -122,6 +170,7 @@ class Draft(Model):
     scope: Scope = Scope()
     sources: tuple[Source, ...] = Field(min_length=1, max_length=32)
     relations: tuple[Relation, ...] = Field(default=(), max_length=64)
+    diagnosis: Diagnosis | None = Field(default=None, exclude_if=lambda v: v is None)
 
     @model_validator(mode="after")
     def check_sources(self) -> Self:
@@ -132,6 +181,19 @@ class Draft(Model):
             raise ValueError("duplicate or unknown source")
         if self.kind == "LESSON" and not self.conditions:
             raise ValueError("lessons require applicability conditions")
+        if self.diagnosis:
+            kinds = {s.source_id: s.kind for s in self.sources}
+            if (
+                self.kind != "LESSON"
+                or kinds.get(self.diagnosis.cause_source_id) != "code"
+                or kinds.get(self.diagnosis.test_source_id) != "test"
+            ):
+                raise ValueError("diagnosis requires a lesson with code and test references")
+            if plan := self.diagnosis.verification:
+                targets = {c.test_source_id for c in plan.checks if c.test_source_id}
+                located = {s.source_id for s in self.sources if s.kind == "test" and s.symbol}
+                if self.diagnosis.test_source_id not in targets or not targets <= located:
+                    raise ValueError("locate each regression test, including the primary one")
         return self
 
 

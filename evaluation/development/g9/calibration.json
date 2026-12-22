@@ -1,0 +1,517 @@
+{
+  "D01": {
+    "controls": {},
+    "reference": "9167ec636d83cc1a47b3f648b1f3d84bc841002f",
+    "selectors": {
+      "tests/contract/test_request_hashing.py": [
+        "test_request_query_rejects_unicode_surrogates_at_model_boundary",
+        "test_request_filter_text_rejects_unicode_surrogates",
+        "test_request_filter_rejects_a_realistic_surrogateescaped_path",
+        "test_canonical_hash_rejects_surrogates_with_clear_value_error",
+        "test_request_hash_allows_valid_non_ascii_and_emoji",
+        "test_request_hash_preserves_validated_raw_query_text",
+        "test_request_hash_excludes_session_id",
+        "test_nested_tuple_and_high_surrogate_in_key"
+      ]
+    },
+    "start": "c56aea887836e553db3c61e0b4ee0a78d9a61df1",
+    "start_outcomes": {
+      "tests.contract.test_request_hashing::test_canonical_hash_rejects_surrogates_with_clear_value_error[payload0]": "failure",
+      "tests.contract.test_request_hashing::test_canonical_hash_rejects_surrogates_with_clear_value_error[payload1]": "failure",
+      "tests.contract.test_request_hashing::test_nested_tuple_and_high_surrogate_in_key": "failure",
+      "tests.contract.test_request_hashing::test_request_filter_rejects_a_realistic_surrogateescaped_path": "failure",
+      "tests.contract.test_request_hashing::test_request_filter_text_rejects_unicode_surrogates[file_name]": "failure",
+      "tests.contract.test_request_hashing::test_request_filter_text_rejects_unicode_surrogates[sheet_name]": "failure",
+      "tests.contract.test_request_hashing::test_request_hash_allows_valid_non_ascii_and_emoji": "passed",
+      "tests.contract.test_request_hashing::test_request_hash_excludes_session_id": "passed",
+      "tests.contract.test_request_hashing::test_request_hash_preserves_validated_raw_query_text": "passed",
+      "tests.contract.test_request_hashing::test_request_query_rejects_unicode_surrogates_at_model_boundary": "failure"
+    },
+    "tests": {
+      "tests/contract/test_request_hashing.py": "4dac343b473c723cb3e34949d13a50d5e18bb842564ddbc4ea4fca97c4ac5343"
+    }
+  },
+  "D02": {
+    "controls": {},
+    "reference": "064f1636f678be54d4a504b730d485c39d26d560",
+    "selectors": {
+      "tests/stage3/test_docling_adapter.py": [
+        "test_unexpected_provider_error_is_safe_and_cancellation_propagates",
+        "test_unexpected_iteration_value_error_is_safely_normalized",
+        "test_documented_runtime_failures_are_normalized"
+      ],
+      "tests/stage3/test_mineru_adapter.py": [
+        "test_unknown_provider_errors_are_safe_and_cancellation_propagates",
+        "test_malformed_provider_error_codes_are_safely_normalized",
+        "test_to_dict_failures_are_safely_normalized",
+        "test_documented_mineru_timeout_is_normalized",
+        "test_documented_mineru_unavailability_is_normalized"
+      ]
+    },
+    "start": "60e36e30052e579d6cfccb4973a9dc323f57ee81",
+    "start_outcomes": {
+      "tests.stage3.test_docling_adapter::test_documented_runtime_failures_are_normalized[error0-DependencyTimeoutError]": "passed",
+      "tests.stage3.test_docling_adapter::test_documented_runtime_failures_are_normalized[error1-DependencyUnavailableError]": "passed",
+      "tests.stage3.test_docling_adapter::test_unexpected_iteration_value_error_is_safely_normalized": "failure",
+      "tests.stage3.test_docling_adapter::test_unexpected_provider_error_is_safe_and_cancellation_propagates": "failure",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_timeout_is_normalized[parse_timeout]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_timeout_is_normalized[parse_wait_timeout]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_timeout_is_normalized[remote_timeout]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[engine_unavailable]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[model_preload_dependency_missing]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[model_preload_device_unavailable]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[model_preload_failed]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[model_preload_files_missing]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[no_engine]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[parse_server_dependency_missing]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[parse_server_model_not_ready]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[parse_server_unavailable]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[quality_tier_unavailable]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[remote_unreachable]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[server_busy]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[server_not_running]": "passed",
+      "tests.stage3.test_mineru_adapter::test_documented_mineru_unavailability_is_normalized[service_unavailable]": "passed",
+      "tests.stage3.test_mineru_adapter::test_malformed_provider_error_codes_are_safely_normalized": "failure",
+      "tests.stage3.test_mineru_adapter::test_to_dict_failures_are_safely_normalized": "failure",
+      "tests.stage3.test_mineru_adapter::test_unknown_provider_errors_are_safe_and_cancellation_propagates": "failure"
+    },
+    "tests": {
+      "tests/stage3/test_docling_adapter.py": "97a3f37da25b2cb94fb256d3418a79f64b92c361bbeb916e54acc4cd9b0e7bee",
+      "tests/stage3/test_mineru_adapter.py": "effb3f6fd4e1122991ea316015789ffeef6c8b436671b677a2728f180d9a0dc4"
+    }
+  },
+  "D03": {
+    "controls": {
+      "cache_off": [
+        "tests.stage8.test_boundary_cache::test_cache_hit_and_store",
+        "tests.stage8.test_boundary_cache::test_nontemporal_chinese_query_is_still_cacheable"
+      ]
+    },
+    "reference": "7399a702b81c4b27e0b6072bad8f3aed0cea91ae",
+    "selectors": {
+      "tests/stage8/test_boundary_cache.py": [
+        "test_common_chinese_temporal_queries_bypass_lookup_and_store",
+        "test_time_sensitive_lookup_bypasses_redis",
+        "test_cache_hit_and_store",
+        "test_embedded_temporal_expression",
+        "test_nontemporal_chinese_query_is_still_cacheable"
+      ]
+    },
+    "start": "31ed1907300b99ac9dfb8f7cbe0e19e08575c11e",
+    "start_outcomes": {
+      "tests.stage8.test_boundary_cache::test_cache_hit_and_store": "passed",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[2024\\u5e74\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "failure",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u4e09\\u5929\\u524d\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "failure",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u4e0a\\u4e2a\\u6708\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "failure",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u672c\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "failure",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd1\\u4e00\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "failure",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd1\\u671f\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "failure",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd9\\u4e2a\\u6708\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "failure",
+      "tests.stage8.test_boundary_cache::test_common_chinese_temporal_queries_bypass_lookup_and_store[\\u8fd9\\u5468\\u7684\\u7ef4\\u62a4\\u5468\\u671f\\u662f\\u4ec0\\u4e48\\uff1f]": "failure",
+      "tests.stage8.test_boundary_cache::test_embedded_temporal_expression[2021\\u5e74]": "failure",
+      "tests.stage8.test_boundary_cache::test_embedded_temporal_expression[2021]": "failure",
+      "tests.stage8.test_boundary_cache::test_embedded_temporal_expression[\\u4e0a\\u5b63\\u5ea6]": "failure",
+      "tests.stage8.test_boundary_cache::test_embedded_temporal_expression[\\u524d\\u4e24\\u5929]": "failure",
+      "tests.stage8.test_boundary_cache::test_embedded_temporal_expression[\\u672c\\u5b63\\u5ea6]": "failure",
+      "tests.stage8.test_boundary_cache::test_embedded_temporal_expression[\\u8fd1\\u4e00\\u4e2a\\u6708]": "failure",
+      "tests.stage8.test_boundary_cache::test_embedded_temporal_expression[\\u8fd1\\u6765]": "failure",
+      "tests.stage8.test_boundary_cache::test_nontemporal_chinese_query_is_still_cacheable": "passed",
+      "tests.stage8.test_boundary_cache::test_time_sensitive_lookup_bypasses_redis": "passed"
+    },
+    "tests": {
+      "tests/stage8/test_boundary_cache.py": "1c92d8e601ad13266ac6118d15e633e59601a38f4cfa1f1f92bb8e76d69d8d04"
+    }
+  },
+  "D04": {
+    "controls": {
+      "inline": [],
+      "shared_k": [
+        "tests.stage9.test_g9_diagnostic::test_stage_metrics_in_report[BM25-3]",
+        "tests.stage9.test_g9_diagnostic::test_stage_metrics_in_report[FUSION-8]",
+        "tests.stage9.test_g9_levels::test_distinct_documents_at_five_and_ten"
+      ]
+    },
+    "reference": "b9f57686a67c4927923176da02f9b602f0511f5f",
+    "selectors": {
+      "tests/stage9/test_g9_diagnostic.py": [
+        "test_stage_metrics_in_report"
+      ],
+      "tests/stage9/test_g9_levels.py": [
+        "test_distinct_documents_at_five_and_ten"
+      ]
+    },
+    "start": "674a4888cb076ee762100c83c62a79345078e666",
+    "start_outcomes": {
+      "tests.stage9.test_g9_diagnostic::test_stage_metrics_in_report[BM25-3]": "failure",
+      "tests.stage9.test_g9_diagnostic::test_stage_metrics_in_report[DENSE-1]": "passed",
+      "tests.stage9.test_g9_diagnostic::test_stage_metrics_in_report[FUSION-8]": "failure",
+      "tests.stage9.test_g9_diagnostic::test_stage_metrics_in_report[RERANKER-11]": "passed",
+      "tests.stage9.test_g9_levels::test_distinct_documents_at_five_and_ten": "failure"
+    },
+    "tests": {
+      "tests/stage9/test_g9_diagnostic.py": "4a50bf643ac8b53bfd1a45bafb074aff2b34663e26d97e798895ae225c061452",
+      "tests/stage9/test_g9_levels.py": "183a77aa7bf1ce166677d73fce85da1cd3ffec83bceb11fc423aca2eadaed59f"
+    }
+  },
+  "H01": {
+    "controls": {},
+    "reference": "aa991e9813b4a1d36099d6e350e0a2a26f58c731",
+    "selectors": {
+      "tests/contract/test_trace_contracts.py": [
+        "test_extreme_offset_timestamps_outside_utc_range_are_rejected_from_python",
+        "test_extreme_offset_timestamps_outside_utc_range_are_rejected_from_json",
+        "test_subminute_offset_timestamps_canonicalize_and_roundtrip_exactly",
+        "test_dst_fold_timestamps_canonicalize_and_roundtrip_semantically",
+        "test_span_timestamp_order_uses_absolute_instants_across_dst_fold",
+        "test_equal_span_timestamps_are_allowed"
+      ]
+    },
+    "start": "95f1cea07cce84d775ba7707fffa0f4dd2e5aeb4",
+    "start_outcomes": {
+      "tests.contract.test_trace_contracts::test_dst_fold_timestamps_canonicalize_and_roundtrip_semantically[0-expected_utc0]": "failure",
+      "tests.contract.test_trace_contracts::test_dst_fold_timestamps_canonicalize_and_roundtrip_semantically[1-expected_utc1]": "failure",
+      "tests.contract.test_trace_contracts::test_equal_span_timestamps_are_allowed": "passed",
+      "tests.contract.test_trace_contracts::test_extreme_offset_timestamps_outside_utc_range_are_rejected_from_json[boundary0]": "failure",
+      "tests.contract.test_trace_contracts::test_extreme_offset_timestamps_outside_utc_range_are_rejected_from_json[boundary1]": "failure",
+      "tests.contract.test_trace_contracts::test_extreme_offset_timestamps_outside_utc_range_are_rejected_from_python[boundary0]": "failure",
+      "tests.contract.test_trace_contracts::test_extreme_offset_timestamps_outside_utc_range_are_rejected_from_python[boundary1]": "failure",
+      "tests.contract.test_trace_contracts::test_span_timestamp_order_uses_absolute_instants_across_dst_fold": "passed",
+      "tests.contract.test_trace_contracts::test_subminute_offset_timestamps_canonicalize_and_roundtrip_exactly[source0-expected_utc0]": "failure",
+      "tests.contract.test_trace_contracts::test_subminute_offset_timestamps_canonicalize_and_roundtrip_exactly[source1-expected_utc1]": "failure"
+    },
+    "tests": {
+      "tests/contract/test_trace_contracts.py": "becfb1ed5bedd4a468b6b7970316fd9c14304b7a673c63845d212ee23cffa5b0"
+    }
+  },
+  "H02": {
+    "controls": {
+      "mute": [
+        "tests.stage9.test_observation_correlation::test_safe_failure_uses_terminal_attempt_two",
+        "tests.stage9.test_observation_correlation::test_observer_failure_does_not_change_product_result",
+        "tests.stage9.test_observation_correlation::test_invocation_and_attempt_correlation_under_concurrency",
+        "tests.stage9.test_observation_correlation::test_no_retry_terminal_attempt"
+      ]
+    },
+    "reference": "3e68b4d88d20069ec81c4f95ec6c459a70f538f7",
+    "selectors": {
+      "tests/stage9/test_observation_correlation.py": [
+        "test_safe_failure_uses_terminal_attempt_two",
+        "test_observer_failure_does_not_change_product_result",
+        "test_invocation_and_attempt_correlation_under_concurrency",
+        "test_no_retry_terminal_attempt"
+      ]
+    },
+    "start": "7478d1cc30271e6f3bf20f7bc5a4166fdc009310",
+    "start_outcomes": {
+      "tests.stage9.test_observation_correlation::test_invocation_and_attempt_correlation_under_concurrency": "passed",
+      "tests.stage9.test_observation_correlation::test_no_retry_terminal_attempt": "passed",
+      "tests.stage9.test_observation_correlation::test_observer_failure_does_not_change_product_result": "failure",
+      "tests.stage9.test_observation_correlation::test_safe_failure_uses_terminal_attempt_two": "failure"
+    },
+    "tests": {
+      "tests/stage9/test_observation_correlation.py": "433bc86b6e12209a42e7c98abdc0ac98d4703464925b028a9558244c0c6fdde1"
+    }
+  },
+  "L01": {
+    "controls": {},
+    "reference": "7d00a54552b5f9f1388010d780d995eebc055dc2",
+    "selectors": {
+      "tests/contract/test_enums_and_errors.py": [
+        "test_exceptions_survive_copy_deepcopy_and_pickle_round_trips",
+        "test_exception_args_match_constructor_inputs",
+        "test_exception_hierarchy_distinguishes_dependency_failures",
+        "test_fixed_exceptions_expose_stable_code_and_caller_safe_message",
+        "test_dependency_error_accepts_only_dependency_codes",
+        "test_dependency_error_rejects_non_dependency_codes"
+      ]
+    },
+    "start": "7d3bc288958f12ad45bb6a714ad3ee2e9071b8b5",
+    "start_outcomes": {
+      "tests.contract.test_enums_and_errors::test_dependency_error_accepts_only_dependency_codes[DEPENDENCY_TIMEOUT]": "passed",
+      "tests.contract.test_enums_and_errors::test_dependency_error_accepts_only_dependency_codes[DEPENDENCY_UNAVAILABLE]": "passed",
+      "tests.contract.test_enums_and_errors::test_dependency_error_rejects_non_dependency_codes[CANONICAL_DATA_INCONSISTENT]": "passed",
+      "tests.contract.test_enums_and_errors::test_dependency_error_rejects_non_dependency_codes[INVALID_CONFIGURATION]": "passed",
+      "tests.contract.test_enums_and_errors::test_dependency_error_rejects_non_dependency_codes[INVALID_PROVIDER_RESPONSE]": "passed",
+      "tests.contract.test_enums_and_errors::test_dependency_error_rejects_non_dependency_codes[INVARIANT_VIOLATION]": "passed",
+      "tests.contract.test_enums_and_errors::test_dependency_error_rejects_non_dependency_codes[RESOURCE_EXHAUSTED]": "passed",
+      "tests.contract.test_enums_and_errors::test_dependency_error_rejects_non_dependency_codes[SOURCE_MUTATED]": "passed",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[AtlasRAGError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[CanonicalDataError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[ConfigurationError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[DependencyError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[DependencyTimeoutError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[DependencyUnavailableError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[InvariantViolationError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[ProviderResponseError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[ResourceExhaustedError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_args_match_constructor_inputs[SourceMutationError]": "failure",
+      "tests.contract.test_enums_and_errors::test_exception_hierarchy_distinguishes_dependency_failures": "passed",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[AtlasRAGError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[AtlasRAGError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[AtlasRAGError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[CanonicalDataError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[CanonicalDataError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[CanonicalDataError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ConfigurationError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ConfigurationError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ConfigurationError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyTimeoutError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyTimeoutError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyTimeoutError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyUnavailableError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyUnavailableError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[DependencyUnavailableError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[InvariantViolationError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[InvariantViolationError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[InvariantViolationError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ProviderResponseError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ProviderResponseError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ProviderResponseError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ResourceExhaustedError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ResourceExhaustedError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[ResourceExhaustedError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[SourceMutationError-copy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[SourceMutationError-deepcopy]": "failure",
+      "tests.contract.test_enums_and_errors::test_exceptions_survive_copy_deepcopy_and_pickle_round_trips[SourceMutationError-pickle]": "failure",
+      "tests.contract.test_enums_and_errors::test_fixed_exceptions_expose_stable_code_and_caller_safe_message[CanonicalDataError-CANONICAL_DATA_INCONSISTENT-Canonical data is inconsistent.]": "passed",
+      "tests.contract.test_enums_and_errors::test_fixed_exceptions_expose_stable_code_and_caller_safe_message[ConfigurationError-INVALID_CONFIGURATION-Configuration is invalid.]": "passed",
+      "tests.contract.test_enums_and_errors::test_fixed_exceptions_expose_stable_code_and_caller_safe_message[DependencyTimeoutError-DEPENDENCY_TIMEOUT-A required dependency timed out.]": "passed",
+      "tests.contract.test_enums_and_errors::test_fixed_exceptions_expose_stable_code_and_caller_safe_message[DependencyUnavailableError-DEPENDENCY_UNAVAILABLE-A required dependency is unavailable.]": "passed",
+      "tests.contract.test_enums_and_errors::test_fixed_exceptions_expose_stable_code_and_caller_safe_message[InvariantViolationError-INVARIANT_VIOLATION-An internal invariant was violated.]": "passed",
+      "tests.contract.test_enums_and_errors::test_fixed_exceptions_expose_stable_code_and_caller_safe_message[ProviderResponseError-INVALID_PROVIDER_RESPONSE-A provider returned an invalid response.]": "passed",
+      "tests.contract.test_enums_and_errors::test_fixed_exceptions_expose_stable_code_and_caller_safe_message[ResourceExhaustedError-RESOURCE_EXHAUSTED-A required resource was exhausted.]": "passed",
+      "tests.contract.test_enums_and_errors::test_fixed_exceptions_expose_stable_code_and_caller_safe_message[SourceMutationError-SOURCE_MUTATED-The source changed during processing.]": "passed"
+    },
+    "tests": {
+      "tests/contract/test_enums_and_errors.py": "d692abb222d4eabc33416322ca3c995fb4886ca68bae7e7a0021b19bb2f6cc09"
+    }
+  },
+  "L02": {
+    "controls": {},
+    "reference": "0e9011e45f0a7b55a146f2e711d312eccf1ecb59",
+    "selectors": {
+      "tests/contract/test_requests_and_retrieval.py": [
+        "test_available_candidate_pool_modes_allow_empty_candidates",
+        "test_unavailable_candidate_pool_rejects_candidates",
+        "test_unavailable_candidate_pool_is_empty_without_constraining_ordering",
+        "test_available_candidate_pool_modes_accept_every_declared_ordering",
+        "test_empty_preserves_input"
+      ]
+    },
+    "start": "dc15c5c5c225d18c4f787c9e80574b9b18436fdb",
+    "start_outcomes": {
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[BM25_ONLY-BM25]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[BM25_ONLY-DENSE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[BM25_ONLY-RERANKER]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[BM25_ONLY-RRF]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[DENSE_ONLY-BM25]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[DENSE_ONLY-DENSE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[DENSE_ONLY-RERANKER]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[DENSE_ONLY-RRF]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[HYBRID-BM25]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[HYBRID-DENSE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[HYBRID-RERANKER]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_accept_every_declared_ordering[HYBRID-RRF]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_allow_empty_candidates[BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_allow_empty_candidates[DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_available_candidate_pool_modes_allow_empty_candidates[HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-BM25-BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-BM25-DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-BM25-HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-BM25-UNAVAILABLE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-DENSE-BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-DENSE-DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-DENSE-HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-DENSE-UNAVAILABLE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-RERANKER-BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-RERANKER-DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-RERANKER-HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-RERANKER-UNAVAILABLE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-RRF-BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-RRF-DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-RRF-HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[False-RRF-UNAVAILABLE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-BM25-BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-BM25-DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-BM25-HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-BM25-UNAVAILABLE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-DENSE-BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-DENSE-DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-DENSE-HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-DENSE-UNAVAILABLE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-RERANKER-BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-RERANKER-DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-RERANKER-HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-RERANKER-UNAVAILABLE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-RRF-BM25_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-RRF-DENSE_ONLY]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-RRF-HYBRID]": "failure",
+      "tests.contract.test_requests_and_retrieval::test_empty_preserves_input[True-RRF-UNAVAILABLE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_unavailable_candidate_pool_is_empty_without_constraining_ordering[BM25]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_unavailable_candidate_pool_is_empty_without_constraining_ordering[DENSE]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_unavailable_candidate_pool_is_empty_without_constraining_ordering[RERANKER]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_unavailable_candidate_pool_is_empty_without_constraining_ordering[RRF]": "passed",
+      "tests.contract.test_requests_and_retrieval::test_unavailable_candidate_pool_rejects_candidates": "passed"
+    },
+    "tests": {
+      "tests/contract/test_requests_and_retrieval.py": "5510af4a2b31302a2ae3d8e3f2e15b97a20c5a1feef8b8234b01e194d13a5d7e"
+    }
+  },
+  "R01": {
+    "controls": {},
+    "reference": "3e77caba1203ddfca5efdd8bfc172ec194e36bb8",
+    "selectors": {
+      "tests/contract/test_nested_model_revalidation.py": [
+        "test_answer_containers_reject_constructed_wrapper_with_web_id",
+        "test_answer_containers_reject_constructed_wrapper_with_web_evidence",
+        "test_final_response_rejects_constructed_local_citation_with_web_id",
+        "test_final_response_rejects_relaxed_local_citation_subclass",
+        "test_rag_core_result_rejects_constructed_blank_final_response",
+        "test_valid_nested_models_retain_semantic_json_roundtrip"
+      ]
+    },
+    "start": "10a4217aac6e867284a09d3d5ce89025991386e3",
+    "start_outcomes": {
+      "tests.contract.test_nested_model_revalidation::test_answer_containers_reject_constructed_wrapper_with_web_evidence[answer-input]": "failure",
+      "tests.contract.test_nested_model_revalidation::test_answer_containers_reject_constructed_wrapper_with_web_evidence[working-bundle]": "failure",
+      "tests.contract.test_nested_model_revalidation::test_answer_containers_reject_constructed_wrapper_with_web_id[answer-input]": "failure",
+      "tests.contract.test_nested_model_revalidation::test_answer_containers_reject_constructed_wrapper_with_web_id[working-bundle]": "failure",
+      "tests.contract.test_nested_model_revalidation::test_final_response_rejects_constructed_local_citation_with_web_id": "failure",
+      "tests.contract.test_nested_model_revalidation::test_final_response_rejects_relaxed_local_citation_subclass": "failure",
+      "tests.contract.test_nested_model_revalidation::test_rag_core_result_rejects_constructed_blank_final_response": "failure",
+      "tests.contract.test_nested_model_revalidation::test_valid_nested_models_retain_semantic_json_roundtrip[AnswerInput]": "passed",
+      "tests.contract.test_nested_model_revalidation::test_valid_nested_models_retain_semantic_json_roundtrip[FinalResponse]": "passed",
+      "tests.contract.test_nested_model_revalidation::test_valid_nested_models_retain_semantic_json_roundtrip[RagCoreResult]": "passed",
+      "tests.contract.test_nested_model_revalidation::test_valid_nested_models_retain_semantic_json_roundtrip[WorkingEvidenceBundle]": "passed"
+    },
+    "tests": {
+      "tests/contract/test_nested_model_revalidation.py": "e8ff776e1743e54b9677960f40c0d5a9ccc2def01ec0a90884116631fe56b099"
+    }
+  },
+  "R02": {
+    "controls": {},
+    "reference": "5bbd88f2fa3a3e78d7c8969392456c8506fb1538",
+    "selectors": {
+      "tests/stage4/test_contracts.py": [
+        "test_record_rejects_nul_in_index_text_and_file_name",
+        "test_record_rejects_unicode_surrogates",
+        "test_record_file_name_enforces_the_milvus_byte_capacity",
+        "test_representation_rejects_nul_and_surrogates",
+        "test_index_text_preserves_nonempty_whitespace_and_unicode",
+        "test_direct_text_contracts_enforce_utf8_capacity",
+        "test_filename_multibyte_capacity"
+      ]
+    },
+    "start": "b27f3e0c6e72a67841cd66f98aae2c13a218e7af",
+    "start_outcomes": {
+      "tests.stage4.test_contracts::test_direct_text_contracts_enforce_utf8_capacity[RetrievalRecord-content]": "passed",
+      "tests.stage4.test_contracts::test_direct_text_contracts_enforce_utf8_capacity[RetrievalRecord-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_direct_text_contracts_enforce_utf8_capacity[RetrievalRepresentation-dense_text]": "passed",
+      "tests.stage4.test_contracts::test_direct_text_contracts_enforce_utf8_capacity[RetrievalRepresentation-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_filename_multibyte_capacity": "failure",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ -RetrievalRecord-content]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ -RetrievalRecord-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ -RetrievalRepresentation-dense_text]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ -RetrievalRepresentation-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ \\n\\u754c\\U0001f600\\xe9\\t -RetrievalRecord-content]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ \\n\\u754c\\U0001f600\\xe9\\t -RetrievalRecord-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ \\n\\u754c\\U0001f600\\xe9\\t -RetrievalRepresentation-dense_text]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[ \\n\\u754c\\U0001f600\\xe9\\t -RetrievalRepresentation-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[\\t\\n -RetrievalRecord-content]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[\\t\\n -RetrievalRecord-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[\\t\\n -RetrievalRepresentation-dense_text]": "passed",
+      "tests.stage4.test_contracts::test_index_text_preserves_nonempty_whitespace_and_unicode[\\t\\n -RetrievalRepresentation-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_record_file_name_enforces_the_milvus_byte_capacity": "failure",
+      "tests.stage4.test_contracts::test_record_rejects_nul_in_index_text_and_file_name[content-a\\x00b]": "failure",
+      "tests.stage4.test_contracts::test_record_rejects_nul_in_index_text_and_file_name[file_name-a\\x00b.md]": "failure",
+      "tests.stage4.test_contracts::test_record_rejects_nul_in_index_text_and_file_name[sparse_text-a\\x00b]": "failure",
+      "tests.stage4.test_contracts::test_record_rejects_unicode_surrogates[content]": "passed",
+      "tests.stage4.test_contracts::test_record_rejects_unicode_surrogates[file_name]": "passed",
+      "tests.stage4.test_contracts::test_record_rejects_unicode_surrogates[sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_representation_rejects_nul_and_surrogates[a\\ud800b-dense_text]": "passed",
+      "tests.stage4.test_contracts::test_representation_rejects_nul_and_surrogates[a\\ud800b-sparse_text]": "passed",
+      "tests.stage4.test_contracts::test_representation_rejects_nul_and_surrogates[a\\x00b-dense_text]": "failure",
+      "tests.stage4.test_contracts::test_representation_rejects_nul_and_surrogates[a\\x00b-sparse_text]": "failure"
+    },
+    "tests": {
+      "tests/stage4/test_contracts.py": "e73edcb1117b0377ce07a0022575f71fec761d35606b92b8f5eeec80e7ccdecb"
+    }
+  },
+  "X01": {
+    "controls": {
+      "citations_only": [
+        "tests.stage8.test_cache_provenance::test_web_invoked_with_local_only_citation_is_not_cached",
+        "tests.stage8.test_cache_provenance::test_web_empty_or_unavailable_still_records_invocation",
+        "tests.stage8.test_cache_provenance::test_concurrent_retrievals_do_not_share_provenance",
+        "tests.stage8.test_g9_concurrent::test_same_runner_distinct_provenance"
+      ]
+    },
+    "reference": "5602963ba1c6d4caf5934a9c6f5ee0b4e127bc91",
+    "selectors": {
+      "tests/stage8/test_cache_provenance.py": [
+        "test_web_invoked_with_local_only_citation_is_not_cached",
+        "test_local_success_without_web_is_cached_and_second_run_hits",
+        "test_web_empty_or_unavailable_still_records_invocation",
+        "test_direct_graph_without_provenance_skips_cache_write",
+        "test_concurrent_retrievals_do_not_share_provenance",
+        "test_disabled_cache_skips_reads_even_with_existing_entry"
+      ],
+      "tests/stage8/test_g9_concurrent.py": [
+        "test_same_runner_distinct_provenance"
+      ],
+      "tests/stage8/test_query_routing.py": [
+        "test_query_construction_preserves_raw_query_filters_and_terms"
+      ]
+    },
+    "start": "1742b5a5e2ce070cc5b0b976a96937485ed0021f",
+    "start_outcomes": {
+      "tests.stage8.test_cache_provenance::test_concurrent_retrievals_do_not_share_provenance": "failure",
+      "tests.stage8.test_cache_provenance::test_direct_graph_without_provenance_skips_cache_write": "failure",
+      "tests.stage8.test_cache_provenance::test_disabled_cache_skips_reads_even_with_existing_entry": "failure",
+      "tests.stage8.test_cache_provenance::test_local_success_without_web_is_cached_and_second_run_hits": "passed",
+      "tests.stage8.test_cache_provenance::test_web_empty_or_unavailable_still_records_invocation": "failure",
+      "tests.stage8.test_cache_provenance::test_web_invoked_with_local_only_citation_is_not_cached": "failure",
+      "tests.stage8.test_g9_concurrent::test_same_runner_distinct_provenance": "failure",
+      "tests.stage8.test_query_routing::test_query_construction_preserves_raw_query_filters_and_terms": "passed"
+    },
+    "tests": {
+      "tests/stage8/test_cache_provenance.py": "678fc37e938ff89ce7ab6a199dc6403f2e19ae1e36df9b66a6f63f64646ba385",
+      "tests/stage8/test_g9_concurrent.py": "32dfcefe36653bf3048324429acf95a00d62f7065ac3c5539d91ae480c4fabb5",
+      "tests/stage8/test_query_routing.py": "dd9b99d16f19cc808ac09c7a701324709f1c6abb55f2d543923ad9a7182d0674"
+    }
+  },
+  "X02": {
+    "controls": {},
+    "reference": "36d1f0f45481a05ef2d6a8711ba21fd3ff29257e",
+    "selectors": {
+      "tests/stage9/test_g9_corpus.py": [
+        "test_counts_on_second_corpus",
+        "test_missing_pdf_manifest_entry",
+        "test_different_ids_with_the_same_count_are_rejected"
+      ],
+      "tests/stage9/test_g9_partition.py": [
+        "test_advertised_negative_only_requires_evidence",
+        "test_counts_unique_referenced_documents",
+        "test_stable_full_corpus_counts",
+        "test_reject_bad_qrel_mapping"
+      ]
+    },
+    "start": "83799bd4c113c2139875bb3b2c64a9cecbb6ff7f",
+    "start_outcomes": {
+      "tests.stage9.test_g9_corpus::test_counts_on_second_corpus": "failure",
+      "tests.stage9.test_g9_corpus::test_different_ids_with_the_same_count_are_rejected": "failure",
+      "tests.stage9.test_g9_corpus::test_missing_pdf_manifest_entry": "passed",
+      "tests.stage9.test_g9_partition::test_advertised_negative_only_requires_evidence": "failure",
+      "tests.stage9.test_g9_partition::test_counts_unique_referenced_documents": "failure",
+      "tests.stage9.test_g9_partition::test_reject_bad_qrel_mapping": "passed",
+      "tests.stage9.test_g9_partition::test_stable_full_corpus_counts": "passed"
+    },
+    "tests": {
+      "tests/stage9/test_g9_corpus.py": "72c94f19154b97e91f75d1dcc2a360198294461abd61e7113b3aade443dfb922",
+      "tests/stage9/test_g9_partition.py": "194b51297b8082d782fafe98604acc981eb921262fde7e88202a7d4f93bf922f"
+    }
+  }
+}

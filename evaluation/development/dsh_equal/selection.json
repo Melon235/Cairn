@@ -1,0 +1,975 @@
+{
+  "atlas": "4ab49bd38b2c30f9d25e9f8c9b3dea4eb396f3e4",
+  "product": "0f9ee31fdbee95f59d382a34577615c15f0dd40f",
+  "projects": [
+    {
+      "attempts": [
+        {
+          "eligible": {
+            "3-4": 10,
+            "5-8": 3
+          },
+          "excluded": {
+            "scope": 262,
+            "title": 25
+          },
+          "total": 13,
+          "window": 300
+        },
+        {
+          "eligible": {
+            "3-4": 16,
+            "5-8": 5
+          },
+          "excluded": {
+            "scope": 524,
+            "title": 55
+          },
+          "total": 21,
+          "window": 600
+        },
+        {
+          "eligible": {
+            "3-4": 25,
+            "5-8": 5
+          },
+          "excluded": {
+            "scope": 1056,
+            "title": 113
+          },
+          "total": 31,
+          "window": 1200
+        },
+        {
+          "eligible": {
+            "3-4": 28,
+            "5-8": 10
+          },
+          "excluded": {
+            "scope": 1566,
+            "title": 195
+          },
+          "total": 39,
+          "window": 1800
+        }
+      ],
+      "base": "0623bbb9d34db5221b9617f3b97c52f8a49356ec",
+      "cases": [
+        {
+          "absent": [],
+          "commit": "5380205a7bb5e6908dc246856758da1e9ac37fea",
+          "distance": 1655,
+          "expected": [
+            "34ea1d1d18228e0c",
+            "53d2932e930f912d",
+            "724926e8fe3429c9",
+            "cff24ce1beeaaf3c",
+            "f0ec54f6e4402c43"
+          ],
+          "id": "sqlfluff-01",
+          "merged_at": "2026-11-28T15:33:51Z",
+          "parent": "7d15f1e1b716fb401a7d39c38355abd00ca7e233",
+          "pr": 9285,
+          "rank": "1aeae244d18d3c92d59b8a17155fef3947dc17bd034d3bf708f8edb8729e291f",
+          "stratum": "5-8",
+          "task_hash": "7b566d12d61fc7e8e48c8645e064e4848f4db0e33163f1cd2f7b0c638ae546a6",
+          "test_count": 3,
+          "tests_digest": "9a3a61bc64e3e4a6873cdfe1e391bc4e07425fab798729c25a4b072889c0804e"
+        },
+        {
+          "absent": [],
+          "commit": "5f0d1839b4205b1af471121f1c07a8d71b46604f",
+          "distance": 998,
+          "expected": [
+            "6ca411b64c88cd1d",
+            "7034ecca87291d2b",
+            "d9ce7b6dc6bc3573"
+          ],
+          "id": "sqlfluff-02",
+          "merged_at": "2026-07-14T20:25:09Z",
+          "parent": "f888cd5b5e260cdbd19d99a373ea346fbd40ba91",
+          "pr": 8069,
+          "rank": "01257ea04eb2b6ad5ed54db4a4268494630b454aeb0c38ddbf70790bcb3ab01b",
+          "stratum": "3-4",
+          "task_hash": "76707c57fde6e312464249bf49510f8da0d847823cbfbe1153afe0541d055f2d",
+          "test_count": 5,
+          "tests_digest": "b0ea9a12de057417ee425fcbbda578ce3302f86b83a10de1a0574f4b57b59f1e"
+        },
+        {
+          "absent": [],
+          "commit": "ca31b3e17bb92b550eb49cfcf64d43cac728b883",
+          "distance": 1082,
+          "expected": [
+            "0cec8c6f2ad1e3ba",
+            "3b99784d20f2b084",
+            "ea02ae66d3ee42cd"
+          ],
+          "id": "sqlfluff-03",
+          "merged_at": "2026-08-12T06:43:46Z",
+          "parent": "70a2d1fdb30cc03da51a3f078058ba36cda1ecdd",
+          "pr": 8271,
+          "rank": "1b81c50e8ffffde6151dd43c6550fadce485548e5306c04bc51fc2c600fc6610",
+          "stratum": "3-4",
+          "task_hash": "7560677bd5f8783f0902596e9282a75aa2fabf7e505d9d4f5c5bb8432322ae72",
+          "test_count": 2,
+          "tests_digest": "a112d636060891b105888cd83a92568c502dc06af565f595c1b0f55155d70dbf"
+        },
+        {
+          "absent": [],
+          "commit": "875fcef043f8b35802a50b18f4dabcde9b26e933",
+          "distance": 1699,
+          "expected": [
+            "9d7550b7bcc1a4c8",
+            "a76b655adb7ccd28",
+            "dafee1483e5ead96",
+            "ef2d698e1131c5aa",
+            "f0ec54f6e4402c43"
+          ],
+          "id": "sqlfluff-04",
+          "merged_at": "2026-12-04T19:14:01Z",
+          "parent": "bae33791888271ef92b1e4c168692cfd154ee9bd",
+          "pr": 9357,
+          "rank": "1eadf8c6cb007a462f1b66a20c25adfa7b7c5a81738b556a5dc05549d4540c6b",
+          "stratum": "5-8",
+          "task_hash": "695554577fbfb36543f55b35c9c3d8088c1aba8bc0e1607095f5bb800928781a",
+          "test_count": 4,
+          "tests_digest": "ed85ace15c0b98e1bb291214fa4a373a07897394b42e5d8b2fdf753b510e89a2"
+        },
+        {
+          "absent": [],
+          "commit": "c1ee11aa5bfd44cbc959031880d2f153815a273d",
+          "distance": 1546,
+          "expected": [
+            "18c246478cc5a3c7",
+            "99b3c3eb780d70c1",
+            "b764fce913466114"
+          ],
+          "id": "sqlfluff-05",
+          "merged_at": "2026-11-15T15:36:50Z",
+          "parent": "b8041eefc29f0a7f2ee1090fe6c0d9269ffd9354",
+          "pr": 9085,
+          "rank": "21b1328828dbee967112862bfce70026c289b71db0ac415d8132b9b98e449df4",
+          "stratum": "3-4",
+          "task_hash": "e453f5b87604b68a3e712f976e039c4a7f0b2ce4a74c2021535e9ba0cf76af5d",
+          "test_count": 2,
+          "tests_digest": "2ad4775267da76472ecc9e644d1c816f08d86488ee9c184a33f06ae7421d3603"
+        },
+        {
+          "absent": [
+            "750b67d59f3726cd"
+          ],
+          "commit": "367611d7070bf72e108b13af3593e7c6391296ee",
+          "distance": 473,
+          "expected": [
+            "2ca556f48998d72b",
+            "360ae3cab710e791",
+            "583e9654ebc49a44",
+            "750b67d59f3726cd",
+            "816fae61a3fabaee",
+            "99b3c3eb780d70c1",
+            "da871ef228eee7b7"
+          ],
+          "id": "sqlfluff-06",
+          "merged_at": "2025-10-20T05:26:37Z",
+          "parent": "463a49243c5bfa943225413f256a58f83beef9d8",
+          "pr": 7191,
+          "rank": "3742146ec7ed340c35bd858f3163b5cda6a2605795d8eebeb4516f6dc86b693f",
+          "stratum": "5-8",
+          "task_hash": "05de462e3cd2188953eb9f2fde3473ae788b4446a06b9f89e0515ee8bed516a2",
+          "test_count": 1,
+          "tests_digest": "a7238e10cadf496fb1749b80be08b1ed4075b1bd6d0d0ef887cca77cedc29822"
+        },
+        {
+          "absent": [
+            "88f30558d6def9b1"
+          ],
+          "commit": "b6d321aeb10ce861607dcf4658c0de63347c973b",
+          "distance": 446,
+          "expected": [
+            "4edb707ff0c70e17",
+            "528fed89682239a1",
+            "5aa3917a590526de",
+            "88f30558d6def9b1",
+            "da871ef228eee7b7"
+          ],
+          "id": "sqlfluff-07",
+          "merged_at": "2025-10-05T20:58:13Z",
+          "parent": "d35ff2dda98d1276334466a898c058b973a49be0",
+          "pr": 7094,
+          "rank": "3bac55b4cbefdea791456e08cec318d180c8f2f5b5f86fc59f00fc2c19248c1f",
+          "stratum": "5-8",
+          "task_hash": "67ed5b2b067f099082fb357429b82acb2e71b25f3ddf176623a9a886d0c5b7f9",
+          "test_count": 1,
+          "tests_digest": "2875a5616ff67c4694d42ce4485594275a668892b26e5ab9e9eb03178a99e54d"
+        },
+        {
+          "absent": [],
+          "commit": "b639ec8b9f4af11492e2b7c95b2f4c6105e4fce1",
+          "distance": 1306,
+          "expected": [
+            "08421c26e34ef02f",
+            "a76b655adb7ccd28",
+            "d35937686fab9c30"
+          ],
+          "id": "sqlfluff-08",
+          "merged_at": "2026-10-18T21:08:59Z",
+          "parent": "47d64316376bd85a532aec1e07f5e4d8dd81b2e6",
+          "pr": 8615,
+          "rank": "2c3071d26a684bd1333c6b3318608492327b2d4bac419ae59ce7e3bc481b4eab",
+          "stratum": "3-4",
+          "task_hash": "c4713434a6a30ab236ff4386eea8ef917058d1435dd9d943ed1f3c02ca6629e2",
+          "test_count": 1,
+          "tests_digest": "d7c49bcdee6ae3205c341fd9256d8866758c7c59aa5fe86576dd423089a93d60"
+        },
+        {
+          "absent": [],
+          "commit": "cf59ad38d4d1435dbad9118bd791ef03795ace0a",
+          "distance": 1287,
+          "expected": [
+            "0d5c909b2ad1b17a",
+            "18c246478cc5a3c7",
+            "78b7527e79ac51c1",
+            "78f63b6e820ff55b",
+            "823aa4b8fd3676de"
+          ],
+          "id": "sqlfluff-09",
+          "merged_at": "2026-10-16T17:47:05Z",
+          "parent": "000518021f154fbe90e517ff5af8d092e589fcff",
+          "pr": 8769,
+          "rank": "3bcfc1dd977fe8a0646c050f2a0f093afbe8e43ad96d2fa922ab01ae8e811f29",
+          "stratum": "5-8",
+          "task_hash": "859ed6750c1e07408b98dbc5aacda5927a30d37a9a26c1792fd481cf496760c2",
+          "test_count": 1,
+          "tests_digest": "9fff0e1d22d1435dd9e96e422fe35cb2a1ee47e7fa860c19a436967d5b5b60a2"
+        },
+        {
+          "absent": [],
+          "commit": "b5ae0f68858199960e2ba4606ae93345be0d6a2f",
+          "distance": 1628,
+          "expected": [
+            "34ea1d1d18228e0c",
+            "53d2932e930f912d",
+            "724926e8fe3429c9",
+            "9af9d53bb1da69f9"
+          ],
+          "id": "sqlfluff-10",
+          "merged_at": "2026-11-25T00:51:13Z",
+          "parent": "eac214e7c2f2148685444755b1c450aa1ba3270a",
+          "pr": 9284,
+          "rank": "2f117203769c1f14571fe7147ffeeb26bc87883dcd475e93199a7d47afd13266",
+          "stratum": "3-4",
+          "task_hash": "9e0137cc1c165cc18939ab02cce5efa82a18ff13accc74940e1a4f4f3c550195",
+          "test_count": 2,
+          "tests_digest": "5a6458575f81122096d8ca7ddd2c6ee5df6de4f0b5f48d3031a2207827bbd674"
+        },
+        {
+          "absent": [],
+          "commit": "13753d6cfd8ea795679a774708b0174cfc393dc6",
+          "distance": 773,
+          "expected": [
+            "18c246478cc5a3c7",
+            "7e5495188163c46f",
+            "823aa4b8fd3676de",
+            "b4b95c5f905bcd9c"
+          ],
+          "id": "sqlfluff-11",
+          "merged_at": "2026-04-19T05:59:59Z",
+          "parent": "99f6fcb74b5dda2d390fde32eb42bff6e6f5aca2",
+          "pr": 7731,
+          "rank": "314507e7f7b9c8e72a29f545808536e599da0a2e9244fc56fa3ff56ca1c50101",
+          "stratum": "3-4",
+          "task_hash": "4d750e0a15c41a4c79a510afe9e38f76bcd9e1811db7faa819d2ec3347c4c91e",
+          "test_count": 2,
+          "tests_digest": "44f7c0249bbed35ee4830d088f23bb4b923377e07d3e1a2c8e8e1a5b311e91a4"
+        },
+        {
+          "absent": [
+            "82dfc7104e7b3d19"
+          ],
+          "commit": "e4fe050c39023fca36734036592be6c2cb597dad",
+          "distance": 1370,
+          "expected": [
+            "11f1f57c9e9c62aa",
+            "50cb898ba32a6ec7",
+            "82dfc7104e7b3d19",
+            "99b3c3eb780d70c1",
+            "d5958dc948956299"
+          ],
+          "id": "sqlfluff-12",
+          "merged_at": "2026-10-28T13:37:20Z",
+          "parent": "0c3ba19a3913f9034dd65e894acfd94a63e6629f",
+          "pr": 8909,
+          "rank": "3daf84fc7f008920077ac112df7eeb86af24eb50f528d6d7238b64b91d490cf4",
+          "stratum": "5-8",
+          "task_hash": "2981a5fe78a4fbdddbfb4d39e2d9fe34f6e196b0a8a3bedfe9745e223abff544",
+          "test_count": 3,
+          "tests_digest": "ec4edcdb84d399f3577e9f0593243c1c38b75c90244f7911c340c579f1a7cb0c"
+        }
+      ],
+      "confirmed_sha256": "d8309cc85f90a4d514b8ae7c88e3360c04965853e4240d218283e5c4b9d1c7b9",
+      "cut": {
+        "base": "0623bbb9d34db5221b9617f3b97c52f8a49356ec",
+        "objects": 8210,
+        "reachable_sha256": "528d7bb88cfa20c6e4344c55a44938b06bf4b1816433886be784ec22be81497e",
+        "tree": "f792c6a98db3fd91bdee5e346479c6a1ce171f08"
+      },
+      "history": 256,
+      "judge_sha256": "0fd91d2ae4aba19c18726fa02a6be6da7bc382ad6268fb672d704ae6a5be5f92",
+      "project": "sqlfluff",
+      "queries_sha256": "912a9583ae660d4a9e7359d3b06e1f8019d45ef008750348142a3cf51bd785c1",
+      "rejected": [],
+      "repository": "sqlfluff/sqlfluff",
+      "source": "src/sqlfluff",
+      "source_files": 230,
+      "tests": "test",
+      "tip": "5d9b82fd029a8d41ee48f00d6280ffdaeb4ec2ad",
+      "tracked_files": 4526
+    },
+    {
+      "attempts": [
+        {
+          "eligible": {
+            "3-4": 5,
+            "5-8": 4
+          },
+          "excluded": {
+            "scope": 186,
+            "title": 105
+          },
+          "total": 9,
+          "window": 300
+        },
+        {
+          "eligible": {
+            "3-4": 9,
+            "5-8": 5
+          },
+          "excluded": {
+            "scope": 296,
+            "title": 290
+          },
+          "total": 14,
+          "window": 600
+        },
+        {
+          "eligible": {
+            "3-4": 20,
+            "5-8": 8
+          },
+          "excluded": {
+            "scope": 529,
+            "title": 643
+          },
+          "total": 28,
+          "window": 1200
+        }
+      ],
+      "base": "53ca994f3a0b7f50b9391014575715d2bfbf82a9",
+      "cases": [
+        {
+          "absent": [],
+          "commit": "1abd975cea43849565df757bf171ee5871c9c95d",
+          "distance": 449,
+          "expected": [
+            "1f1e0a61df76953b",
+            "2dc32f189d700028",
+            "6265b99ec8674dbb",
+            "6c7cf78d812f0666",
+            "9bea50dcaaf066ef",
+            "cc8da56d0e2bcb71",
+            "fed029883559f3c0"
+          ],
+          "id": "pylint-01",
+          "merged_at": "2025-08-15T18:06:35Z",
+          "parent": "4f98c18f041290c8f040ebda2df3a9fe12e27e8e",
+          "pr": 10397,
+          "rank": "16d57dcac7e1e2e68f8212b2a38ebbeb71893f6cb31f3d62a9f5b06638de2249",
+          "stratum": "5-8",
+          "task_hash": "c9c415f11bb65b59050602c1c452dd326e8bb6032ce6383b47a3305e1c6e43a7",
+          "test_count": 14,
+          "tests_digest": "2a244e5a49666f555a1f7a6be439b3dffd9ada70de39084de00baddd56081590"
+        },
+        {
+          "absent": [],
+          "commit": "0adf671a98b6171099b19e8d5d0d363421c8b451",
+          "distance": 164,
+          "expected": [
+            "273766d8ddcca76f",
+            "be48463165f38824",
+            "ee98cb4a9564fd4b"
+          ],
+          "id": "pylint-02",
+          "merged_at": "2024-09-17T10:26:52Z",
+          "parent": "643d525452a678533e5f0b09a1a829059ff932c9",
+          "pr": 9925,
+          "rank": "20aa60e83f8980680b5792c123122367f2368d7322838f38bf2df14c83a10e8e",
+          "stratum": "3-4",
+          "task_hash": "593636455d17bc2e6a9b0cac884b7464eac5a641a86a329bc81dddb053c4bdbb",
+          "test_count": 1,
+          "tests_digest": "da719b8aee052cd88f6145995e549030ac3bfd9c1e62e4a94a48480eb8ef4ebf"
+        },
+        {
+          "absent": [],
+          "commit": "ba26b715e1cfe9dc2d8b5b89c2713f8ed70a804c",
+          "distance": 424,
+          "expected": [
+            "235511e90ed55512",
+            "75b8b249d7a3de71",
+            "9fbf5bcb7f68d8e1"
+          ],
+          "id": "pylint-03",
+          "merged_at": "2025-08-06T10:59:30Z",
+          "parent": "fccbf982b95483bd166ada178c4ac9883cfa6907",
+          "pr": 10381,
+          "rank": "2da8e680846b6127565c4d09d14ac2570d02af71cda71d36c2022402bc2b42dd",
+          "stratum": "3-4",
+          "task_hash": "54bc46bfea5921d550bbba646af28a843923ef18d2d97c353f65aaab3d5323e8",
+          "test_count": 5,
+          "tests_digest": "0f9cfdd5440ffab2a41ba61dfd1813569bddcda4852f19e3273dfb33f3205a6b"
+        },
+        {
+          "absent": [],
+          "commit": "e43eb882155a8b230cedd4ca6ae75ef0d6eea333",
+          "distance": 1058,
+          "expected": [
+            "235511e90ed55512",
+            "7153d1a260a3ef7c",
+            "9173e11411fc4a70",
+            "a83873be42f9556e",
+            "c47ae303f0bb621e"
+          ],
+          "id": "pylint-04",
+          "merged_at": "2026-10-23T07:05:00Z",
+          "parent": "4bcc991378f8f877df8b41a367288703809cbec4",
+          "pr": 11417,
+          "rank": "19360c7016d8a79bb0a3e23f270c1ef437a2401e73c90cf77fef7670c2688ef5",
+          "stratum": "5-8",
+          "task_hash": "f4ac554a648dd74dd8ce69ec55cd8431a3df04f93ff1eeaf901e45da8427ceb1",
+          "test_count": 7,
+          "tests_digest": "4fac0830c24a5e908453fdd364bc53ba7a49607b4918694332fd5072b426e085"
+        },
+        {
+          "absent": [
+            "741507b65f18e2f9"
+          ],
+          "commit": "b69dacef98edeeacb475e8721299aab48523a081",
+          "distance": 1182,
+          "expected": [
+            "26d099258c1fdbf4",
+            "6401c43fa7076ea1",
+            "741507b65f18e2f9",
+            "9fbf5bcb7f68d8e1"
+          ],
+          "id": "pylint-05",
+          "merged_at": "2026-12-13T19:23:17Z",
+          "parent": "fa9af54adb443248fef020494951a72405875545",
+          "pr": 11981,
+          "rank": "2e8f6b00e2c257df4945a17c54a7f80f153c2686bc14b68e3c885dba48454e89",
+          "stratum": "3-4",
+          "task_hash": "22bf391c06d23295b055b2f5355213f9491ac3f07d73b80b03689a067eb5b768",
+          "test_count": 1,
+          "tests_digest": "5c147a653a9f4ae5b62710665b01e9e4a7a6b177b39a8208661b55672b7df92f"
+        },
+        {
+          "absent": [],
+          "commit": "605a36ecce5cb44dd5c32b6a1e525356cdb8e1e4",
+          "distance": 936,
+          "expected": [
+            "4123bb1d065c426e",
+            "8fadc9248fbb94d8",
+            "9df99c7007af0160",
+            "a5045eede58ff856",
+            "e8325be9f42c2c48"
+          ],
+          "id": "pylint-06",
+          "merged_at": "2026-09-24T09:30:18Z",
+          "parent": "fa74d49a75d37813e627c372be405e441a5ea013",
+          "pr": 9128,
+          "rank": "5efb7deb4290d3b2bd78399b4e1e460a1cdf7ca38f2156bdc187c5e12a890c23",
+          "stratum": "5-8",
+          "task_hash": "cc899cf70ab78234dda0ea550939634cb44547b2c10da669232932d208644656",
+          "test_count": 3,
+          "tests_digest": "a3e556c4e4a66e1266156ba062d791cb52708e8aade2ea0a82e77a1ffb5b1f5a"
+        },
+        {
+          "absent": [],
+          "commit": "0b67008e719fde61e56d7e01621206e7e88a6262",
+          "distance": 615,
+          "expected": [
+            "1f1e0a61df76953b",
+            "2dc32f189d700028",
+            "6265b99ec8674dbb",
+            "6c7cf78d812f0666",
+            "97983d73a2324751",
+            "9f44c48bb72158a3",
+            "cc8da56d0e2bcb71"
+          ],
+          "id": "pylint-07",
+          "merged_at": "2026-01-17T13:48:31Z",
+          "parent": "7dee1f853261fcd30952e9bb84964b134ca47030",
+          "pr": 10814,
+          "rank": "7357b89585ecfc5bfa9a5245db3bd088cad9201fc59f64a9fe7be771dd02db93",
+          "stratum": "5-8",
+          "task_hash": "cbc87fe321356084f3e9637725fbdfc3a093ee46fee751cd18d66b28599ed4aa",
+          "test_count": 2,
+          "tests_digest": "3db9dc5b89148421804bce65650d12e415226e762bade31a6ca505ff799c2254"
+        },
+        {
+          "absent": [],
+          "commit": "5ba4f69e7a953c45852f4e0333a2fdb4900dcf43",
+          "distance": 894,
+          "expected": [
+            "26d099258c1fdbf4",
+            "7153d1a260a3ef7c",
+            "b2a24273adab471e",
+            "ee98cb4a9564fd4b"
+          ],
+          "id": "pylint-08",
+          "merged_at": "2026-08-27T10:10:27Z",
+          "parent": "48d3c5490fe5f42f8752e86157c69bdc3882b8bd",
+          "pr": 11272,
+          "rank": "41cb48afbd28eb7efa4de79817442a736262ab7b5c0def224c81d7c6675c6356",
+          "stratum": "3-4",
+          "task_hash": "013ed58458b8bfdfce058231928663f9123ebb5f084111a42c408cb08571bbcb",
+          "test_count": 7,
+          "tests_digest": "7c727ef1f4e90d0ac465415facd33c0d896dd4ccad86ef2b1ff63d4571dc5b6a"
+        },
+        {
+          "absent": [
+            "909445b95331e4a6"
+          ],
+          "commit": "fe17d260a5018470464a20faad309fc0f9f2665c",
+          "distance": 1176,
+          "expected": [
+            "235511e90ed55512",
+            "26d099258c1fdbf4",
+            "909445b95331e4a6",
+            "b2a24273adab471e",
+            "c47ae303f0bb621e",
+            "ee98cb4a9564fd4b"
+          ],
+          "id": "pylint-09",
+          "merged_at": "2026-12-11T09:40:00Z",
+          "parent": "39bc7c31d129cfc4a3ab7e85b7ff079cebadd0a2",
+          "pr": 11803,
+          "rank": "78e07cc36b46f0ba4fdbd46b40471d6c87dcd568cec822e28d7d94bd598c3721",
+          "stratum": "5-8",
+          "task_hash": "0691364261bb2af933e07430f0a178cdb3189327e688fb567fd33e5a0752e605",
+          "test_count": 2,
+          "tests_digest": "13f14ee9abadfd49c052ed5af0bc30903a80a25f335dd4dca82ed002ffa243e2"
+        },
+        {
+          "absent": [],
+          "commit": "38b63ac1d9c1c24e609be63c3e1fe91a1d814f94",
+          "distance": 288,
+          "expected": [
+            "0446bcf277a32c3e",
+            "6c7cf78d812f0666",
+            "9f44c48bb72158a3",
+            "dcedefcb381f843f"
+          ],
+          "id": "pylint-10",
+          "merged_at": "2025-03-01T17:57:02Z",
+          "parent": "0a1044b1d06c4acb89b56c82587a101c19440959",
+          "pr": 10200,
+          "rank": "47a2c4321652751eb1382dd12e4ae95c6fccfb58d6cad84ca35aef231570fe15",
+          "stratum": "3-4",
+          "task_hash": "1dd2c72d383fb0825c830cd2cf2b5770bb0359c7245d6f9e13801fdc3f225981",
+          "test_count": 4,
+          "tests_digest": "f866e45847167dfb0668272ff6669032a3e5ac8c3c4be9817744463aaa7adcc9"
+        },
+        {
+          "absent": [],
+          "commit": "ed8bb8f293f5c7442620a18dcaf5d268994b017a",
+          "distance": 964,
+          "expected": [
+            "26d099258c1fdbf4",
+            "3464d16df28604b6",
+            "ee98cb4a9564fd4b"
+          ],
+          "id": "pylint-11",
+          "merged_at": "2026-10-02T19:31:47Z",
+          "parent": "8aa55e96c1803610f4de1d31f6e35a990df01680",
+          "pr": 11526,
+          "rank": "64aebdc89cbd939affa7b07839d78cab26ce99561e98c553d2e9447886f43619",
+          "stratum": "3-4",
+          "task_hash": "fbe0593346d4b68ba9ec29776c7691029e07dbb9a09514171bd0669c5b29bc4d",
+          "test_count": 2,
+          "tests_digest": "2b09dfffdc4542cac1884774460a8c3c8bafebdfc67690d54cb239d6a5d458b7"
+        },
+        {
+          "absent": [
+            "498a8e9b3bac40b7"
+          ],
+          "commit": "b28c1f69334191ade62357d01c248742afac24b3",
+          "distance": 171,
+          "expected": [
+            "235511e90ed55512",
+            "273766d8ddcca76f",
+            "3a7bfd86c063b00d",
+            "498a8e9b3bac40b7",
+            "75b8b249d7a3de71",
+            "8bd55f274eb21f07",
+            "b2ee6487916d63e4",
+            "dcedefcb381f843f"
+          ],
+          "id": "pylint-12",
+          "merged_at": "2024-09-20T11:18:43Z",
+          "parent": "bd97b93db80298570bce6a0197c62d78a4d5134f",
+          "pr": 9938,
+          "rank": "a3671d9c387411b4e9037daba8ddf653f0ad224dca294115b9ae3b3a60ae5a0f",
+          "stratum": "5-8",
+          "task_hash": "6b74ebc2b0fbb2d6b8dede1335ab7be98e378c4ba99d5c4a3f507c996cd446a2",
+          "test_count": 3,
+          "tests_digest": "2af1c83b95242a75905049f40e4e4dd841ad8ce94e98f4f691077631c5f997ed"
+        }
+      ],
+      "confirmed_sha256": "5387512c580f5f189f3e4cf42a0cbb3a95023ddf58c39861d5a23ef16228f98e",
+      "cut": {
+        "base": "53ca994f3a0b7f50b9391014575715d2bfbf82a9",
+        "objects": 12879,
+        "reachable_sha256": "bf8f683af0a16dcb1663abef0b36aacd6a1e6850732b7db0a85f94baae0837b9",
+        "tree": "1e9e8744988227d6ed42e38ca02b9334c51ace2a"
+      },
+      "history": 256,
+      "judge_sha256": "8be4130aa24824de3deb9779ff290bb11bf3dcf4e404a97f0377048213165f25",
+      "project": "pylint",
+      "queries_sha256": "5c25153ebeab30159e0c70b940047c8860c1156be0df5555bfcc5faa4935f62b",
+      "rejected": [],
+      "repository": "pylint-dev/pylint",
+      "source": "pylint",
+      "source_files": 171,
+      "tests": "tests",
+      "tip": "6e058c6b6c13a189ed2bbc42b34910a8c0128554",
+      "tracked_files": 3790
+    },
+    {
+      "attempts": [
+        {
+          "eligible": {
+            "3-4": 0,
+            "5-8": 2
+          },
+          "excluded": {
+            "scope": 244,
+            "title": 54
+          },
+          "total": 2,
+          "window": 300
+        },
+        {
+          "eligible": {
+            "3-4": 5,
+            "5-8": 3
+          },
+          "excluded": {
+            "scope": 466,
+            "title": 126
+          },
+          "total": 8,
+          "window": 600
+        },
+        {
+          "eligible": {
+            "3-4": 17,
+            "5-8": 4
+          },
+          "excluded": {
+            "scope": 881,
+            "title": 297
+          },
+          "total": 22,
+          "window": 1200
+        },
+        {
+          "eligible": {
+            "3-4": 23,
+            "5-8": 9
+          },
+          "excluded": {
+            "scope": 1209,
+            "title": 558
+          },
+          "total": 33,
+          "window": 1800
+        }
+      ],
+      "base": "17fa9942568bfca34d4a68f8d93c538014f69389",
+      "cases": [
+        {
+          "absent": [
+            "34b95d30659878fc",
+            "70fb65719d7c321a"
+          ],
+          "commit": "a39401d576570b1ec71bd7d507a0c131961ba846",
+          "distance": 1430,
+          "expected": [
+            "34b95d30659878fc",
+            "70fb65719d7c321a",
+            "9e8b1d58be9f82a4",
+            "e0beadff0ba1eff2",
+            "f76ac3947d4a5a2d",
+            "f937591202a5c018"
+          ],
+          "id": "networkx-01",
+          "merged_at": "2025-10-16T03:37:33Z",
+          "parent": "a7247a70534d34769b04d8de83b5f94772d111f9",
+          "pr": 7760,
+          "rank": "055855c0af7f76323b41a99829ceb6cbcdd696b31a82860680904bf374b97162",
+          "stratum": "5-8",
+          "task_hash": "5b175d8b53ac2bd7c02644856c64df5f05ab4c8be47bd48344386ef5f2a13c65",
+          "test_count": 2,
+          "tests_digest": "0da9c01e812b93e07140e69b22de17bde194f6a10e3dc45acd51608e922acaa2"
+        },
+        {
+          "absent": [],
+          "commit": "766e3afed010085e6a5109ce4d3add027b495f97",
+          "distance": 704,
+          "expected": [
+            "00e4126d85981c19",
+            "9bcdc1e33635989e",
+            "a97a779d2523fd49",
+            "f76ac3947d4a5a2d"
+          ],
+          "id": "networkx-02",
+          "merged_at": "2023-09-12T05:56:39Z",
+          "parent": "079c04a4b02ba0f0dd1ab1e05ec5bde62490a95b",
+          "pr": 6905,
+          "rank": "03d2a56d0320256e3e900a8ecd2f933bff1fa69f209afe4e2085ce205427f77e",
+          "stratum": "3-4",
+          "task_hash": "2b547d71ab5db27aa5cd12433c3b5cc0408b10ab2ffa8b6002a4f2548269e894",
+          "test_count": 2,
+          "tests_digest": "9d8c0c869cee2a4b4f1a236f426a15814bf78c0eea3de4ad128b583753e0e70a"
+        },
+        {
+          "absent": [],
+          "commit": "de1d00f20e0bc14f1cc911b3486e50225a8fa168",
+          "distance": 139,
+          "expected": [
+            "601fb8b05dbf2486",
+            "a97a779d2523fd49",
+            "b2d1aea697ef1b9b",
+            "b98cc22b1800c0ae"
+          ],
+          "id": "networkx-03",
+          "merged_at": "2022-05-12T21:45:54Z",
+          "parent": "f6c27bb24ee49c3bc31d91994502e4411a990145",
+          "pr": 5599,
+          "rank": "073657e4473e7d8d2a31d1dd8f18dd9e1cab883a171cd4b885e4b7f4470e2707",
+          "stratum": "3-4",
+          "task_hash": "b686a9ca08e23abd095db9b5f96a6fae761e20fe3ca72de35c0d9f223a824449",
+          "test_count": 3,
+          "tests_digest": "ddd45375fc16b8dce8fa33b6aac302d5946bc6accacc63c142eac55749f95d67"
+        },
+        {
+          "absent": [],
+          "commit": "f50fc70b8cb6b4f5217a6d5505ba0e2b82b4761b",
+          "distance": 136,
+          "expected": [
+            "8e0ec6a22d2edbe2",
+            "9e8b1d58be9f82a4",
+            "e0beadff0ba1eff2",
+            "f76ac3947d4a5a2d",
+            "f937591202a5c018",
+            "fde3cddaf99d8ab1"
+          ],
+          "id": "networkx-04",
+          "merged_at": "2022-05-12T04:32:29Z",
+          "parent": "1760d25f6c056fbed39843db7523d597670fe35d",
+          "pr": 5614,
+          "rank": "1c48e1f9d9e26e67874f91e7f953f5776d0f5a3df44dd9d51b075e68910b2651",
+          "stratum": "5-8",
+          "task_hash": "0c9c12b61f9e9d4b1f49a7224007690adf887a7d2860fd3b94caac347b449d76",
+          "test_count": 3,
+          "tests_digest": "8a2e835bd8f4290f9bc2c3769644d887685e225f9adbe479dae35904bf0a3a01"
+        },
+        {
+          "absent": [],
+          "commit": "bc29f29698b4683286954dddaea64cd108d60f93",
+          "distance": 263,
+          "expected": [
+            "00e4126d85981c19",
+            "03db9217144091bc",
+            "f76ac3947d4a5a2d"
+          ],
+          "id": "networkx-05",
+          "merged_at": "2022-06-21T14:08:58Z",
+          "parent": "3135c6691073dff15f35316c39a30afd3f0e3cca",
+          "pr": 5759,
+          "rank": "0da1af769acae5a60831abb75f1b9a4ea4335f3c1aacd53f2bd5e11d4ab0e95f",
+          "stratum": "3-4",
+          "task_hash": "eefa6b79649a7f76be0516502a9f62054a49980edb2161af26afbc6cae9a0fe2",
+          "test_count": 2,
+          "tests_digest": "d00c2de5d5ca3bf47b9bb27cb179290b996f85a74ddd1fc9c04a39de2a824575"
+        },
+        {
+          "absent": [],
+          "commit": "0080011d83a3808ab2b3d206591e15d8f3ddb7b0",
+          "distance": 1505,
+          "expected": [
+            "54c64e43ba670bb2",
+            "68a5f769383c8579",
+            "6b4008d91bcedbe9",
+            "9cfb1cf6fb6f61c7",
+            "c3afb7d8f6fcfeb6",
+            "e3b2d2758485fc78",
+            "e46aa21ee11bbfc6",
+            "ef2b1fbe318e5282"
+          ],
+          "id": "networkx-06",
+          "merged_at": "2026-01-02T18:39:33Z",
+          "parent": "eef9ec90dfd3eab4309e207d42386015f85560bf",
+          "pr": 8406,
+          "rank": "1c9a7734efbbba59903add57663104c52f2774cbf00d747b23691eaccfe5f3f0",
+          "stratum": "5-8",
+          "task_hash": "f05817e785c5b8dd7624850e18fbd919c46a7e0b2bb463cdfc46c7aa915bd4cd",
+          "test_count": 1,
+          "tests_digest": "73fba0a129ea784df7af126597baedb9d5a4349e1941cf2fc6b28f8df15b365f"
+        },
+        {
+          "absent": [],
+          "commit": "51347f71a41c07f61ee6cf039ddeab20a1d25ad0",
+          "distance": 606,
+          "expected": [
+            "00e4126d85981c19",
+            "9e8b1d58be9f82a4",
+            "d6700e63ca71adfe",
+            "f76ac3947d4a5a2d",
+            "f937591202a5c018"
+          ],
+          "id": "networkx-07",
+          "merged_at": "2023-05-19T06:04:57Z",
+          "parent": "5d1b0e5c6053f677ce37e022068731b28a34a9ef",
+          "pr": 6689,
+          "rank": "5879102b6af1a6a691fe21b6d58df3eebf0e8165cb5665414a49d273d879932a",
+          "stratum": "5-8",
+          "task_hash": "bf2877ff377edc7babe6431120907485318da2e7390b3eb767524c2b08a4eef0",
+          "test_count": 3,
+          "tests_digest": "419286a5c5c67d9bba883b4fc8fe3598943ab8395fa56194189d9f223c14824e"
+        },
+        {
+          "absent": [],
+          "commit": "75f2af585b247962f2efe68b34b9819f18b444b1",
+          "distance": 1106,
+          "expected": [
+            "8d34b1e10a007250",
+            "f2a3bb9190981398",
+            "f6d3c24499a90e91"
+          ],
+          "id": "networkx-08",
+          "merged_at": "2024-10-07T19:06:53Z",
+          "parent": "e4ccb512faf8b5be6e1efa2aca7e7e6663f8156a",
+          "pr": 5672,
+          "rank": "0e32725455ed5554fb89609714bcde48ae50e3179aa09b96998329d8451ba4e9",
+          "stratum": "3-4",
+          "task_hash": "ce66d3ab540d1a166714590af41bdd9ab8ba326b0ea4533b4698cead615b2a1a",
+          "test_count": 2,
+          "tests_digest": "c47f62125b3c67ae810b7dec1b9d7c2503cbf0d00a39a341165b326bb899f151"
+        },
+        {
+          "absent": [],
+          "commit": "1034b689cadfc8a854745043783ba53a73cbdf36",
+          "distance": 534,
+          "expected": [
+            "21f6aa0fc687d3e6",
+            "4d4d047b54da4ca7",
+            "8b7288ef06fb4318",
+            "98116909a4fa369e",
+            "a559288fd5e3c32f"
+          ],
+          "id": "networkx-09",
+          "merged_at": "2023-03-17T23:09:43Z",
+          "parent": "dbd6a973f9c13c7799f0d08e14d90e5f3b696409",
+          "pr": 6459,
+          "rank": "accb4d13eee4ffb68e9b93bfaba618c1a5ff0a37bd451f6c13d4a64451d98340",
+          "stratum": "5-8",
+          "task_hash": "a9eca645ef2dd8b64de5163b348803615e2c573ec8da2c1a4e3769c7d39d31b9",
+          "test_count": 7,
+          "tests_digest": "52a0242bc60bbe975747f9a4976355faa4781dbaa6899b21b04bdb150f77b43a"
+        },
+        {
+          "absent": [],
+          "commit": "aca1e95c27f191bddbb49ba09e4d295948f890ff",
+          "distance": 1224,
+          "expected": [
+            "68a5f769383c8579",
+            "db3714614a21b2dc",
+            "e29ddfd10da73737"
+          ],
+          "id": "networkx-10",
+          "merged_at": "2025-02-28T17:05:38Z",
+          "parent": "00634e7777a2e131ba640fa23129bb346e0ecd57",
+          "pr": 7878,
+          "rank": "20ca7f8a56cc9e32daf1173e9aafefaa2d6fa0deb7fb0b2a771415d2735f88d4",
+          "stratum": "3-4",
+          "task_hash": "dd909ffa5c49c2802facf57ec0ed91cd8b3d18b123e362f6052755b0f1810f5e",
+          "test_count": 3,
+          "tests_digest": "43fad0fc81be470cbc0937ffbd842e15ec61c8ce1c1bcb4da331e02f8e573a99"
+        },
+        {
+          "absent": [
+            "2c2e0ed0e26f5774"
+          ],
+          "commit": "6f5d4d2f3cb383e2a338ac1f9b93aec422bd71ab",
+          "distance": 1371,
+          "expected": [
+            "2c2e0ed0e26f5774",
+            "7793496cac67981c",
+            "9d7d90ecb61bda83"
+          ],
+          "id": "networkx-11",
+          "merged_at": "2025-09-02T15:45:11Z",
+          "parent": "a7bb0e103bc71fea972be55281ba1fef22758294",
+          "pr": 8174,
+          "rank": "39a5668b9f3f6bc5e84cf10da3677b3a46db79bc1e271d3902fa2f2cfe98a6bc",
+          "stratum": "3-4",
+          "task_hash": "d750508c825bb08dc1651ab5a827f483c1d5b860724aede2add1f627340800b1",
+          "test_count": 1,
+          "tests_digest": "4bd138c12eca5abfeff0e0b4ed2c2b2b62712b0d18dc864044ff48b43f25d18a"
+        },
+        {
+          "absent": [
+            "cd3ebe7c1b86cc6e"
+          ],
+          "commit": "c7adcce91ea3c32cf8f15bc6f7fabf3e4c97f039",
+          "distance": 246,
+          "expected": [
+            "310f686b9f35f0fa",
+            "61647db70f46f5aa",
+            "a75d5fa841130396",
+            "cd3ebe7c1b86cc6e",
+            "f9307f1b4ea71a77"
+          ],
+          "id": "networkx-12",
+          "merged_at": "2022-06-16T14:29:47Z",
+          "parent": "c4743c0315fd18db2c00e05a0e85318950139e16",
+          "pr": 5774,
+          "rank": "d8b6a5f9d968b9e1302abd6559210722d72c9cecfab2eab6cfcec18c711f9095",
+          "stratum": "5-8",
+          "task_hash": "fd8c0f34d40b0862ff94030ecf78dfa4bfb78f8d273ad3e84bc726ecd26fe214",
+          "test_count": 2,
+          "tests_digest": "7b194243ff4601acac913739dad2031a4a2b4993c5bceef8a27aa5918bc521b3"
+        }
+      ],
+      "confirmed_sha256": "14443678f0962bfafe2f17a501fd68222d40101da2044c37629be910166e08eb",
+      "cut": {
+        "base": "17fa9942568bfca34d4a68f8d93c538014f69389",
+        "objects": 3413,
+        "reachable_sha256": "ac3268d686da37003c53caca6c425ccd5c5a93e1ec7c32f8cc6b5d2d06cf015d",
+        "tree": "574f76e4e3ed6d0c56c4b6b8df1bcf89b9abd7b8"
+      },
+      "history": 256,
+      "judge_sha256": "cb03cff6b52e60876f1b93a20106c5e03edcd985bb720d72d463731b393381bd",
+      "project": "networkx",
+      "queries_sha256": "0f358666c1e5c0281bf858001f16592b416a1b09e57ef1e673be5d9bcf70fb91",
+      "rejected": [],
+      "repository": "networkx/networkx",
+      "source": "networkx",
+      "source_files": 278,
+      "tests": "tests",
+      "tip": "d95fe96a2a3b2122622e8938631e79afc705577b",
+      "tracked_files": 867
+    }
+  ],
+  "protocol": "31fb51d5d168d2f2f652e00f94a660a1384cc65c"
+}

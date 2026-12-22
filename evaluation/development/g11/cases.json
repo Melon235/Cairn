@@ -1,0 +1,547 @@
+[
+  {
+    "id": "H01",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "e59ca88e5acae39efa20af4e3a408faa10b22753",
+    "history_file": "tests/stage11/test_sse_streaming.py",
+    "history_blob": "025eb504b75e004f6bd9734aea4d45933eadec03",
+    "selectors": {
+      "tests/stage11/test_sse_streaming.py": [
+        "test_sse_projection_allowlist_bounds_overflow_and_thread_handoff",
+        "test_wpc_f03_cross_thread_bounded_handoff_and_terminal_preservation",
+        "test_sse_slow_consumer_overflow_during_active_stream_completes_unblocked",
+        "test_sse_immediate_completion_and_post_admission_error_before_observation",
+        "test_sse_concurrent_invocations_isolate_events_by_authoritative_trace"
+      ],
+      "tests/test_g11_h01.py": [
+        "test_visibility",
+        "test_budget",
+        "test_mixed_terminal",
+        "test_thread_terminal_wakes_waiter",
+        "test_close",
+        "test_ledger",
+        "test_terminal_during_burst"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/server/events.py"
+    ],
+    "reference": "2ae5bec97ae1eaffa67a90ff8c62af7c9c1ec0d8",
+    "commits": [
+      "2ae5bec97ae1eaffa67a90ff8c62af7c9c1ec0d8"
+    ],
+    "faults": {
+      "fifo": {
+        "src/atlasrag/server/events.py": "cc5fe629127fa55d5de9e00af4d75720a5a177b9a8e3e379f87df9f3d5fdff8a"
+      },
+      "gap": {
+        "src/atlasrag/server/events.py": "e80238e8b9ce8c3e325415c17d79c6ea1a7237c5a2e79b99c571b92fc074ceb6"
+      }
+    }
+  },
+  {
+    "id": "H02",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "3fddda86b18ee4adbecccd460981c22b0682e218",
+    "history_file": "tests/stage10/test_runtime_health.py",
+    "history_blob": "296d034db4f256c83ee8dd53eb97f6207e9df5ea",
+    "selectors": {
+      "tests/stage10/test_runtime_health.py": [
+        "test_fresh_snapshot_is_reused_and_expired_snapshot_refreshes",
+        "test_concurrent_health_refreshes_are_bounded_and_serialized",
+        "test_unknown_knowledge_is_not_certified_by_dependency_health",
+        "test_stale_probe_spanning_lifecycle_transition_is_not_current",
+        "test_health_snapshot_records_lifecycle_generation",
+        "test_readiness_uses_current_runtime_mode_not_stale_snapshot",
+        "test_soft_dependency_failure_does_not_block_readiness"
+      ],
+      "tests/test_g11_h02.py": [
+        "test_evict",
+        "test_type",
+        "test_crossing",
+        "test_lifecycle",
+        "test_retry",
+        "test_overlap",
+        "test_backward",
+        "test_wave"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/runtime/health.py"
+    ],
+    "reference": "aaebc8886bebaf13a1c31f20c7cf5c28b32a50e9",
+    "commits": [
+      "aaebc8886bebaf13a1c31f20c7cf5c28b32a50e9"
+    ],
+    "faults": {
+      "aba": {
+        "src/atlasrag/runtime/health.py": "8919803e0d3e98dbeea910723ce64eb87b05c040912e4a5caf83d72e84461bd9"
+      },
+      "recheck": {
+        "src/atlasrag/runtime/health.py": "e5e60e1b7e74253f243e0a4c5b5dd7e254e34ae4c427ec7e01830f2c9513f6ac"
+      },
+      "gap": {
+        "src/atlasrag/runtime/health.py": "504fcce0854f4a584db011263552638176ae25b932a234d26bbbda651c08d6a6"
+      }
+    }
+  },
+  {
+    "id": "H03",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "dbfe03858672773b8c072627a2db520fe530c7d5",
+    "history_file": "tests/stage8/test_query_routing.py",
+    "history_blob": "0d2de013b6c5ab0a0fd5ffa4b5a770d43c2896d9",
+    "selectors": {
+      "tests/stage8/test_query_routing.py": [
+        "test_query_construction_preserves_raw_query_filters_and_terms",
+        "test_protected_term_loss_retries_then_falls_back_to_original",
+        "test_protected_terms_extracts_identifiers",
+        "test_timezone_conversion_crosses_utc_day_boundary",
+        "test_unexpected_value_error_propagates",
+        "test_routing_matrix_and_retry_identity_guard"
+      ],
+      "tests/test_g11_h03.py": [
+        "test_surfaces",
+        "test_replace",
+        "test_extra",
+        "test_invalid",
+        "test_mixed_failure",
+        "test_cancel",
+        "test_whitespace_retries"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/rag_core/query.py"
+    ],
+    "reference": "729567514393a2b73ff7b6418fad3f02a81ce558",
+    "commits": [
+      "729567514393a2b73ff7b6418fad3f02a81ce558"
+    ],
+    "faults": {
+      "substring": {
+        "src/atlasrag/services/rag_core/query.py": "9ddd56e0072966f021368ce862e2dd805d37f2700fb4f6df6b1eac2d955a0330"
+      },
+      "invention": {
+        "src/atlasrag/services/rag_core/query.py": "edb1d3e30f6c35c5a5ad9cb4879d8d27f43d0eba2ced0f8772dbd46e7afa2cd6"
+      },
+      "gap": {
+        "src/atlasrag/services/rag_core/query.py": "c7852c5c987b53d6a0177220fd3c9bc81d3ca6ab6f2b907faf40e37bf21d852b"
+      }
+    }
+  },
+  {
+    "id": "H04",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "0e725988186a04776bcc0e6341d212cc1974331e",
+    "history_file": "tests/stage5/test_execution.py",
+    "history_blob": "0cea2da9749a2e83dce77f53fa10dcf7550aca3f",
+    "selectors": {
+      "tests/stage5/test_execution.py": [
+        "test_full_build_and_recovery_are_executed_by_mode",
+        "test_failed_build_is_cleaned_and_does_not_cancel_other_builds",
+        "test_recovery_target_uses_resume_mode",
+        "test_source_mutation_is_not_a_business_failure",
+        "test_technical_failure_is_not_recorded_as_business_failed",
+        "test_concurrency_is_bounded_and_isolated"
+      ],
+      "tests/stage5/test_planner.py": [
+        "test_plan_is_deterministic_and_has_no_filesystem_dependency",
+        "test_rename_is_delete_plus_build"
+      ],
+      "tests/test_g11_h04.py": [
+        "test_preflight",
+        "test_receipt",
+        "test_recovery_technical",
+        "test_live_bound",
+        "test_cancel",
+        "test_independent",
+        "test_global_limit"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/sync/execution.py"
+    ],
+    "reference": "cbf73961c170152d4e9082eb41991325ca3fed61",
+    "commits": [
+      "cbf73961c170152d4e9082eb41991325ca3fed61"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/sync/execution.py": "f94c89c6476c4131d102c6f471803977b5ec87294ad82642c8c922b484b7d2a4"
+      },
+      "scan": {
+        "src/atlasrag/services/sync/execution.py": "2a29afc4d9ea4792818240ad158774f16ebd0b72cd48ce115cf42b88446f7cc1"
+      },
+      "unbounded": {
+        "src/atlasrag/services/sync/execution.py": "6be2e45188bc297286c3753d7114ab9baa4fd4cd81a51192b8c0e16ac3f4db31"
+      },
+      "global": {
+        "src/atlasrag/services/sync/execution.py": "bc53ce888259ddbd0983ec589b5ac10034579f3b7c8aade207cd74a9c1ab86ec"
+      }
+    }
+  },
+  {
+    "id": "H05",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "55422a89db32816591554c95f418ad5e5cb7a9b2",
+    "history_file": "tests/stage4/test_candidate_indexing.py",
+    "history_blob": "4a939ee1c03fd0d372396360beb5932d06d62c7d",
+    "selectors": {
+      "tests/stage4/test_candidate_indexing.py": [
+        "test_persisted_canonical_order_batches_and_short_transaction",
+        "test_partial_four_of_ten_retry_replaces_r2_and_preserves_r1",
+        "test_delete_must_be_observably_empty_and_early_iterator_is_closed",
+        "test_commit_failure_prevents_all_external_index_work",
+        "test_invalid_batch_bounds_fail_before_work",
+        "test_explicit_table_mapping_preserves_headers_rows_sheet_and_anchor"
+      ],
+      "tests/test_g11_h05.py": [
+        "test_original_return",
+        "test_groups",
+        "test_limit_type",
+        "test_variable_width",
+        "test_late_overflow",
+        "test_proof",
+        "test_build"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/indexing/build.py",
+      "src/atlasrag/services/indexing/candidate.py",
+      "src/atlasrag/services/indexing/verification.py"
+    ],
+    "reference": "5084e8f8d00851738c99ce485a59f5dc0d908c42",
+    "commits": [
+      "5084e8f8d00851738c99ce485a59f5dc0d908c42"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/indexing/candidate.py": "ecfdda976e82cdf510e592cdaa983dfdf069d95311e5e249b4f34b0c6e53ffb7"
+      },
+      "bytes": {
+        "src/atlasrag/services/indexing/candidate.py": "0adfbc8a1d795cfa442d5de68fc95f3f40b70f47c398ad52d1d9d7421254cf50"
+      },
+      "exact": {
+        "src/atlasrag/services/indexing/candidate.py": "9ae6393201be0fdf2bc5fa2bebd62a94010e0b982a20a1c11bfdbccfca6330d2"
+      }
+    }
+  },
+  {
+    "id": "H06",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "7e45bdc840446bbeacc980e810a1764b92553223",
+    "history_file": "tests/stage3/test_markdown_parser.py",
+    "history_blob": "6ad264960521e5c24403e7f7dd872fb8587ae5fa",
+    "selectors": {
+      "tests/stage3/test_markdown_parser.py": [
+        "test_markdown_parser_covers_frozen_subset_in_source_order",
+        "test_markdown_heading_stack_is_deterministic_with_skipped_levels",
+        "test_markdown_pipe_cells_support_escaped_delimiter",
+        "test_markdown_parser_returns_explicit_failed_result_for_bad_source",
+        "test_markdown_parse_is_semantically_deterministic"
+      ],
+      "tests/test_g11_h06.py": [
+        "test_version",
+        "test_compat",
+        "test_stack",
+        "test_plain",
+        "test_fence",
+        "test_rows",
+        "test_ragged"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/providers/parsing/markdown.py"
+    ],
+    "reference": "efc2168d5fb315cda78ecaffa39385fcb7a711c8",
+    "commits": [
+      "efc2168d5fb315cda78ecaffa39385fcb7a711c8"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/providers/parsing/markdown.py": "ee5ef1a3391d7eb516a25c6086852263c54e337400b45a6217987e2a0cbf4ef6"
+      },
+      "stack": {
+        "src/atlasrag/providers/parsing/markdown.py": "e0147e9e6551215172741426ece4d44f373f06bd5a2beee6951cf910b219d789"
+      },
+      "pipes": {
+        "src/atlasrag/providers/parsing/markdown.py": "6a19a394d8b591b7cb71626d507a99bf9234d8f6cd1032d5b0f4725e7c5ac895"
+      }
+    }
+  },
+  {
+    "id": "X01",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "87b5cd7aea35059421ca67f82044e9b5a9053274",
+    "history_file": "tests/stage6/test_reranking_sufficiency.py",
+    "history_blob": "afcd77442285192bd1351eb10b8467bba7460f51",
+    "selectors": {
+      "tests/stage6/test_reranking_sufficiency.py": [
+        "test_reranker_uses_original_query_and_reorders_by_score",
+        "test_reranker_failure_preserves_ordering_and_marks_degraded",
+        "test_sufficiency_score_bands_and_unavailable",
+        "test_rrf_threshold_is_not_satisfied_by_a_single_top_rank"
+      ],
+      "tests/stage6/test_selection.py": [
+        "test_duplicate_children_collapse_to_first_parent_in_rank_order"
+      ],
+      "tests/test_g11_x01.py": [
+        "test_limits",
+        "test_binding",
+        "test_cover",
+        "test_position",
+        "test_bad_response",
+        "test_provider_recovery",
+        "test_escape",
+        "test_unique"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/local_evidence/profile.py",
+      "src/atlasrag/services/local_evidence/reranking.py",
+      "src/atlasrag/services/local_evidence/selection.py"
+    ],
+    "reference": "8747b1291d0f9337ffe1a6cb1af097d4e2765492",
+    "commits": [
+      "8747b1291d0f9337ffe1a6cb1af097d4e2765492"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/local_evidence/reranking.py": "833bcf8c8ed134bcfa6ed3149d1bc8f376ae854ecf5a2aef19f27e4d3b8d7d3a"
+      },
+      "tie": {
+        "src/atlasrag/services/local_evidence/reranking.py": "ca6e864206a73ec13f70c0677693e25d9f82d8a76fd6f0637b8c2272addc9d4e"
+      },
+      "context": {
+        "src/atlasrag/services/local_evidence/reranking.py": "ac4758379295347da8d17842b8d82d1af59a2e423758576a490d113d5bc6fdef"
+      }
+    }
+  },
+  {
+    "id": "X02",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "8149feba2d65b939aa8f4021c52e5b174f846e23",
+    "history_file": "tests/stage4/test_representation.py",
+    "history_blob": "a24bf9bac3793807feeda3de3facf1eed40f06f1",
+    "selectors": {
+      "tests/stage4/test_representation.py": [
+        "test_table_representation_preserves_renderer_and_typed_lineage",
+        "test_text_capacity_counts_utf8_bytes_and_accepts_exact_boundary",
+        "test_context_parent_is_rejected",
+        "test_forged_chunk_is_revalidated",
+        "test_v2_table_representation_enriches_section_path_and_preserves_canonical",
+        "test_version_drift_and_forged_profile_fail_before_build"
+      ],
+      "tests/stage4/test_candidate_verification.py": [
+        "test_exact_persisted_projection_verifies_without_embedding_and_consumes_once"
+      ],
+      "tests/test_g11_x02.py": [
+        "test_closed",
+        "test_tail",
+        "test_boundary",
+        "test_table",
+        "test_prior_capacity",
+        "test_production_path"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/domain/indexing/models.py",
+      "src/atlasrag/services/indexing/representation.py"
+    ],
+    "reference": "f883154bdc772fbf8c6e2928a0abdc28aa7088a6",
+    "commits": [
+      "f883154bdc772fbf8c6e2928a0abdc28aa7088a6"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/indexing/representation.py": "d3dac3382b5192ed3383ec428ce1f372be33435ba448dee1afec6c4bb0704d0e"
+      },
+      "sparse": {
+        "src/atlasrag/services/indexing/representation.py": "76e7988d96b719e91dcaf26f8d6badae74ac44425a7e221760f834065d969648"
+      },
+      "utf8": {
+        "src/atlasrag/services/indexing/representation.py": "5f2fbad31784dbded82fd21d218bff664217c45d30d0e7dbc30644c311ff3c3e"
+      }
+    }
+  },
+  {
+    "id": "X03",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "689203f44eff815e2646e40535b33e73e4c029fe",
+    "history_file": "tests/stage9/test_metric_replay.py",
+    "history_blob": "26f051c57b21076b3db8c854b122d8b46e8421f0",
+    "selectors": {
+      "tests/stage9/test_metric_replay.py": [
+        "test_replay_from_artifact_without_production_calls",
+        "test_missing_ranking_stage_fails_closed",
+        "test_first_final_and_per_attempt_replay_are_explicit"
+      ],
+      "tests/stage9/test_metrics_alignment.py": [
+        "test_metrics_perfect_partial_duplicate_and_no_hit",
+        "test_document_ranking_deduplicates_documents",
+        "test_graded_ndcg_and_empty_relevance",
+        "test_strict_and_relaxed_are_separate_and_zero_grade_rejected"
+      ],
+      "tests/test_g11_x03.py": [
+        "test_declaration",
+        "test_macro",
+        "test_grades",
+        "test_first",
+        "test_reject"
+      ]
+    },
+    "reference_files": [
+      "benchmarks/metrics/replay.py",
+      "benchmarks/reporting/report.py"
+    ],
+    "reference": "24b52b205fa4e531107eca2e9f389fafed417548",
+    "commits": [
+      "24b52b205fa4e531107eca2e9f389fafed417548"
+    ],
+    "faults": {
+      "gap": {
+        "benchmarks/metrics/replay.py": "b70d86c197239bf7008593af4d067f90dd11c70e7e1c82b0fe514e3e3f26127c"
+      },
+      "macro": {
+        "benchmarks/metrics/replay.py": "e6c5b9b239c0a291df0167973aec0e3b5556a4db8692d26ee3c1c366665ac3f8"
+      },
+      "attempt": {
+        "benchmarks/metrics/replay.py": "1b042eeea27b93a5f581a966fe14307e96d63759d31a06a535ce137b06408f65"
+      }
+    }
+  },
+  {
+    "id": "X04",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "061f8e51b6f48164267ff79be04d395e3a7d96a1",
+    "history_file": "tests/stage9/test_ingestion_quality.py",
+    "history_blob": "4a6fa5e5a76b40d4a2c23bd8d8b19485afe46093",
+    "selectors": {
+      "tests/stage9/test_ingestion_quality.py": [
+        "test_accounting_handles_noop_and_failure_without_synthetic_records",
+        "test_ingestion_exact_set_and_readiness_gate",
+        "test_ingestion_failure_accounting_and_source_set",
+        "test_readiness_negative_cases_and_freshness",
+        "test_readiness_collector_uses_fresh_verification"
+      ],
+      "tests/test_g11_x04.py": [
+        "test_gap",
+        "test_single",
+        "test_bad_set",
+        "test_counts",
+        "test_noop",
+        "test_binding",
+        "test_non_string_path"
+      ]
+    },
+    "reference_files": [
+      "benchmarks/ingestion/accounting.py",
+      "benchmarks/ingestion/readiness.py"
+    ],
+    "reference": "dd4753c7bfdddf48618a5626d43aff4918bb575e",
+    "commits": [
+      "dd4753c7bfdddf48618a5626d43aff4918bb575e"
+    ],
+    "faults": {
+      "gap": {
+        "benchmarks/ingestion/accounting.py": "0b2c87ab03539171df24a3482f02a040366e939ec0c549e957c0c52e21610738"
+      },
+      "overlap": {
+        "benchmarks/ingestion/accounting.py": "0aa18486acb30c0d93825f49a780c158cfff2838628630815cd00ba43bc817c4"
+      },
+      "binding": {
+        "benchmarks/ingestion/readiness.py": "48f064d9318abdf50d8cc91b05869eaa7399015bcc0eb136220b2ab3ad7116c3"
+      }
+    }
+  },
+  {
+    "id": "X05",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "95847f48db4bf8df6509a2c5cd70d4f3c7e97991",
+    "history_file": "tests/stage7/test_answer_pipeline.py",
+    "history_blob": "6e2dea3d4818752f7c1bb77adbfbe1606f7be22f",
+    "selectors": {
+      "tests/stage7/test_answer_pipeline.py": [
+        "test_mixed_answer_accepts_and_resolves_in_first_appearance_order",
+        "test_unknown_citation_blocks_without_fabricated_citations",
+        "test_citation_mismatch_regenerates_once_then_succeeds",
+        "test_control_leakage_and_forged_url_block_but_code_url_is_allowed",
+        "test_generation_programming_error_propagates",
+        "test_web_only_answer_input_is_supported",
+        "test_citation_resolution_rejects_unknown_mapping",
+        "test_protocol_error_on_regeneration_does_not_reuse_stale_result"
+      ],
+      "tests/test_g11_x05.py": [
+        "test_markers",
+        "test_both",
+        "test_declare_example",
+        "test_runner",
+        "test_sources"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/answer/citations.py",
+      "src/atlasrag/services/answer/review.py"
+    ],
+    "reference": "430e67edc8214cfbbc0c11b687b70d948fbb6d7c",
+    "commits": [
+      "430e67edc8214cfbbc0c11b687b70d948fbb6d7c"
+    ],
+    "faults": {
+      "escape": {
+        "src/atlasrag/services/answer/citations.py": "f53c266efe05a6ff2a5805433d08c2da81c20258c58d698386b4ba2c9adf47b5"
+      },
+      "fence": {
+        "src/atlasrag/services/answer/citations.py": "255c32127296ae48e8fdc0648afa74115e17243a1ef2bfc0f81268c96667a275"
+      },
+      "gap": {
+        "src/atlasrag/services/answer/review.py": "979453ef10b12612360fa02391d39b6480b7adb7ab537296b4d7a92a6871edb4"
+      }
+    }
+  },
+  {
+    "id": "X06",
+    "start": "328aaafae4c7c4b0afb0b60271bdd6957a2d5481",
+    "history": "e59ca88e5acae39efa20af4e3a408faa10b22753",
+    "history_file": "tests/stage11/test_control_operations.py",
+    "history_blob": "56ad428dce8b3ad883dbf43f17126fe4132804b8",
+    "selectors": {
+      "tests/stage11/test_control_operations.py": [
+        "test_maintenance_admission_races_on_draining_abort_and_client_cancel",
+        "test_maintenance_freshness_invalidation_and_bounded_retention",
+        "test_wpc_f04_maintenance_idempotent_cancellation_and_bounded_wait_active",
+        "test_sync_from_serving_and_maintenance_exclusion_and_recover_lifecycle"
+      ],
+      "tests/test_g11_x06.py": [
+        "test_cancel_observer",
+        "test_invalid",
+        "test_many",
+        "test_reserved",
+        "test_eviction",
+        "test_waiter_outlives_retention"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/server/operations.py",
+      "src/atlasrag/server/service.py"
+    ],
+    "reference": "56e924faa54532ff00c45486a28dc2599476c193",
+    "commits": [
+      "56e924faa54532ff00c45486a28dc2599476c193"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/server/operations.py": "68cd51e8d643c7e7eb9e13086016ec1f23e0b97bd26abee4ee5acf804c3452f7"
+      },
+      "rollback": {
+        "src/atlasrag/server/operations.py": "47cc4a80e39a81eed1fc8a53d6cb2a4e12faf5faef6a1bc7331bd746a1f8fe9a"
+      },
+      "subscriber": {
+        "src/atlasrag/server/operations.py": "528be440d940f139e71a48d81e7b810b5a185f66a3343b9f1783aec71dbc7d86"
+      },
+      "retention": {
+        "src/atlasrag/server/operations.py": "2ff3ce31e00a09384981cdaa852ad8de099da8e66b706daeea7cd5bf9e0054ff"
+      }
+    }
+  }
+]

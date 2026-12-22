@@ -1,0 +1,208 @@
+[
+  {
+    "id": "H01",
+    "start": "35c5767aa2ab464c07fa63473383895235e0a67c",
+    "reference": "f0c8d812306d8dcdbdd52b47694b6d5e91a02bb0",
+    "commits": [
+      "f0c8d812306d8dcdbdd52b47694b6d5e91a02bb0"
+    ],
+    "history": "df0a1770b3ed21d32a880144d31f9440980ded06",
+    "history_file": "tests/stage3/test_persistence_mapping.py",
+    "history_blob": "b14af24237962f10ce61fb38973d6d1f6c93055a",
+    "reference_files": [
+      "src/atlasrag/services/ingestion/mapping.py"
+    ]
+  },
+  {
+    "id": "H02",
+    "start": "3f294c2fa4bd801ffb1007cb0aaf0c6559896a40",
+    "reference": "5ad929f238691334744fc5857780065da0a1dd94",
+    "commits": [
+      "5ad929f238691334744fc5857780065da0a1dd94"
+    ],
+    "history": "c7727b912fecff6232baa309ee1a3315f52b3204",
+    "history_file": "tests/providers/test_milvus_provider.py",
+    "history_blob": "0da7afe2117c58449bf244266b61ab4a17468d48",
+    "reference_files": [
+      "src/atlasrag/providers/index/milvus.py",
+      "src/atlasrag/providers/index/projection.py"
+    ]
+  },
+  {
+    "id": "H03",
+    "start": "684aca292fa742c8a313ff234af18ab33a5767b8",
+    "reference": "a0b42351d3649d78b46afaa494e0cccbdc6f3c91",
+    "commits": [
+      "a0b42351d3649d78b46afaa494e0cccbdc6f3c91"
+    ],
+    "history": "684aca292fa742c8a313ff234af18ab33a5767b8",
+    "history_file": "tests/stage9/test_runs.py",
+    "history_blob": "2d468b67fd1869b8541c1a1c984c880904015f48",
+    "reference_files": [
+      "benchmarks/datasets/open_ragbench.py",
+      "benchmarks/environment/isolation.py",
+      "benchmarks/metrics/retrieval.py",
+      "benchmarks/runners/manifests.py",
+      "benchmarks/snapshots/manifest.py"
+    ]
+  },
+  {
+    "id": "H04",
+    "start": "c93fd6d986be2dd84ece47c736a26a7cdcc9a6e9",
+    "reference": "c7ffcf05d7438bd2ebe29e3b4093be75087c1f61",
+    "commits": [
+      "c7ffcf05d7438bd2ebe29e3b4093be75087c1f61"
+    ],
+    "history": "14b2519f5ea9c8c3a34651801cad919dd90e75a0",
+    "history_file": "tests/stage9/test_ingestion_quality.py",
+    "history_blob": "ecd47f27fbea0ad99635ec9aa72eef98f1000334",
+    "reference_files": [
+      "benchmarks/ingestion/accounting.py",
+      "benchmarks/ingestion/readiness.py",
+      "benchmarks/ingestion/readiness_collector.py"
+    ]
+  },
+  {
+    "id": "H05",
+    "start": "c792f6305426b11cbbd4fb31d3afe83a14e52cbb",
+    "reference": "689203f44eff815e2646e40535b33e73e4c029fe",
+    "commits": [
+      "6cbf0d318806a56ce6df4ad0d28346e694a4d7fb",
+      "689203f44eff815e2646e40535b33e73e4c029fe"
+    ],
+    "history": "3e68b4d88d20069ec81c4f95ec6c459a70f538f7",
+    "history_file": "tests/stage9/test_observation_artifacts.py",
+    "history_blob": "2e91f479d0af07348512a34ba176dc2e1281c8e8",
+    "reference_files": [
+      "benchmarks/metrics/replay.py",
+      "benchmarks/observation/artifacts.py"
+    ]
+  },
+  {
+    "id": "H06",
+    "start": "cde11a3b65096d0fc42ff0a49d929c8dddb02788",
+    "reference": "07eaf161b074a5076d51921e220ea90f3dc31de0",
+    "commits": [
+      "07eaf161b074a5076d51921e220ea90f3dc31de0"
+    ],
+    "history": "3a28dc71c0dd64a1ec42df14e22f08f0f0bff489",
+    "history_file": "tests/stage3/test_mineru_normalizer.py",
+    "history_blob": "a6344322ccce44df50379364b110fc30c4da010c",
+    "reference_files": [
+      "src/atlasrag/providers/parsing/mineru.py",
+      "src/atlasrag/providers/parsing/mineru_normalizer.py"
+    ]
+  },
+  {
+    "id": "X01",
+    "start": "d4035e644fb2bb1cf1fbbdea2618751ebcd86edc",
+    "reference": "23d0d886f03b52b60d0a03c51a83b96d7f600d77",
+    "commits": [
+      "23d0d886f03b52b60d0a03c51a83b96d7f600d77"
+    ],
+    "history": "10a4217aac6e867284a09d3d5ce89025991386e3",
+    "history_file": "tests/contract/test_result_contracts.py",
+    "history_blob": "ac0db6030dd40d5e0eb382e7da4ff65f67778b2b",
+    "reference_files": [
+      "src/atlasrag/providers/cache/__init__.py",
+      "src/atlasrag/providers/cache/keys.py",
+      "src/atlasrag/providers/cache/models.py",
+      "src/atlasrag/providers/cache/redis.py"
+    ]
+  },
+  {
+    "id": "X02",
+    "start": "657b8097915eb8d93fb28a7aec8d35fa38254233",
+    "reference": "7e45bdc840446bbeacc980e810a1764b92553223",
+    "commits": [
+      "7e45bdc840446bbeacc980e810a1764b92553223"
+    ],
+    "history": "a3246ff9c6e37b3fb6c1d9a278df4ccc4ef32dcf",
+    "history_file": "tests/stage3/test_source_identity.py",
+    "history_blob": "c09b7f1471116f20ad11d6ee3de9026e15f295bf",
+    "reference_files": [
+      "src/atlasrag/domain/ingestion/elements.py",
+      "src/atlasrag/providers/parsing/base.py",
+      "src/atlasrag/providers/parsing/markdown.py",
+      "src/atlasrag/providers/parsing/routing.py",
+      "src/atlasrag/providers/parsing/text.py",
+      "src/atlasrag/services/ingestion/identity.py"
+    ]
+  },
+  {
+    "id": "X03",
+    "start": "55422a89db32816591554c95f418ad5e5cb7a9b2",
+    "reference": "5af10dc51912644e5318ccc6e6e2f208e7678ff0",
+    "commits": [
+      "5af10dc51912644e5318ccc6e6e2f208e7678ff0"
+    ],
+    "history": "55422a89db32816591554c95f418ad5e5cb7a9b2",
+    "history_file": "tests/stage4/test_candidate_indexing.py",
+    "history_blob": "4a939ee1c03fd0d372396360beb5932d06d62c7d",
+    "reference_files": [
+      "src/atlasrag/domain/indexing/failures.py",
+      "src/atlasrag/providers/index/milvus.py",
+      "src/atlasrag/providers/index/projection.py",
+      "src/atlasrag/services/indexing/candidate.py",
+      "src/atlasrag/services/indexing/canonical.py",
+      "src/atlasrag/services/indexing/records.py",
+      "src/atlasrag/services/indexing/verification.py"
+    ]
+  },
+  {
+    "id": "X04",
+    "start": "c63c0b655e2b77e6a5f9d405989e4fb7be21a2bb",
+    "reference": "ecc88a6e8b6b4f006d15675b6923e1929b0a946c",
+    "commits": [
+      "ecc88a6e8b6b4f006d15675b6923e1929b0a946c"
+    ],
+    "history": "11eeaf088b905ef3dc9820e07eae0c976e3346da",
+    "history_file": "tests/stage4/test_representation.py",
+    "history_blob": "bf469eb32b8ffd38248846672e5271c4b1434930",
+    "reference_files": [
+      "src/atlasrag/services/indexing/ports.py",
+      "src/atlasrag/services/indexing/publication.py",
+      "src/atlasrag/services/indexing/verification.py"
+    ]
+  },
+  {
+    "id": "X05",
+    "start": "82739b5d0311c4e121d8897a9d1b207f243646cc",
+    "reference": "87b5cd7aea35059421ca67f82044e9b5a9053274",
+    "commits": [
+      "87b5cd7aea35059421ca67f82044e9b5a9053274"
+    ],
+    "history": "0e9011e45f0a7b55a146f2e711d312eccf1ecb59",
+    "history_file": "tests/contract/test_requests_and_retrieval.py",
+    "history_blob": "f022da5733b8d6deb071a308594a8123e5aa6402",
+    "reference_files": [
+      "src/atlasrag/services/local_evidence/fusion.py",
+      "src/atlasrag/services/local_evidence/profile.py",
+      "src/atlasrag/services/local_evidence/selection.py"
+    ]
+  },
+  {
+    "id": "X06",
+    "start": "528fcf6eb34bb89058edf5f01fec92c335eeb8d5",
+    "reference": "95847f48db4bf8df6509a2c5cd70d4f3c7e97991",
+    "commits": [
+      "95847f48db4bf8df6509a2c5cd70d4f3c7e97991"
+    ],
+    "history": "10a4217aac6e867284a09d3d5ce89025991386e3",
+    "history_file": "tests/contract/test_answer_contracts.py",
+    "history_blob": "30a46b2e6bf4fcb584f4277fd820795b3b742dbd",
+    "reference_files": [
+      "src/atlasrag/application/answer.py",
+      "src/atlasrag/graphs/answer/__init__.py",
+      "src/atlasrag/graphs/answer/subgraph.py",
+      "src/atlasrag/providers/generation/base.py",
+      "src/atlasrag/services/answer/__init__.py",
+      "src/atlasrag/services/answer/citations.py",
+      "src/atlasrag/services/answer/compression.py",
+      "src/atlasrag/services/answer/generation_input.py",
+      "src/atlasrag/services/answer/ports.py",
+      "src/atlasrag/services/answer/profile.py",
+      "src/atlasrag/services/answer/review.py"
+    ]
+  }
+]

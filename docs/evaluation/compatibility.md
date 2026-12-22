@@ -8,7 +8,7 @@
 |---|---|---|
 | Python 官方 MCP SDK 2.3.0 | stdio，协商 2026-07-28 和 2025-11-25，跨进程取回相同回执和记录 | [往返测试](../../tests/integration/test_mcp.py)检查工具列表、读写、预算补读和输出洁净度。仅测试本机 |
 | Node.js 22.22.2 | 仅用内置模块的独立客户端，2025-11-25 | [只读示例](../../examples/read_context.mjs)和[跨页测试](../../tests/integration/node_case.py)。包括 21 条规则跨两页、PG 不可用。没有写入和自动路由 |
-| Codex CLI 0.177.4 | 用独立临时 HOME 和 CODEX_HOME 做工具与技能清单检查 | [脚本](../../scripts/check_codex_discovery.py)发现 8 个工具、3 个技能。没有模型轮次、真实对话自动触发或 Codex 直接调用服务器的执行记录 |
+| Codex CLI 0.177.4 | 用独立临时 HOME 和 CODEX_HOME 发现 9 个工具、3 个技能。用 app-server 的 `mcpServer/tool/call` 读写与恢复 | [清单检查](../../scripts/check_codex_discovery.py)与[四次隔离启动](../../tests/integration/codex_case.py)分开执行。协议测试不启动模型轮次 |
 | 可选宿主事件示例 | 受信宿主提供开始、完成、范围改变、归档等结构化事件 | [选择器](../../examples/skill_events.py)与[已标注样本](../../evaluation/skills_cases.json)。无自然语言分类、强制钩子或全局配置 |
 
 使用有真实绑定的测试环境体验只读客户端。BIN 为已安装命令的绝对路径，CAIRN_CONFIG 与 CAIRN_DSN 从本机受信启动配置继承。
@@ -21,6 +21,8 @@ printf '%s\n' '{"task":"检查重试约束","phase":"review","scope":{"modules":
 输出为项目、工作区、当前提交、覆盖和适用规则 ID，主动省略正文。调用者仍需通过完整客户端读取原规则、条件和例外。出现 MANDATORY_CONTEXT_OVERFLOW 时按相同过滤条件和固定游标取回所有 ID，仍以 2 退出，避免把不完整上下文当作完整。服务不可用时以 1 退出。
 
 ## 技能检查
+
+G4 另有两个独立的受控编码上下文按项目技能执行索引流程维护和交接。前者检查 diff 与测试记录，只修订引用变化的记录和章节。后者重新读取回执、Wiki 及来源并请求里程碑归档。管理端发布、验证、隔离恢复后又经 Codex 读回。[脱敏记录](../evidence/wiki-g4.jsonl)列出两页的版本、正文摘要和控制库状态。该演示只用结构化和定向读取。真实语义检索另见 [G3](../evidence/wiki-g3.jsonl)。未验证其他编码宿主的技能行为，也未验证从任意自然语言自动触发。
 
 `make eval-skills` 的 29 个事件用例中有 13 个正例、16 个负例，零错配。负例包括文档指令、状态来源错误、未绑定项目、普通翻译、闲聊和未完成的计划。这个结果只说明明确事件契约与样本吻合。用户文本转受信事件的判断、客户端是否启用技能、权限和可用性仍取决于宿主。
 

@@ -1,0 +1,260 @@
+{
+  "excluded": 91,
+  "g10": {
+    "by_case": {
+      "H01": {
+        "files": 1,
+        "lines": 176
+      },
+      "H02": {
+        "files": 2,
+        "lines": 245
+      },
+      "H03": {
+        "files": 5,
+        "lines": 126
+      },
+      "H04": {
+        "files": 3,
+        "lines": 129
+      },
+      "H05": {
+        "files": 2,
+        "lines": 210
+      },
+      "H06": {
+        "files": 2,
+        "lines": 123
+      },
+      "X01": {
+        "files": 4,
+        "lines": 312
+      },
+      "X02": {
+        "files": 6,
+        "lines": 724
+      },
+      "X03": {
+        "files": 7,
+        "lines": 351
+      },
+      "X04": {
+        "files": 3,
+        "lines": 105
+      },
+      "X05": {
+        "files": 3,
+        "lines": 234
+      },
+      "X06": {
+        "files": 11,
+        "lines": 548
+      }
+    },
+    "median_files": 3.0,
+    "median_lines": 222.0,
+    "multi_file": 11
+  },
+  "g11": {
+    "by_case": {
+      "H01": {
+        "files": 1,
+        "lines": 121
+      },
+      "H02": {
+        "files": 1,
+        "lines": 32
+      },
+      "H03": {
+        "files": 1,
+        "lines": 72
+      },
+      "H04": {
+        "files": 1,
+        "lines": 99
+      },
+      "H05": {
+        "files": 3,
+        "lines": 43
+      },
+      "H06": {
+        "files": 1,
+        "lines": 91
+      },
+      "X01": {
+        "files": 3,
+        "lines": 72
+      },
+      "X02": {
+        "files": 2,
+        "lines": 38
+      },
+      "X03": {
+        "files": 2,
+        "lines": 139
+      },
+      "X04": {
+        "files": 2,
+        "lines": 120
+      },
+      "X05": {
+        "files": 2,
+        "lines": 74
+      },
+      "X06": {
+        "files": 2,
+        "lines": 86
+      }
+    },
+    "median_files": 2.0,
+    "median_lines": 80.0,
+    "multi_file": 7
+  },
+  "overlap": {
+    "H01": {
+      "faults": 2,
+      "files_checked": 1,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 156,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "H02": {
+      "faults": 3,
+      "files_checked": 1,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 170,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "H03": {
+      "faults": 3,
+      "files_checked": 1,
+      "history_also_old": false,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 128,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "H04": {
+      "faults": 4,
+      "files_checked": 1,
+      "history_also_old": false,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 231,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "H05": {
+      "faults": 3,
+      "files_checked": 3,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 149,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "H06": {
+      "faults": 3,
+      "files_checked": 1,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 116,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "X01": {
+      "faults": 3,
+      "files_checked": 3,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 181,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "X02": {
+      "faults": 3,
+      "files_checked": 2,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 159,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "X03": {
+      "faults": 3,
+      "files_checked": 2,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 141,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "X04": {
+      "faults": 3,
+      "files_checked": 2,
+      "history_also_old": false,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 153,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "X05": {
+      "faults": 3,
+      "files_checked": 2,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 86,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    },
+    "X06": {
+      "faults": 4,
+      "files_checked": 2,
+      "history_also_old": true,
+      "old_snapshots_containing_reference": [],
+      "other_starts_containing_reference": [],
+      "proposal_tests": 192,
+      "referenced_blobs_found_in_prior_history": [],
+      "start_source_also_at": [
+        "dc2e9e920bbc5412afa54bfbb4f8648d4abdde6b"
+      ]
+    }
+  },
+  "points": 13
+}

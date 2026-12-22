@@ -1,0 +1,169 @@
+{
+  "H01": {
+    "src/atlasrag/server/events.py": [
+      "StreamChannel",
+      "StreamChannel.observe",
+      "StreamChannel._drain_cross_thread_on_loop",
+      "StreamChannel._set_terminal_frame",
+      "StreamChannel._enqueue_progress_on_loop",
+      "StreamChannel._push_loop_queue_frame",
+      "StreamChannel.pop_progress_nowait",
+      "StreamChannel.close"
+    ]
+  },
+  "H02": {
+    "src/atlasrag/runtime/health.py": [
+      "HealthRegistry",
+      "HealthSnapshot",
+      "HealthRegistry._refresh_locked",
+      "HealthRegistry.readiness",
+      "HealthRegistry._is_reusable",
+      "HealthRegistry.set_knowledge_verified",
+      "HealthRegistry.refresh_if_stale",
+      "HealthRegistry.manual_refresh"
+    ]
+  },
+  "H03": {
+    "src/atlasrag/services/rag_core/query.py": [
+      "QueryConstructionResult",
+      "QueryRewriteOutput",
+      "protected_terms",
+      "QueryConstructionService",
+      "QueryConstructionService.construct"
+    ]
+  },
+  "H04": {
+    "src/atlasrag/services/sync/execution.py": [
+      "BuildExecutionService",
+      "BuildExecutionService.execute",
+      "BuildExecutionService._run",
+      "BuildExecutionService._full",
+      "BuildExecutionService._resume",
+      "BuildExecutionService._cleanup"
+    ]
+  },
+  "H05": {
+    "src/atlasrag/services/indexing/candidate.py": [
+      "index_candidate",
+      "_write_batch",
+      "_validate_runtime"
+    ],
+    "src/atlasrag/services/indexing/verification.py": [
+      "CandidateVerificationAttempt",
+      "CandidateVerificationAttempt.index"
+    ],
+    "src/atlasrag/services/indexing/build.py": [
+      "BuildResources",
+      "DocumentBuildServices",
+      "DocumentBuildServices.index_candidate"
+    ]
+  },
+  "H06": {
+    "src/atlasrag/providers/parsing/markdown.py": [
+      "MarkdownParser",
+      "MarkdownParser.parse",
+      "MarkdownParser._parse_lines",
+      "_heading",
+      "_split_pipe_row",
+      "_table_start",
+      "_opening_fence",
+      "_closes_fence"
+    ]
+  },
+  "X01": {
+    "src/atlasrag/services/local_evidence/reranking.py": [
+      "RerankerService",
+      "RerankerService.rerank",
+      "_with_score"
+    ],
+    "src/atlasrag/services/local_evidence/profile.py": [
+      "LocalEvidenceProfile"
+    ],
+    "src/atlasrag/services/local_evidence/selection.py": [
+      "UniqueEvidenceSelector",
+      "UniqueEvidenceSelector.select"
+    ]
+  },
+  "X02": {
+    "src/atlasrag/domain/indexing/models.py": [
+      "RepresentationProfileV2",
+      "RepresentationProfileV1",
+      "RetrievalRepresentation"
+    ],
+    "src/atlasrag/services/indexing/representation.py": [
+      "RepresentationBuilder",
+      "RepresentationBuilder.build",
+      "representation_profile_for_version",
+      "contextualize_table_text"
+    ],
+    "src/atlasrag/services/indexing/records.py": [
+      "build_expected_projection",
+      "build_retrieval_record"
+    ]
+  },
+  "X03": {
+    "benchmarks/metrics/replay.py": [
+      "replay_case_metrics",
+      "ranked_units",
+      "AttemptSelection",
+      "StageReplay"
+    ],
+    "benchmarks/metrics/retrieval.py": [
+      "evaluate_ranking",
+      "document_ranking",
+      "evaluate_relaxed_document"
+    ],
+    "benchmarks/reporting/report.py": [
+      "render_metrics_report"
+    ],
+    "benchmarks/observation/artifacts.py": [
+      "validate_case_artifact",
+      "CaseObservationArtifact"
+    ]
+  },
+  "X04": {
+    "benchmarks/ingestion/accounting.py": [
+      "IngestionAccounting",
+      "IngestionAccounting.complete",
+      "IngestionAccounting.from_actual"
+    ],
+    "benchmarks/ingestion/readiness.py": [
+      "CorpusReadinessGate",
+      "CorpusReadinessGate.assess",
+      "ProductionReadinessEvidence"
+    ],
+    "benchmarks/ingestion/runner.py": [
+      "IngestionRecord",
+      "IngestionSummary"
+    ]
+  },
+  "X05": {
+    "src/atlasrag/services/answer/citations.py": [
+      "CitationResolver",
+      "CitationResolver.resolve"
+    ],
+    "src/atlasrag/services/answer/review.py": [
+      "OutputReviewService",
+      "OutputReviewService.review",
+      "_ids_in_text"
+    ],
+    "src/atlasrag/application/answer.py": [
+      "AnswerRunner"
+    ]
+  },
+  "X06": {
+    "src/atlasrag/server/operations.py": [
+      "MaintenanceOperationRegistry",
+      "_OperationEntry",
+      "MaintenanceOperationRegistry._rollback_unadmitted",
+      "MaintenanceOperationRegistry.get_operation",
+      "MaintenanceOperationRegistry.wait_active",
+      "MaintenanceOperationRegistry.start_operation",
+      "MaintenanceOperationRegistry._prune_terminal_locked"
+    ],
+    "src/atlasrag/server/service.py": [
+      "ApplicationServerService",
+      "ApplicationServerService.get_operation"
+    ]
+  }
+}

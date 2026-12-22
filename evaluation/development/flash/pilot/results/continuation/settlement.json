@@ -1,0 +1,111 @@
+{
+  "accounting": {
+    "actual_starts": 73,
+    "fully_metered_sessions": 72,
+    "request_attempts": 249,
+    "metered_calls": 248,
+    "unknown_slot": "P22-A",
+    "unknown_attempt": 43,
+    "lost_elapsed_ms": 2680,
+    "retry_elapsed_ms": 9634,
+    "unknown_bound_nusd": 786432000,
+    "known_estimate_nusd": 22776384,
+    "known_peak_nusd": 45552768,
+    "conservative_upper_nusd": 831984768,
+    "budget_nusd": 10000000000,
+    "all_attempts_estimate_range_nusd": [
+      22776384,
+      809208384
+    ],
+    "strict_cost_ratio": 1.0241723859035328,
+    "strict_cost_ratio_upper": 69.86928252558218,
+    "p95_ratio": 1.518360914105595,
+    "p95_assist_with_interruption_ms": 10849,
+    "elapsed_assist_with_interruption_ms": 236408,
+    "usage_complete": false,
+    "all_attempts_q03": false
+  },
+  "sensitivity": {
+    "retried": {
+      "pairs": 36,
+      "off_only": 3,
+      "assist_only": 4,
+      "net": 1,
+      "percentage_points": 2.7777777777777777,
+      "exact_p": 1.0,
+      "citation_tasks": 24,
+      "G": {
+        "strict": 32,
+        "entry": 35,
+        "false_release": 1,
+        "bad_citation": 1,
+        "cited": 22,
+        "p95_ms": 6345
+      },
+      "A": {
+        "strict": 33,
+        "entry": 36,
+        "false_release": 0,
+        "bad_citation": 2,
+        "cited": 22,
+        "p95_ms": 9634
+      },
+      "both": 29,
+      "neither": 0
+    },
+    "first_attempt": {
+      "pairs": 36,
+      "off_only": 4,
+      "assist_only": 4,
+      "net": 0,
+      "percentage_points": 0.0,
+      "exact_p": 1.0,
+      "citation_tasks": 24,
+      "G": {
+        "strict": 32,
+        "entry": 35,
+        "false_release": 1,
+        "bad_citation": 1,
+        "cited": 22,
+        "p95_ms": 6345
+      },
+      "A": {
+        "strict": 32,
+        "entry": 35,
+        "false_release": 0,
+        "bad_citation": 2,
+        "cited": 21,
+        "p95_ms": 9106
+      },
+      "both": 28,
+      "neither": 0
+    },
+    "without_pair": {
+      "pairs": 35,
+      "off_only": 3,
+      "assist_only": 4,
+      "net": 1,
+      "percentage_points": 2.857142857142857,
+      "exact_p": 1.0,
+      "citation_tasks": 23,
+      "G": {
+        "strict": 31,
+        "entry": 34,
+        "false_release": 1,
+        "bad_citation": 1,
+        "cited": 21,
+        "p95_ms": 6345
+      },
+      "A": {
+        "strict": 32,
+        "entry": 35,
+        "false_release": 0,
+        "bad_citation": 2,
+        "cited": 21,
+        "p95_ms": 9106
+      },
+      "both": 28,
+      "neither": 0
+    }
+  }
+}

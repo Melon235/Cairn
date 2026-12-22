@@ -1,0 +1,722 @@
+[
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 0
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 1
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 2
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 3
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 4
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 5
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 6
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 7
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 8
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 9
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 10
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 11
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 12
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 13
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 14
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 15
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 16
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 17
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "installed",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 18
+  },
+  {
+    "cited": 1,
+    "delivered": [
+      3,
+      6
+    ],
+    "displayed_bytes": [
+      2725,
+      193
+    ],
+    "disposition": "BLOCKED",
+    "launch": "temporary",
+    "measured": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      [
+        "VERIFIED"
+      ],
+      [
+        "CONTRADICTED"
+      ]
+    ],
+    "requests": 6,
+    "returned_bytes": [
+      477,
+      504
+    ],
+    "stale_rejected": 1,
+    "trial": 19
+  }
+]

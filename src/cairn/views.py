@@ -7,7 +7,7 @@ from .errors import require
 from .models import CodeSnapshot, MemoryRecord, WorkspaceBinding
 from .relations import validate_relations as validate_relations
 from .safety import digest
-from .store import Store
+from .store import Store, is_binding_path
 
 Files = dict[str, bytes]
 Records = dict[str, MemoryRecord]
@@ -105,7 +105,7 @@ def all_views(store: Store, files: Files) -> dict[str, Records]:
     validate_relations(result["main"])
     bases: dict[str, Files] = {}
     for name, data in files.items():
-        if name.endswith("/binding.json"):
+        if is_binding_path(name):
             ws = WorkspaceBinding.model_validate_json(data)
             if ws.base_memory_revision not in bases:
                 bases[ws.base_memory_revision] = store.read(ws.base_memory_revision)

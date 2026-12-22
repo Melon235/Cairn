@@ -1,0 +1,140 @@
+{
+  "H01": {
+    "module": "local_runtime",
+    "area": "src/atlasrag",
+    "brief": "本机目录增量刷新后，运维看不到本次重建了多少文档，失败重试或并发合并又会把次数算错。为 LocalDirectoryMcpRuntime 增加同步方法 refresh_stats()。每次返回独立 dict，且仅含 valid 布尔值以及 runs、failures、generation、added、removed、changed、regranted、unchanged、reparsed、passages 十个非负整数，初值全零且无效。仅在一次真实 _scan 结算后更新整份快照，扫描中可读上次结果。runs 按扫描轮计，接入层复用同一刷新任务只算一次，调用者取消仍按已结算的扫描结果记账。每次成功 generation 加一，即使无变化。与上次成功集按 document_id 比较，新增/移除各计一次，交集按内容哈希变化、仅 grant 值变化、其余顺序互斥归类，时间戳或文件替换但字节和授权完全相同归 unchanged。reparsed 为本轮实际调用 parse_local_document 次数，passages 为当前已发布块总数。保留既有增量复用，不得为统计多做扫描或解析。OSError、ValueError、RecursionError 应继续传播，失败使 valid 为假、runs 与 failures 各加一，保留上次所有成功计数，下一成功仍基于该成功集。保持既有撤下、域版本、异常恢复和并发等待语义，统计不得暴露内容或身份。",
+    "handoff": "已核对过目录变动与同时查询的行为。还缺失败恢复、相同内容换文件和只改发布说明时可用的运行统计。",
+    "minimum": {
+      "incremental_refresh": "tests/stage13/test_stage13_5_multiformat.py::test_incremental_reads_replacements_links_and_unpublication",
+      "shared_query_scan": "tests/stage13/test_stage13_5_multiformat.py::test_multi_domain_90_documents_and_90_concurrent_queries",
+      "compat1": "tests/stage13/test_stage13_5_multiformat.py::test_term_order_formula_and_identifier_rank_first",
+      "compat2": "tests/stage13/test_stage13_5_multiformat.py::test_bytes_cli_and_authenticated_evidence"
+    }
+  },
+  "H02": {
+    "module": "coordinator",
+    "area": "src/atlasrag",
+    "brief": "服务关闭时取消某个等待者会打断资源清理，多个管理请求还可能依次重复收尾。修正 ApplicationCoordinator.shutdown。单事件循环内重叠的调用共享同一轮关停，所有未取消的等待者看到该轮同一结果或同类同消息的异常，失败不能让队列里的请求自动开始下一轮。取消任一或全部等待者都不能取消实际关停，等待者须等该轮结算再抛出其首次 CancelledError（保留消息，能承受重复取消），即使清理失败也优先返回自身取消。未取消时内部异常包括 CancelledError 必须对外可见。失败后允许新调用重试。按排空与守卫关闭、close_resources、可选同步或异步 on_shutdown_settled、ownership.release 的顺序，只重试未完成的阶段，特别是已成功的关闭与回调不可重放。排空失败时不关资源，清理或回调失败时不释放，释放成功之前 _shutdown_done 不得为真。保持原超时、工作取消、终态拒绝和成功后的幂等语义，最后一名等待者取消也不能遗留后台工作或未检索异常。",
+    "handoff": "重复成功调用和顺序失败重试已有回归。请重点核查同一轮等待者以及资源关闭到释放所有权之间的空档。",
+    "minimum": {
+      "concurrent_shutdown": "tests/stage10/test_runtime_lifecycle.py::test_concurrent_shutdown_calls_close_resources_once",
+      "query_settlement": "tests/stage10/test_runtime_lifecycle.py::test_canceled_query_settlement_is_awaited_before_resource_close",
+      "compat1": "tests/stage10/test_runtime_lifecycle.py::test_unsettled_worker_failure_preserves_recovery_boundary",
+      "compat2": "tests/stage10/test_runtime_lifecycle.py::test_failed_cleanup_is_not_falsely_successful_on_repeat"
+    }
+  },
+  "H03": {
+    "module": "parent_context",
+    "area": "src/atlasrag",
+    "brief": "父证据在一次大检索中会生成超长数据库请求，批量读取返回重复记录时还可能静默覆盖。给 ParentContextService 的构造器新增仅限关键字的 read_batch_size，默认 64，严格接受 1 至 512 的内置 int，其余抛 ValueError。expand 在一个原有 UoW 内沿用每文档一次的当前版本验证。先将缓存命中需复核的 header 按引用顺序分成尽量满的批，再对未命中、表格及不完整 header 需要的完整正文按原始引用顺序独立分批。无批头接口的读取器仍逐条用原接口。每一批返回可乱序，但 chunk_id 必须与本批请求严格一一对应。任一缺失、额外、重复（即使内容相同）、跨批串项或身份与类型不符沿用 CanonicalDataError，不得继续发后续批次，也不能回填任何缓存。完整记录的映射与来源校验也要在发下一批前完成。所有 Redis 读写在 UoW 外，读在开事务前，写在成功退出且所有证据有效后。保留混合命中时的输出和写入顺序、TTL、部分头回退、旧错误边界和取消传播，不得对空序列发查询。",
+    "handoff": "已有混合读写与部分元数据回退的用例。需要同时控制单次数据库读取量与异常返回的副作用。",
+    "minimum": {
+      "mixed_parent_order": "tests/stage10/test_ar5_parent_cache.py::test_ar5_08_ordering_mixed_hits_misses_multi_doc_and_duplicates",
+      "partial_parent_header": "tests/stage10/test_ar5_parent_cache.py::test_ar5_02_valid_hit_works_with_single_header_reader_and_partial_header_fallback",
+      "compat1": "tests/stage10/test_ar5_parent_cache.py::test_ar5_03_miss_reads_canonical_fills_exact_payload_ttl_and_hits_next",
+      "compat2": "tests/stage10/test_ar5_parent_cache.py::test_ar5_04_cancellation_during_redis_propagates"
+    }
+  },
+  "H04": {
+    "module": "policy",
+    "area": "src/atlasrag",
+    "brief": "缓存对相对时间窗口的中英问句判断不一致，部分昨天的答案会在新一天被复用。扩展 QueryCachePolicy 的请求判定，lookup、prepare 和 store 要走同一规则并保留已有 TIME_SENSITIVE 原因、旁路顺序及其他策略。下述新增模式只在 NFKC 后忽略英文大小写匹配，不改原查询和缓存键，既有绕过仍保留。英文为 past/last/next/previous、1 至 3 位正整数（首位非零）或 one/two/three、hour/day/week/month/quarter/year（可带 s），三段之间是一个以上 Unicode 空白或一个 ASCII 连字符，两侧不能直接紧邻 ASCII 字母、数字、下划线，允许紧邻中文。中文为 过去/未来/近/最近/上个/下个 + 同范围正整数或 一二两三四五六七八九十 中单个字 + 可选 个 + 小时/天/日/周/月/季度/年，各段之间允许空白。还需支持 过去/未来/近/最近 + 半 + 同样的可选个与单位。只有新增模式时，孤立数字、无单位、零、非整数、last 4 days_old、compast-3-days 等不能误伤。若旧规则已命中（例如 最近、独立四位数）仍须旁路。给出实际读写和相邻可缓存问句的回归。\n还要防止延迟提交延长过期答案的寿命。在 SessionQueryCache.commit 再核对当前请求可缓存性，无效时直接 BYPASSED。用注入时钟读取一次 now，按 UTC 计算与 payload.created_at 的差。未来时间、无时区时钟或年龄达到 ttl_seconds 均 BYPASSED 且不调用写入。其余对普通和 fenced 写入统一传 ttl_seconds 减去已过去的完整秒数，不修改原始请求、载荷或栅栏，保留取消结算和回执语义。",
+    "handoff": "已测过常见中英文时间词。新的相对窗口不能只覆盖查询入口，也不能损伤普通业务编号。",
+    "minimum": {
+      "temporal_lookup": "tests/stage8/test_boundary_cache.py::test_time_sensitive_lookup_bypasses_redis",
+      "chinese_temporal_cache": "tests/stage8/test_boundary_cache.py::test_common_chinese_temporal_queries_bypass_lookup_and_store",
+      "compat1": "tests/stage8/test_boundary_cache.py::test_cache_hit_and_store",
+      "compat2": "tests/stage8/test_boundary_cache.py::test_policy_is_conservative"
+    }
+  },
+  "H05": {
+    "module": "planner",
+    "area": "src/atlasrag",
+    "brief": "同步计划把改名表示为删除加构建，运维想在执行前辨认改名和有歧义的副本，不得据此改变动作。为 SyncPlanner 实现 preview_moves(scan, database, *, pipeline_fingerprint)，返回普通 dict 且恰有 plan、moves、ambiguous 三项。plan 是现有 plan 方法针对原参数的一次真实调用结果（SyncPlan，原样返回），先调用它，保留其输入校验与异常。其余为 tuple。源候选仅限计划删除且有 current 的库路径，目标仅限数据库从未出现的 NEW_SOURCE 构建路径。按内容哈希和 source_type 的组合关联，忽略管线差异。仅输出两边都有候选的组合。若该组合在所有库 current 和全部扫描条目中均各只出现一次，moves 加一项 (旧路径,新路径)。其余组合只在 ambiguous 加一项 (全部源候选路径tuple,全部目标候选路径tuple)，仍在原位的副本只影响唯一性，不列作候选。仅看 current，不以 building 代替或额外计数，失败但仍有 current 的也参与。每层按 Python 路径字符串或元组自然顺序升序排序，空结果用空元组。保持原快照、SyncAction、计划执行、删除加构建语义，不读文件或外部状态，不做源目标笛卡尔积。",
+    "handoff": "已有改名和候选失败的计划记录，需核对跨目录副本及管线升级时能否建议唯一改名。",
+    "minimum": {
+      "rename_actions": "tests/stage5/test_planner.py::test_rename_is_delete_plus_build",
+      "repeatable_snapshot": "tests/stage5/test_planner.py::test_plan_is_deterministic_and_has_no_filesystem_dependency",
+      "compat1": "tests/stage5/test_planner.py::test_failed_candidate_with_healthy_current_is_not_retried",
+      "compat2": "tests/stage5/test_planner.py::test_stale_non_failed_building_candidate_is_not_planned_over"
+    }
+  },
+  "H06": {
+    "module": "gold",
+    "area": "benchmarks",
+    "brief": "校准离线基准的金标准到证据匹配。现有 align_gold_section 会让不可引用的片段垫高得分，中文小改动也可能变成零重合。保留已有函数签名、阈值、返回类型和集合 Jaccard。对 similarity 两侧分别 NFKC 再 casefold，连续汉字（U+3400 至 U+4DBF、U+4E00 至 U+9FFF）按连续段生成重叠双字 token，单字段保留该字。其他 Unicode 正则词字符按连续段成词，汉字及标点切断，不跨段组合。空集任一侧得零。对齐时先按同一文档及 TEXT_PARENT/TABLE 两类过滤，再按 evidence_id 去重。内容、类型或 source_anchor 任一原始值不同的同 ID 合格记录抛 ValueError，即使分低，完全相同只计一次。只用合格记录取最高分，HIGH 保留所有达标 ID，按分数降序再 ID 升序，未达 HIGH 不输出 ID。alignment_coverage 以 (query_id,gold_document_id,gold_section_id) 为身份，仅折叠完全相同的对齐结果，身份相同结果不同则 ValueError。保留现有统计键与空集返回，不合并不同查询或不同文档。\n在 benchmarks.metrics.retrieval 提供 evaluate_aligned_sections(ranked, alignments, *, query_id, k)，返回恰有 total、covered、recall 的普通 dict。复用上述对齐身份与冲突规则，仅统计指定查询的 HIGH 小节（先筛查询再查冲突）。每小节非空 aligned_evidence_ids 中任一 ID 在同一文档命中即可，单个命中也可覆盖多个小节。按输入顺序取前 k 个互异 (document_id, identity)，按首次出现去重，不重排，不相关项占位。k 只接受正的内置 int，HIGH 没有 ID 或 k 非法抛 ValueError。total 为合格小节数，covered 为已命中数，recall 为比值，空分母给 0.0。保留原严格证据与文档评估。",
+    "handoff": "当前验收覆盖一对多和置信度，材料里还可能存在重放重复和非引用候选。",
+    "minimum": {
+      "gold_coverage": "tests/stage9/test_metrics_alignment.py::test_alignment_one_to_many_medium_unresolved_and_coverage",
+      "duplicate_ranking": "tests/stage9/test_metrics_alignment.py::test_metrics_perfect_partial_duplicate_and_no_hit",
+      "compat1": "tests/stage9/test_metrics_alignment.py::test_document_ranking_deduplicates_documents",
+      "compat2": "tests/stage9/test_metrics_alignment.py::test_strict_and_relaxed_are_separate_and_zero_grade_rejected"
+    }
+  },
+  "X01": {
+    "module": "parsers",
+    "area": "src/atlasrag",
+    "brief": "本机 XLSX 检索里，合并单元格跨过分页时，续页会失去行分组或列名。让 parse_local_document 在每个工作表中解析 mergeCells/mergeCell 的 ref。矩形使用大写 ASCII A1:B2 形式，行号无前导零，列 A 至 XFD，行 1 至 1048576，左上到右下有序且至少两个单元格。可有多个互不重叠的矩形，顺序不限。缺失、越界、倒置、单格、重叠或重复均抛 LocalDocumentParseError。所有矩形面积之和每表最多 65536，超限在展开前拒绝，空矩形也计入。左上角的已解码显示值（包括公式加缓存值）若非空白，向矩形内每格复制，补造原表中没有的行或列，并按真实坐标排序。若左上为空则不制造内容。任何非左上格自有非空白值时一律拒绝。扩展后再执行既有空行过滤、表头重复、64 行和字符上限分页，保留真实 cell_range、工作表名、转义与旧输入行为。复制也须计入既有工作表展开字符预算，不能放宽输出、格式和文件限制，不引入第三方依赖。",
+    "minimum": {
+      "sheet_pagination": "tests/stage13/test_stage13_5_multiformat.py::test_structural_parsing_and_pagination",
+      "binary_table_anchor": "tests/stage13/test_stage13_5_multiformat.py::test_frozen_binary_samples_have_anchored_tables",
+      "compat1": "tests/stage13/test_stage13_5_multiformat.py::test_bad_inputs_fail_closed",
+      "compat2": "tests/stage13/test_stage13_5_multiformat.py::test_bytes_cli_and_authenticated_evidence"
+    }
+  },
+  "X02": {
+    "module": "chunking",
+    "area": "src/atlasrag",
+    "brief": "默认的表格贪心切片会把最后一行单独留作很短的证据。给 ChunkingProfile 增加 table_partition，只允许严格字符串 greedy（默认）和 balanced。保留所有 v7 默认及自定义 greedy 的原指纹和值语义，不能修改固定常量。balanced 必须进入 profile_fingerprint，并由已有行为版本防护拒绝沿用旧版本号。CanonicalChunker 选择 balanced 时按以下目标依次优化。单个连续的完整行组带重复标题、分隔线、转义、表注等实际渲染后不得超过 table_slice_max_chars。先使组数最少，再使所有组中最长渲染的字符数最小，仍并列时按各组 row_end 组成的元组取字典序最大。若能装在一片仍用 FULL，否则全为 ROW_GROUP，表头和每个源行原值、顺序、锚点、半开区间、派生身份及谱系规则不变。不可无损装入仍抛 ChunkInputLimitError。保留文本分块和 greedy 输出。需能处理长表，避免枚举切法、二次空间或反复渲染任意子区间。",
+    "minimum": {
+      "single_row_groups": "tests/stage3/test_table_chunking.py::test_large_table_emits_ordered_row_groups_with_repeated_headers",
+      "lossless_row_limit": "tests/stage3/test_table_chunking.py::test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit",
+      "compat1": "tests/stage3/test_table_chunking.py::test_table_row_ranges_cover_every_source_row_exactly_once",
+      "compat2": "tests/stage3/test_chunking.py::test_chunking_profile_is_frozen_versioned_and_output_sensitive"
+    }
+  },
+  "X03": {
+    "module": "resources",
+    "area": "src/atlasrag",
+    "brief": "关停时仍在等待共享模型资源的协程必须尽快退出，即使持有者一直不归还许可。修正 ResourceGuard，保留 capacity 严格校验、slot 异步上下文和现有包装器。单事件循环上按开始等待顺序 FIFO 获取，取消中间等待者不能使后来者插队。支持 slot(*, units=1)，只接受 1 到 capacity 的内置 int，否则 ValueError。请求一次性占足所需许可，队首放不下时后面的小请求也要等，能同时放下的请求均应被唤醒。持有者正常或异常退出、被取消均精确归还。等待或已获预留尚未进入时取消应传播原 CancelledError 并让出预留。begin_shutdown 幂等，关闭后新的合法请求和未进入的请求均抛 RuntimeShuttingDownError，不能打断已进入者，关闭与释放同一轮时也要在真正进入前检查。新增同步 stats() 每次返回独立 dict，仅含 capacity、in_use（已进入所占单位）、waiting（尚未进入的有效排队请求数，含已唤醒但未进入）、closed（布尔），完成取消或拒绝后必须准确，不可轮询。",
+    "minimum": {
+      "cancelled_waiter": "tests/stage10/test_runtime_core.py::test_resource_guard_capacity_and_cancelled_waiter",
+      "guarded_parser": "tests/stage10/test_runtime_core.py::test_guarded_mineru_uses_shared_guard_and_releases",
+      "compat1": "tests/stage10/test_runtime_core.py::test_gate_shutdown_is_terminal",
+      "compat2": "tests/stage10/test_runtime_lifecycle.py::test_queued_guard_work_cannot_begin_after_shutdown"
+    }
+  },
+  "X04": {
+    "module": "query",
+    "area": "src/atlasrag",
+    "brief": "查询改写把 ERR-10 变成 ERR-100 或把 1.2 变成 11.20 时仍被当成保留了标识符。统一 protected_terms 与 QueryConstructionService.construct 校验。NFKC 后仅按 ASCII 字母大小写不敏感，中文紧邻也应提取。扫描连续的 ASCII 字母、数字、下划线、点、连字符和冒号形成的整段，去掉两端连续的点、冒号和连字符（普通句末符），只接受剩余整段完全匹配原五类语法的词元，禁止从更长串抽取子串。保留原文件名语法（扩展名 pdf/docx/xlsx/md/txt）。新增以 v 开头的多段数字版本，v 是身份的一部分。双冒号各段允许以 ASCII 字母开头再接字母数字或下划线。protected_terms 返回规范小写、去重、升序 tuple。改写必须与原词元的多重集合完全相同，丢失、凭空增加、重复数变化或仅子串保留都按同样的有限重试处理，无保护词时也一样。成功仍返回改写原文去两端空白，耗尽时保留原查询和 filters。保留时钟、已有异常分流和 1 至 3 次限制，避免长串上的灾难性回溯。\n下游 CorrectiveRoutingService.decide 也可能收到旧改写。仅在原有条件允许构造 RETRY_LOCAL 候选时，用同一多重集合规则对照 current.original_query。若 base.original_query 的词元袋与其不一致，直接 WEB。否则候选 retrieval_query 词元袋不符时改用 current.original_query 原文，再执行已有差异检查。即使恢复了文本，仍要按原规则移除指定文件过滤并保留其他条件。不得扩大重试条件或预算，不影响 ANSWER 与不可用分支。",
+    "minimum": {
+      "rewrite_preserves_filters": "tests/stage8/test_query_routing.py::test_query_construction_preserves_raw_query_filters_and_terms",
+      "lost_term_fallback": "tests/stage8/test_query_routing.py::test_protected_term_loss_retries_then_falls_back_to_original",
+      "compat1": "tests/stage8/test_query_routing.py::test_timezone_conversion_crosses_utc_day_boundary",
+      "compat2": "tests/stage8/test_query_routing.py::test_unexpected_value_error_propagates"
+    }
+  },
+  "X05": {
+    "module": "observation",
+    "area": "src/atlasrag",
+    "brief": "重入 RagCoreRunner 或在一次改写重试中调用另一次检索时，观察事件会串到上层的 invocation 和 attempt。修改生产观察上下文与 RagCoreRunner.run、run_with_facts。显式进入 observation_invocation（即使与外层同名）都从 attempt 1 起步，正常、异常、取消退出均精确恢复外层。外部已经指定 invocation_id 时，每个最外层 runner 沿用该 ID，但调用内部从 attempt 1 开始。无外部 ID 的最外层和 runner 动态作用域内的嵌套 runner 每次使用不同且非空的新 ID，跨两种入口、不同实例及在作用域内创建的并发子任务均适用，结束后不污染同级或后续请求。子图原有 observation_attempt 的节次和最终二次尝试保留，不能改对外结果与 web_invoked。deliver_observation 的普通观察者异常仍只报告原有不含异常详情的 RuntimeWarning，警告被配置为 error 时也不能改变业务结果，不能吞掉取消等 BaseException。保持事件字段与生产依赖边界。",
+    "minimum": {
+      "concurrent_event_ids": "tests/stage9/test_observation_correlation.py::test_invocation_and_attempt_correlation_under_concurrency",
+      "observer_warning": "tests/stage9/test_observation_correlation.py::test_observer_failure_does_not_change_product_result",
+      "compat1": "tests/stage9/test_observation_correlation.py::test_safe_failure_uses_terminal_attempt_two",
+      "compat2": "tests/stage9/test_observation_artifacts.py::test_causal_order_and_terminal_attempt_are_enforced"
+    }
+  },
+  "X06": {
+    "module": "sufficiency",
+    "area": "src/atlasrag",
+    "brief": "展开缺失了排名靠前的父证据时，DeterministicEvidenceSufficiency.assess 仍在用未返回正文的高分决定其余结果。改为先对齐再决策。按完整 (document_id, revision_id, evidence_type, context_id) 匹配。TEXT_CHILD 映射 TEXT_PARENT 与 parent_id，TABLE 映射 TABLE 与 chunk_id。每个实际提供的身份取候选原序中首个对应项，忽略无正文的候选，同一身份后来的高分不得覆盖首项。完全相同的重复正文去重，同身份不同内容或 provenance、没有候选的正文均抛 ValueError，低位异常也须检查。按候选首现排序，不看正文传入顺序或分数大小。沿用原决策逻辑与阈值（含等号），只使用第一条实际匹配的候选分数与对应正文。SUFFICIENT 返回有序去重的全部命中正文，INSUFFICIENT 的 best_available_evidence 指向同一首项，AMBIGUOUS 不带证据。首项重排分缺失仍报错，RRF 缺分按旧规则不足。保留 degraded、可用但无正文的处理和 UNAVAILABLE 短路（不校验证据）。避免候选和正文双重遍历，不改已有输入或枚举、域对象。\n还须让真实六节点 local_evidence 子图的 EVIDENCE 观察事件与已展开正文一致。选择时不再提前发该事件，展开成功后、进入充分性策略前发一次，selected_identities 为实际提供的完整身份去重后按原 selector 引用顺序列出的 context_id。缺失跳过，完整身份不同但 context_id 相同仍各计一次。未选择的正文或冲突副本抛 ValueError，展开失败或这种校验失败不发 EVIDENCE，也不调用充分性策略。有效输入以同序去重后的正文传给策略，保留 OK 状态、其余事件、六节点拓扑和已有业务返回。",
+    "minimum": {
+      "rerank_score_bands": "tests/stage6/test_reranking_sufficiency.py::test_sufficiency_score_bands_and_unavailable",
+      "weak_fusion_score": "tests/stage6/test_reranking_sufficiency.py::test_rrf_threshold_is_not_satisfied_by_a_single_top_rank",
+      "compat1": "tests/stage6/test_reranking_sufficiency.py::test_reranker_failure_preserves_ordering_and_marks_degraded",
+      "compat2": "tests/stage6/test_selection.py::test_duplicate_children_collapse_to_first_parent_in_rank_order"
+    }
+  }
+}

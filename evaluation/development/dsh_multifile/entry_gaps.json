@@ -1,0 +1,31 @@
+{
+  "astropy": {
+    "340be4cc45133210": {
+      "reason": "NO_LOCATOR_OR_HISTORY",
+      "size": 993,
+      "statements": {
+        "Assign": 17
+      },
+      "targets": 1
+    },
+    "51e8f22335d5f4e4": {
+      "reason": "NO_LOCATOR_OR_HISTORY",
+      "size": 0,
+      "statements": {},
+      "targets": 1
+    }
+  },
+  "pandas": {
+    "010e53fe6b45c627": {
+      "reason": "SOURCE_BYTE_LIMIT",
+      "size": 730789,
+      "targets": 2
+    },
+    "b159a3044365605b": {
+      "reason": "SOURCE_BYTE_LIMIT",
+      "size": 459657,
+      "targets": 3
+    }
+  },
+  "sphinx": {}
+}

@@ -1,0 +1,727 @@
+[
+  {
+    "id": "H01",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "a5948e40df049c25529d5d8db04828fb7a8365c8",
+    "history_file": "src/atlasrag/mcp/local_runtime.py",
+    "history_blob": "93611022a933bff4b0bd931f0e96603ec8d3725b",
+    "selectors": {
+      "tests/stage13/test_stage13_5_multiformat.py": [
+        "test_incremental_reads_replacements_links_and_unpublication",
+        "test_multi_domain_90_documents_and_90_concurrent_queries",
+        "test_term_order_formula_and_identifier_rank_first",
+        "test_bytes_cli_and_authenticated_evidence",
+        "test_cache_capacity",
+        "test_structural_parsing_and_pagination"
+      ],
+      "tests/test_g12_h01.py": [
+        "test_recovery_does_not_count_a_failed_publication",
+        "test_move_plus_replace_and_grant",
+        "test_byte_identical_replacement_and_relabel_do_not_reparse"
+      ],
+      "tests/test_blind_h01.py": [
+        "test_content_precedes_grant_and_same_bytes_at_other_path_are_new",
+        "test_aborted_parse_cannot_become_the_baseline_for_recovery",
+        "test_admission_cancellation_and_failed_shared_scan_count_one_round",
+        "test_cancelled_only_waiter_still_accounts_for_the_successful_scan"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/mcp/local_runtime.py"
+    ],
+    "reference": "80aaa15baf6147825ce03e45fa264d020dc30b81",
+    "commits": [
+      "80aaa15baf6147825ce03e45fa264d020dc30b81"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/mcp/local_runtime.py": "15094f120aa722307680101dd6bb5f2469eff0f096c3bed2348f3411875e2a35"
+      },
+      "precedence": {
+        "src/atlasrag/mcp/local_runtime.py": "662502057044b52e882585b4859c8f0f1736912805b3c070dd53565f2def92ef"
+      },
+      "same_bytes": {
+        "src/atlasrag/mcp/local_runtime.py": "206aba319b048953c36c764b4063c5d1e3cbb15c0d14bc34ec2857a425ce38ba"
+      },
+      "retire": {
+        "src/atlasrag/mcp/local_runtime.py": "48827cd5c1a5d24b8908124e1d666df39fc0b27f5adcc471dc832edf6a5b3fbd"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/mcp/local_runtime.py": "8b893637c30377e9b19f0ef8a92cb6203659dd02a8560a5ddf55e89a5a6e8e75"
+    }
+  },
+  {
+    "id": "H02",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "b4c024874ebee0905562333a3cd5d4f4063c20e7",
+    "history_file": "src/atlasrag/runtime/coordinator.py",
+    "history_blob": "b75b74b8bcdb0bbdd1252798b2878569f675ffc1",
+    "selectors": {
+      "tests/stage10/test_runtime_lifecycle.py": [
+        "test_concurrent_shutdown_calls_close_resources_once",
+        "test_canceled_query_settlement_is_awaited_before_resource_close",
+        "test_unsettled_worker_failure_preserves_recovery_boundary",
+        "test_failed_cleanup_is_not_falsely_successful_on_repeat",
+        "test_graceful_shutdown_drains_admitted_query_without_cancellation",
+        "test_independent_queries_are_not_globally_serialized",
+        "test_cancellation_settlement_closes_resources_after_worker_settles",
+        "test_queued_guard_work_cannot_begin_after_shutdown",
+        "test_maintenance_ownership_is_exclusive",
+        "test_maintenance_drain_timeout_preserves_query_and_restores_admission",
+        "test_maintenance_cancellation_before_entry_restores_serving",
+        "test_recovery_cancellation_after_maintenance_entry_remains_blocked",
+        "test_maintenance_exception_after_mutation_blocks_and_never_serves",
+        "test_shutdown_during_maintenance_keeps_shutting_down_terminal",
+        "test_shutdown_during_drain_keeps_shutting_down_terminal",
+        "test_repeated_successful_shutdown_closes_once_and_stays_terminal"
+      ],
+      "tests/test_g12_h02.py": [
+        "test_cancelled_in_callback_is_not_done_before_release",
+        "test_internal_cancel_retry_notifies_again_without_closing_again",
+        "test_failed_release_is_last_incomplete_phase",
+        "test_ordinary_waiter_preserves_derived_cancellation_type_and_detail"
+      ],
+      "tests/test_blind_h02.py": [
+        "test_failure_fans_out_even_to_waiters_joining_during_settlement",
+        "test_internal_cancellation_is_visible_to_every_uncancelled_observer",
+        "test_all_cancelled_waiters_observe_completion_before_propagating",
+        "test_sync_callback_retried_then_successful_receipt_survives_release_failure"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/runtime/coordinator.py"
+    ],
+    "reference": "a101dd41d0d87ea09615560795a61862cd71eab7",
+    "commits": [
+      "a101dd41d0d87ea09615560795a61862cd71eab7"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/runtime/coordinator.py": "94d0a0cbfdcc9a2d6042eb8e7be157348775efd2027c2b66e465d8039be84d70"
+      },
+      "retry": {
+        "src/atlasrag/runtime/coordinator.py": "5220922814a97206573ebe632e9c6ac6ba201e5d7fe13c2a8690f080782a09fb"
+      },
+      "reason": {
+        "src/atlasrag/runtime/coordinator.py": "ba3f1994a58081f8dd286d4480e7a4e1fad8b87680b0f437d4a301bddfebaf12"
+      },
+      "receipt": {
+        "src/atlasrag/runtime/coordinator.py": "7b7caea6669cf0f1017b7001a0d63282b44beaa257d49b283954a649abf22bef"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/runtime/coordinator.py": "5d4df0293b348bbe5daa5dfda15a029b51266c510b379be473e303d3c1c29bac"
+    }
+  },
+  {
+    "id": "H03",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "287315e828a0c6a60fa31510edd5cf431b5915cd",
+    "history_file": "src/atlasrag/services/local_evidence/parent_context.py",
+    "history_blob": "a4883f749d83a0ed6be5f49bf7f85dd6f7102c7a",
+    "selectors": {
+      "tests/stage10/test_ar5_parent_cache.py": [
+        "test_ar5_08_ordering_mixed_hits_misses_multi_doc_and_duplicates",
+        "test_ar5_02_valid_hit_works_with_single_header_reader_and_partial_header_fallback",
+        "test_ar5_03_miss_reads_canonical_fills_exact_payload_ttl_and_hits_next",
+        "test_ar5_04_cancellation_during_redis_propagates",
+        "test_ar5_06_repository_header_validation_errors_normalize_to_canonical",
+        "test_ar5_09_table_remains_canonical_and_ignores_unrelated_redis_keys",
+        "test_ar5_10_disabled_and_no_provider_skip_all_redis_ops",
+        "test_ar5_04_put_failures_and_ambiguous_ack_still_return_canonical_evidence",
+        "test_ar5_05_redis_cannot_resurrect_missing_stale_unpublished_or_wrong_lineage"
+      ],
+      "tests/test_g12_h03.py": [
+        "test_default_limit_applies_to_both_streams",
+        "test_duplicate_tail_invalidates_prior_misses",
+        "test_header_with_extra_duplicate_is_not_a_hit",
+        "test_config_rejects_bool_without_opening_uow"
+      ],
+      "tests/test_blind_h03.py": [
+        "test_strict_batch_bounds_exclude_int_subclasses_and_positional_values",
+        "test_reordered_mixed_reads_repack_partial_hits_without_backfilling_them",
+        "test_same_record_twice_or_foreign_batch_record_stops_at_offending_page",
+        "test_table_provenance_checked_before_requesting_the_next_batch",
+        "test_no_writes_when_successful_reads_are_followed_by_cancelled_exit"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/local_evidence/parent_context.py"
+    ],
+    "reference": "627838acf0e5aba9dff1624a05d0bb85507d01c0",
+    "commits": [
+      "627838acf0e5aba9dff1624a05d0bb85507d01c0"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/local_evidence/parent_context.py": "1779712f6abfc0dcff22494a942c37d79ba1d19fe87d04b7c846cbc6afb1d3ea"
+      },
+      "headers": {
+        "src/atlasrag/services/local_evidence/parent_context.py": "f62ecafe38392dbddf1948ecd1500572c7765f1a766fabb6c6c398c01555cffc"
+      },
+      "length": {
+        "src/atlasrag/services/local_evidence/parent_context.py": "0a583db958c7cc8683975c37ef5c95195b4cad8bf54c060b15a652ce29505d41"
+      },
+      "bounds": {
+        "src/atlasrag/services/local_evidence/parent_context.py": "484703e46e9ae92645237ae48aee2a0dbaeda38d377b02aefadcf9d8f794832f"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/services/local_evidence/parent_context.py": "c412f10a2fd2f272e0b7b7015e760d4afe3daeaeff0d2d08ebc374a35c65ed67"
+    }
+  },
+  {
+    "id": "H04",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "5602963ba1c6d4caf5934a9c6f5ee0b4e127bc91",
+    "history_file": "src/atlasrag/services/cache/policy.py",
+    "history_blob": "39cd2b6c8cbb941982aeb51e6573db621b6d30bd",
+    "selectors": {
+      "tests/stage8/test_boundary_cache.py": [
+        "test_time_sensitive_lookup_bypasses_redis",
+        "test_common_chinese_temporal_queries_bypass_lookup_and_store",
+        "test_cache_hit_and_store",
+        "test_policy_is_conservative",
+        "test_boundary_matrix_and_citation_ids",
+        "test_completion_matrix",
+        "test_freshness_marker_bypasses_lookup_and_write",
+        "test_marker_becomes_true_before_write_and_redis_failure_is_soft",
+        "test_unknown_web_provenance_cannot_write"
+      ],
+      "tests/stage10/test_cache_commit.py": [
+        "test_cache_commit_classifies_redis_failure_without_raising",
+        "test_cache_commit_applied_write_with_bad_ack_is_unknown",
+        "test_cache_commit_cancellation_settles_write_and_propagates"
+      ],
+      "tests/test_g12_h04.py": [
+        "test_bypass_lookup_and_store_control",
+        "test_new_and_legacy_windows",
+        "test_negative_windows",
+        "test_existing_write_cannot_bypass_temporal_policy_or_restart_its_clock",
+        "test_letter_after_window_is_not_ascii",
+        "test_local_offsets_outside_iso_utc_calendar_still_have_a_duration"
+      ],
+      "tests/test_blind_h04.py": [
+        "test_nfkc_boundaries_and_mixed_separators_reach_all_cache_paths",
+        "test_nearby_identifiers_remain_distinct_and_reusable",
+        "test_legacy_bypasses_and_original_reason_precedence",
+        "test_commit_rechecks_prepared_requests_even_across_cache_instances",
+        "test_age_is_elapsed_utc_time_across_repeated_local_hour_and_uses_one_sample",
+        "test_invalid_clock_and_both_sides_of_expiry_before_either_transport",
+        "test_fenced_receipts_and_cancelled_commit_settle_the_shortened_write"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/cache/policy.py",
+      "src/atlasrag/services/cache/session.py"
+    ],
+    "reference": "8b686687fba941bab9c0ef8e66d69ce8fccc0026",
+    "commits": [
+      "8b686687fba941bab9c0ef8e66d69ce8fccc0026"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/cache/policy.py": "c99e19d75fb102e2eb10308e00a0a2860cd3fa890cdd77e302f0ada5aa3d2046"
+      },
+      "nfkc": {
+        "src/atlasrag/services/cache/policy.py": "2c53af92523bf88f0065a12164a5cad02482bfdcfe44f758a04767fa3cfa5275"
+      },
+      "suffix": {
+        "src/atlasrag/services/cache/policy.py": "8f105e6f89e35123cc7cbb1d43df74e5551b3c5b441ec2b8eba6912574b547b5"
+      },
+      "half": {
+        "src/atlasrag/services/cache/policy.py": "b4221ed1735b39b44fcc2e2829bfa73aa4bbda0b381dc375fa3db251ba8e9b00"
+      },
+      "expiry": {
+        "src/atlasrag/services/cache/session.py": "9817a9a38ba67d04c73c1066e3601421ff17c858b8b2ada143dfa9b3825eea10"
+      },
+      "delayed": {
+        "src/atlasrag/services/cache/session.py": "aea552f426f7dce9a7528623139e24e8def4e6f4aefcb582b963e30736f3064d"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/services/cache/policy.py": "6a97a78519cef09e0b10ede6081cde4759ac931f367e44760434fa3ce3fa8f66"
+    }
+  },
+  {
+    "id": "H05",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "0e725988186a04776bcc0e6341d212cc1974331e",
+    "history_file": "src/atlasrag/services/sync/planner.py",
+    "history_blob": "452733b67e995d7f27ad194b1e9491a9d21e8226",
+    "selectors": {
+      "tests/stage5/test_planner.py": [
+        "test_rename_is_delete_plus_build",
+        "test_plan_is_deterministic_and_has_no_filesystem_dependency",
+        "test_failed_candidate_with_healthy_current_is_not_retried",
+        "test_stale_non_failed_building_candidate_is_not_planned_over",
+        "test_new_source_builds",
+        "test_unchanged_published_source_is_unchanged",
+        "test_content_change_beats_pipeline_change",
+        "test_pipeline_change_builds",
+        "test_failed_initial_build_is_retried",
+        "test_missing_source_is_deleted",
+        "test_plan_document_ids_match_paths"
+      ],
+      "tests/test_g12_h05.py": [
+        "test_surviving_copy_is_not_a_candidate_but_breaks_a_pair",
+        "test_content_match_does_not_convert_source_types",
+        "test_sorted_unique_moves_with_multiple_formats",
+        "test_invoke_plan_once_and_return_the_same_object",
+        "test_same_hash_retained_and_multiple_disappearing_and_new_paths"
+      ],
+      "tests/test_blind_h05.py": [
+        "test_copy_only_on_one_side_still_breaks_uniqueness",
+        "test_failed_current_and_building_are_distinct_across_pipeline_changes",
+        "test_new_source_action_on_known_path_is_never_a_move_target",
+        "test_many_to_many_groups_include_only_candidates_sorted_by_path",
+        "test_planning_errors_happen_before_any_snapshot_traversal"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/sync/planner.py"
+    ],
+    "reference": "56a93644e94a106eee58770222499401b727a7fc",
+    "commits": [
+      "56a93644e94a106eee58770222499401b727a7fc"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/sync/planner.py": "3b5de7a4698d0c4d66bdd8f07906d37cf8d1b1e553d3c5fa6908da602dfbb112"
+      },
+      "existing": {
+        "src/atlasrag/services/sync/planner.py": "806aea219991337ded91f58cd0460db382b65add8cbf41e0a62f2b005997c840"
+      },
+      "order": {
+        "src/atlasrag/services/sync/planner.py": "5016ba902d11e432d4ff343fb59a6ac8c7f6c0043cbe044efdac9e40a1a25eac"
+      },
+      "format": {
+        "src/atlasrag/services/sync/planner.py": "038c0dff18d642c29a0032533f987a4f2461cf75eaae89112e4aa1282bc6795c"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/services/sync/planner.py": "d3972f162af6207b64de1c7528a6b714df72ef18d8614ba5d8ff7a7f637eea27"
+    }
+  },
+  {
+    "id": "H06",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "684aca292fa742c8a313ff234af18ab33a5767b8",
+    "history_file": "tests/stage9/test_metrics_alignment.py",
+    "history_blob": "cbb5248ed67a434a8682e98e837ddb816f244867",
+    "selectors": {
+      "tests/stage9/test_metrics_alignment.py": [
+        "test_alignment_one_to_many_medium_unresolved_and_coverage",
+        "test_metrics_perfect_partial_duplicate_and_no_hit",
+        "test_document_ranking_deduplicates_documents",
+        "test_strict_and_relaxed_are_separate_and_zero_grade_rejected",
+        "test_graded_ndcg_and_empty_relevance"
+      ],
+      "tests/test_g12_h06.py": [
+        "test_child_cannot_supply_a_parent_score",
+        "test_conflicting_low_anchor_and_duplicate_high",
+        "test_alignment_identity_preserves_document",
+        "test_no_join_between_scripts",
+        "test_unique_ranks_cross_document_and_query_isolation"
+      ],
+      "tests/test_blind_h06.py": [
+        "test_token_boundaries_include_extension_a_and_keep_non_han_words_intact",
+        "test_filter_precedes_identity_check_and_ineligible_hits_never_raise_score",
+        "test_high_threshold_ties_and_low_raw_conflicts",
+        "test_medium_boundary_includes_exact_eleven_of_twenty",
+        "test_coverage_replay_is_exact_and_scoped_by_all_three_ids",
+        "test_section_hits_dedupe_ranked_pairs_before_k_and_can_cover_several_sections",
+        "test_section_conflicts_are_query_scoped_and_checked_before_filtering_by_confidence",
+        "test_section_metric_rejects_invalid_cutoff_even_without_eligible_sections",
+        "test_real_alignment_keeps_all_high_alternatives_but_a_document_match_alone_is_insufficient"
+      ]
+    },
+    "reference_files": [
+      "benchmarks/alignment/gold.py",
+      "benchmarks/metrics/retrieval.py"
+    ],
+    "reference": "6ed6a59f725f350b6d0a7f68dac9cb286a860925",
+    "commits": [
+      "6ed6a59f725f350b6d0a7f68dac9cb286a860925"
+    ],
+    "faults": {
+      "gap": {
+        "benchmarks/alignment/gold.py": "87fefaa686dcc663b741c99775336ef5ce6b570891de8a61023de1e95d16f054"
+      },
+      "anchor": {
+        "benchmarks/alignment/gold.py": "31b3db1d8f0659aaeb60b710fef4ea24f13de314df67d97a7cd03a470cc2d014"
+      },
+      "duplicates": {
+        "benchmarks/alignment/gold.py": "7290355c2bff4d3aa704cb8f179cfb522839d5e3c26435c277ab8517141b6704"
+      },
+      "pairs": {
+        "benchmarks/alignment/gold.py": "045274515621dcae6302e7f6164290adc82cf1bdaf3760f575ef581884c11abc"
+      },
+      "rank": {
+        "benchmarks/metrics/retrieval.py": "8ba152ada3c5a9665f372b2cdcedb2cfaddb1788d88812ca016f0036f0c91923"
+      },
+      "conflict": {
+        "benchmarks/metrics/retrieval.py": "652c080b4222571a2c7a7dba5e30dd4edc6303bd3ee2c2822838450178907c25"
+      }
+    },
+    "equivalent": {
+      "benchmarks/alignment/gold.py": "5acf7aeeeec9bd8b8b01d721c709b6f22103215d62ef8a5a5f7b09a66fa342ea"
+    }
+  },
+  {
+    "id": "X01",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "29d37b0b0e55fc2ba4fb77bd3692b9bcbc08c9f7",
+    "history_file": "src/atlasrag/mcp/parsers.py",
+    "history_blob": "0792fde2768a847854b2e8a1aa0f554748f3450d",
+    "selectors": {
+      "tests/stage13/test_stage13_5_multiformat.py": [
+        "test_structural_parsing_and_pagination",
+        "test_frozen_binary_samples_have_anchored_tables",
+        "test_bad_inputs_fail_closed",
+        "test_bytes_cli_and_authenticated_evidence",
+        "test_object_and_xref_streams_with_positioned_table",
+        "test_term_order_formula_and_identifier_rank_first"
+      ],
+      "tests/test_g12_x01.py": [
+        "test_merged_label_reaches_next_page_preserving_rows",
+        "test_non_anchor_conflict_even_with_empty_top_left",
+        "test_reject_invalid_or_overlapping_empty_ranges",
+        "test_sum_of_empty_areas_is_per_worksheet"
+      ],
+      "tests/test_blind_x01.py": [
+        "test_derived_header_and_formula_survive_page_boundary_with_real_coordinates",
+        "test_adjacent_rectangles_fill_missing_rows_before_character_paging",
+        "test_empty_merges_count_toward_area_per_sheet_but_do_not_widen_output",
+        "test_invalid_empty_rectangles_are_rejected_even_on_an_otherwise_blank_sheet",
+        "test_non_anchor_values_are_rejected_even_when_equal_or_anchor_absent",
+        "test_generated_copies_spend_the_same_decoded_character_budget_as_input_cells"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/mcp/parsers.py"
+    ],
+    "reference": "ac1800d46a27e2daff37f26409de791525ad6ac1",
+    "commits": [
+      "ac1800d46a27e2daff37f26409de791525ad6ac1"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/mcp/parsers.py": "58b5a01b33ce5b8ca8fa13b9d08d45e5a240ab318a1b9fdcfb2709e9942a16b5"
+      },
+      "overlap": {
+        "src/atlasrag/mcp/parsers.py": "ae6e817af991c1f85b8232b9dcf1c4439d3e2cfdf5a5f74e40892fac72e42116"
+      },
+      "area": {
+        "src/atlasrag/mcp/parsers.py": "5a305a2cb6aa22b8a892f4c317016ce639b333490f8c100854a4394da2832771"
+      },
+      "budget": {
+        "src/atlasrag/mcp/parsers.py": "5c3973c8fb2a4442e4cee78c60c7d062340b80636803737971ec6b002030d3e1"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/mcp/parsers.py": "214568d873469c8e99c371d7b340bcd84064e1c02339da951b08d6d32d654365"
+    }
+  },
+  {
+    "id": "X02",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "8837cc5a6f8f3224a1079bdb53a8c99b19e9bfa1",
+    "history_file": "src/atlasrag/services/ingestion/chunking.py",
+    "history_blob": "e23fc6ff75310eafeff4584a449f3c56b4671f64",
+    "selectors": {
+      "tests/stage3/test_table_chunking.py": [
+        "test_large_table_emits_ordered_row_groups_with_repeated_headers",
+        "test_table_chunking_fails_closed_when_a_lossless_row_cannot_fit",
+        "test_table_row_ranges_cover_every_source_row_exactly_once",
+        "test_small_table_emits_one_full_slice_in_source_order",
+        "test_table_slices_preserve_exact_element_and_source_lineage"
+      ],
+      "tests/stage3/test_chunking.py": [
+        "test_chunking_profile_is_frozen_versioned_and_output_sensitive",
+        "test_chunking_profile_accepts_unreachable_or_partitionable_separator_gaps",
+        "test_chunking_profile_rejects_unsafe_or_unsupported_values"
+      ],
+      "tests/test_g12_x02.py": [
+        "test_escaped_pipe_six_rows_uses_balanced_halves",
+        "test_balanced_cap_inclusive",
+        "test_small_tables_vs_exhaustive_optimum",
+        "test_fingerprint_distinguishes_custom_partition"
+      ],
+      "tests/test_blind_x02.py": [
+        "test_strict_modes_and_nondefault_greedy_keep_old_version_contract",
+        "test_variable_escape_costs_choose_lowest_maximum_not_fullest_first",
+        "test_tied_three_group_minima_choose_largest_end_at_every_position",
+        "test_single_escaped_row_at_limit_and_one_character_over",
+        "test_long_equal_width_rows_have_deterministic_minimax_cuts"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/ingestion/chunking.py"
+    ],
+    "reference": "201c16ca76df9a4983e2f1d934b1aa5f152e9732",
+    "commits": [
+      "201c16ca76df9a4983e2f1d934b1aa5f152e9732"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/ingestion/chunking.py": "c7e8d48e861c2dae9a3326d98127b2a7b69abc1383452260b96eeb612a77dcaa"
+      },
+      "version": {
+        "src/atlasrag/services/ingestion/chunking.py": "502dc9166b9fb4dc3489a872ba8e6cae85a4a86277886e3937fd48a997f16265"
+      },
+      "cap": {
+        "src/atlasrag/services/ingestion/chunking.py": "3872690ac00fb70afb974bc264d48f6b0c66742b24c6fe35ccf3940009db9a3c"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/services/ingestion/chunking.py": "cadd4f46ebcfbe1d6aad6c9b865c894ac202c7f9c9dd6a2f4005ad5fa2fffc21"
+    }
+  },
+  {
+    "id": "X03",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+    "history_file": "src/atlasrag/runtime/resources.py",
+    "history_blob": "ebd63fad2a921c89f88699b3b2476e4e9b982f81",
+    "selectors": {
+      "tests/stage10/test_runtime_core.py": [
+        "test_resource_guard_capacity_and_cancelled_waiter",
+        "test_guarded_mineru_uses_shared_guard_and_releases",
+        "test_gate_shutdown_is_terminal",
+        "test_task_registry_tracks_and_settles",
+        "test_shutdown_unsettled_worker_retains_resources_and_raises"
+      ],
+      "tests/stage10/test_runtime_lifecycle.py": [
+        "test_queued_guard_work_cannot_begin_after_shutdown"
+      ],
+      "tests/test_g12_x03.py": [
+        "test_middle_cancellation_preserves_live_order_or_rejects_now",
+        "test_release_queues_shutdown_before_grant",
+        "test_awake_cancellation_does_not_consume_a_unit"
+      ],
+      "tests/test_blind_x03.py": [
+        "test_head_blocks_smaller_requests_then_cancellation_admits_every_fitting_request",
+        "test_release_and_cancel_before_entry_return_whole_reservation",
+        "test_shutdown_rejects_waiters_without_waiting_for_a_live_holder",
+        "test_shutdown_queued_before_wakeup_catches_a_released_waiter",
+        "test_strict_request_size_and_provider_exception_reclaim_the_same_capacity"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/runtime/resources.py"
+    ],
+    "reference": "4076f2f91eaec11fb8d51c0401b1a62b8ee749c2",
+    "commits": [
+      "4076f2f91eaec11fb8d51c0401b1a62b8ee749c2"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/runtime/resources.py": "27aa798f3b02d5b9031dddc84cbe3c321e96b0c16df34424fb77e0f61c242e5d"
+      },
+      "race": {
+        "src/atlasrag/runtime/resources.py": "0280abab1e0448b655f0aaa04f968dea1120740c9dacbb9feda20d774e066b18"
+      },
+      "count": {
+        "src/atlasrag/runtime/resources.py": "ff1102caadfb3374130e6a1be6ccc06c761c9afec8b649318c0f64db19cc6ad7"
+      },
+      "strict": {
+        "src/atlasrag/runtime/resources.py": "031c0ac9da975e0be9e8ad147b36c7c36cc3afb63f7d2253cc68ea05041ed9f6"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/runtime/resources.py": "31f04c16f588031e65e0490ba3469ef399b533f76467a664820630077eb5a71d"
+    }
+  },
+  {
+    "id": "X04",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "dbfe03858672773b8c072627a2db520fe530c7d5",
+    "history_file": "src/atlasrag/services/rag_core/query.py",
+    "history_blob": "b47c12b9a67f263b94e101da01803adea58a674a",
+    "selectors": {
+      "tests/stage8/test_query_routing.py": [
+        "test_query_construction_preserves_raw_query_filters_and_terms",
+        "test_protected_term_loss_retries_then_falls_back_to_original",
+        "test_timezone_conversion_crosses_utc_day_boundary",
+        "test_unexpected_value_error_propagates",
+        "test_protected_terms_extracts_identifiers",
+        "test_routing_matrix_and_retry_identity_guard"
+      ],
+      "tests/test_g12_x04.py": [
+        "test_identifier_end_controls_retry",
+        "test_scanner_retains_identity_no_inner_match",
+        "test_no_creation_or_changed_multiplicity",
+        "test_old_retrieval_has_to_recheck_the_original_bag",
+        "test_bag_controls_independent_of_identifier_extension"
+      ],
+      "tests/test_blind_x04.py": [
+        "test_cjk_neighbors_trim_punctuation_without_splitting_filenames_or_versions",
+        "test_disallowed_whole_runs_do_not_leak_valid_inner_terms_or_non_ascii_casefolds",
+        "test_original_and_rewritten_terms_are_bags_even_if_their_sets_agree",
+        "test_no_terms_also_forbids_invention_and_preserves_untrimmed_fallback",
+        "test_missing_version_prefix_and_substring_mutation_consume_same_retry_budget",
+        "test_stale_base_identity_blocks_retry_even_if_proposed_rewrite_is_perfect",
+        "test_repair_uses_current_raw_text_and_preserves_all_non_file_filters",
+        "test_ambiguous_retry_checks_the_actual_candidate_not_an_unused_stale_rewrite",
+        "test_real_corrective_graph_repairs_old_query_construction_result_once"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/rag_core/query.py",
+      "src/atlasrag/services/rag_core/routing.py"
+    ],
+    "reference": "39ddc334d61eaff59f9b017a3cf8718512865f9e",
+    "commits": [
+      "39ddc334d61eaff59f9b017a3cf8718512865f9e"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/rag_core/query.py": "7b72821836222023dce01f6f62e50241f8643b296312418bacb285b8b93e8e33"
+      },
+      "count": {
+        "src/atlasrag/services/rag_core/query.py": "8c418c6fbd0423b9bd35f65c6861a25596ac5656ba72992cb47066d894bf8fc4"
+      },
+      "version": {
+        "src/atlasrag/services/rag_core/query.py": "31e3bf7cb50321a23ecb1e68b938334119f278b07c72d42c848bc04dbacd89f4"
+      },
+      "normalization": {
+        "src/atlasrag/services/rag_core/query.py": "f999a8d362cb7b54f3eb2d4c1199fad242cfc7e4f0bd10fe22188866ba60a306"
+      },
+      "mismatch": {
+        "src/atlasrag/services/rag_core/routing.py": "d4bd34e9c1c48faeb789e92109138043cb2608d75f050016ef3169f7f47328b4"
+      },
+      "routing": {
+        "src/atlasrag/services/rag_core/routing.py": "e0cc5db9182cdb9a05c4dc2cafa57389eb510c3628690c857e9f93c7e3795145"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/services/rag_core/query.py": "670d785feaa35ced2617d4b9935ce8abe80a54aa5e2173075c3d010b58d76cbb"
+    }
+  },
+  {
+    "id": "X05",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "7478d1cc30271e6f3bf20f7bc5a4166fdc009310",
+    "history_file": "src/atlasrag/domain/observation.py",
+    "history_blob": "b53abf6dc02b9bc5dc85e99da33217140a406256",
+    "selectors": {
+      "tests/stage9/test_observation_correlation.py": [
+        "test_invocation_and_attempt_correlation_under_concurrency",
+        "test_observer_failure_does_not_change_product_result",
+        "test_safe_failure_uses_terminal_attempt_two"
+      ],
+      "tests/stage9/test_observation_artifacts.py": [
+        "test_causal_order_and_terminal_attempt_are_enforced"
+      ],
+      "tests/test_g12_x05.py": [
+        "test_late_child_keeps_copied_scope",
+        "test_equal_names_start_at_one_and_failure_restores",
+        "test_warning_policy_does_not_expose_observer_error"
+      ],
+      "tests/test_blind_x05.py": [
+        "test_explicit_invocation_resets_even_the_same_name_and_unwinds_base_exceptions",
+        "test_reentry_on_attempt_two_across_both_apis_and_concurrent_child_tasks",
+        "test_failed_runner_restores_external_attempt_then_unscoped_calls_get_fresh_ids",
+        "test_ordinary_observer_errors_are_redacted_even_under_warning_as_error"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/application/rag_core.py",
+      "src/atlasrag/domain/observation.py"
+    ],
+    "reference": "07a6b9066d6ee72bc86c36181eedf4832a8c25a3",
+    "commits": [
+      "07a6b9066d6ee72bc86c36181eedf4832a8c25a3"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/domain/observation.py": "6da1f6377e7de254aaf7e675ce27440489ce504ba5a4f97e3b0c30c3e2bc59f4"
+      },
+      "reentry": {
+        "src/atlasrag/application/rag_core.py": "235e4a28afca70f164059dd4d1f24a84ea70b9c93c039388eb6ff6c26c95d68f"
+      },
+      "restore": {
+        "src/atlasrag/application/rag_core.py": "c1cd4e350c98bb28c86dc294d259423083e82a97f8dd416b1b83a526655656b6"
+      },
+      "warning": {
+        "src/atlasrag/domain/observation.py": "25c1ada603923b57435317b3a2b1f13ff1dcb4cb741e5d64d6bdb5b65b7548f7"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/application/rag_core.py": "f39dd4752960dcb21184bab80e4f9d4a0ff9904d3670dc03b3b70ec8ff09211f"
+    }
+  },
+  {
+    "id": "X06",
+    "start": "911380c5d349db2e4c52c8393f0a0e6a05fadb8e",
+    "history": "87b5cd7aea35059421ca67f82044e9b5a9053274",
+    "history_file": "src/atlasrag/services/local_evidence/sufficiency.py",
+    "history_blob": "804f2a45fc2bb97cbbe867d2df0000515aec704a",
+    "selectors": {
+      "tests/stage6/test_reranking_sufficiency.py": [
+        "test_sufficiency_score_bands_and_unavailable",
+        "test_rrf_threshold_is_not_satisfied_by_a_single_top_rank",
+        "test_reranker_failure_preserves_ordering_and_marks_degraded",
+        "test_reranker_uses_original_query_and_reorders_by_score"
+      ],
+      "tests/stage6/test_selection.py": [
+        "test_duplicate_children_collapse_to_first_parent_in_rank_order"
+      ],
+      "tests/stage6/test_local_evidence_graph.py": [
+        "test_graph_returns_only_business_result_and_calls_one_retrieval",
+        "test_graph_reranks_with_original_query_not_retrieval_query",
+        "test_graph_topology_is_exactly_the_six_thin_nodes"
+      ],
+      "tests/test_g12_x06.py": [
+        "test_missing_parent_cannot_donate_its_score",
+        "test_reverse_input_and_duplicate",
+        "test_check_the_last_body_even_after_a_strong_hit",
+        "test_graph_passes_actual_material_to_observer_and_strategy"
+      ],
+      "tests/test_blind_x06.py": [
+        "test_first_real_hit_disambiguates_shared_context_across_all_identity_axes",
+        "test_missing_high_hit_and_later_duplicate_do_not_override_low_or_ambiguous_parent",
+        "test_missing_rank_score_and_missing_fusion_score_have_different_contracts",
+        "test_late_conflicts_and_unmatched_bodies_checked_before_every_verdict",
+        "test_unavailable_short_circuits_conflicts_while_available_empty_stays_insufficient",
+        "test_graph_observes_selector_order_after_expansion_but_decides_in_candidate_order",
+        "test_graph_distinguishes_no_bodies_from_insufficient_expanded_bodies",
+        "test_graph_rejects_unselected_pool_member_even_when_context_id_matches",
+        "test_graph_expansion_failure_and_late_conflicting_replays_never_publish_selection"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/graphs/local_evidence/subgraph.py",
+      "src/atlasrag/services/local_evidence/sufficiency.py"
+    ],
+    "reference": "6ded30b8efdf9911bff53b77e231892aacb57e6a",
+    "commits": [
+      "6ded30b8efdf9911bff53b77e231892aacb57e6a"
+    ],
+    "faults": {
+      "gap": {
+        "src/atlasrag/services/local_evidence/sufficiency.py": "ed4f30c5a755d717b370c238cf622549ca7d53b252aaa4c7bd844a68301e521d"
+      },
+      "origin": {
+        "src/atlasrag/services/local_evidence/sufficiency.py": "5686e13f03828c2efe6a1ba702fb0e9abdf0992d454b44ed109bdf1e634b6203"
+      },
+      "late": {
+        "src/atlasrag/services/local_evidence/sufficiency.py": "43758c4a579f08ffff21836ae136dda032e6c0c89bb6c5f4ac00317a78c59f4b"
+      },
+      "ordering": {
+        "src/atlasrag/services/local_evidence/sufficiency.py": "648d5ce65942e4816c1dbe856ab1792c936f2368b1478408fdc18ac77f1ba534"
+      },
+      "observer": {
+        "src/atlasrag/graphs/local_evidence/subgraph.py": "a62f307ca88a686b5d314a9c548d077879cb8df8484bd16c406a04d81ca9b74e"
+      },
+      "consumer": {
+        "src/atlasrag/graphs/local_evidence/subgraph.py": "042157f12a5c2e0e3f0663680f070a3780f58f3d7feafbd6962a3908ecc0f2e0"
+      }
+    },
+    "equivalent": {
+      "src/atlasrag/services/local_evidence/sufficiency.py": "a9260612982c2b08405f2416f9e6f082df444ad6606555f8a388ae12433a5f64"
+    }
+  }
+]

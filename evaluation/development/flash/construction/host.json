@@ -1,0 +1,29 @@
+{
+  "candidate": "dddfc76c7436477c19a2ef3b3ec0e7837ac97155",
+  "history_facts": 1029,
+  "history_receipts": 33,
+  "host": "0.2.2-rc.1",
+  "model_calls_billed": 0,
+  "observations": [
+    {
+      "disposition": "BLOCKED",
+      "dsh_ms": 5916,
+      "package_checks_passed": 1024,
+      "state": "baseline"
+    },
+    {
+      "disposition": "CHECKED",
+      "dsh_ms": 5544,
+      "package_checks_passed": 1024,
+      "state": "partial"
+    },
+    {
+      "disposition": "CHECKED",
+      "dsh_ms": 5763,
+      "package_checks_passed": 4096,
+      "state": "complete"
+    }
+  ],
+  "publish_ms": 27594,
+  "transport": "script"
+}

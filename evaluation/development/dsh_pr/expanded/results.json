@@ -1,0 +1,456 @@
+{
+  "all_calls": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 14099328,
+    "estimated_nano_usd": 252272634,
+    "input_tokens": 321419,
+    "output_tokens": 269603,
+    "peak_nano_usd": 504545268,
+    "requests": 168,
+    "tokens": 14690350
+  },
+  "freeze_sha256": "e152bbec49c81c7151f27b7bf281b2b49062754450c1eaf2c0207480d0d30ccf",
+  "meter_sha256": "76840ac6bd62542a6e19e5acefa30a569ee19d0b1d55fd6aa783298e2977dd82",
+  "posthoc_case_audit": {
+    "run01": {
+      "differences": {
+        "client": {
+          "assertions": 4,
+          "failures": 4
+        },
+        "gzip": {
+          "assertions": 3,
+          "failures": 3
+        },
+        "historical": {
+          "assertions": 24,
+          "failures": 24
+        },
+        "page": {
+          "assertions": 5,
+          "failures": 5
+        },
+        "response": {
+          "assertions": 10,
+          "failures": 10
+        }
+      },
+      "passed_both": 38,
+      "reference_passed": 38,
+      "student_passed": 48
+    },
+    "run02": {
+      "differences": {
+        "client": {
+          "assertions": 2,
+          "failures": 2
+        },
+        "gzip": {
+          "assertions": 3,
+          "failures": 3
+        },
+        "historical": {
+          "assertions": 24,
+          "failures": 24
+        },
+        "page": {
+          "assertions": 5,
+          "failures": 5
+        },
+        "response": {
+          "assertions": 9,
+          "failures": 9
+        }
+      },
+      "passed_both": 40,
+      "reference_passed": 40,
+      "student_passed": 45
+    },
+    "run03": {
+      "differences": {
+        "historical": {
+          "assertions": 7,
+          "failures": 7
+        },
+        "mixed": {
+          "assertions": 3,
+          "failures": 3
+        },
+        "negative_join": {
+          "assertions": 1,
+          "failures": 1
+        },
+        "positive_join": {
+          "assertions": 3,
+          "failures": 3
+        }
+      },
+      "passed_both": 11,
+      "reference_passed": 11,
+      "student_passed": 13
+    },
+    "run04": {
+      "differences": {
+        "historical": {
+          "assertions": 11,
+          "failures": 11
+        },
+        "mixed": {
+          "assertions": 6,
+          "failures": 6
+        },
+        "negative_join": {
+          "assertions": 2,
+          "failures": 2
+        },
+        "positive_join": {
+          "assertions": 5,
+          "failures": 5
+        }
+      },
+      "passed_both": 18,
+      "reference_passed": 18,
+      "student_passed": 25
+    }
+  },
+  "sessions": [
+    {
+      "arm": "A",
+      "assertion_only": 0,
+      "available": 4,
+      "behavior": true,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 2314624,
+      "detected": 0,
+      "elapsed": 254.79,
+      "estimated_nano_usd": 52858872,
+      "failed_tools": 0,
+      "failures": 1,
+      "faults_detected": [],
+      "historical": false,
+      "input_tokens": 53124,
+      "largest_output": 7156,
+      "last_stop": "end_turn",
+      "max_tokens": 131072,
+      "new_test_issues": 0,
+      "new_tests": 7,
+      "new_tests_green": true,
+      "new_tests_passed": 48,
+      "outcomes": "9b157a4eee6261bf91295c3121ab4c925a38a1258cd2a2c8b24f54f986f4a1bc",
+      "output_tokens": 63244,
+      "over_old_output": 0,
+      "peak_nano_usd": 105717744,
+      "pre_fix_failures": 0,
+      "q": "22025",
+      "qualified": false,
+      "recall": {},
+      "receipt": "593a31003073c2db86a628c85bfe776c239401a41abf164a75159a898f969708",
+      "reference_green": false,
+      "reference_issues": 10,
+      "requests": 35,
+      "revisions": 3,
+      "rework": 1,
+      "runs": 5,
+      "session_end": "submitted",
+      "session_exit": 0,
+      "slot": "run01",
+      "snapshot": "f93c0bd23191ee14400f57d01a28e0d87502a85dd1ab47811d14685783133e76",
+      "sources": 9,
+      "stops": {
+        "end_turn": 1,
+        "tool_use": 34
+      },
+      "tokens": 2430992,
+      "tool_calls": 62,
+      "unexpected": 0,
+      "unexpected_paths": [],
+      "unstable": 0,
+      "upstream_issues": 0,
+      "upstream_passed": 471,
+      "upstream_required": 471
+    },
+    {
+      "arm": "B",
+      "assertion_only": 0,
+      "available": 4,
+      "behavior": true,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 3531648,
+      "detected": 0,
+      "elapsed": 336.096,
+      "estimated_nano_usd": 68928744,
+      "failed_tools": 0,
+      "failures": 2,
+      "faults_detected": [],
+      "historical": false,
+      "input_tokens": 109324,
+      "largest_output": 11804,
+      "last_stop": "end_turn",
+      "max_tokens": 131072,
+      "new_test_issues": 0,
+      "new_tests": 8,
+      "new_tests_green": true,
+      "new_tests_passed": 45,
+      "outcomes": "2495a2cd056802879c62fc7ed0b01730ff87b5401593320c655f3a5c2935aee8",
+      "output_tokens": 69892,
+      "over_old_output": 1,
+      "peak_nano_usd": 137857488,
+      "pre_fix_failures": 0,
+      "q": "22025",
+      "qualified": false,
+      "recall": {
+        "files": [
+          "django/middleware/gzip.py",
+          "django/test/client.py",
+          "django/db/models/options.py",
+          "django/utils/text.py",
+          "django/contrib/contenttypes/fields.py"
+        ],
+        "seconds": 4.021,
+        "sha256": "964bc6fbd2cd2faabec4c00706d0966d64e07b4f56a269c17cb7da74af27e4c3",
+        "version": "afa359f4867740bcc91a31aa2ec13312e9e7e49e"
+      },
+      "receipt": "fb018e1ca343e0dbe5688cca2f4b3c85e82e256773f0c00b99a03906afe83c6d",
+      "reference_green": false,
+      "reference_issues": 5,
+      "requests": 38,
+      "revisions": 3,
+      "rework": 1,
+      "runs": 9,
+      "session_end": "submitted",
+      "session_exit": 0,
+      "slot": "run02",
+      "snapshot": "e96b616b199814980631386758aeb25f57c73c1cfcc5621734b1633c26f57959",
+      "sources": 9,
+      "stops": {
+        "end_turn": 1,
+        "tool_use": 37
+      },
+      "tokens": 3710864,
+      "tool_calls": 64,
+      "unexpected": 9,
+      "unexpected_paths": [
+        "django/__pycache__/shortcuts.cpython-312.pyc",
+        "django/contrib/auth/__pycache__/backends.cpython-312.pyc",
+        "django/core/__pycache__/paginator.cpython-312.pyc",
+        "django/core/handlers/__pycache__/asgi.cpython-312.pyc",
+        "django/db/models/__pycache__/query.cpython-312.pyc",
+        "django/http/__pycache__/response.cpython-312.pyc",
+        "django/test/__pycache__/client.cpython-312.pyc",
+        "django/utils/__pycache__/asyncio.cpython-312.pyc",
+        "django/utils/__pycache__/text.cpython-312.pyc"
+      ],
+      "unstable": 0,
+      "upstream_issues": 0,
+      "upstream_passed": 471,
+      "upstream_required": 471
+    },
+    {
+      "arm": "B",
+      "assertion_only": 0,
+      "available": 3,
+      "behavior": true,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 3738240,
+      "detected": 0,
+      "elapsed": 406.476,
+      "estimated_nano_usd": 61817520,
+      "failed_tools": 0,
+      "failures": 0,
+      "faults_detected": [],
+      "historical": false,
+      "input_tokens": 70760,
+      "largest_output": 6907,
+      "last_stop": "end_turn",
+      "max_tokens": 131072,
+      "new_test_issues": 0,
+      "new_tests": 1,
+      "new_tests_green": true,
+      "new_tests_passed": 13,
+      "outcomes": "f968cbeb5a60bd1e0222e5fcd6a537dac7adb87bd4ed040dec366cc4ab374270",
+      "output_tokens": 66648,
+      "over_old_output": 0,
+      "peak_nano_usd": 123635040,
+      "pre_fix_failures": 0,
+      "q": "22040",
+      "qualified": false,
+      "recall": {
+        "files": [
+          "django/db/models/expressions.py",
+          "django/db/models/options.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/lookups.py",
+          "django/db/models/fields/json.py"
+        ],
+        "seconds": 4.021,
+        "sha256": "31924c66eea98bdbdc0ffce601d8ce679149473b3cefe2277412c37db9310a0b",
+        "version": "5b59c2e51b34bd8a28bf10955757e17747762e45"
+      },
+      "receipt": "e7f46c7aa2e5669f2ab024db051358dd46b10ccd3e5976ec05ead4feeb9539b8",
+      "reference_green": false,
+      "reference_issues": 2,
+      "requests": 47,
+      "revisions": 2,
+      "rework": 0,
+      "runs": 4,
+      "session_end": "submitted",
+      "session_exit": 0,
+      "slot": "run03",
+      "snapshot": "07e416db6e67ee3850d55dee8dce54a758a584540cf864ee1f5c212a919f103a",
+      "sources": 1,
+      "stops": {
+        "end_turn": 1,
+        "tool_use": 46
+      },
+      "tokens": 3875648,
+      "tool_calls": 65,
+      "unexpected": 0,
+      "unexpected_paths": [],
+      "unstable": 0,
+      "upstream_issues": 0,
+      "upstream_passed": 696,
+      "upstream_required": 696
+    },
+    {
+      "arm": "A",
+      "assertion_only": 0,
+      "available": 3,
+      "behavior": true,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 4514816,
+      "detected": 0,
+      "elapsed": 347.895,
+      "estimated_nano_usd": 68667498,
+      "failed_tools": 0,
+      "failures": 2,
+      "faults_detected": [],
+      "historical": false,
+      "input_tokens": 88211,
+      "largest_output": 8604,
+      "last_stop": "end_turn",
+      "max_tokens": 131072,
+      "new_test_issues": 0,
+      "new_tests": 2,
+      "new_tests_green": true,
+      "new_tests_passed": 25,
+      "outcomes": "799ad1314a7d05eb0b870b1c1fc65234ae73200b6b7bbb3e30cc3d4d51cb72c9",
+      "output_tokens": 69819,
+      "over_old_output": 1,
+      "peak_nano_usd": 137334996,
+      "pre_fix_failures": 0,
+      "q": "22040",
+      "qualified": false,
+      "recall": {},
+      "receipt": "03655c7048e9861ddcc944a3ebda48e2603bf519e79c719c386b707d749e0229",
+      "reference_green": false,
+      "reference_issues": 7,
+      "requests": 48,
+      "revisions": 4,
+      "rework": 2,
+      "runs": 9,
+      "session_end": "submitted",
+      "session_exit": 0,
+      "slot": "run04",
+      "snapshot": "678ed9d3fbf695c38ae3a94e63fa77540a7a36fdf6e7e7155c4b08ccdbc0fcc8",
+      "sources": 2,
+      "stops": {
+        "end_turn": 1,
+        "tool_use": 47
+      },
+      "tokens": 4672846,
+      "tool_calls": 65,
+      "unexpected": 0,
+      "unexpected_paths": [],
+      "unstable": 0,
+      "upstream_issues": 0,
+      "upstream_passed": 696,
+      "upstream_required": 696
+    }
+  ],
+  "summary": {
+    "A": {
+      "assertion_only": 0,
+      "available": 7,
+      "behavior": 2,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 6829440,
+      "detected": 0,
+      "estimated_nano_usd": 121526370,
+      "failures": 3,
+      "historical": 0,
+      "input_tokens": 141335,
+      "measured_rework": 3,
+      "observable_tasks": 2,
+      "output_tokens": 133063,
+      "peak_nano_usd": 243052740,
+      "qualified": 0,
+      "requests": 83,
+      "runs": 14,
+      "seconds": 602.685,
+      "submitted": 2,
+      "tasks": 2,
+      "tokens": 7103838,
+      "tool_calls": 127
+    },
+    "B": {
+      "assertion_only": 0,
+      "available": 7,
+      "behavior": 2,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 7269888,
+      "detected": 0,
+      "estimated_nano_usd": 130746264,
+      "failures": 2,
+      "historical": 0,
+      "input_tokens": 180084,
+      "measured_rework": 1,
+      "observable_tasks": 2,
+      "output_tokens": 136540,
+      "peak_nano_usd": 261492528,
+      "qualified": 0,
+      "requests": 85,
+      "runs": 13,
+      "seconds": 742.572,
+      "submitted": 2,
+      "tasks": 2,
+      "tokens": 7586512,
+      "tool_calls": 129
+    },
+    "pairs": {
+      "all": {
+        "reduction": -0.06794552465864223,
+        "tasks": 2,
+        "tokens": {
+          "A": 7103838,
+          "B": 7586512
+        }
+      },
+      "qualified": {
+        "reduction": null,
+        "tasks": 0,
+        "tokens": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "submitted": {
+        "reduction": -0.06794552465864223,
+        "tasks": 2,
+        "tokens": {
+          "A": 7103838,
+          "B": 7586512
+        }
+      }
+    }
+  },
+  "synthetic": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "estimated_nano_usd": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "peak_nano_usd": 0,
+    "requests": 0,
+    "tokens": 0
+  }
+}

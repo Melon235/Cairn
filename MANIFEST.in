@@ -1,7 +1,20 @@
 include .python-version Makefile uv.lock
+include examples/rerank.env.example
+include examples/dsh/cairn-interface.policy.json
 recursive-include docs *.md *.jsonl
-recursive-include evaluation *.json *.jsonl *.csv *.py
+recursive-include evaluation *.json *.jsonl *.csv *.py *.mjs *.md
+include evaluation/development/flash/check.sh evaluation/development/flash/evidence/replay.tsv
+include evaluation/development/g10/assignment.txt
+include evaluation/development/g11/assignment.txt
 recursive-include examples *.md *.mjs *.py *.toml
+include integrations/dsh/README.md integrations/dsh/package.json integrations/dsh/report.mjs integrations/dsh/close.mjs
+include integrations/dsh/index.mjs integrations/dsh/install.mjs integrations/dsh/run.mjs
+include integrations/dsh/flash.mjs integrations/dsh/assessment.mjs
+include integrations/dsh/assessment-view.mjs integrations/dsh/turn-ledger.mjs
+include integrations/dsh/final-answer.mjs
+include integrations/dsh/history.mjs integrations/dsh/retrieval.mjs integrations/dsh/reader.mjs
+include integrations/dsh/trace.mjs integrations/dsh/context.mjs integrations/dsh/verification.mjs integrations/dsh/sources.mjs
+recursive-include integrations/dsh/test *.test.mjs
 recursive-include scripts *.py *.sh
 recursive-include skills *.md *.json
 recursive-include tests *.py

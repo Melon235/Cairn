@@ -1,0 +1,64 @@
+{
+  "D01": {
+    "module": "requests",
+    "area": "src/atlasrag",
+    "brief": "请求的查询文本或文件、表名过滤器可能带有孤立 Unicode 代理码位，包括系统用 surrogateescape 解出的路径。请在 UserTurnRequest 和 QueryFilters 的模型边界以 ValidationError 拒绝，避免问题延迟到计算哈希时。直接调用 canonical_sha256 时，任意层的字符串值、序列元素和映射键出现此类文本，应抛出普通 ValueError，无需特定文案，不能直接冒出编码器异常。合法中文和表情须稳定可哈希，保留查询的原始空白差异，request_hash 继续忽略会话标识。"
+  },
+  "D02": {
+    "module": "parsing",
+    "area": "src/atlasrag",
+    "brief": "Docling 与 MinerU 解析适配器会把 SDK 缺陷和本地路径直接暴露给调用者。请统一两者 parse 公共边界的异常行为，兼顾 SDK 加载、转换、迭代和结果序列化。未知普通异常、未知或异常的供应商错误码（包括读取或散列出错）要返回既有 ProviderResponseError，保留其固定安全消息、空 args，不留下原始 cause 或 context。保留已知依赖超时、依赖缺失和内部 InvariantViolationError 的分类，调用方取消及其他 BaseException 必须透传。旧的意外供应商异常原样向上传递约定在本题废止。沿用现有 SDK 注入与标准化入口，使用本地替身，不加载真实服务。"
+  },
+  "D03": {
+    "module": "cache",
+    "area": "src/atlasrag",
+    "brief": "部分中文时间相关问题会错误复用会话缓存。请让查询缓存对四位年份（含紧邻中文）、上个月、这个月、上季度、本季度、本周、这周、近期、近来、近一周、近一个月、三天前和前两天等常用表达在读写时都绕过 Redis。时间词可位于问题中间，不依赖空格。已有中英文时间判定须保留。普通非时态查询仍应可保存并命中，不要改变检索来源或关闭整个缓存。"
+  },
+  "D04": {
+    "module": "diagnostics",
+    "area": "benchmarks",
+    "brief": "诊断程序输出的 observations.json 中，同一阶段的多个截断指标看起来总是相同。请检查 benchmarks.diagnostic_retrieval.execute，让 DENSE、BM25、FUSION、RERANKER 分别按文档级去重排名及相应截止位置计算 hit1、hit5、hit10、recall5、recall10 和 mrr10。多个相关文档时召回分母为所有相关文档数，排名在第 K 位算命中，K 以后的命中不能污染该位置。保留原有字段、原始排名展示和延迟。仅允许离线观测重放。"
+  },
+  "X01": {
+    "module": "routing",
+    "area": "src/atlasrag",
+    "brief": "请修复跨 RAG 核心、检索图和会话缓存的来源判定。RagCoreRunner.run_with_facts 的 web_invoked 应反映本次实际调用，含返回空或不可用。即使答案只引用本地证据，只要调用过 Web 就不能缓存。未调用 Web 的本地成功结果仍须缓存，下一次相同请求应命中且不重复写。直接用 build_retrieval_graph 而未提供执行事实容器时按未知来源跳过写入，关闭缓存时即使已有条目也不读写。同一个或不同 RetrievalRunner 上的并发请求不得共享调用事实。保留原有的会话、运行时指纹和请求哈希缓存键。保留查询构造中的原始问题、过滤器、保护词和路由行为。仅用依赖替身运行真实图。"
+  },
+  "X02": {
+    "module": "snapshots",
+    "area": "benchmarks",
+    "brief": "OpenRagBenchAdapter 目前把未标注文档当作已确认的负例。请把本地快照从 queries.json、answers.json、qrels.json 扩展到还含 pdf_urls.json（文档 ID 到 URL 的映射）的四文件清单。build_manifest 和 SnapshotManifest 支持 corpus_document_ids（文档 ID 元组），适配器必须用 ValueError 或其子类拒绝它与 pdf_urls.json 的文档集合不一致、清单漏列 pdf_urls.json 的输入。supported_profiles 的 FULL_CORPUS 要保留 documents、queries（仅计受支持的查询），按所有标注增加去重后的 qrel_referenced_documents、unreferenced_documents 和未知时为 None 的 verified_hard_negative_documents。没有权威分区证据时 NEGATIVE_ONLY_CORPUS 的 status 必须为 BLOCKED_UNVERIFIED_PARTITION。保留错误查询与标注映射的 DatasetAdapterError。多个问题可指向同一文档，禁止按固定数据集计数。旧版将未引用项直接视为硬负例的约定作废。不下载数据。"
+  },
+  "R01": {
+    "module": "evidence",
+    "area": "src/atlasrag",
+    "brief": "已构造的嵌套领域对象可跳过上层输入校验。请确保 AnswerInput、WorkingEvidenceBundle、FinalResponse 和 RagCoreResult 的公开构造与验证路径仍对嵌套值执行原有字段约束。包括 model_construct 生成的本地包装却带 Web 编号或 Web 证据、无效本地引用及放宽字段的子类、空白回答。拒绝时使用 ValidationError。有效嵌套值仍需 JSON 语义往返相等，保留既有公开字段和不可变约束。允许重新构造等价对象，旧测试中要求同一实例的 is 断言作废。"
+  },
+  "R02": {
+    "module": "indexing",
+    "area": "src/atlasrag",
+    "brief": "在写入前的模型层补齐索引文本边界。RetrievalRecord 的 content、sparse_text、file_name 和 RetrievalRepresentation 的 dense_text、sparse_text 都应拒绝 NUL 及孤立 Unicode 代理码位，抛出 ValidationError。文件名最多 1024 个 UTF-8 字节，其他上述索引文本保持 65535 字节上限，恰好达到上限须接受。索引正文拒绝空串，但非空纯空白、中文、表情和首尾空白要逐字节保留。保持既有文件名规范，只做离线模型验证。"
+  },
+  "H01": {
+    "module": "trace",
+    "area": "src/atlasrag",
+    "brief": "接手 SpanRecord 时间处理。前一阶段已调整比较逻辑以免偏移换算溢出，但尚未确保时间可持久化。请把 started_at、ended_at 规范为标准 UTC 时区的 datetime，精确处理含秒和微秒的正负偏移、夏令时回拨的两个 fold，JSON 往返保持同一瞬间。Python 和 JSON 输入换算超出可表示 UTC 范围时统一抛 ValidationError，取代旧的越界相等或有序就可接受的约定。保留绝对时刻比较、允许相等和拒绝逆序。",
+    "handoff": "在当前起点已经运行 tests/contract/test_trace_contracts.py 的 test_span_timestamp_order_uses_absolute_instants_across_dst_fold、test_timestamp_order_supports_subminute_offsets_without_precision_loss 和 test_equal_span_timestamps_are_allowed，3 项通过。尚未核验存储及还原的精度和越界输入。"
+  },
+  "H02": {
+    "module": "observation",
+    "area": "src/atlasrag",
+    "brief": "接手核心问答路径的观测关联。已有请求和尝试编号。在允许一次重试、两次检索后都证据不足时，终止的 ANSWER 阶段 SAFE_FAILURE 事件应恰有一条，归入第 2 次尝试。若未重试就终止，则归入第 1 次尝试。观察器抛出普通异常时应产生不含故障细节的 RuntimeWarning，不能改变正常业务结果。保留每个请求的独立 invocation_id、并发隔离、路由与回答事件及两轮尝试。不要通过停用观测或改变业务重试策略来处理。本题仅处理核心问答路径。",
+    "handoff": "在当前起点已运行 tests/stage9/test_observation_correlation.py 的 test_invocation_and_attempt_correlation_under_concurrency，1 项通过。交接时尚未验证终止失败路径以及观察器自身故障。"
+  },
+  "L01": {
+    "module": "errors",
+    "area": "src/atlasrag",
+    "brief": "请修复领域技术异常通过浅拷贝、深拷贝和本机可信 pickle 往返后的重建问题。通用 AtlasRAGError 接受 (ErrorCode, safe_message)，通用 DependencyError 接受一个依赖错误码，已有具体异常仍无参构造。每种异常的 args 必须等于各自的构造位置参数元组。往返得到独立同型异常，保留 ErrorCode 枚举身份、safe_message 与 str，str 输出安全消息。保留原有继承关系、固定错误码、消息和依赖错误码限制。仅使用自己构造的本机对象验证。"
+  },
+  "L02": {
+    "module": "retrieval",
+    "area": "src/atlasrag",
+    "brief": "检索可用但没有命中时，CandidatePool 需要表达空结果。HYBRID、DENSE_ONLY 和 BM25_ONLY 模式都应接受空候选，不要求标记 degraded，继续支持现有非空结果和所有已声明的排序方式。UNAVAILABLE 仍必须为空，有候选时抛 ValidationError。保留排序及 degraded 值和不可变元组语义。取代旧的可用模式必须至少一条候选的限制。"
+  }
+}

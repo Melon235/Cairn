@@ -1,8 +1,12 @@
+import asyncio
+from types import SimpleNamespace
+
 import pytest
 
 from cairn import atlas, atlas_worker
 from cairn.context import ContextRequest
 from cairn.errors import CairnError
+from cairn.safety import canonical, sha
 
 
 def configure(monkeypatch):
@@ -39,3 +43,56 @@ def test_no_remote_socket_or_agent_scope_override():
     for key in ("document_ids", "filters", "index_revision", "workspace_id", "web_fallback"):
         with pytest.raises(ValueError):
             ContextRequest(task="lookup", phase="plan", **{key: "everything"})
+
+
+def test_projection_checks_sparse_text_metadata_and_exact_row_set():
+    payload = dict(
+        document_id="doc",
+        revision_id="rev",
+        chunk_id="child",
+        parent_id="parent",
+        content="保留原批次",
+        sparse_text="批次",
+        file_name="batch.md",
+        structured_metadata={"page": 1},
+    )
+    expected = {"child": canonical(payload).decode()}
+
+    class Row(SimpleNamespace):
+        def model_dump(self, *, mode):
+            assert mode == "json"
+            return vars(self)
+
+    def inspect(*rows):
+        class Projection:
+            closed = False
+
+            async def iter_revision_projection(self, did, rid):
+                assert (did, rid) == ("doc", "rev")
+                try:
+                    for row in rows:
+                        yield Row(**row)
+                finally:
+                    self.closed = True
+
+        index = Projection()
+        try:
+            return asyncio.run(atlas_worker._verified_hits(index, "doc", "rev", expected))
+        finally:
+            assert index.closed
+
+    assert inspect(payload) == {
+        "child": {"context_id": "parent", "sha256": sha(payload["content"].encode())}
+    }
+    for rows in (
+        [],
+        [payload, payload],
+        [dict(payload, chunk_id="unexpected")],
+        [dict(payload, parent_id="other")],
+        [dict(payload, sparse_text="不同")],
+        [dict(payload, structured_metadata={"page": True})],
+        [dict(payload, file_name="other.md")],
+        [dict(payload, revision_id="other")],
+    ):
+        with pytest.raises(ValueError, match="could not be verified"):
+            inspect(*rows)

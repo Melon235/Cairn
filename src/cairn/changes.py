@@ -10,12 +10,14 @@ from .models import (
     Digest,
     Draft,
     Id,
+    Label,
     MemoryRecord,
     Model,
     RelativePath,
     Source,
     Text,
 )
+from .pages import MAX_CAPTURE_WIKI_SOURCES, OperationReference, WikiChange, WikiResult
 from .safety import digest
 
 Action = Literal[
@@ -50,6 +52,33 @@ class Operation(Model):
         return self
 
 
+class CheckResult(Model):
+    """A client report about one run. It cannot certify a lesson or approve a rule."""
+
+    check_id: Id
+    status: Literal["PASSED", "FAILED", "BLOCKED", "NOT_RUN", "NOT_APPLICABLE"]
+    note: Label
+    evidence_id: Id | None = Field(default=None, exclude_if=lambda v: v is None)
+
+    @model_validator(mode="after")
+    def report_evidence(self) -> Self:
+        if (self.status in {"PASSED", "FAILED"}) != bool(self.evidence_id):
+            raise ValueError("only executed checks require a test_evidence source ID")
+        return self
+
+
+class LessonReview(Model):
+    memory_id: Id
+    record_version: Digest
+    results: tuple[CheckResult, ...] = Field(default=(), max_length=8)
+
+    @model_validator(mode="after")
+    def distinct_results(self) -> Self:
+        if len({r.check_id for r in self.results}) != len(self.results):
+            raise ValueError("report each check once")
+        return self
+
+
 class ChangeRequest(Model):
     project_id: Id
     workspace_id: Id
@@ -60,18 +89,43 @@ class ChangeRequest(Model):
     summary: Text
     changed_paths: tuple[RelativePath, ...] = Field(default=(), max_length=256)
     test_evidence: tuple[Source, ...] = Field(default=(), max_length=32)
+    lesson_reviews: tuple[LessonReview, ...] = Field(
+        default=(), max_length=8, exclude_if=lambda v: not v
+    )
     operations: tuple[Operation, ...] = Field(default=(), max_length=32)
     noop_reason: Text | None = None
+    wiki_changes: tuple[WikiChange, ...] = Field(
+        default=(), max_length=32, exclude_if=lambda value: not value
+    )
 
     @model_validator(mode="after")
     def check_closure(self) -> Self:
-        if bool(self.operations) == bool(self.noop_reason):
-            raise ValueError("submit operations or a reasoned no-op")
+        if bool(self.operations or self.wiki_changes) == bool(self.noop_reason):
+            raise ValueError("submit record or Wiki changes, or a reasoned no-op")
         targets = [o.target_id for o in self.operations if o.target_id]
         if len(targets) != len(set(targets)):
             raise ValueError("target a record only once per change")
+        if len({page.page_id for page in self.wiki_changes}) != len(self.wiki_changes):
+            raise ValueError("target a Wiki page only once per change")
+        if (
+            sum(len(ref.source_ids) for page in self.wiki_changes for ref in page.references)
+            > MAX_CAPTURE_WIKI_SOURCES
+        ):
+            raise ValueError("too many source selections in one Wiki capture")
+        if any(
+            ref.operation_index >= len(self.operations)
+            for page in self.wiki_changes
+            for ref in page.references
+            if isinstance(ref, OperationReference)
+        ):
+            raise ValueError("Wiki reference points outside the submitted operations")
         if any(s.kind != "test" for s in self.test_evidence):
             raise ValueError("expected test references")
+        if self.lesson_reviews:
+            if len({r.memory_id for r in self.lesson_reviews}) != len(self.lesson_reviews):
+                raise ValueError("review each lesson once")
+            if len({s.source_id for s in self.test_evidence}) != len(self.test_evidence):
+                raise ValueError("ambiguous test evidence IDs")
         return self
 
 
@@ -87,6 +141,9 @@ class ReceiptCore(Model):
     changed_paths: tuple[RelativePath, ...]
     test_evidence: tuple[Source, ...]
     test_validation: Literal["client_reported"] = "client_reported"
+    lesson_reviews: tuple[LessonReview, ...] = Field(
+        default=(), max_length=8, exclude_if=lambda v: not v
+    )
     noop_reason: Text | None
     knowledge_effect: Literal["UPDATED", "PROPOSED", "NO_KNOWLEDGE_CHANGE"]
     durability: Literal["COMMITTED"] = "COMMITTED"
@@ -95,6 +152,9 @@ class ReceiptCore(Model):
     trace_id: Id
     created_at: str
     author: Id
+    wiki_results: tuple[WikiResult, ...] = Field(
+        default=(), max_length=32, exclude_if=lambda value: not value
+    )
 
 
 class ChangeReceipt(ReceiptCore):

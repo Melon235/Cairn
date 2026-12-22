@@ -10,7 +10,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from cairn.atlas import ATLAS_COMMIT, PIPELINE
+from cairn.atlas import BUILD_BASE, PIPELINE
 from cairn.code import source_digest
 from cairn.git import check_oid, git
 from cairn.safety import canonical, digest
@@ -32,7 +32,7 @@ def verify_origins(upstream, trace=None):
             "rev-list",
             "--no-merges",
             "--reverse",
-            TASKS[0]["before"] + ".." + ATLAS_COMMIT,
+            TASKS[0]["before"] + ".." + BUILD_BASE,
             "--",
             "src/atlasrag",
         )

@@ -8,6 +8,7 @@ from typing import Any
 
 from .code import snapshot
 from .errors import CairnError, require
+from .index_view import IndexView, index_view
 from .safety import atomic_write, canonical, safe_path, sha
 from .service import MemoryService, Snapshot
 from .views import fingerprint
@@ -43,8 +44,10 @@ class Wiki:
             / "index.md"
         )
 
-    def render(self, state: Snapshot) -> tuple[bytes, list[dict[str, Any]]]:
-        active = state.view.applicable(state.code)
+    def render(
+        self, state: Snapshot, view: IndexView | None = None
+    ) -> tuple[bytes, list[dict[str, Any]]]:
+        active = (view or index_view(self.bound, state)).records
         groups: dict[str | None, list[str]] = {}
         entries: list[dict[str, Any]] = []
         for mid, r in sorted(active.items()):
@@ -134,7 +137,9 @@ class Wiki:
             "path": str(self.path),
         }
 
-    def load(self, state: Snapshot) -> tuple[list[dict[str, Any]], str | None]:
+    def load(
+        self, state: Snapshot, view: IndexView | None = None
+    ) -> tuple[list[dict[str, Any]], str | None]:
         try:
             path = self.path
             info = path.stat()
@@ -146,7 +151,7 @@ class Wiki:
                 or info.st_size > MAX_WIKI_BYTES
             ):
                 return [], "WIKI_UNAVAILABLE"
-            expected, entries = self.render(state)
+            expected, entries = self.render(state, view)
             if info.st_size == len(expected):
                 with path.open("rb") as stream:
                     if stream.read(len(expected) + 1) == expected:

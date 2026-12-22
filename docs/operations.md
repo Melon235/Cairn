@@ -4,11 +4,13 @@
 
 ## 安装
 
-准备 Git、Python 3.11、uv 和 GNU Make。在干净的源码目录执行。首次准备环境需要访问依赖源，只有缓存完整时才可加 `UV_OFFLINE=1`。安装不会更改全局客户端设置。
+准备 Git、Python 3.11、uv 和 GNU Make。本轮提交仅存在于本地专用分支。已有对应的干净副本可从 `uv sync` 开始。否则从本地仓库克隆到新目录，或指定带相同分支的已验证 bundle 作为克隆来源。首次准备环境需要访问依赖源，只有缓存完整时才可加 `UV_OFFLINE=1`。安装不会更改全局客户端设置。
 
 ```sh
-git clone https://github.com/Melon235/Cairn.git
-cd Cairn
+INSTALL_ROOT="$(mktemp -d)"
+git clone --no-local --single-branch --branch codex/cairn-g2-g5 "$HOME/projects/Cairn" "$INSTALL_ROOT/Cairn"
+cd "$INSTALL_ROOT/Cairn"
+git rev-parse HEAD
 uv sync --frozen
 export PATH="$PWD/.venv/bin:$PATH"
 cairn --version
@@ -62,10 +64,18 @@ cairn status
 
 - 新注册文件必须不存在，默认位置是 ~/.config/cairn/binding.json。--config 放在子命令之前。绑定文件仅所有者可读写，不能置于业务仓。数据根也应与业务仓分开，路径避免符号链接和上级跳转。
 - 首次绑定写入 `.cairn/project.yaml`，只含公开项目标识和策略版本。遇到已有不一致标识会停止。服务不代为暂存或提交业务改动。分支名没有授权意义。另一个 worktree 可用同一个项目和数据根，配新的工作区 ID 与配置文件。
-- migrate 安装当前三份幂等 SQL。repair 从独立 Git 强制重建 PG 视图。核对 committed_memory_revision 和 projected_memory_revision。缺少可选检索端时，indexed_memory_revision 为空且有 INDEX_UNAVAILABLE，不影响已就绪的结构化读取。
+- migrate 安装 001–004 四份幂等 SQL。repair 从独立 Git 强制重建 PG 视图。核对 committed_memory_revision 和 projected_memory_revision。缺少可选检索端时，indexed_memory_revision 为空且有 INDEX_UNAVAILABLE，不影响已就绪的结构化读取。
 - 多个工作区会共享项目主线和回执键空间。主线审批后出现 REBASE_REQUIRED 时，先核实旧覆盖和新规则，再显式执行 `cairn rebase --expected-revision "$REV" --code-commit "$CODE"`。这里 REV 是当前记忆提交，CODE 是完整业务 HEAD，命令只推进记忆工作区的基线。同一记录发生冲突或祖先不可解析时，保留原库，在兼容代码上人工复核。
 
 [命令与 MCP](interface.md)有一次完整的提交、审批和回执核对示例。[绑定与状态模型](adr/0003-contracts.md)解释代码指纹与来源的区别。
+
+### 从 003 升级
+
+停写后用旧版生成并复验归档，备份绑定、数据根和独立 PostgreSQL 控制库。切换到新版并依次运行 `cairn migrate`、`cairn repair` 和 `cairn status`。迁移结果应为 4，投影和 Git 提交应一致。004 只新增可重建的 wiki_pages 表，旧回执和旧导航保持原状。升级前没有正文的工作区仍为空。漏迁移会导致 MEMORY_NOT_READY。
+
+新正文使用工作区路径 `channels/workspaces/<workspace_id>/wiki/<page_id>.json`。含页面的归档在清单中标识 source_schema 2，覆盖历史正文、待审稿与来源。旧版程序不识别新增路径。若要回退，停写并保留新数据根和数据库，使用升级前备份及匹配的旧程序、绑定路径和控制库在隔离环境恢复。回退副本不含升级后的写入，不要在活动源上重置 Git 或让两版共同写入。
+
+可用 `make test-upgrade` 在隔离环境演练。保留本仓完整历史、当前本机混检配置及可写的测试库与集合。另提供 `CAIRN_TEST_MIGRATION_DSN` 指向未初始化的专用控制库、`CAIRN_TEST_ATLAS_ORIGINAL_ROOT` 指向干净的 AtlasRAG 328aaafa 源码。命令用旧版发布一个真实索引，执行迁移和投影修复，核对原回执、原索引父块及两种归档。普通部署升级无需运行该演练。
 
 ## 接入客户端
 
@@ -79,17 +89,17 @@ cairn status
 |---|---|
 | CAIRN_ALLOW_ARCHIVE_REQUEST=1 | 允许客户端排队完整快照，实际处理仍由独立 tick 完成 |
 | CAIRN_RELATIONS=1 | 开启限定关系查询与一跳导航，最多八个邻居。关系完整性检查始终执行 |
-| CAIRN_WIKI=1 | 先运行 `cairn wiki build`。仅在版本、来源与文件匹配时提供导航，过期后重建 |
+| CAIRN_WIKI=1 | 先运行 `cairn wiki build`。仅在版本、来源与文件匹配时提供导航，过期后重建。独立的 `wiki_get` 正文读取无需此开关 |
 | CAIRN_ARCHIVE_DAYS、CAIRN_ARCHIVE_CLOSURES、CAIRN_ARCHIVE_TIMEZONE | 默认依次为 7、30、UTC。用同一组策略启动服务、管理命令与调度。天数按完整 24 小时计 |
 
 ## 可选本机混检
 
-基础部署可以跳过本节。混检另需固定版本的 [AtlasRAG](https://github.com/Melon235/AtlasRAG/tree/328aaafae4c7c4b0afb0b60271bdd6957a2d5481)、独立 Python、支持原生 BM25 的专属 Milvus、独立的 AtlasRAG 数据库和 CUDA。不要指向现有问答部署。先在另一个目录准备专用检出及模型依赖。
+基础部署可以跳过本节。混检另需本地分支 codex/cairn-g2-rerank 上固定版本的 AtlasRAG、独立 Python、支持原生 BM25 的专属 Milvus、独立的 AtlasRAG 数据库和 CUDA。不要指向现有问答部署。先在另一个目录准备专用检出及模型依赖。
 
 ```sh
 export CAIRN_ATLAS_ROOT="$HOME/projects/atlasrag-for-cairn"
-git clone https://github.com/Melon235/AtlasRAG.git "$CAIRN_ATLAS_ROOT"
-git -C "$CAIRN_ATLAS_ROOT" switch --detach 328aaafae4c7c4b0afb0b60271bdd6957a2d5481
+git clone --no-local -b codex/cairn-g2-rerank "$HOME/projects/AtlasRAG" "$CAIRN_ATLAS_ROOT"
+git -C "$CAIRN_ATLAS_ROOT" switch --detach 4ab49bd38b2c30f9d25e9f8c9b3dea4eb396f3e4
 (
   cd "$CAIRN_ATLAS_ROOT"
   uv sync --frozen --no-dev --group indexing-embedding
@@ -108,7 +118,35 @@ cairn index sync
 cairn status
 ```
 
-宿主进程需要传递全部五个 CAIRN_ATLAS_* 与 CAIRN_MILVUS_* 变量，使用自定义缓存时还需 HF_HOME。预留足够工具超时，示例中的 60 秒面向基础部署。适配器的独立进程上限为检索 180 秒、构建 900 秒。内置推理只使用本机固定模型，无 Web 回退。维护、版本落后或依赖异常时检查 degradation_reasons。水位相同不能证明此刻服务可用。完整同步生成新的私有导出和索引批次，旧文件和向量需另行核算容量。见[适配器约定](adr/0006-local-evidence.md)。
+宿主进程需要传递全部五个 CAIRN_ATLAS_* 与 CAIRN_MILVUS_* 变量，使用自定义缓存时还需 HF_HOME。预留足够工具超时，示例中的 60 秒面向基础部署。适配器的独立进程上限为检索 180 秒、构建 900 秒。默认推理只使用本机固定模型，无 Web 回退。维护、版本落后或依赖异常时检查 degradation_reasons。水位相同不能证明此刻服务可用。完整同步生成新的私有导出和索引批次，旧文件和向量需另行核算容量。同步内容包括当前有效的原始记忆与已发布 Wiki 章节，见[双类型检索约定](adr/0012-wiki-evidence.md)。
+
+### 增量同步与全量恢复
+
+`cairn index sync` 默认以当前工作区的上一次成功发布为基础。命令输出的 `documents` 是当前文档总数，`built_documents` 是这次新建的数量，`reused_documents` 是本次复核后保留的数量。首次同步、后端或构建管线切换时会重新构建。没有索引内容变化时，保留批次 ID，更新记忆水位，不创建导出目录。每次仍会检查当前来源并核验索引，耗时会随文档量增加。
+
+记忆以 ID 和记录版本匹配。章节以页面 ID、章节 ID 和导出内容的精确摘要匹配。编辑一节时，未变章节能复用原文档。改变页标题可能影响该页所有章节。切换到新页面版本时，范围、来源和审批状态以当前记录为准。新映射可能仍引用早期批次的物理文档。不要仅根据目录日期或批次 ID 清理旧索引。
+
+服务在专用库和向量集合中复核每份文档与对应行的非向量字段，核对通过后原子发布完整映射。核验失败保留原水位。复核不逐值检查稠密向量。发现索引异常时先排查依赖与源数据，再在维护窗口执行 `cairn index sync --full` 强制重建。它跳过旧映射，仍执行来源、版本、导出、索引和发布校验。恢复归档后首次同步也不复用原部署的物理文档。旧程序无法读取带复用位置的映射，回退前请参考[增量发布约定](adr/0013-incremental-publication.md)。
+
+### 同一 MCP 会话的重复查询
+
+stdio 服务收到第一条有效的语义检索请求时才启动专属 AtlasRAG 进程。一个进程最多处理 16 次请求，空闲 60 秒、运行环境改变或宿主关闭时回收。CLI 查询和索引构建仍使用单次进程。在宿主启动环境设置 `CAIRN_ATLAS_WORKER_REUSE=0` 可关闭复用。设置 `CAIRN_ATLAS_TIMINGS=1` 可在上下文中获得 `retrieval_timings`，默认省略。诊断信息也计入字节预算。
+
+每次请求都会核实依赖版本、代码快照、发布清单、候选范围及授权。请求各自取得 GPU 锁，新建数据库连接和专用通信通道，用完释放模型权重。进程复用保留了已导入的库和运行时初始化状态。没有跨请求的检索答案缓存。并发占用或进程失败时，本次保留结构化结果并标明索引不可用，服务不会自动重放已发送的请求。
+
+在专用空测试环境运行 `.venv/bin/python -m evaluation.maintenance` 可测同一会话下的新建、重复查询、无变化同步、修改一节及读回。它使用本机 BGE，拒绝带 `CAIRN_RERANK_ENV` 运行。用后应按测试环境的留存要求处置索引。
+
+成功重排的前缀会按记忆版本和页面版本轮选父证据，优先展示不同来源。检索语义版本变为 `local-v2-source-rounds`，沿用已核验的构建索引。RRF 降级仍按融合顺序返回。参见[选择与验证边界](adr/0015-source-selection-and-checks.md)。
+
+### 可选的 LLM 重排
+
+本轮上游提交仅在本地。把[安全关闭的模板](../examples/rerank.env.example)复制到仓库外新的私有文件。目录 0700、文件 0600，归服务账号所有，禁止链接和 shell 展开。不要覆盖已有配置。用本机隐藏输入工具填写 Key。也可在明确授权复用时保留空 API_KEY，增加 CAIRN_RERANK_KEY_FILE 指向另一个同端点、同权限的完整私有配置绝对路径，只取其 Key。
+
+获得具体出站与费用授权后填写 DATA_SCOPE（精确 project/workspace，以逗号分隔，不支持通配符）、MAX_REQUESTS、MAX_COST_USD 与 ALLOW_REMOTE。只有值为 1 且满足全部限制才允许发送。超时为 1–60 秒，HTTP 总尝试数为 1 或 2。核对[重排契约与计价假设](adr/0011-bounded-ranking.md)。CLI 和 MCP 需由各自的受信启动环境显式传入 CAIRN_RERANK_ENV 绝对路径，重启相应进程。参见[独立 MCP 示例](../examples/mcp-rerank.toml)。无需改动现有开发客户端路由。
+
+移除 CAIRN_RERANK_ENV 并重启可回到 BGE。保留路径并关闭授权可检验纯 RRF 降级。普通 make 回归不继承该路径。仅在独立验收环境获准外发合成 shop/dev 数据时使用 `make test-rerank-live` 和 `make test-wiki-atlas-live`。切勿把命令放入自动回归。
+
+另一个显式付费目标 `make test-session-rerank-live` 在同一进程运行两次不同范围的合成查询，验证规则副本折叠、候选隔离和改源后不再发出请求。此目标最多四次 HTTP 尝试，需事先取得相应授权。对本项目真实代码的 `make test-lesson-atlas` 仅用离线模型，在独立恢复后验证重新构建和读回。
 
 ## 归档和恢复
 
@@ -139,8 +177,25 @@ NEW_HOME="$HOME/.local/share/cairn-recovered"
 NEW_CONFIG="$HOME/.config/cairn/shop-restored.json"
 cairn archive restore "$ID" --target "$NEW_HOME"
 cairn --config "$NEW_CONFIG" project bind --project shop --workspace dev --repo "$REPO" --home "$NEW_HOME"
+# 若要在另一专用控制库激活，先在这个终端切换 CAIRN_DSN，再运行以下命令。
+cairn --config "$NEW_CONFIG" migrate
+cairn --config "$NEW_CONFIG" repair
 cairn --config "$NEW_CONFIG" status
 printf '%s\n' '{"mandatory_only":true}' | cairn --config "$NEW_CONFIG" query -
 ```
 
-核对 RESTORED、cutoff_memory_revision、record_sets、golden_queries 和回执。必要时取完后续页。恢复不会自动切换服务，先用新配置检查规则、来源和代码祖先，再由管理员显式切换。旧游标失效，语义索引要重建，Wiki 也要重新生成。目标目录成功发布而数据库提交失败时，先保留两个根和原归档，核对新 Git 后显式绑定并 repair，或另选空根重试。详细上限和故障处理见[全量归档约定](adr/0007-full-archive.md)。
+新库能重建投影，但不继承原根的发布登记。核对 `archive status`，根据恢复后实际需要安排下一次归档。先前登记仍需由原绑定和原控制库验证。演练不安装系统定时器。
+
+核对 RESTORED、cutoff_memory_revision、record_sets、golden_queries 和回执。含 Wiki 正文时还要核对 wiki_pages 页数，并在重新绑定后用 `cairn wiki get PAGE_ID` 比对正文与来源。恢复不会自动切换服务，先用新配置检查规则、来源和代码祖先，再由管理员显式切换。旧游标失效，语义索引与可选导航需重建。版本化正文直接从归档恢复。目标目录成功发布而数据库提交失败时，先保留两个根和原归档，核对新 Git 后显式绑定并 repair，或另选空根重试。详细上限和故障处理见[全量归档约定](adr/0007-full-archive.md)。
+
+### 在恢复副本上验证导航与混检
+
+启用 `CAIRN_WIKI=1` 时还需为当前代码快照生成导航。仅重建向量索引时，即使能按版本取回整页、混检也有命中，`context` 仍可能报告 `WIKI_UNAVAILABLE`。如要验证两项能力，先确认控制库和绑定都属于恢复副本，并按[本机混检配置](#可选本机混检)准备另一个已迁移的空 AtlasRAG 库与新集合。不要复用原部署的写入目标。
+
+```sh
+cairn --config "$NEW_CONFIG" wiki build
+cairn --config "$NEW_CONFIG" index sync --full
+cairn --config "$NEW_CONFIG" status
+```
+
+核对导航返回的代码指纹、记忆版本与记录数，确认同步新建了预期文档。用恢复后的代码快照重发相同查询，检查 `retrieval_mode`、`degradation_reasons` 和证据顺序，并按原版本读回记录、页面和回执。需要验证重排时，另查 `ordering` 与实际分值。只使用结构化记忆和版本化 Wiki 正文的部署可省略以上两项重建。

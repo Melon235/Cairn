@@ -1,0 +1,5847 @@
+{
+  "cases": [
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 2,
+          "call_sites": [],
+          "json_bytes": 918,
+          "locators": [],
+          "primary_ms": 20923.471,
+          "prompt_bytes": 1148,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 2876.828,
+          "visible": [
+            "src/_pytest/_code/code.py",
+            "src/_pytest/python_api.py",
+            "src/_pytest/nodes.py",
+            "src/_pytest/unittest.py",
+            "src/_pytest/python.py",
+            "src/_pytest/config/__init__.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 894,
+          "locators": [],
+          "primary_ms": 460.393,
+          "prompt_bytes": 1124,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 383.082,
+          "visible": [
+            "src/_pytest/_code/code.py",
+            "src/_pytest/nodes.py",
+            "src/_pytest/python_api.py",
+            "src/_pytest/unittest.py",
+            "src/_pytest/python.py",
+            "src/_pytest/config/__init__.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "src/_pytest/_code/code.py",
+        "src/_pytest/_code/source.py"
+      ],
+      "gained": [],
+      "id": "pytest-01",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "src/_pytest/_code/code.py"
+        ],
+        "dense": [
+          "src/_pytest/_code/code.py"
+        ],
+        "rrf": [
+          "src/_pytest/_code/code.py"
+        ]
+      },
+      "pr": 14903,
+      "project": "pytest",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 4,
+          "call_sites": [],
+          "json_bytes": 2060,
+          "locators": [],
+          "primary_ms": 3654.815,
+          "prompt_bytes": 2376,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 2582.34,
+          "visible": [
+            "src/_pytest/config/__init__.py",
+            "src/_pytest/config/argparsing.py",
+            "src/_pytest/main.py",
+            "src/_pytest/config/findpaths.py",
+            "src/_pytest/warning_types.py",
+            "src/_pytest/deprecated.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1991,
+          "locators": [],
+          "primary_ms": 1267.671,
+          "prompt_bytes": 2307,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 410.378,
+          "visible": [
+            "src/_pytest/config/__init__.py",
+            "src/_pytest/config/argparsing.py",
+            "src/_pytest/config/findpaths.py",
+            "src/_pytest/warning_types.py",
+            "src/_pytest/main.py",
+            "src/_pytest/faulthandler.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [
+        "src/_pytest/deprecated.py"
+      ],
+      "expected": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/deprecated.py"
+      ],
+      "gained": [
+        "src/_pytest/deprecated.py"
+      ],
+      "id": "pytest-02",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [
+        "src/_pytest/deprecated.py"
+      ],
+      "pool_correct": {
+        "bm25": [
+          "src/_pytest/config/__init__.py"
+        ],
+        "dense": [
+          "src/_pytest/config/__init__.py",
+          "src/_pytest/deprecated.py"
+        ],
+        "rrf": [
+          "src/_pytest/config/__init__.py",
+          "src/_pytest/deprecated.py"
+        ]
+      },
+      "pr": 14811,
+      "project": "pytest",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 2,
+          "call_sites": [],
+          "json_bytes": 417,
+          "locators": [],
+          "primary_ms": 2730.253,
+          "prompt_bytes": 647,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 2,
+            "returned3": 2,
+            "targets": 2
+          },
+          "repeat_ms": 2664.362,
+          "visible": [
+            "src/_pytest/mark/structures.py",
+            "src/_pytest/logging.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 383,
+          "locators": [],
+          "primary_ms": 383.507,
+          "prompt_bytes": 613,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 2,
+            "returned3": 2,
+            "targets": 2
+          },
+          "repeat_ms": 408.103,
+          "visible": [
+            "src/_pytest/scope.py",
+            "src/_pytest/logging.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 2,
+            "returned3": 2,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 2,
+            "returned3": 2,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 2,
+            "returned3": 2,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 2,
+            "returned3": 2,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/logging.py"
+      ],
+      "gained": [],
+      "id": "pytest-03",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "src/_pytest/logging.py"
+        ],
+        "dense": [],
+        "rrf": [
+          "src/_pytest/logging.py"
+        ]
+      },
+      "pr": 14915,
+      "project": "pytest",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 5,
+          "call_sites": [],
+          "json_bytes": 1915,
+          "locators": [],
+          "primary_ms": 2647.289,
+          "prompt_bytes": 2231,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "repeat_ms": 2615.857,
+          "visible": [
+            "src/_pytest/fixtures.py",
+            "src/_pytest/python.py",
+            "src/_pytest/capture.py",
+            "src/_pytest/deprecated.py",
+            "src/_pytest/runner.py",
+            "src/_pytest/warning_types.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1895,
+          "locators": [],
+          "primary_ms": 402.411,
+          "prompt_bytes": 2211,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "repeat_ms": 402.321,
+          "visible": [
+            "src/_pytest/fixtures.py",
+            "src/_pytest/python.py",
+            "src/_pytest/capture.py",
+            "src/_pytest/deprecated.py",
+            "src/_pytest/warning_types.py",
+            "src/_pytest/runner.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "src/_pytest/deprecated.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/python.py"
+      ],
+      "gained": [],
+      "id": "pytest-04",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "src/_pytest/deprecated.py",
+          "src/_pytest/fixtures.py",
+          "src/_pytest/python.py"
+        ],
+        "dense": [
+          "src/_pytest/deprecated.py",
+          "src/_pytest/fixtures.py",
+          "src/_pytest/python.py"
+        ],
+        "rrf": [
+          "src/_pytest/deprecated.py",
+          "src/_pytest/fixtures.py",
+          "src/_pytest/python.py"
+        ]
+      },
+      "pr": 14567,
+      "project": "pytest",
+      "unindexed": []
+    },
+    {
+      "absent": [
+        "src/_pytest/assertion/_compare_any.py",
+        "src/_pytest/assertion/_compare_mapping.py",
+        "src/_pytest/assertion/_compare_sequence.py",
+        "src/_pytest/assertion/_typing.py",
+        "src/_pytest/assertion/compare_text.py"
+      ],
+      "arms": {
+        "atlas-required": {
+          "admitted": 4,
+          "call_sites": [],
+          "json_bytes": 1936,
+          "locators": [],
+          "primary_ms": 2653.065,
+          "prompt_bytes": 2252,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 3,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 8
+          },
+          "repeat_ms": 2519.939,
+          "visible": [
+            "src/_pytest/assertion/rewrite.py",
+            "src/_pytest/python_api.py",
+            "src/_pytest/assertion/util.py",
+            "src/_pytest/_io/pprint.py",
+            "src/_pytest/assertion/__init__.py",
+            "src/_pytest/assertion/truncate.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1914,
+          "locators": [],
+          "primary_ms": 377.285,
+          "prompt_bytes": 2230,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 3,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 8
+          },
+          "repeat_ms": 384.649,
+          "visible": [
+            "src/_pytest/python_api.py",
+            "src/_pytest/assertion/rewrite.py",
+            "src/_pytest/assertion/util.py",
+            "src/_pytest/assertion/__init__.py",
+            "src/_pytest/pytester_assertions.py",
+            "src/_pytest/assertion/truncate.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 8
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 8
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 8
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 8
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 3,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 8
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 3,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 8
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 3,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 8
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 8
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/assertion/_compare_any.py",
+        "src/_pytest/assertion/_compare_mapping.py",
+        "src/_pytest/assertion/_compare_sequence.py",
+        "src/_pytest/assertion/_typing.py",
+        "src/_pytest/assertion/compare_text.py",
+        "src/_pytest/assertion/truncate.py",
+        "src/_pytest/assertion/util.py"
+      ],
+      "gained": [],
+      "id": "pytest-05",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "src/_pytest/assertion/__init__.py",
+          "src/_pytest/assertion/truncate.py",
+          "src/_pytest/assertion/util.py"
+        ],
+        "dense": [
+          "src/_pytest/assertion/__init__.py",
+          "src/_pytest/assertion/truncate.py",
+          "src/_pytest/assertion/util.py"
+        ],
+        "rrf": [
+          "src/_pytest/assertion/__init__.py",
+          "src/_pytest/assertion/truncate.py",
+          "src/_pytest/assertion/util.py"
+        ]
+      },
+      "pr": 14523,
+      "project": "pytest",
+      "unindexed": [
+        "src/_pytest/assertion/_compare_any.py",
+        "src/_pytest/assertion/_compare_mapping.py",
+        "src/_pytest/assertion/_compare_sequence.py",
+        "src/_pytest/assertion/_typing.py",
+        "src/_pytest/assertion/compare_text.py"
+      ]
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 5,
+          "call_sites": [],
+          "json_bytes": 2306,
+          "locators": [],
+          "primary_ms": 2669.932,
+          "prompt_bytes": 2622,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 2565.985,
+          "visible": [
+            "src/_pytest/fixtures.py",
+            "src/_pytest/python.py",
+            "src/_pytest/scope.py",
+            "src/_pytest/unittest.py",
+            "src/_pytest/deprecated.py",
+            "src/_pytest/capture.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1910,
+          "locators": [],
+          "primary_ms": 454.69,
+          "prompt_bytes": 2226,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 396.422,
+          "visible": [
+            "src/_pytest/fixtures.py",
+            "src/_pytest/scope.py",
+            "src/_pytest/python.py",
+            "src/_pytest/unittest.py",
+            "src/_pytest/warning_types.py",
+            "src/_pytest/_io/saferepr.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [
+        "src/_pytest/deprecated.py"
+      ],
+      "expected": [
+        "src/_pytest/deprecated.py",
+        "src/_pytest/fixtures.py"
+      ],
+      "gained": [
+        "src/_pytest/deprecated.py"
+      ],
+      "id": "pytest-06",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [
+        "src/_pytest/deprecated.py"
+      ],
+      "pool_correct": {
+        "bm25": [
+          "src/_pytest/fixtures.py"
+        ],
+        "dense": [
+          "src/_pytest/deprecated.py",
+          "src/_pytest/fixtures.py"
+        ],
+        "rrf": [
+          "src/_pytest/deprecated.py",
+          "src/_pytest/fixtures.py"
+        ]
+      },
+      "pr": 14774,
+      "project": "pytest",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 3,
+          "call_sites": [],
+          "json_bytes": 1720,
+          "locators": [],
+          "primary_ms": 28240.054,
+          "prompt_bytes": 2036,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "repeat_ms": 5545.824,
+          "visible": [
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/axes/_base.py",
+            "lib/matplotlib/pyplot.py",
+            "lib/matplotlib/rcsetup.py",
+            "lib/matplotlib/gridspec.py",
+            "lib/matplotlib/axes/__init__.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1706,
+          "locators": [],
+          "primary_ms": 675.191,
+          "prompt_bytes": 2022,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "repeat_ms": 1140.056,
+          "visible": [
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/axes/_base.py",
+            "lib/matplotlib/pyplot.py",
+            "lib/matplotlib/rcsetup.py",
+            "lib/matplotlib/gridspec.py",
+            "lib/matplotlib/axes/__init__.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/pyplot.py"
+      ],
+      "gained": [],
+      "id": "matplotlib-01",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "lib/matplotlib/axes/_base.py",
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/pyplot.py"
+        ],
+        "dense": [
+          "lib/matplotlib/axes/_base.py",
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/pyplot.py"
+        ],
+        "rrf": [
+          "lib/matplotlib/axes/_base.py",
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/pyplot.py"
+        ]
+      },
+      "pr": 32437,
+      "project": "matplotlib",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 4,
+          "call_sites": [],
+          "json_bytes": 1382,
+          "locators": [],
+          "primary_ms": 3739.29,
+          "prompt_bytes": 1698,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 4439.696,
+          "visible": [
+            "lib/matplotlib/pyplot.py",
+            "lib/matplotlib/transforms.py",
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/category.py",
+            "lib/matplotlib/axes/_axes.py",
+            "lib/matplotlib/animation.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1554,
+          "locators": [],
+          "primary_ms": 1325.395,
+          "prompt_bytes": 1870,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 1804.987,
+          "visible": [
+            "lib/matplotlib/transforms.py",
+            "lib/matplotlib/pyplot.py",
+            "lib/matplotlib/category.py",
+            "lib/matplotlib/path.py",
+            "lib/matplotlib/dates.py",
+            "lib/matplotlib/units.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 0,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/pyplot.py"
+      ],
+      "gained": [
+        "lib/matplotlib/figure.py"
+      ],
+      "id": "matplotlib-02",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/pyplot.py"
+        ],
+        "dense": [
+          "lib/matplotlib/figure.py"
+        ],
+        "rrf": [
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/pyplot.py"
+        ]
+      },
+      "pr": 32124,
+      "project": "matplotlib",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 4,
+          "call_sites": [],
+          "json_bytes": 1915,
+          "locators": [],
+          "primary_ms": 4226.006,
+          "prompt_bytes": 2231,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "repeat_ms": 3978.39,
+          "visible": [
+            "lib/matplotlib/backends/_backend_pdf_ps.py",
+            "lib/matplotlib/backends/backend_pdf.py",
+            "lib/matplotlib/_mathtext.py",
+            "lib/matplotlib/_type1font.py",
+            "lib/matplotlib/dviread.py",
+            "lib/matplotlib/textpath.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1892,
+          "locators": [],
+          "primary_ms": 1195.507,
+          "prompt_bytes": 2208,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "repeat_ms": 721.963,
+          "visible": [
+            "lib/matplotlib/backends/_backend_pdf_ps.py",
+            "lib/matplotlib/_type1font.py",
+            "lib/matplotlib/backends/backend_pdf.py",
+            "lib/matplotlib/_mathtext.py",
+            "lib/matplotlib/textpath.py",
+            "lib/matplotlib/dviread.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "lib/matplotlib/backends/_backend_pdf_ps.py",
+        "lib/matplotlib/backends/backend_pdf.py",
+        "lib/matplotlib/backends/backend_ps.py"
+      ],
+      "gained": [],
+      "id": "matplotlib-03",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "lib/matplotlib/backends/_backend_pdf_ps.py",
+          "lib/matplotlib/backends/backend_pdf.py",
+          "lib/matplotlib/backends/backend_ps.py"
+        ],
+        "dense": [
+          "lib/matplotlib/backends/_backend_pdf_ps.py",
+          "lib/matplotlib/backends/backend_pdf.py",
+          "lib/matplotlib/backends/backend_ps.py"
+        ],
+        "rrf": [
+          "lib/matplotlib/backends/_backend_pdf_ps.py",
+          "lib/matplotlib/backends/backend_pdf.py",
+          "lib/matplotlib/backends/backend_ps.py"
+        ]
+      },
+      "pr": 31975,
+      "project": "matplotlib",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 4,
+          "call_sites": [],
+          "json_bytes": 1808,
+          "locators": [],
+          "primary_ms": 4223.768,
+          "prompt_bytes": 2124,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 4,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 4
+          },
+          "repeat_ms": 4411.529,
+          "visible": [
+            "lib/matplotlib/text.py",
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/legend.py",
+            "lib/matplotlib/dviread.py",
+            "lib/matplotlib/axes/_base.py",
+            "lib/matplotlib/quiver.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1624,
+          "locators": [],
+          "primary_ms": 1065.853,
+          "prompt_bytes": 1940,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 4,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 4
+          },
+          "repeat_ms": 624.046,
+          "visible": [
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/text.py",
+            "lib/matplotlib/quiver.py",
+            "lib/matplotlib/dviread.py",
+            "lib/matplotlib/widgets.py",
+            "lib/matplotlib/backends/qt_editor/_formlayout.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 3,
+            "reachable": 4,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 4
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 4,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 4
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 4,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 4
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 4,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 4
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 4,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 4
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 4,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 4
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 4,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 4
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 4,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 4
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "lib/matplotlib/_text_helpers.py",
+        "lib/matplotlib/backends/backend_agg.py",
+        "lib/matplotlib/text.py",
+        "lib/matplotlib/textpath.py"
+      ],
+      "gained": [],
+      "id": "matplotlib-04",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "lib/matplotlib/_text_helpers.py",
+          "lib/matplotlib/backends/backend_agg.py",
+          "lib/matplotlib/text.py",
+          "lib/matplotlib/textpath.py"
+        ],
+        "dense": [
+          "lib/matplotlib/backends/backend_agg.py",
+          "lib/matplotlib/text.py",
+          "lib/matplotlib/textpath.py"
+        ],
+        "rrf": [
+          "lib/matplotlib/_text_helpers.py",
+          "lib/matplotlib/backends/backend_agg.py",
+          "lib/matplotlib/text.py",
+          "lib/matplotlib/textpath.py"
+        ]
+      },
+      "pr": 32120,
+      "project": "matplotlib",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 2,
+          "call_sites": [],
+          "json_bytes": 990,
+          "locators": [],
+          "primary_ms": 3934.227,
+          "prompt_bytes": 1306,
+          "quality": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 4125.312,
+          "visible": [
+            "lib/matplotlib/units.py",
+            "lib/matplotlib/__init__.py",
+            "lib/matplotlib/cbook.py",
+            "lib/matplotlib/axes/_base.py",
+            "lib/matplotlib/backends/backend_nbagg.py",
+            "lib/matplotlib/backends/backend_pdf.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 995,
+          "locators": [],
+          "primary_ms": 589.308,
+          "prompt_bytes": 1311,
+          "quality": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 750.031,
+          "visible": [
+            "lib/matplotlib/units.py",
+            "lib/matplotlib/cbook.py",
+            "lib/matplotlib/__init__.py",
+            "lib/matplotlib/backends/backend_nbagg.py",
+            "lib/matplotlib/backends/backend_pdf.py",
+            "lib/matplotlib/_mathtext.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [
+        "lib/matplotlib/dates.py"
+      ],
+      "expected": [
+        "lib/matplotlib/axis.py",
+        "lib/matplotlib/dates.py"
+      ],
+      "gained": [],
+      "id": "matplotlib-05",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "lib/matplotlib/axis.py"
+        ],
+        "dense": [
+          "lib/matplotlib/axis.py",
+          "lib/matplotlib/dates.py"
+        ],
+        "rrf": [
+          "lib/matplotlib/axis.py",
+          "lib/matplotlib/dates.py"
+        ]
+      },
+      "pr": 32529,
+      "project": "matplotlib",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 4,
+          "call_sites": [],
+          "json_bytes": 2184,
+          "locators": [
+            "lib/matplotlib/backends/backend_svg.py"
+          ],
+          "primary_ms": 3597.015,
+          "prompt_bytes": 2500,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 3821.241,
+          "visible": [
+            "lib/matplotlib/axes/_axes.py",
+            "lib/matplotlib/axis.py",
+            "lib/matplotlib/contour.py",
+            "lib/matplotlib/backends/backend_svg.py",
+            "lib/matplotlib/cbook.py",
+            "lib/matplotlib/axes/_base.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1772,
+          "locators": [
+            "lib/matplotlib/backends/backend_svg.py"
+          ],
+          "primary_ms": 1044.608,
+          "prompt_bytes": 2088,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 708.296,
+          "visible": [
+            "lib/matplotlib/axes/_axes.py",
+            "lib/matplotlib/axis.py",
+            "lib/matplotlib/contour.py",
+            "lib/matplotlib/backends/backend_svg.py",
+            "lib/matplotlib/cbook.py",
+            "lib/matplotlib/_style_helpers.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/cbook.py"
+      ],
+      "gained": [],
+      "id": "matplotlib-06",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "lib/matplotlib/axes/_axes.py",
+          "lib/matplotlib/cbook.py"
+        ],
+        "dense": [
+          "lib/matplotlib/axes/_axes.py",
+          "lib/matplotlib/cbook.py"
+        ],
+        "rrf": [
+          "lib/matplotlib/axes/_axes.py",
+          "lib/matplotlib/cbook.py"
+        ]
+      },
+      "pr": 32635,
+      "project": "matplotlib",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 5,
+          "call_sites": [],
+          "json_bytes": 2232,
+          "locators": [],
+          "primary_ms": 28140.775,
+          "prompt_bytes": 2548,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 3999.125,
+          "visible": [
+            "sklearn/preprocessing/_function_transformer.py",
+            "sklearn/utils/estimator_checks.py",
+            "sklearn/preprocessing/_data.py",
+            "sklearn/_loss/loss.py",
+            "sklearn/utils/_array_api.py",
+            "sklearn/utils/_response.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 2235,
+          "locators": [],
+          "primary_ms": 839.612,
+          "prompt_bytes": 2551,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 1240.52,
+          "visible": [
+            "sklearn/preprocessing/_function_transformer.py",
+            "sklearn/utils/estimator_checks.py",
+            "sklearn/utils/_response.py",
+            "sklearn/preprocessing/_data.py",
+            "sklearn/utils/_array_api.py",
+            "sklearn/utils/extmath.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "sklearn/preprocessing/_function_transformer.py",
+        "sklearn/utils/_test_common/instance_generator.py"
+      ],
+      "gained": [],
+      "id": "sklearn-01",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "sklearn/preprocessing/_function_transformer.py",
+          "sklearn/utils/_test_common/instance_generator.py"
+        ],
+        "dense": [
+          "sklearn/preprocessing/_function_transformer.py"
+        ],
+        "rrf": [
+          "sklearn/preprocessing/_function_transformer.py",
+          "sklearn/utils/_test_common/instance_generator.py"
+        ]
+      },
+      "pr": 35679,
+      "project": "sklearn",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 5,
+          "call_sites": [],
+          "json_bytes": 2119,
+          "locators": [],
+          "primary_ms": 4550.094,
+          "prompt_bytes": 2435,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 7792.312,
+          "visible": [
+            "sklearn/linear_model/_glm/glm.py",
+            "sklearn/utils/optimize.py",
+            "sklearn/utils/_test_common/instance_generator.py",
+            "sklearn/linear_model/_logistic.py",
+            "sklearn/linear_model/_linear_loss.py",
+            "sklearn/utils/extmath.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 2366,
+          "locators": [],
+          "primary_ms": 1794.88,
+          "prompt_bytes": 2682,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 1025.406,
+          "visible": [
+            "sklearn/linear_model/_glm/glm.py",
+            "sklearn/utils/_test_common/instance_generator.py",
+            "sklearn/utils/optimize.py",
+            "sklearn/linear_model/_logistic.py",
+            "sklearn/_loss/loss.py",
+            "sklearn/linear_model/_linear_loss.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "sklearn/linear_model/_glm/glm.py",
+        "sklearn/linear_model/_linear_loss.py"
+      ],
+      "gained": [],
+      "id": "sklearn-02",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "sklearn/linear_model/_glm/glm.py",
+          "sklearn/linear_model/_linear_loss.py"
+        ],
+        "dense": [
+          "sklearn/linear_model/_glm/glm.py",
+          "sklearn/linear_model/_linear_loss.py"
+        ],
+        "rrf": [
+          "sklearn/linear_model/_glm/glm.py",
+          "sklearn/linear_model/_linear_loss.py"
+        ]
+      },
+      "pr": 35050,
+      "project": "sklearn",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 3,
+          "call_sites": [],
+          "json_bytes": 1814,
+          "locators": [],
+          "primary_ms": 4164.743,
+          "prompt_bytes": 2130,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 5111.407,
+          "visible": [
+            "sklearn/linear_model/_logistic.py",
+            "sklearn/utils/_array_api.py",
+            "sklearn/utils/optimize.py",
+            "sklearn/utils/estimator_checks.py",
+            "sklearn/metrics/_plot/regression.py",
+            "sklearn/neighbors/_regression.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1972,
+          "locators": [],
+          "primary_ms": 816.626,
+          "prompt_bytes": 2288,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 871.895,
+          "visible": [
+            "sklearn/linear_model/_logistic.py",
+            "sklearn/utils/_array_api.py",
+            "sklearn/utils/optimize.py",
+            "sklearn/metrics/_plot/regression.py",
+            "sklearn/neighbors/_regression.py",
+            "sklearn/linear_model/_linear_loss.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "sklearn/linear_model/_logistic.py",
+        "sklearn/utils/fixes.py"
+      ],
+      "gained": [],
+      "id": "sklearn-03",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "sklearn/linear_model/_logistic.py",
+          "sklearn/utils/fixes.py"
+        ],
+        "dense": [
+          "sklearn/linear_model/_logistic.py"
+        ],
+        "rrf": [
+          "sklearn/linear_model/_logistic.py"
+        ]
+      },
+      "pr": 34659,
+      "project": "sklearn",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 4,
+          "call_sites": [],
+          "json_bytes": 2595,
+          "locators": [],
+          "primary_ms": 3431.406,
+          "prompt_bytes": 2911,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "repeat_ms": 5371.261,
+          "visible": [
+            "sklearn/linear_model/_glm/_newton_solver.py",
+            "sklearn/linear_model/_glm/glm.py",
+            "sklearn/linear_model/_linear_loss.py",
+            "sklearn/linear_model/_coordinate_descent.py",
+            "sklearn/utils/optimize.py",
+            "sklearn/_loss/loss.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 2571,
+          "locators": [],
+          "primary_ms": 1268.339,
+          "prompt_bytes": 2887,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "repeat_ms": 764.396,
+          "visible": [
+            "sklearn/linear_model/_glm/_newton_solver.py",
+            "sklearn/linear_model/_glm/glm.py",
+            "sklearn/linear_model/_linear_loss.py",
+            "sklearn/linear_model/_coordinate_descent.py",
+            "sklearn/utils/optimize.py",
+            "sklearn/_loss/loss.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 0,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 1,
+            "correct": 3,
+            "correct1": 0,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 3
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 2,
+            "correct1": 1,
+            "correct3": 2,
+            "reachable": 3,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 3
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "sklearn/linear_model/_glm/_newton_solver.py",
+        "sklearn/linear_model/_linear_loss.py",
+        "sklearn/linear_model/_logistic.py"
+      ],
+      "gained": [],
+      "id": "sklearn-04",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "sklearn/linear_model/_glm/_newton_solver.py",
+          "sklearn/linear_model/_linear_loss.py",
+          "sklearn/linear_model/_logistic.py"
+        ],
+        "dense": [
+          "sklearn/linear_model/_glm/_newton_solver.py",
+          "sklearn/linear_model/_linear_loss.py",
+          "sklearn/linear_model/_logistic.py"
+        ],
+        "rrf": [
+          "sklearn/linear_model/_glm/_newton_solver.py",
+          "sklearn/linear_model/_linear_loss.py",
+          "sklearn/linear_model/_logistic.py"
+        ]
+      },
+      "pr": 34681,
+      "project": "sklearn",
+      "unindexed": []
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 5,
+          "call_sites": [],
+          "json_bytes": 1924,
+          "locators": [],
+          "primary_ms": 3857.211,
+          "prompt_bytes": 2240,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 1,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 4362.208,
+          "visible": [
+            "sklearn/__init__.py",
+            "sklearn/utils/deprecation.py",
+            "sklearn/utils/_array_api.py",
+            "sklearn/metrics/cluster/_supervised.py",
+            "sklearn/inspection/_partial_dependence.py",
+            "sklearn/_min_dependencies.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1740,
+          "locators": [],
+          "primary_ms": 756.252,
+          "prompt_bytes": 2056,
+          "quality": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 1,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 766.159,
+          "visible": [
+            "sklearn/__init__.py",
+            "sklearn/utils/deprecation.py",
+            "sklearn/utils/_array_api.py",
+            "sklearn/metrics/cluster/_supervised.py",
+            "sklearn/metrics/_pairwise_distances_reduction/_dispatcher.py",
+            "sklearn/cluster/_optics.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 1,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 1,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 1,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 1,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 1,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 1,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 1,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 1,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 1,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "sklearn/metrics/cluster/__init__.py",
+        "sklearn/metrics/cluster/_supervised.py"
+      ],
+      "gained": [],
+      "id": "sklearn-05",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "sklearn/metrics/cluster/_supervised.py"
+        ],
+        "dense": [
+          "sklearn/metrics/cluster/_supervised.py"
+        ],
+        "rrf": [
+          "sklearn/metrics/cluster/_supervised.py"
+        ]
+      },
+      "pr": 35253,
+      "project": "sklearn",
+      "unindexed": [
+        "sklearn/metrics/cluster/__init__.py"
+      ]
+    },
+    {
+      "absent": [],
+      "arms": {
+        "atlas-required": {
+          "admitted": 2,
+          "call_sites": [],
+          "json_bytes": 1929,
+          "locators": [],
+          "primary_ms": 3655.674,
+          "prompt_bytes": 2245,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 4664.259,
+          "visible": [
+            "sklearn/manifold/_mds.py",
+            "sklearn/utils/_testing.py",
+            "sklearn/utils/deprecation.py",
+            "sklearn/manifold/_classical_mds.py",
+            "sklearn/ensemble/_voting.py",
+            "sklearn/datasets/_lfw.py"
+          ]
+        },
+        "lexical": {
+          "admitted": 0,
+          "call_sites": [],
+          "json_bytes": 1581,
+          "locators": [],
+          "primary_ms": 760.171,
+          "prompt_bytes": 1897,
+          "quality": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "repeat_ms": 764.537,
+          "visible": [
+            "sklearn/manifold/_mds.py",
+            "sklearn/utils/deprecation.py",
+            "sklearn/manifold/_classical_mds.py",
+            "sklearn/datasets/_lfw.py",
+            "sklearn/datasets/_base.py",
+            "sklearn/manifold/_t_sne.py"
+          ]
+        }
+      },
+      "controls": {
+        "parents": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 0,
+            "complete": 0,
+            "correct": 0,
+            "correct1": 0,
+            "correct3": 0,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 0,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 5,
+            "returned3": 3,
+            "targets": 2
+          }
+        },
+        "visible": {
+          "rrf": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "rrf_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          },
+          "sparse_bge": {
+            "all_reachable": 0,
+            "any": 1,
+            "complete": 0,
+            "correct": 1,
+            "correct1": 1,
+            "correct3": 1,
+            "reachable": 2,
+            "returned": 6,
+            "returned3": 3,
+            "targets": 2
+          }
+        }
+      },
+      "dense_extra": [],
+      "expected": [
+        "sklearn/manifold/_mds.py",
+        "sklearn/utils/_test_common/instance_generator.py"
+      ],
+      "gained": [],
+      "id": "sklearn-06",
+      "lost": [],
+      "matched": true,
+      "new_dense_only_visible": [],
+      "pool_correct": {
+        "bm25": [
+          "sklearn/manifold/_mds.py"
+        ],
+        "dense": [
+          "sklearn/manifold/_mds.py"
+        ],
+        "rrf": [
+          "sklearn/manifold/_mds.py"
+        ]
+      },
+      "pr": 35261,
+      "project": "sklearn",
+      "unindexed": []
+    }
+  ],
+  "overall": {
+    "atlas-required": {
+      "accuracy1": 0.777778,
+      "all_reachable": 9,
+      "any": 17,
+      "cases": 18,
+      "complete": 7,
+      "correct": 30,
+      "correct1": 14,
+      "correct3": 22,
+      "coverage": 0.625,
+      "coverage3": 0.458333,
+      "json_bytes": {
+        "median": 1919.5,
+        "n": 18,
+        "p95": 2595,
+        "total": 32164
+      },
+      "latency": {
+        "direct_ms": {
+          "median": 28091.645,
+          "n": 3,
+          "p95": 28372.897,
+          "total": 79267.703
+        },
+        "first_call_ms": {
+          "median": 28140.775,
+          "n": 3,
+          "p95": 28240.054,
+          "total": 77304.3
+        },
+        "primary_ms": {
+          "median": 3798.251,
+          "n": 18,
+          "p95": 28240.054,
+          "total": 131039.088
+        },
+        "repeat_client_ms": {
+          "median": 3949.368,
+          "n": 18,
+          "p95": 7706.364,
+          "total": 72057.665
+        },
+        "repeat_history_files": {
+          "median": 128.0,
+          "n": 18,
+          "p95": 290,
+          "total": 2898
+        },
+        "repeat_ms": {
+          "median": 4062.218,
+          "n": 18,
+          "p95": 7792.312,
+          "total": 73447.875
+        },
+        "repeat_reuse": {
+          "embedding_reused": 18,
+          "reranker_reused": 18,
+          "reused_worker": 18
+        },
+        "repeat_server_ms": {
+          "median": 3865.5,
+          "n": 18,
+          "p95": 7623,
+          "total": 70871
+        },
+        "repeat_worker_ms": {
+          "embedding_load_ms": {
+            "median": 329.5,
+            "n": 18,
+            "p95": 765,
+            "total": 7173
+          },
+          "parents_ms": {
+            "median": 30.5,
+            "n": 18,
+            "p95": 77,
+            "total": 594
+          },
+          "ranking_ms": {
+            "median": 1131.5,
+            "n": 18,
+            "p95": 1660,
+            "total": 21289
+          },
+          "reranker_load_ms": {
+            "median": 290.5,
+            "n": 18,
+            "p95": 388,
+            "total": 5387
+          },
+          "search_ms": {
+            "median": 1003.5,
+            "n": 18,
+            "p95": 2121,
+            "total": 20407
+          },
+          "total_ms": {
+            "median": 3011.0,
+            "n": 18,
+            "p95": 4773,
+            "total": 55006
+          },
+          "worker_ms": {
+            "median": 2982.0,
+            "n": 18,
+            "p95": 4683,
+            "total": 54511
+          }
+        },
+        "startup_ms": {
+          "median": 295.81,
+          "n": 3,
+          "p95": 306.022,
+          "total": 876.203
+        },
+        "unstable": 0
+      },
+      "macro_coverage": 0.664352,
+      "precision": 0.288462,
+      "precision3": 0.407407,
+      "prompt_bytes": {
+        "median": 2235.5,
+        "n": 18,
+        "p95": 2911,
+        "total": 37680
+      },
+      "reachable": 42,
+      "reachable_coverage": 0.714286,
+      "returned": 104,
+      "returned3": 53,
+      "returned_precision3": 0.415094,
+      "targets": 48
+    },
+    "lexical": {
+      "accuracy1": 0.666667,
+      "all_reachable": 6,
+      "any": 17,
+      "cases": 18,
+      "complete": 4,
+      "correct": 27,
+      "correct1": 12,
+      "correct3": 21,
+      "coverage": 0.5625,
+      "coverage3": 0.4375,
+      "json_bytes": {
+        "median": 1832.0,
+        "n": 18,
+        "p95": 2571,
+        "total": 30995
+      },
+      "latency": {
+        "direct_ms": {
+          "median": 970.085,
+          "n": 3,
+          "p95": 1160.32,
+          "total": 3024.776
+        },
+        "first_call_ms": {
+          "median": 675.191,
+          "n": 3,
+          "p95": 839.612,
+          "total": 1975.196
+        },
+        "primary_ms": {
+          "median": 788.399,
+          "n": 18,
+          "p95": 1794.88,
+          "total": 15477.699
+        },
+        "repeat_client_ms": {
+          "median": 657.342,
+          "n": 18,
+          "p95": 1524.62,
+          "total": 12113.162
+        },
+        "repeat_history_files": {
+          "median": 128.0,
+          "n": 18,
+          "p95": 290,
+          "total": 2898
+        },
+        "repeat_ms": {
+          "median": 735.997,
+          "n": 18,
+          "p95": 1804.987,
+          "total": 13567.247
+        },
+        "repeat_reuse": null,
+        "repeat_server_ms": {
+          "median": 650.5,
+          "n": 18,
+          "p95": 1457,
+          "total": 11820
+        },
+        "repeat_worker_ms": null,
+        "startup_ms": {
+          "median": 325.387,
+          "n": 3,
+          "p95": 489.195,
+          "total": 1124.358
+        },
+        "unstable": 0
+      },
+      "macro_coverage": 0.581019,
+      "precision": 0.259615,
+      "precision3": 0.388889,
+      "prompt_bytes": {
+        "median": 2148.0,
+        "n": 18,
+        "p95": 2887,
+        "total": 36511
+      },
+      "reachable": 42,
+      "reachable_coverage": 0.642857,
+      "returned": 104,
+      "returned3": 53,
+      "returned_precision3": 0.396226,
+      "targets": 48
+    },
+    "paired": {
+      "correct": {
+        "loss": 0,
+        "net": 3,
+        "tie": 15,
+        "win": 3
+      },
+      "correct1": {
+        "loss": 0,
+        "net": 2,
+        "tie": 16,
+        "win": 2
+      },
+      "correct3": {
+        "loss": 0,
+        "net": 1,
+        "tie": 17,
+        "win": 1
+      },
+      "gained": 3,
+      "lost": 0
+    },
+    "parents": {
+      "effects": {
+        "bge_with_vector": {
+          "correct": {
+            "loss": 3,
+            "net": 0,
+            "tie": 11,
+            "win": 4
+          },
+          "correct1": {
+            "loss": 6,
+            "net": -4,
+            "tie": 10,
+            "win": 2
+          },
+          "correct3": {
+            "loss": 2,
+            "net": 6,
+            "tie": 7,
+            "win": 9
+          }
+        },
+        "bge_without_vector": {
+          "correct": {
+            "loss": 2,
+            "net": 2,
+            "tie": 12,
+            "win": 4
+          },
+          "correct1": {
+            "loss": 4,
+            "net": 0,
+            "tie": 10,
+            "win": 4
+          },
+          "correct3": {
+            "loss": 1,
+            "net": 7,
+            "tie": 10,
+            "win": 7
+          }
+        },
+        "vector_with_bge": {
+          "correct": {
+            "loss": 2,
+            "net": 3,
+            "tie": 12,
+            "win": 4
+          },
+          "correct1": {
+            "loss": 0,
+            "net": 1,
+            "tie": 17,
+            "win": 1
+          },
+          "correct3": {
+            "loss": 1,
+            "net": 4,
+            "tie": 13,
+            "win": 4
+          }
+        },
+        "vector_without_bge": {
+          "correct": {
+            "loss": 1,
+            "net": 5,
+            "tie": 13,
+            "win": 4
+          },
+          "correct1": {
+            "loss": 0,
+            "net": 5,
+            "tie": 13,
+            "win": 5
+          },
+          "correct3": {
+            "loss": 3,
+            "net": 5,
+            "tie": 9,
+            "win": 6
+          }
+        }
+      },
+      "rrf": {
+        "accuracy1": 0.777778,
+        "all_reachable": 8,
+        "any": 17,
+        "cases": 18,
+        "complete": 7,
+        "correct": 31,
+        "correct1": 14,
+        "correct3": 22,
+        "coverage": 0.645833,
+        "coverage3": 0.458333,
+        "macro_coverage": 0.666667,
+        "precision": 0.344444,
+        "precision3": 0.407407,
+        "reachable": 42,
+        "reachable_coverage": 0.738095,
+        "returned": 90,
+        "returned3": 54,
+        "returned_precision3": 0.407407,
+        "targets": 48
+      },
+      "rrf_bge": {
+        "accuracy1": 0.555556,
+        "all_reachable": 11,
+        "any": 17,
+        "cases": 18,
+        "complete": 10,
+        "correct": 31,
+        "correct1": 10,
+        "correct3": 28,
+        "coverage": 0.645833,
+        "coverage3": 0.583333,
+        "macro_coverage": 0.715278,
+        "precision": 0.344444,
+        "precision3": 0.518519,
+        "reachable": 42,
+        "reachable_coverage": 0.738095,
+        "returned": 90,
+        "returned3": 54,
+        "returned_precision3": 0.518519,
+        "targets": 48
+      },
+      "sparse": {
+        "accuracy1": 0.5,
+        "all_reachable": 8,
+        "any": 15,
+        "cases": 18,
+        "complete": 7,
+        "correct": 26,
+        "correct1": 9,
+        "correct3": 17,
+        "coverage": 0.541667,
+        "coverage3": 0.354167,
+        "macro_coverage": 0.606481,
+        "precision": 0.288889,
+        "precision3": 0.314815,
+        "reachable": 42,
+        "reachable_coverage": 0.619048,
+        "returned": 90,
+        "returned3": 54,
+        "returned_precision3": 0.314815,
+        "targets": 48
+      },
+      "sparse_bge": {
+        "accuracy1": 0.5,
+        "all_reachable": 8,
+        "any": 16,
+        "cases": 18,
+        "complete": 8,
+        "correct": 28,
+        "correct1": 9,
+        "correct3": 24,
+        "coverage": 0.583333,
+        "coverage3": 0.5,
+        "macro_coverage": 0.631944,
+        "precision": 0.311111,
+        "precision3": 0.444444,
+        "reachable": 42,
+        "reachable_coverage": 0.666667,
+        "returned": 90,
+        "returned3": 54,
+        "returned_precision3": 0.444444,
+        "targets": 48
+      }
+    },
+    "pools": {
+      "bm25": 36,
+      "dense": 34,
+      "dense_extra": 3,
+      "new_dense_only_visible": 2,
+      "rrf": 38
+    },
+    "unmatched": [],
+    "visible": {
+      "effects": {
+        "bge_with_vector": {
+          "correct": {
+            "loss": 2,
+            "net": -1,
+            "tie": 14,
+            "win": 2
+          },
+          "correct1": {
+            "loss": 0,
+            "net": 1,
+            "tie": 17,
+            "win": 1
+          },
+          "correct3": {
+            "loss": 1,
+            "net": 0,
+            "tie": 16,
+            "win": 1
+          }
+        },
+        "bge_without_vector": {
+          "correct": {
+            "loss": 2,
+            "net": -2,
+            "tie": 16,
+            "win": 0
+          },
+          "correct1": {
+            "loss": 0,
+            "net": 2,
+            "tie": 16,
+            "win": 2
+          },
+          "correct3": {
+            "loss": 1,
+            "net": -1,
+            "tie": 17,
+            "win": 0
+          }
+        },
+        "vector_with_bge": {
+          "correct": {
+            "loss": 1,
+            "net": 2,
+            "tie": 14,
+            "win": 3
+          },
+          "correct1": {
+            "loss": 0,
+            "net": 0,
+            "tie": 18,
+            "win": 0
+          },
+          "correct3": {
+            "loss": 0,
+            "net": 0,
+            "tie": 18,
+            "win": 0
+          }
+        },
+        "vector_without_bge": {
+          "correct": {
+            "loss": 1,
+            "net": 1,
+            "tie": 16,
+            "win": 1
+          },
+          "correct1": {
+            "loss": 1,
+            "net": 1,
+            "tie": 15,
+            "win": 2
+          },
+          "correct3": {
+            "loss": 1,
+            "net": -1,
+            "tie": 17,
+            "win": 0
+          }
+        }
+      },
+      "rrf": {
+        "accuracy1": 0.722222,
+        "all_reachable": 8,
+        "any": 17,
+        "cases": 18,
+        "complete": 6,
+        "correct": 31,
+        "correct1": 13,
+        "correct3": 22,
+        "coverage": 0.645833,
+        "coverage3": 0.458333,
+        "macro_coverage": 0.655093,
+        "precision": 0.298077,
+        "precision3": 0.407407,
+        "reachable": 42,
+        "reachable_coverage": 0.738095,
+        "returned": 104,
+        "returned3": 53,
+        "returned_precision3": 0.415094,
+        "targets": 48
+      },
+      "rrf_bge": {
+        "accuracy1": 0.777778,
+        "all_reachable": 9,
+        "any": 17,
+        "cases": 18,
+        "complete": 7,
+        "correct": 30,
+        "correct1": 14,
+        "correct3": 22,
+        "coverage": 0.625,
+        "coverage3": 0.458333,
+        "macro_coverage": 0.664352,
+        "precision": 0.288462,
+        "precision3": 0.407407,
+        "reachable": 42,
+        "reachable_coverage": 0.714286,
+        "returned": 104,
+        "returned3": 53,
+        "returned_precision3": 0.415094,
+        "targets": 48
+      },
+      "sparse": {
+        "accuracy1": 0.666667,
+        "all_reachable": 9,
+        "any": 17,
+        "cases": 18,
+        "complete": 7,
+        "correct": 30,
+        "correct1": 12,
+        "correct3": 23,
+        "coverage": 0.625,
+        "coverage3": 0.479167,
+        "macro_coverage": 0.655093,
+        "precision": 0.288462,
+        "precision3": 0.425926,
+        "reachable": 42,
+        "reachable_coverage": 0.714286,
+        "returned": 104,
+        "returned3": 53,
+        "returned_precision3": 0.433962,
+        "targets": 48
+      },
+      "sparse_bge": {
+        "accuracy1": 0.777778,
+        "all_reachable": 7,
+        "any": 17,
+        "cases": 18,
+        "complete": 6,
+        "correct": 28,
+        "correct1": 14,
+        "correct3": 22,
+        "coverage": 0.583333,
+        "coverage3": 0.458333,
+        "macro_coverage": 0.62037,
+        "precision": 0.269231,
+        "precision3": 0.407407,
+        "reachable": 42,
+        "reachable_coverage": 0.666667,
+        "returned": 104,
+        "returned3": 53,
+        "returned_precision3": 0.415094,
+        "targets": 48
+      }
+    }
+  },
+  "projects": {
+    "matplotlib": {
+      "atlas-required": {
+        "accuracy1": 0.833333,
+        "all_reachable": 3,
+        "any": 5,
+        "cases": 6,
+        "complete": 3,
+        "correct": 10,
+        "correct1": 5,
+        "correct3": 9,
+        "coverage": 0.625,
+        "coverage3": 0.5625,
+        "json_bytes": {
+          "median": 1764.0,
+          "n": 6,
+          "p95": 2184,
+          "total": 9999
+        },
+        "latency": {
+          "direct_ms": {
+            "median": 22803.161,
+            "n": 1,
+            "p95": 22803.161,
+            "total": 22803.161
+          },
+          "first_call_ms": {
+            "median": 28240.054,
+            "n": 1,
+            "p95": 28240.054,
+            "total": 28240.054
+          },
+          "primary_ms": {
+            "median": 4078.997,
+            "n": 6,
+            "p95": 28240.054,
+            "total": 47960.36
+          },
+          "repeat_client_ms": {
+            "median": 4148.998,
+            "n": 6,
+            "p95": 5440.195,
+            "total": 25710.529
+          },
+          "repeat_history_files": {
+            "median": 128.0,
+            "n": 6,
+            "p95": 128,
+            "total": 768
+          },
+          "repeat_ms": {
+            "median": 4268.421,
+            "n": 6,
+            "p95": 5545.824,
+            "total": 26321.992
+          },
+          "repeat_reuse": {
+            "embedding_reused": 6,
+            "reranker_reused": 6,
+            "reused_worker": 6
+          },
+          "repeat_server_ms": {
+            "median": 4043.5,
+            "n": 6,
+            "p95": 5332,
+            "total": 25146
+          },
+          "repeat_worker_ms": {
+            "embedding_load_ms": {
+              "median": 384.0,
+              "n": 6,
+              "p95": 734,
+              "total": 2797
+            },
+            "parents_ms": {
+              "median": 39.5,
+              "n": 6,
+              "p95": 77,
+              "total": 264
+            },
+            "ranking_ms": {
+              "median": 1343.5,
+              "n": 6,
+              "p95": 1660,
+              "total": 8322
+            },
+            "reranker_load_ms": {
+              "median": 312.5,
+              "n": 6,
+              "p95": 333,
+              "total": 1870
+            },
+            "search_ms": {
+              "median": 1032.5,
+              "n": 6,
+              "p95": 1572,
+              "total": 6690
+            },
+            "total_ms": {
+              "median": 3267.5,
+              "n": 6,
+              "p95": 4175,
+              "total": 20102
+            },
+            "worker_ms": {
+              "median": 3238.0,
+              "n": 6,
+              "p95": 4150,
+              "total": 19875
+            }
+          },
+          "startup_ms": {
+            "median": 274.371,
+            "n": 1,
+            "p95": 274.371,
+            "total": 274.371
+          },
+          "unstable": 0
+        },
+        "macro_coverage": 0.652778,
+        "precision": 0.277778,
+        "precision3": 0.5,
+        "prompt_bytes": {
+          "median": 2080.0,
+          "n": 6,
+          "p95": 2500,
+          "total": 11895
+        },
+        "reachable": 16,
+        "reachable_coverage": 0.625,
+        "returned": 36,
+        "returned3": 18,
+        "returned_precision3": 0.5,
+        "targets": 16
+      },
+      "lexical": {
+        "accuracy1": 0.5,
+        "all_reachable": 2,
+        "any": 5,
+        "cases": 6,
+        "complete": 2,
+        "correct": 9,
+        "correct1": 3,
+        "correct3": 8,
+        "coverage": 0.5625,
+        "coverage3": 0.5,
+        "json_bytes": {
+          "median": 1665.0,
+          "n": 6,
+          "p95": 1892,
+          "total": 9543
+        },
+        "latency": {
+          "direct_ms": {
+            "median": 970.085,
+            "n": 1,
+            "p95": 970.085,
+            "total": 970.085
+          },
+          "first_call_ms": {
+            "median": 675.191,
+            "n": 1,
+            "p95": 675.191,
+            "total": 675.191
+          },
+          "primary_ms": {
+            "median": 1055.231,
+            "n": 6,
+            "p95": 1325.395,
+            "total": 5895.862
+          },
+          "repeat_client_ms": {
+            "median": 657.342,
+            "n": 6,
+            "p95": 1524.62,
+            "total": 5017.009
+          },
+          "repeat_history_files": {
+            "median": 128.0,
+            "n": 6,
+            "p95": 128,
+            "total": 768
+          },
+          "repeat_ms": {
+            "median": 735.997,
+            "n": 6,
+            "p95": 1804.987,
+            "total": 5749.379
+          },
+          "repeat_reuse": null,
+          "repeat_server_ms": {
+            "median": 650.5,
+            "n": 6,
+            "p95": 1457,
+            "total": 4889
+          },
+          "repeat_worker_ms": null,
+          "startup_ms": {
+            "median": 325.387,
+            "n": 1,
+            "p95": 325.387,
+            "total": 325.387
+          },
+          "unstable": 0
+        },
+        "macro_coverage": 0.569444,
+        "precision": 0.25,
+        "precision3": 0.444444,
+        "prompt_bytes": {
+          "median": 1981.0,
+          "n": 6,
+          "p95": 2208,
+          "total": 11439
+        },
+        "reachable": 16,
+        "reachable_coverage": 0.5625,
+        "returned": 36,
+        "returned3": 18,
+        "returned_precision3": 0.444444,
+        "targets": 16
+      },
+      "paired": {
+        "correct": {
+          "loss": 0,
+          "net": 1,
+          "tie": 5,
+          "win": 1
+        },
+        "correct1": {
+          "loss": 0,
+          "net": 2,
+          "tie": 4,
+          "win": 2
+        },
+        "correct3": {
+          "loss": 0,
+          "net": 1,
+          "tie": 5,
+          "win": 1
+        },
+        "gained": 1,
+        "lost": 0
+      },
+      "parents": {
+        "effects": {
+          "bge_with_vector": {
+            "correct": {
+              "loss": 1,
+              "net": -1,
+              "tie": 4,
+              "win": 1
+            },
+            "correct1": {
+              "loss": 1,
+              "net": 0,
+              "tie": 4,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 1,
+              "net": 1,
+              "tie": 2,
+              "win": 3
+            }
+          },
+          "bge_without_vector": {
+            "correct": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 2,
+              "tie": 4,
+              "win": 2
+            }
+          },
+          "vector_with_bge": {
+            "correct": {
+              "loss": 0,
+              "net": 2,
+              "tie": 5,
+              "win": 1
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 2,
+              "tie": 5,
+              "win": 1
+            }
+          },
+          "vector_without_bge": {
+            "correct": {
+              "loss": 0,
+              "net": 3,
+              "tie": 4,
+              "win": 2
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 1,
+              "net": 3,
+              "tie": 3,
+              "win": 2
+            }
+          }
+        },
+        "rrf": {
+          "accuracy1": 0.666667,
+          "all_reachable": 4,
+          "any": 6,
+          "cases": 6,
+          "complete": 4,
+          "correct": 14,
+          "correct1": 4,
+          "correct3": 10,
+          "coverage": 0.875,
+          "coverage3": 0.625,
+          "macro_coverage": 0.875,
+          "precision": 0.466667,
+          "precision3": 0.555556,
+          "reachable": 16,
+          "reachable_coverage": 0.875,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.555556,
+          "targets": 16
+        },
+        "rrf_bge": {
+          "accuracy1": 0.666667,
+          "all_reachable": 5,
+          "any": 6,
+          "cases": 6,
+          "complete": 5,
+          "correct": 13,
+          "correct1": 4,
+          "correct3": 11,
+          "coverage": 0.8125,
+          "coverage3": 0.6875,
+          "macro_coverage": 0.875,
+          "precision": 0.433333,
+          "precision3": 0.611111,
+          "reachable": 16,
+          "reachable_coverage": 0.8125,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.611111,
+          "targets": 16
+        },
+        "sparse": {
+          "accuracy1": 0.5,
+          "all_reachable": 4,
+          "any": 5,
+          "cases": 6,
+          "complete": 4,
+          "correct": 11,
+          "correct1": 3,
+          "correct3": 7,
+          "coverage": 0.6875,
+          "coverage3": 0.4375,
+          "macro_coverage": 0.708333,
+          "precision": 0.366667,
+          "precision3": 0.388889,
+          "reachable": 16,
+          "reachable_coverage": 0.6875,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.388889,
+          "targets": 16
+        },
+        "sparse_bge": {
+          "accuracy1": 0.5,
+          "all_reachable": 4,
+          "any": 5,
+          "cases": 6,
+          "complete": 4,
+          "correct": 11,
+          "correct1": 3,
+          "correct3": 9,
+          "coverage": 0.6875,
+          "coverage3": 0.5625,
+          "macro_coverage": 0.708333,
+          "precision": 0.366667,
+          "precision3": 0.5,
+          "reachable": 16,
+          "reachable_coverage": 0.6875,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.5,
+          "targets": 16
+        }
+      },
+      "pools": {
+        "bm25": 15,
+        "dense": 14,
+        "dense_extra": 1,
+        "new_dense_only_visible": 0,
+        "rrf": 16
+      },
+      "unmatched": [],
+      "visible": {
+        "effects": {
+          "bge_with_vector": {
+            "correct": {
+              "loss": 2,
+              "net": -3,
+              "tie": 4,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          },
+          "bge_without_vector": {
+            "correct": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          },
+          "vector_with_bge": {
+            "correct": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          },
+          "vector_without_bge": {
+            "correct": {
+              "loss": 0,
+              "net": 2,
+              "tie": 5,
+              "win": 1
+            },
+            "correct1": {
+              "loss": 1,
+              "net": 0,
+              "tie": 4,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          }
+        },
+        "rrf": {
+          "accuracy1": 0.666667,
+          "all_reachable": 4,
+          "any": 5,
+          "cases": 6,
+          "complete": 4,
+          "correct": 13,
+          "correct1": 4,
+          "correct3": 9,
+          "coverage": 0.8125,
+          "coverage3": 0.5625,
+          "macro_coverage": 0.791667,
+          "precision": 0.361111,
+          "precision3": 0.5,
+          "reachable": 16,
+          "reachable_coverage": 0.8125,
+          "returned": 36,
+          "returned3": 18,
+          "returned_precision3": 0.5,
+          "targets": 16
+        },
+        "rrf_bge": {
+          "accuracy1": 0.833333,
+          "all_reachable": 3,
+          "any": 5,
+          "cases": 6,
+          "complete": 3,
+          "correct": 10,
+          "correct1": 5,
+          "correct3": 9,
+          "coverage": 0.625,
+          "coverage3": 0.5625,
+          "macro_coverage": 0.652778,
+          "precision": 0.277778,
+          "precision3": 0.5,
+          "reachable": 16,
+          "reachable_coverage": 0.625,
+          "returned": 36,
+          "returned3": 18,
+          "returned_precision3": 0.5,
+          "targets": 16
+        },
+        "sparse": {
+          "accuracy1": 0.666667,
+          "all_reachable": 4,
+          "any": 5,
+          "cases": 6,
+          "complete": 4,
+          "correct": 11,
+          "correct1": 4,
+          "correct3": 9,
+          "coverage": 0.6875,
+          "coverage3": 0.5625,
+          "macro_coverage": 0.708333,
+          "precision": 0.305556,
+          "precision3": 0.5,
+          "reachable": 16,
+          "reachable_coverage": 0.6875,
+          "returned": 36,
+          "returned3": 18,
+          "returned_precision3": 0.5,
+          "targets": 16
+        },
+        "sparse_bge": {
+          "accuracy1": 0.833333,
+          "all_reachable": 4,
+          "any": 5,
+          "cases": 6,
+          "complete": 4,
+          "correct": 11,
+          "correct1": 5,
+          "correct3": 9,
+          "coverage": 0.6875,
+          "coverage3": 0.5625,
+          "macro_coverage": 0.708333,
+          "precision": 0.305556,
+          "precision3": 0.5,
+          "reachable": 16,
+          "reachable_coverage": 0.6875,
+          "returned": 36,
+          "returned3": 18,
+          "returned_precision3": 0.5,
+          "targets": 16
+        }
+      }
+    },
+    "pytest": {
+      "atlas-required": {
+        "accuracy1": 0.666667,
+        "all_reachable": 4,
+        "any": 6,
+        "cases": 6,
+        "complete": 3,
+        "correct": 12,
+        "correct1": 4,
+        "correct3": 7,
+        "coverage": 0.631579,
+        "coverage3": 0.368421,
+        "json_bytes": {
+          "median": 1925.5,
+          "n": 6,
+          "p95": 2306,
+          "total": 9552
+        },
+        "latency": {
+          "direct_ms": {
+            "median": 28091.645,
+            "n": 1,
+            "p95": 28091.645,
+            "total": 28091.645
+          },
+          "first_call_ms": {
+            "median": 20923.471,
+            "n": 1,
+            "p95": 20923.471,
+            "total": 20923.471
+          },
+          "primary_ms": {
+            "median": 2700.092,
+            "n": 6,
+            "p95": 20923.471,
+            "total": 35278.825
+          },
+          "repeat_client_ms": {
+            "median": 2557.774,
+            "n": 6,
+            "p95": 2824.127,
+            "total": 15556.529
+          },
+          "repeat_history_files": {
+            "median": 65.0,
+            "n": 6,
+            "p95": 65,
+            "total": 390
+          },
+          "repeat_ms": {
+            "median": 2599.099,
+            "n": 6,
+            "p95": 2876.828,
+            "total": 15825.311
+          },
+          "repeat_reuse": {
+            "embedding_reused": 6,
+            "reranker_reused": 6,
+            "reused_worker": 6
+          },
+          "repeat_server_ms": {
+            "median": 2551.5,
+            "n": 6,
+            "p95": 2809,
+            "total": 15510
+          },
+          "repeat_worker_ms": {
+            "embedding_load_ms": {
+              "median": 281.5,
+              "n": 6,
+              "p95": 288,
+              "total": 1675
+            },
+            "parents_ms": {
+              "median": 22.5,
+              "n": 6,
+              "p95": 24,
+              "total": 133
+            },
+            "ranking_ms": {
+              "median": 996.0,
+              "n": 6,
+              "p95": 1041,
+              "total": 6012
+            },
+            "reranker_load_ms": {
+              "median": 274.5,
+              "n": 6,
+              "p95": 280,
+              "total": 1637
+            },
+            "search_ms": {
+              "median": 633.5,
+              "n": 6,
+              "p95": 796,
+              "total": 3966
+            },
+            "total_ms": {
+              "median": 2169.0,
+              "n": 6,
+              "p95": 2375,
+              "total": 13220
+            },
+            "worker_ms": {
+              "median": 2160.0,
+              "n": 6,
+              "p95": 2365,
+              "total": 13173
+            }
+          },
+          "startup_ms": {
+            "median": 306.022,
+            "n": 1,
+            "p95": 306.022,
+            "total": 306.022
+          },
+          "unstable": 0
+        },
+        "macro_coverage": 0.729167,
+        "precision": 0.375,
+        "precision3": 0.388889,
+        "prompt_bytes": {
+          "median": 2241.5,
+          "n": 6,
+          "p95": 2622,
+          "total": 11276
+        },
+        "reachable": 14,
+        "reachable_coverage": 0.857143,
+        "returned": 32,
+        "returned3": 17,
+        "returned_precision3": 0.411765,
+        "targets": 19
+      },
+      "lexical": {
+        "accuracy1": 0.666667,
+        "all_reachable": 2,
+        "any": 6,
+        "cases": 6,
+        "complete": 1,
+        "correct": 10,
+        "correct1": 4,
+        "correct3": 7,
+        "coverage": 0.526316,
+        "coverage3": 0.368421,
+        "json_bytes": {
+          "median": 1902.5,
+          "n": 6,
+          "p95": 1991,
+          "total": 8987
+        },
+        "latency": {
+          "direct_ms": {
+            "median": 894.371,
+            "n": 1,
+            "p95": 894.371,
+            "total": 894.371
+          },
+          "first_call_ms": {
+            "median": 460.393,
+            "n": 1,
+            "p95": 460.393,
+            "total": 460.393
+          },
+          "primary_ms": {
+            "median": 428.55,
+            "n": 6,
+            "p95": 1267.671,
+            "total": 3345.957
+          },
+          "repeat_client_ms": {
+            "median": 359.132,
+            "n": 6,
+            "p95": 372.21,
+            "total": 2130.794
+          },
+          "repeat_history_files": {
+            "median": 65.0,
+            "n": 6,
+            "p95": 65,
+            "total": 390
+          },
+          "repeat_ms": {
+            "median": 399.372,
+            "n": 6,
+            "p95": 410.378,
+            "total": 2384.955
+          },
+          "repeat_reuse": null,
+          "repeat_server_ms": {
+            "median": 353.0,
+            "n": 6,
+            "p95": 366,
+            "total": 2095
+          },
+          "repeat_worker_ms": null,
+          "startup_ms": {
+            "median": 309.776,
+            "n": 1,
+            "p95": 309.776,
+            "total": 309.776
+          },
+          "unstable": 0
+        },
+        "macro_coverage": 0.5625,
+        "precision": 0.3125,
+        "precision3": 0.388889,
+        "prompt_bytes": {
+          "median": 2218.5,
+          "n": 6,
+          "p95": 2307,
+          "total": 10711
+        },
+        "reachable": 14,
+        "reachable_coverage": 0.714286,
+        "returned": 32,
+        "returned3": 17,
+        "returned_precision3": 0.411765,
+        "targets": 19
+      },
+      "paired": {
+        "correct": {
+          "loss": 0,
+          "net": 2,
+          "tie": 4,
+          "win": 2
+        },
+        "correct1": {
+          "loss": 0,
+          "net": 0,
+          "tie": 6,
+          "win": 0
+        },
+        "correct3": {
+          "loss": 0,
+          "net": 0,
+          "tie": 6,
+          "win": 0
+        },
+        "gained": 2,
+        "lost": 0
+      },
+      "parents": {
+        "effects": {
+          "bge_with_vector": {
+            "correct": {
+              "loss": 1,
+              "net": 2,
+              "tie": 2,
+              "win": 3
+            },
+            "correct1": {
+              "loss": 1,
+              "net": 0,
+              "tie": 4,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 4,
+              "tie": 2,
+              "win": 4
+            }
+          },
+          "bge_without_vector": {
+            "correct": {
+              "loss": 0,
+              "net": 3,
+              "tie": 3,
+              "win": 3
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 3,
+              "tie": 3,
+              "win": 3
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 6,
+              "tie": 1,
+              "win": 5
+            }
+          },
+          "vector_with_bge": {
+            "correct": {
+              "loss": 0,
+              "net": 2,
+              "tie": 4,
+              "win": 2
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 2,
+              "tie": 4,
+              "win": 2
+            }
+          },
+          "vector_without_bge": {
+            "correct": {
+              "loss": 0,
+              "net": 3,
+              "tie": 4,
+              "win": 2
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 3,
+              "tie": 3,
+              "win": 3
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 4,
+              "tie": 2,
+              "win": 4
+            }
+          }
+        },
+        "rrf": {
+          "accuracy1": 0.666667,
+          "all_reachable": 1,
+          "any": 5,
+          "cases": 6,
+          "complete": 1,
+          "correct": 8,
+          "correct1": 4,
+          "correct3": 6,
+          "coverage": 0.421053,
+          "coverage3": 0.315789,
+          "macro_coverage": 0.458333,
+          "precision": 0.266667,
+          "precision3": 0.333333,
+          "reachable": 14,
+          "reachable_coverage": 0.571429,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.333333,
+          "targets": 19
+        },
+        "rrf_bge": {
+          "accuracy1": 0.666667,
+          "all_reachable": 3,
+          "any": 6,
+          "cases": 6,
+          "complete": 3,
+          "correct": 10,
+          "correct1": 4,
+          "correct3": 10,
+          "coverage": 0.526316,
+          "coverage3": 0.526316,
+          "macro_coverage": 0.6875,
+          "precision": 0.333333,
+          "precision3": 0.555556,
+          "reachable": 14,
+          "reachable_coverage": 0.714286,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.555556,
+          "targets": 19
+        },
+        "sparse": {
+          "accuracy1": 0.166667,
+          "all_reachable": 0,
+          "any": 4,
+          "cases": 6,
+          "complete": 0,
+          "correct": 5,
+          "correct1": 1,
+          "correct3": 2,
+          "coverage": 0.263158,
+          "coverage3": 0.105263,
+          "macro_coverage": 0.361111,
+          "precision": 0.166667,
+          "precision3": 0.111111,
+          "reachable": 14,
+          "reachable_coverage": 0.357143,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.111111,
+          "targets": 19
+        },
+        "sparse_bge": {
+          "accuracy1": 0.666667,
+          "all_reachable": 1,
+          "any": 6,
+          "cases": 6,
+          "complete": 1,
+          "correct": 8,
+          "correct1": 4,
+          "correct3": 8,
+          "coverage": 0.421053,
+          "coverage3": 0.421053,
+          "macro_coverage": 0.520833,
+          "precision": 0.266667,
+          "precision3": 0.444444,
+          "reachable": 14,
+          "reachable_coverage": 0.571429,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.444444,
+          "targets": 19
+        }
+      },
+      "pools": {
+        "bm25": 10,
+        "dense": 11,
+        "dense_extra": 2,
+        "new_dense_only_visible": 2,
+        "rrf": 12
+      },
+      "unmatched": [],
+      "visible": {
+        "effects": {
+          "bge_with_vector": {
+            "correct": {
+              "loss": 0,
+              "net": 2,
+              "tie": 4,
+              "win": 2
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          },
+          "bge_without_vector": {
+            "correct": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          },
+          "vector_with_bge": {
+            "correct": {
+              "loss": 0,
+              "net": 3,
+              "tie": 3,
+              "win": 3
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          },
+          "vector_without_bge": {
+            "correct": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          }
+        },
+        "rrf": {
+          "accuracy1": 0.666667,
+          "all_reachable": 2,
+          "any": 6,
+          "cases": 6,
+          "complete": 1,
+          "correct": 10,
+          "correct1": 4,
+          "correct3": 7,
+          "coverage": 0.526316,
+          "coverage3": 0.368421,
+          "macro_coverage": 0.5625,
+          "precision": 0.3125,
+          "precision3": 0.388889,
+          "reachable": 14,
+          "reachable_coverage": 0.714286,
+          "returned": 32,
+          "returned3": 17,
+          "returned_precision3": 0.411765,
+          "targets": 19
+        },
+        "rrf_bge": {
+          "accuracy1": 0.666667,
+          "all_reachable": 4,
+          "any": 6,
+          "cases": 6,
+          "complete": 3,
+          "correct": 12,
+          "correct1": 4,
+          "correct3": 7,
+          "coverage": 0.631579,
+          "coverage3": 0.368421,
+          "macro_coverage": 0.729167,
+          "precision": 0.375,
+          "precision3": 0.388889,
+          "reachable": 14,
+          "reachable_coverage": 0.857143,
+          "returned": 32,
+          "returned3": 17,
+          "returned_precision3": 0.411765,
+          "targets": 19
+        },
+        "sparse": {
+          "accuracy1": 0.5,
+          "all_reachable": 2,
+          "any": 6,
+          "cases": 6,
+          "complete": 1,
+          "correct": 10,
+          "correct1": 3,
+          "correct3": 7,
+          "coverage": 0.526316,
+          "coverage3": 0.368421,
+          "macro_coverage": 0.5625,
+          "precision": 0.3125,
+          "precision3": 0.388889,
+          "reachable": 14,
+          "reachable_coverage": 0.714286,
+          "returned": 32,
+          "returned3": 17,
+          "returned_precision3": 0.411765,
+          "targets": 19
+        },
+        "sparse_bge": {
+          "accuracy1": 0.666667,
+          "all_reachable": 1,
+          "any": 6,
+          "cases": 6,
+          "complete": 1,
+          "correct": 9,
+          "correct1": 4,
+          "correct3": 7,
+          "coverage": 0.473684,
+          "coverage3": 0.368421,
+          "macro_coverage": 0.541667,
+          "precision": 0.28125,
+          "precision3": 0.388889,
+          "reachable": 14,
+          "reachable_coverage": 0.642857,
+          "returned": 32,
+          "returned3": 17,
+          "returned_precision3": 0.411765,
+          "targets": 19
+        }
+      }
+    },
+    "sklearn": {
+      "atlas-required": {
+        "accuracy1": 0.833333,
+        "all_reachable": 2,
+        "any": 6,
+        "cases": 6,
+        "complete": 1,
+        "correct": 8,
+        "correct1": 5,
+        "correct3": 6,
+        "coverage": 0.615385,
+        "coverage3": 0.461538,
+        "json_bytes": {
+          "median": 2024.0,
+          "n": 6,
+          "p95": 2595,
+          "total": 12613
+        },
+        "latency": {
+          "direct_ms": {
+            "median": 28372.897,
+            "n": 1,
+            "p95": 28372.897,
+            "total": 28372.897
+          },
+          "first_call_ms": {
+            "median": 28140.775,
+            "n": 1,
+            "p95": 28140.775,
+            "total": 28140.775
+          },
+          "primary_ms": {
+            "median": 4010.977,
+            "n": 6,
+            "p95": 28140.775,
+            "total": 47799.903
+          },
+          "repeat_client_ms": {
+            "median": 4804.938,
+            "n": 6,
+            "p95": 7706.364,
+            "total": 30790.607
+          },
+          "repeat_history_files": {
+            "median": 290.0,
+            "n": 6,
+            "p95": 290,
+            "total": 1740
+          },
+          "repeat_ms": {
+            "median": 4887.833,
+            "n": 6,
+            "p95": 7792.312,
+            "total": 31300.572
+          },
+          "repeat_reuse": {
+            "embedding_reused": 6,
+            "reranker_reused": 6,
+            "reused_worker": 6
+          },
+          "repeat_server_ms": {
+            "median": 4695.5,
+            "n": 6,
+            "p95": 7623,
+            "total": 30215
+          },
+          "repeat_worker_ms": {
+            "embedding_load_ms": {
+              "median": 390.0,
+              "n": 6,
+              "p95": 765,
+              "total": 2701
+            },
+            "parents_ms": {
+              "median": 35.0,
+              "n": 6,
+              "p95": 46,
+              "total": 197
+            },
+            "ranking_ms": {
+              "median": 1131.5,
+              "n": 6,
+              "p95": 1376,
+              "total": 6955
+            },
+            "reranker_load_ms": {
+              "median": 302.5,
+              "n": 6,
+              "p95": 388,
+              "total": 1880
+            },
+            "search_ms": {
+              "median": 1641.0,
+              "n": 6,
+              "p95": 2121,
+              "total": 9751
+            },
+            "total_ms": {
+              "median": 3586.0,
+              "n": 6,
+              "p95": 4773,
+              "total": 21684
+            },
+            "worker_ms": {
+              "median": 3557.0,
+              "n": 6,
+              "p95": 4683,
+              "total": 21463
+            }
+          },
+          "startup_ms": {
+            "median": 295.81,
+            "n": 1,
+            "p95": 295.81,
+            "total": 295.81
+          },
+          "unstable": 0
+        },
+        "macro_coverage": 0.611111,
+        "precision": 0.222222,
+        "precision3": 0.333333,
+        "prompt_bytes": {
+          "median": 2340.0,
+          "n": 6,
+          "p95": 2911,
+          "total": 14509
+        },
+        "reachable": 12,
+        "reachable_coverage": 0.666667,
+        "returned": 36,
+        "returned3": 18,
+        "returned_precision3": 0.333333,
+        "targets": 13
+      },
+      "lexical": {
+        "accuracy1": 0.833333,
+        "all_reachable": 2,
+        "any": 6,
+        "cases": 6,
+        "complete": 1,
+        "correct": 8,
+        "correct1": 5,
+        "correct3": 6,
+        "coverage": 0.615385,
+        "coverage3": 0.461538,
+        "json_bytes": {
+          "median": 2103.5,
+          "n": 6,
+          "p95": 2571,
+          "total": 12465
+        },
+        "latency": {
+          "direct_ms": {
+            "median": 1160.32,
+            "n": 1,
+            "p95": 1160.32,
+            "total": 1160.32
+          },
+          "first_call_ms": {
+            "median": 839.612,
+            "n": 1,
+            "p95": 839.612,
+            "total": 839.612
+          },
+          "primary_ms": {
+            "median": 828.119,
+            "n": 6,
+            "p95": 1794.88,
+            "total": 6235.88
+          },
+          "repeat_client_ms": {
+            "median": 761.632,
+            "n": 6,
+            "p95": 1094.333,
+            "total": 4965.359
+          },
+          "repeat_history_files": {
+            "median": 290.0,
+            "n": 6,
+            "p95": 290,
+            "total": 1740
+          },
+          "repeat_ms": {
+            "median": 819.027,
+            "n": 6,
+            "p95": 1240.52,
+            "total": 5432.913
+          },
+          "repeat_reuse": null,
+          "repeat_server_ms": {
+            "median": 754.5,
+            "n": 6,
+            "p95": 999,
+            "total": 4836
+          },
+          "repeat_worker_ms": null,
+          "startup_ms": {
+            "median": 489.195,
+            "n": 1,
+            "p95": 489.195,
+            "total": 489.195
+          },
+          "unstable": 0
+        },
+        "macro_coverage": 0.611111,
+        "precision": 0.222222,
+        "precision3": 0.333333,
+        "prompt_bytes": {
+          "median": 2419.5,
+          "n": 6,
+          "p95": 2887,
+          "total": 14361
+        },
+        "reachable": 12,
+        "reachable_coverage": 0.666667,
+        "returned": 36,
+        "returned3": 18,
+        "returned_precision3": 0.333333,
+        "targets": 13
+      },
+      "paired": {
+        "correct": {
+          "loss": 0,
+          "net": 0,
+          "tie": 6,
+          "win": 0
+        },
+        "correct1": {
+          "loss": 0,
+          "net": 0,
+          "tie": 6,
+          "win": 0
+        },
+        "correct3": {
+          "loss": 0,
+          "net": 0,
+          "tie": 6,
+          "win": 0
+        },
+        "gained": 0,
+        "lost": 0
+      },
+      "parents": {
+        "effects": {
+          "bge_with_vector": {
+            "correct": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 4,
+              "net": -4,
+              "tie": 2,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 1,
+              "net": 1,
+              "tie": 3,
+              "win": 2
+            }
+          },
+          "bge_without_vector": {
+            "correct": {
+              "loss": 2,
+              "net": -1,
+              "tie": 3,
+              "win": 1
+            },
+            "correct1": {
+              "loss": 4,
+              "net": -3,
+              "tie": 1,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            }
+          },
+          "vector_with_bge": {
+            "correct": {
+              "loss": 2,
+              "net": -1,
+              "tie": 3,
+              "win": 1
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 1,
+              "net": 0,
+              "tie": 4,
+              "win": 1
+            }
+          },
+          "vector_without_bge": {
+            "correct": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 1,
+              "tie": 5,
+              "win": 1
+            },
+            "correct3": {
+              "loss": 2,
+              "net": -2,
+              "tie": 4,
+              "win": 0
+            }
+          }
+        },
+        "rrf": {
+          "accuracy1": 1.0,
+          "all_reachable": 3,
+          "any": 6,
+          "cases": 6,
+          "complete": 2,
+          "correct": 9,
+          "correct1": 6,
+          "correct3": 6,
+          "coverage": 0.692308,
+          "coverage3": 0.461538,
+          "macro_coverage": 0.666667,
+          "precision": 0.3,
+          "precision3": 0.333333,
+          "reachable": 12,
+          "reachable_coverage": 0.75,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.333333,
+          "targets": 13
+        },
+        "rrf_bge": {
+          "accuracy1": 0.333333,
+          "all_reachable": 3,
+          "any": 5,
+          "cases": 6,
+          "complete": 2,
+          "correct": 8,
+          "correct1": 2,
+          "correct3": 7,
+          "coverage": 0.615385,
+          "coverage3": 0.538462,
+          "macro_coverage": 0.583333,
+          "precision": 0.266667,
+          "precision3": 0.388889,
+          "reachable": 12,
+          "reachable_coverage": 0.666667,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.388889,
+          "targets": 13
+        },
+        "sparse": {
+          "accuracy1": 0.833333,
+          "all_reachable": 4,
+          "any": 6,
+          "cases": 6,
+          "complete": 3,
+          "correct": 10,
+          "correct1": 5,
+          "correct3": 8,
+          "coverage": 0.769231,
+          "coverage3": 0.615385,
+          "macro_coverage": 0.75,
+          "precision": 0.333333,
+          "precision3": 0.444444,
+          "reachable": 12,
+          "reachable_coverage": 0.833333,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.444444,
+          "targets": 13
+        },
+        "sparse_bge": {
+          "accuracy1": 0.333333,
+          "all_reachable": 3,
+          "any": 5,
+          "cases": 6,
+          "complete": 3,
+          "correct": 9,
+          "correct1": 2,
+          "correct3": 7,
+          "coverage": 0.692308,
+          "coverage3": 0.538462,
+          "macro_coverage": 0.666667,
+          "precision": 0.3,
+          "precision3": 0.388889,
+          "reachable": 12,
+          "reachable_coverage": 0.75,
+          "returned": 30,
+          "returned3": 18,
+          "returned_precision3": 0.388889,
+          "targets": 13
+        }
+      },
+      "pools": {
+        "bm25": 11,
+        "dense": 9,
+        "dense_extra": 0,
+        "new_dense_only_visible": 0,
+        "rrf": 10
+      },
+      "unmatched": [],
+      "visible": {
+        "effects": {
+          "bge_with_vector": {
+            "correct": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 1,
+              "net": 0,
+              "tie": 4,
+              "win": 1
+            }
+          },
+          "bge_without_vector": {
+            "correct": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            }
+          },
+          "vector_with_bge": {
+            "correct": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            }
+          },
+          "vector_without_bge": {
+            "correct": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            },
+            "correct1": {
+              "loss": 0,
+              "net": 0,
+              "tie": 6,
+              "win": 0
+            },
+            "correct3": {
+              "loss": 1,
+              "net": -1,
+              "tie": 5,
+              "win": 0
+            }
+          }
+        },
+        "rrf": {
+          "accuracy1": 0.833333,
+          "all_reachable": 2,
+          "any": 6,
+          "cases": 6,
+          "complete": 1,
+          "correct": 8,
+          "correct1": 5,
+          "correct3": 6,
+          "coverage": 0.615385,
+          "coverage3": 0.461538,
+          "macro_coverage": 0.611111,
+          "precision": 0.222222,
+          "precision3": 0.333333,
+          "reachable": 12,
+          "reachable_coverage": 0.666667,
+          "returned": 36,
+          "returned3": 18,
+          "returned_precision3": 0.333333,
+          "targets": 13
+        },
+        "rrf_bge": {
+          "accuracy1": 0.833333,
+          "all_reachable": 2,
+          "any": 6,
+          "cases": 6,
+          "complete": 1,
+          "correct": 8,
+          "correct1": 5,
+          "correct3": 6,
+          "coverage": 0.615385,
+          "coverage3": 0.461538,
+          "macro_coverage": 0.611111,
+          "precision": 0.222222,
+          "precision3": 0.333333,
+          "reachable": 12,
+          "reachable_coverage": 0.666667,
+          "returned": 36,
+          "returned3": 18,
+          "returned_precision3": 0.333333,
+          "targets": 13
+        },
+        "sparse": {
+          "accuracy1": 0.833333,
+          "all_reachable": 3,
+          "any": 6,
+          "cases": 6,
+          "complete": 2,
+          "correct": 9,
+          "correct1": 5,
+          "correct3": 7,
+          "coverage": 0.692308,
+          "coverage3": 0.538462,
+          "macro_coverage": 0.694444,
+          "precision": 0.25,
+          "precision3": 0.388889,
+          "reachable": 12,
+          "reachable_coverage": 0.75,
+          "returned": 36,
+          "returned3": 18,
+          "returned_precision3": 0.388889,
+          "targets": 13
+        },
+        "sparse_bge": {
+          "accuracy1": 0.833333,
+          "all_reachable": 2,
+          "any": 6,
+          "cases": 6,
+          "complete": 1,
+          "correct": 8,
+          "correct1": 5,
+          "correct3": 6,
+          "coverage": 0.615385,
+          "coverage3": 0.461538,
+          "macro_coverage": 0.611111,
+          "precision": 0.222222,
+          "precision3": 0.333333,
+          "reachable": 12,
+          "reachable_coverage": 0.666667,
+          "returned": 36,
+          "returned3": 18,
+          "returned_precision3": 0.333333,
+          "targets": 13
+        }
+      }
+    }
+  }
+}

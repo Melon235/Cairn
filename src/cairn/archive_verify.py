@@ -14,8 +14,9 @@ from .errors import require
 from .git import ancestor
 from .history import BAD, History, create_bundle, inspect_bundle, unpack
 from .models import MANDATORY, MemoryRecord, Source, WorkspaceBinding
+from .pages import parse_page
 from .safety import canonical, digest, scan
-from .store import Store, check_name
+from .store import Store, check_name, is_binding_path, is_wiki_path
 from .views import Files, Records, all_views, fingerprint, list_proposals, receipts
 
 
@@ -37,7 +38,7 @@ def _description(
     for name, data in files.items():
         check_name(name)
         scan(data)
-        if name.endswith("/binding.json"):
+        if is_binding_path(name):
             ws = WorkspaceBinding.model_validate_json(data)
             require(name == binding_name(ws.workspace_id), BAD)
             bindings[ws.workspace_id] = ws
@@ -97,6 +98,8 @@ def _payload(
     payload = {f"snapshot/{name}": data for name, data in files.items()}
     payload["source.bundle"] = bundle
     payload["evidence/sources.json"] = canonical([s.model_dump(mode="json") for s in refs])
+    # Keep the original manifest byte-for-byte verifiable for pre-Wiki cutoffs.
+    has_pages = any(is_wiki_path(name) for name in files)
     manifest = ArchiveManifest(
         **pin.model_dump(),
         archive_id=pin.identifier,
@@ -113,7 +116,7 @@ def _payload(
             if software is None
             else software["atlasrag_supported_commit"],
             "archive_format": "1",
-            "source_schema": "1",
+            "source_schema": "2" if has_pages else "1",
         },
         coverage={
             "canonical_records": "full",
@@ -121,7 +124,8 @@ def _payload(
             "proposals": "full",
             "receipts": "full",
             "history": "all ancestors",
-            "wiki": "omitted, derived",
+            "wiki": "full, versioned pages" if has_pages else "omitted, derived",
+            **({"generated_navigation": "omitted, derived"} if has_pages else {}),
             "search_index": "omitted, rebuild required",
             "external_repositories": "excluded",
         },
@@ -207,6 +211,20 @@ def _project(
         )
     }
     require(actual_recs == recs and len(recs) == manifest.closure_count, BAD)
+    pages = {}
+    for name, data in files.items():
+        if is_wiki_path(name):
+            head = parse_page(name, data, manifest.project_id).latest
+            pages[head.workspace_id, head.page_id] = (head.page_version, data)
+    projected_pages = {
+        (workspace, page_id): (version, canonical(raw))
+        for workspace, page_id, version, raw in conn.execute(
+            "SELECT workspace_id,page_id,latest_page_version,page_state "
+            "FROM cairn_v1.wiki_pages WHERE store_id=%s",
+            (sid,),
+        )
+    }
+    require(projected_pages == pages, BAD)
     return Verification(
         archive_id=manifest.archive_id,
         cutoff_memory_revision=revision,
@@ -222,6 +240,7 @@ def _project(
         golden_queries=golden,
         edges_sha256=digest(edges),
         receipts_sha256=digest(recs),
+        wiki_pages=len(pages) or None,
     )
 
 

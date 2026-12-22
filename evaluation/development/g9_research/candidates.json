@@ -1,0 +1,251 @@
+[
+  {
+    "id": "D01",
+    "start": "c56aea887836e553db3c61e0b4ee0a78d9a61df1",
+    "reference": "9167ec636d83cc1a47b3f648b1f3d84bc841002f",
+    "history": "53cc185aa7d8ca171abd5cf204c83bd837888616",
+    "history_file": "tests/contract/test_requests_and_retrieval.py",
+    "history_blob": "ad861debaa3b95527afe6a4d4f166c65c1514879",
+    "selectors": {
+      "tests/contract/test_request_hashing.py": [
+        "test_request_query_rejects_unicode_surrogates_at_model_boundary",
+        "test_request_filter_text_rejects_unicode_surrogates",
+        "test_request_filter_rejects_a_realistic_surrogateescaped_path",
+        "test_canonical_hash_rejects_surrogates_with_clear_value_error",
+        "test_request_hash_allows_valid_non_ascii_and_emoji",
+        "test_request_hash_preserves_validated_raw_query_text",
+        "test_request_hash_excludes_session_id"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/_canonical.py",
+      "src/atlasrag/domain/requests.py"
+    ]
+  },
+  {
+    "id": "D02",
+    "start": "60e36e30052e579d6cfccb4973a9dc323f57ee81",
+    "reference": "064f1636f678be54d4a504b730d485c39d26d560",
+    "history": "3a28dc71c0dd64a1ec42df14e22f08f0f0bff489",
+    "history_file": "tests/stage3/test_mineru_adapter.py",
+    "history_blob": "d839f5ef9a7eba4e13bc87325a166b0b44164db7",
+    "selectors": {
+      "tests/stage3/test_docling_adapter.py": [
+        "test_unexpected_provider_error_is_safe_and_cancellation_propagates",
+        "test_unexpected_iteration_value_error_is_safely_normalized",
+        "test_documented_runtime_failures_are_normalized"
+      ],
+      "tests/stage3/test_mineru_adapter.py": [
+        "test_unknown_provider_errors_are_safe_and_cancellation_propagates",
+        "test_malformed_provider_error_codes_are_safely_normalized",
+        "test_to_dict_failures_are_safely_normalized",
+        "test_documented_mineru_timeout_is_normalized"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/providers/parsing/docling.py",
+      "src/atlasrag/providers/parsing/mineru.py"
+    ]
+  },
+  {
+    "id": "D03",
+    "start": "31ed1907300b99ac9dfb8f7cbe0e19e08575c11e",
+    "reference": "7399a702b81c4b27e0b6072bad8f3aed0cea91ae",
+    "history": "dbfe03858672773b8c072627a2db520fe530c7d5",
+    "history_file": "tests/stage8/test_boundary_cache.py",
+    "history_blob": "f58716f959cbaa2da3f90524eea11ad98addd5bf",
+    "selectors": {
+      "tests/stage8/test_boundary_cache.py": [
+        "test_common_chinese_temporal_queries_bypass_lookup_and_store",
+        "test_time_sensitive_lookup_bypasses_redis",
+        "test_cache_hit_and_store"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/services/cache/policy.py"
+    ]
+  },
+  {
+    "id": "D04",
+    "start": "674a4888cb076ee762100c83c62a79345078e666",
+    "reference": "b9f57686a67c4927923176da02f9b602f0511f5f",
+    "history": "a0b42351d3649d78b46afaa494e0cccbdc6f3c91",
+    "history_file": "benchmarks/metrics/retrieval.py",
+    "history_blob": "dc5ec8286091a6cbf7f9774efdb6738e34610680",
+    "selectors": {
+      "tests/stage9/test_g9_diagnostic.py": [
+        "test_stage_metrics_in_report"
+      ]
+    },
+    "reference_files": [
+      "benchmarks/diagnostic_retrieval.py"
+    ]
+  },
+  {
+    "id": "X01",
+    "start": "1742b5a5e2ce070cc5b0b976a96937485ed0021f",
+    "reference": "5602963ba1c6d4caf5934a9c6f5ee0b4e127bc91",
+    "history": "dbfe03858672773b8c072627a2db520fe530c7d5",
+    "history_file": "tests/stage8/test_query_routing.py",
+    "history_blob": "0d2de013b6c5ab0a0fd5ffa4b5a770d43c2896d9",
+    "selectors": {
+      "tests/stage8/test_cache_provenance.py": [
+        "test_web_invoked_with_local_only_citation_is_not_cached",
+        "test_local_success_without_web_is_cached_and_second_run_hits",
+        "test_web_empty_or_unavailable_still_records_invocation",
+        "test_direct_graph_without_provenance_skips_cache_write",
+        "test_concurrent_retrievals_do_not_share_provenance",
+        "test_disabled_cache_skips_reads_even_with_existing_entry"
+      ],
+      "tests/stage8/test_query_routing.py": [
+        "test_query_construction_preserves_raw_query_filters_and_terms"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/graphs/rag_core/subgraph.py",
+      "src/atlasrag/graphs/retrieval/graph.py",
+      "src/atlasrag/services/cache/policy.py",
+      "src/atlasrag/services/cache/session.py"
+    ]
+  },
+  {
+    "id": "X02",
+    "start": "83799bd4c113c2139875bb3b2c64a9cecbb6ff7f",
+    "reference": "36d1f0f45481a05ef2d6a8711ba21fd3ff29257e",
+    "history": "a0b42351d3649d78b46afaa494e0cccbdc6f3c91",
+    "history_file": "tests/stage9/test_snapshot_adapter.py",
+    "history_blob": "18a420edb6fa6fd064bc4434fca8b6b55a2b589f",
+    "selectors": {
+      "tests/stage9/test_g9_partition.py": [
+        "test_advertised_negative_only_requires_evidence",
+        "test_counts_unique_referenced_documents",
+        "test_stable_full_corpus_counts",
+        "test_reject_bad_qrel_mapping"
+      ]
+    },
+    "reference_files": [
+      "benchmarks/contracts/models.py",
+      "benchmarks/datasets/open_ragbench.py",
+      "benchmarks/snapshots/manifest.py"
+    ]
+  },
+  {
+    "id": "R01",
+    "start": "10a4217aac6e867284a09d3d5ce89025991386e3",
+    "reference": "3e77caba1203ddfca5efdd8bfc172ec194e36bb8",
+    "history": "dc15c5c5c225d18c4f787c9e80574b9b18436fdb",
+    "history_file": "tests/contract/test_evidence_contracts.py",
+    "history_blob": "92d2c51b76df9d6d518c668ebafc0d51d3b838c8",
+    "selectors": {
+      "tests/contract/test_nested_model_revalidation.py": [
+        "test_answer_containers_reject_constructed_wrapper_with_web_id",
+        "test_answer_containers_reject_constructed_wrapper_with_web_evidence",
+        "test_final_response_rejects_constructed_local_citation_with_web_id",
+        "test_final_response_rejects_relaxed_local_citation_subclass",
+        "test_rag_core_result_rejects_constructed_blank_final_response",
+        "test_valid_nested_models_retain_semantic_json_roundtrip"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/domain/base.py"
+    ]
+  },
+  {
+    "id": "R02",
+    "start": "b27f3e0c6e72a67841cd66f98aae2c13a218e7af",
+    "reference": "5bbd88f2fa3a3e78d7c8969392456c8506fb1538",
+    "history": "11eeaf088b905ef3dc9820e07eae0c976e3346da",
+    "history_file": "tests/stage4/test_contracts.py",
+    "history_blob": "2188eada0ff4baa9cc1d410d9fba50a162fcc5bb",
+    "selectors": {
+      "tests/stage4/test_contracts.py": [
+        "test_record_rejects_nul_in_index_text_and_file_name",
+        "test_record_rejects_unicode_surrogates",
+        "test_record_file_name_enforces_the_milvus_byte_capacity",
+        "test_representation_rejects_nul_and_surrogates",
+        "test_index_text_preserves_nonempty_whitespace_and_unicode",
+        "test_direct_text_contracts_enforce_utf8_capacity"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/domain/indexing/models.py"
+    ]
+  },
+  {
+    "id": "H01",
+    "start": "95f1cea07cce84d775ba7707fffa0f4dd2e5aeb4",
+    "reference": "aa991e9813b4a1d36099d6e350e0a2a26f58c731",
+    "history": "c56aea887836e553db3c61e0b4ee0a78d9a61df1",
+    "history_file": "tests/contract/test_trace_contracts.py",
+    "history_blob": "73bc8d2c94f4a4540474d23b661bdfaaefcc0a80",
+    "selectors": {
+      "tests/contract/test_trace_contracts.py": [
+        "test_extreme_offset_timestamps_outside_utc_range_are_rejected_from_python",
+        "test_extreme_offset_timestamps_outside_utc_range_are_rejected_from_json",
+        "test_subminute_offset_timestamps_canonicalize_and_roundtrip_exactly",
+        "test_dst_fold_timestamps_canonicalize_and_roundtrip_semantically",
+        "test_span_timestamp_order_uses_absolute_instants_across_dst_fold",
+        "test_equal_span_timestamps_are_allowed"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/domain/trace.py"
+    ]
+  },
+  {
+    "id": "H02",
+    "start": "7478d1cc30271e6f3bf20f7bc5a4166fdc009310",
+    "reference": "3e68b4d88d20069ec81c4f95ec6c459a70f538f7",
+    "history": "061f8e51b6f48164267ff79be04d395e3a7d96a1",
+    "history_file": "src/atlasrag/domain/observation.py",
+    "history_blob": "e52da44071c6bfca5c96554c378c28d8016e1680",
+    "selectors": {
+      "tests/stage9/test_observation_correlation.py": [
+        "test_safe_failure_uses_terminal_attempt_two",
+        "test_observer_failure_does_not_change_product_result",
+        "test_invocation_and_attempt_correlation_under_concurrency"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/domain/observation.py",
+      "src/atlasrag/graphs/rag_core/subgraph.py"
+    ]
+  },
+  {
+    "id": "L01",
+    "start": "7d3bc288958f12ad45bb6a714ad3ee2e9071b8b5",
+    "reference": "7d00a54552b5f9f1388010d780d995eebc055dc2",
+    "history": "418bdb17be6587d1d2094acec44b9f43f4c59386",
+    "history_file": "pyproject.toml",
+    "history_blob": "62f7288fe57274bc03b21ffde1d2a68d7fc6e36a",
+    "selectors": {
+      "tests/contract/test_enums_and_errors.py": [
+        "test_exceptions_survive_copy_deepcopy_and_pickle_round_trips",
+        "test_exception_args_match_constructor_inputs",
+        "test_exception_hierarchy_distinguishes_dependency_failures"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/domain/errors.py"
+    ]
+  },
+  {
+    "id": "L02",
+    "start": "dc15c5c5c225d18c4f787c9e80574b9b18436fdb",
+    "reference": "0e9011e45f0a7b55a146f2e711d312eccf1ecb59",
+    "history": "7d3bc288958f12ad45bb6a714ad3ee2e9071b8b5",
+    "history_file": "tests/contract/test_enums_and_errors.py",
+    "history_blob": "1e2e8452beec7925a801fa2c312b85da0fde0403",
+    "selectors": {
+      "tests/contract/test_requests_and_retrieval.py": [
+        "test_available_candidate_pool_modes_allow_empty_candidates",
+        "test_unavailable_candidate_pool_rejects_candidates",
+        "test_unavailable_candidate_pool_is_empty_without_constraining_ordering",
+        "test_available_candidate_pool_modes_accept_every_declared_ordering"
+      ]
+    },
+    "reference_files": [
+      "src/atlasrag/domain/retrieval.py"
+    ]
+  }
+]

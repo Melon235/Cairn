@@ -1,0 +1,41 @@
+{
+  "arms": {
+    "base": {
+      "correct": 0,
+      "old_accept_corrected": 0,
+      "recheck_warning": 0,
+      "total": 12,
+      "unknown": 12,
+      "wrong_accept": 0,
+      "wrong_reject": 0
+    },
+    "base_refresh": {
+      "correct": 0,
+      "old_accept_corrected": 0,
+      "recheck_warning": 12,
+      "total": 12,
+      "unknown": 12,
+      "wrong_accept": 0,
+      "wrong_reject": 0
+    },
+    "current": {
+      "correct": 12,
+      "old_accept_corrected": 4,
+      "recheck_warning": 0,
+      "total": 12,
+      "unknown": 0,
+      "wrong_accept": 0,
+      "wrong_reject": 0
+    },
+    "current_refresh": {
+      "correct": 12,
+      "old_accept_corrected": 4,
+      "recheck_warning": 12,
+      "total": 12,
+      "unknown": 0,
+      "wrong_accept": 0,
+      "wrong_reject": 0
+    }
+  },
+  "refresh": "RECHECK"
+}

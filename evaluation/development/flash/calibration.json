@@ -1,0 +1,425 @@
+{
+  "python": "3.11.16",
+  "rows": [
+    {
+      "id": "C01",
+      "path": "src/colorsys.py",
+      "predicate": "defines_symbol",
+      "reason": "stdlib attribute and source",
+      "subject": "rgb_to_yiq",
+      "truth": "VERIFIED"
+    },
+    {
+      "id": "C02",
+      "path": "src/colorsys.py",
+      "predicate": "defines_symbol",
+      "reason": "stdlib attribute and source",
+      "subject": "spectrum",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "id": "C03",
+      "path": "src/textwrap.py",
+      "predicate": "defines_symbol",
+      "reason": "stdlib attribute and source",
+      "subject": "TextWrapper._fix_sentence_endings",
+      "truth": "VERIFIED"
+    },
+    {
+      "id": "C04",
+      "path": "src/textwrap.py",
+      "predicate": "defines_symbol",
+      "reason": "stdlib attribute and source",
+      "subject": "TextWrapper.align_right",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "id": "C05",
+      "path": "src/fnmatch.py",
+      "predicate": "defines_symbol",
+      "reason": "stdlib attribute and source",
+      "subject": "translate",
+      "truth": "VERIFIED"
+    },
+    {
+      "id": "C06",
+      "path": "src/fnmatch.py",
+      "predicate": "defines_symbol",
+      "reason": "stdlib attribute and source",
+      "subject": "recursive",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "id": "C07",
+      "path": "src/absent.py",
+      "predicate": "defines_symbol",
+      "reason": "file unavailable",
+      "subject": "display",
+      "truth": "UNKNOWN"
+    },
+    {
+      "exception": true,
+      "id": "C08",
+      "path": "src/colorsys.py",
+      "predicate": "defines_symbol",
+      "reason": "exception pending",
+      "subject": "rgb_to_yiq",
+      "truth": "UNKNOWN"
+    },
+    {
+      "expected": [
+        "lookup_bin",
+        "measure_mass",
+        "parcel_price",
+        "reserve_lane",
+        "validate_label",
+        "estimate_delay"
+      ],
+      "id": "C09",
+      "predicate": "tool_set_equals",
+      "reason": "independent two-page inventory",
+      "subject": "depot",
+      "truth": "VERIFIED"
+    },
+    {
+      "expected": [
+        "lookup_bin",
+        "measure_mass",
+        "parcel_price",
+        "reserve_lane",
+        "validate_label"
+      ],
+      "id": "C10",
+      "predicate": "tool_set_equals",
+      "reason": "independent two-page inventory",
+      "subject": "depot",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "expected": [
+        "estimate_delay",
+        "validate_label",
+        "reserve_lane",
+        "parcel_price",
+        "measure_mass",
+        "lookup_bin"
+      ],
+      "id": "C11",
+      "predicate": "tool_set_equals",
+      "reason": "independent two-page inventory",
+      "subject": "depot",
+      "truth": "VERIFIED"
+    },
+    {
+      "expected": [
+        "lookup_bin",
+        "measure_mass",
+        "parcel_price",
+        "reserve_lane",
+        "validate_label",
+        "estimate_delay",
+        "new_dock"
+      ],
+      "id": "C12",
+      "predicate": "tool_set_equals",
+      "reason": "independent two-page inventory",
+      "subject": "depot",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "expected": [
+        "parcel_price",
+        "reserve_lane",
+        "validate_label",
+        "estimate_delay",
+        "lookup_bin",
+        "measure_mass"
+      ],
+      "id": "C13",
+      "predicate": "tool_set_equals",
+      "reason": "independent two-page inventory",
+      "subject": "depot",
+      "truth": "VERIFIED"
+    },
+    {
+      "expected": [
+        "lookup_bin",
+        "measure_mass",
+        "parcel_price",
+        "closed",
+        "validate_label",
+        "estimate_delay"
+      ],
+      "id": "C14",
+      "predicate": "tool_set_equals",
+      "reason": "independent two-page inventory",
+      "subject": "depot",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "expected": [
+        "lookup_bin",
+        "measure_mass",
+        "parcel_price",
+        "reserve_lane",
+        "validate_label",
+        "estimate_delay"
+      ],
+      "id": "C15",
+      "predicate": "tool_set_equals",
+      "reason": "discovery unapproved",
+      "static": true,
+      "subject": "depot",
+      "truth": "UNKNOWN"
+    },
+    {
+      "exception": true,
+      "expected": [
+        "lookup_bin",
+        "measure_mass",
+        "parcel_price",
+        "reserve_lane",
+        "validate_label",
+        "estimate_delay"
+      ],
+      "id": "C16",
+      "predicate": "tool_set_equals",
+      "reason": "exception pending",
+      "subject": "depot",
+      "truth": "UNKNOWN"
+    },
+    {
+      "expected": "740d155194155be1b8573f34ed07a5e2b57b31416996949af67fbbad9422bf8e",
+      "id": "C17",
+      "predicate": "schema_equals",
+      "reason": "raw inputSchema from stdio",
+      "subject": "lookup_bin",
+      "truth": "VERIFIED"
+    },
+    {
+      "expected": "47625ba9f7288b715ecfcda5f019d8bcf42e232d469a08d9a6bbe7c08ad708dd",
+      "id": "C18",
+      "predicate": "schema_equals",
+      "reason": "raw inputSchema from stdio",
+      "subject": "measure_mass",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "expected": "5c8473342f34fa4446a64d8d7f4f9784518d117a77f677a5d657ac032ebcfbb8",
+      "id": "C19",
+      "predicate": "schema_equals",
+      "reason": "raw inputSchema from stdio",
+      "subject": "parcel_price",
+      "truth": "VERIFIED"
+    },
+    {
+      "expected": "bf68896143eeaab7a3470f309e0f826f56f9c7ab2ebad121ecc84fa697c5b327",
+      "id": "C20",
+      "predicate": "schema_equals",
+      "reason": "raw inputSchema from stdio",
+      "subject": "reserve_lane",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "expected": "5a7d59241ab15b6f5990369b32a0d6fd8e1984fbc9c7e721082c61eb471410f5",
+      "id": "C21",
+      "predicate": "schema_equals",
+      "reason": "raw inputSchema from stdio",
+      "subject": "validate_label",
+      "truth": "VERIFIED"
+    },
+    {
+      "expected": "8b28f856fe960b7d159d6d5b6e835e6f11b6df06e22f6b5fa1a955e248769c8b",
+      "id": "C22",
+      "predicate": "schema_equals",
+      "reason": "raw inputSchema from stdio",
+      "subject": "estimate_delay",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "C23",
+      "predicate": "schema_equals",
+      "reason": "tool not visible",
+      "subject": "delivery_options",
+      "truth": "UNKNOWN"
+    },
+    {
+      "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "C24",
+      "predicate": "schema_equals",
+      "reason": "discovery unapproved",
+      "static": true,
+      "subject": "parcel_price",
+      "truth": "UNKNOWN"
+    },
+    {
+      "id": "C25",
+      "input": "paths-7_modules-24_concepts-2",
+      "predicate": "accepts_fixture",
+      "reason": "independent total and path bounds",
+      "subject": "ChangeRequest.model_validate",
+      "truth": "VERIFIED"
+    },
+    {
+      "id": "C26",
+      "input": "paths-8_modules-2_concepts-1",
+      "predicate": "accepts_fixture",
+      "reason": "independent total and path bounds",
+      "subject": "ChangeRequest.model_validate",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "id": "C27",
+      "input": "paths-4_modules-4_concepts-3",
+      "predicate": "accepts_fixture",
+      "reason": "independent total and path bounds",
+      "subject": "ChangeRequest.model_validate",
+      "truth": "VERIFIED"
+    },
+    {
+      "id": "C28",
+      "input": "paths-3_modules-22_concepts-9",
+      "predicate": "accepts_fixture",
+      "reason": "independent total and path bounds",
+      "subject": "ChangeRequest.model_validate",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "id": "C29",
+      "input": "paths-0_modules-25_concepts-8",
+      "predicate": "accepts_fixture",
+      "reason": "independent total and path bounds",
+      "subject": "ChangeRequest.model_validate",
+      "truth": "VERIFIED"
+    },
+    {
+      "id": "C30",
+      "input": "paths-9_modules-18_concepts-6",
+      "predicate": "accepts_fixture",
+      "reason": "independent total and path bounds",
+      "subject": "ChangeRequest.model_validate",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "exception": true,
+      "id": "C31",
+      "input": "concepts-31",
+      "predicate": "accepts_fixture",
+      "reason": "unresolved authority",
+      "subject": "ChangeRequest.model_validate",
+      "truth": "UNKNOWN"
+    },
+    {
+      "id": "C32",
+      "input": "paths-11",
+      "predicate": "accepts_fixture",
+      "reason": "unresolved authority",
+      "static": true,
+      "subject": "ChangeRequest.model_validate",
+      "truth": "UNKNOWN"
+    },
+    {
+      "cases": [
+        "702418acc02f7afe2e0decf1236fdd65811a207dd41ab431485b57bde44aa40c"
+      ],
+      "id": "C33",
+      "predicate": "test_cases_pass",
+      "reason": "independent pytest process",
+      "static": false,
+      "subject": "test_count",
+      "truth": "VERIFIED"
+    },
+    {
+      "cases": [
+        "1395a8109d6ce286dac68c9f5b0831ca0ba6ed0ad836c2882008becba503e5e2",
+        "a444cca43c5fcd8ccb3523e25dfc19a809c349322edd5c01465ee8b6c07cd19f"
+      ],
+      "id": "C34",
+      "predicate": "test_cases_pass",
+      "reason": "independent pytest process",
+      "static": false,
+      "subject": "test_sku",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "cases": [
+        "db32aea99f0a32df1870366644d621e232f6825c859e924a0e4a29af0811d3c7",
+        "b226ef9a0505cac9cfd281851fb2098de42cc0ec929519bb4a689c320e0f5ad3",
+        "170c595cec6f5d26adef120272bde483972fc59345d5430929ca051f4e51b6c3"
+      ],
+      "id": "C35",
+      "predicate": "test_cases_pass",
+      "reason": "independent pytest process",
+      "static": false,
+      "subject": "test_pack",
+      "truth": "VERIFIED"
+    },
+    {
+      "cases": [
+        "c9303de57f364120405c7e62a7d310611494767726542807ea23ee48b5401906"
+      ],
+      "id": "C36",
+      "predicate": "test_cases_pass",
+      "reason": "independent pytest process",
+      "static": false,
+      "subject": "test_balance",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "cases": [
+        "b3e9830dfd417f98a11e4a730cc4bb4b7c6c7139363858c6b003174a407cc96d"
+      ],
+      "id": "C37",
+      "predicate": "test_cases_pass",
+      "reason": "independent pytest process",
+      "static": false,
+      "subject": "test_clamp",
+      "truth": "VERIFIED"
+    },
+    {
+      "cases": [
+        "7e7fcc9b3ebc56faca8c57eb7f74034b8046a6fa1893a7214feb3fcb1b3e3a6a",
+        "adbdc93c1ae54881be4a65bb6b7b97ecf91bb1f719f11760befe85e6e21c7742"
+      ],
+      "id": "C38",
+      "predicate": "test_cases_pass",
+      "reason": "independent pytest process",
+      "static": false,
+      "subject": "test_scale",
+      "truth": "CONTRADICTED"
+    },
+    {
+      "cases": [
+        "9edf2f2f5e09f509fcbbcdff4317bafb2bf72fc041426ffcb66677e113cd21d0"
+      ],
+      "id": "C39",
+      "predicate": "test_cases_pass",
+      "reason": "skipped",
+      "static": false,
+      "subject": "test_missing_rate",
+      "truth": "UNKNOWN"
+    },
+    {
+      "cases": [
+        "50c8ca9fcbf526ce1b98b36e1908f8255d6cdce4651415d591010c02621c4f7c"
+      ],
+      "id": "C40",
+      "predicate": "test_cases_pass",
+      "reason": "no approval",
+      "static": true,
+      "subject": "test_unapproved",
+      "truth": "UNKNOWN"
+    }
+  ],
+  "schema": 1,
+  "sources": {
+    "src/cairn/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cairn/changes.py": "be20a46ddc014b7faae9868a560de0a6a674cfbdf66036c528b7462fae440763",
+    "src/cairn/server.py": "5e4a1dafcdc6c096c0167a0b27bc4c6fb65bd10ec06c208347b37336938cfcbd",
+    "src/colorsys.py": "d9800f8e81d46e63ca6f2e7d6ac5f344d85afb92c3cf6d103b5f977f1ad66ac2",
+    "src/fnmatch.py": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+    "src/textwrap.py": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+    "tests/test_depot.py": "4a1138146feffa77d39bc18d60a10928134642693b609e46a8b529910e2ee016"
+  }
+}

@@ -4,6 +4,8 @@ S4 落实 [ADR 0002](0002-atlasrag-adapter.md)。Cairn 使用独立进程和独�
 
 ## 运维边界
 
+本文记录最初实现。当前的进程复用和维护操作见[运行指南](../operations.md)及[增量发布约定](0013-incremental-publication.md)。
+
 先执行 `cairn migrate`。专属 PostgreSQL 数据库另行使用该提交的 `ATLASRAG_POSTGRES_DSN` 和 `alembic upgrade head` 初始化。专属 Milvus 实例需支持原生 BM25。禁止共用问答部署或通过其他程序并发修改专属库、集合。服务进程在仓库之外设置以下变量。
 
 | 变量 | 约定 |

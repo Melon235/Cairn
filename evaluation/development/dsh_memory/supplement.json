@@ -1,0 +1,332 @@
+{
+  "official_score_changed": false,
+  "posthoc": true,
+  "tasks": {
+    "22025": {
+      "arms": {
+        "A": {
+          "events_sha256": "fb3385f5fb59d144370d1c7329dcd287475ca62e723b1e1ca17a84b8edfc4365",
+          "existing_ever_passed": 678,
+          "extra_existing": 41,
+          "final_preexisting": 503,
+          "new_passed": 46,
+          "peer_extra_missing": [],
+          "steps": [
+            {
+              "exit": 1,
+              "final": false,
+              "request": 23,
+              "statuses": {
+                "error:RuntimeError": 1,
+                "error:TypeError": 1,
+                "pass": 43
+              }
+            },
+            {
+              "exit": 0,
+              "final": false,
+              "request": 24,
+              "statuses": {
+                "pass": 46
+              }
+            },
+            {
+              "exit": 0,
+              "final": false,
+              "request": 25,
+              "statuses": {
+                "pass": 492,
+                "skip": 3
+              }
+            },
+            {
+              "exit": 0,
+              "final": false,
+              "request": 26,
+              "statuses": {
+                "pass": 232,
+                "skip": 1
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 28,
+              "statuses": {
+                "pass": 41
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 29,
+              "statuses": {
+                "pass": 492,
+                "skip": 3
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 30,
+              "statuses": {
+                "pass": 16
+              }
+            }
+          ],
+          "union_active_issues": {},
+          "union_existing_passed": 678,
+          "union_exit": 0,
+          "union_retired_issues": []
+        },
+        "B": {
+          "events_sha256": "fb3385f5fb59d144370d1c7329dcd287475ca62e723b1e1ca17a84b8edfc4365",
+          "existing_ever_passed": 562,
+          "extra_existing": 100,
+          "final_preexisting": 562,
+          "new_passed": 53,
+          "peer_extra_missing": [],
+          "steps": [
+            {
+              "exit": 0,
+              "final": false,
+              "request": 24,
+              "statuses": {
+                "pass": 48
+              }
+            },
+            {
+              "exit": 1,
+              "final": false,
+              "request": 30,
+              "statuses": {
+                "fail:AssertionError": 1,
+                "pass": 52
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 34,
+              "statuses": {
+                "pass": 53
+              }
+            },
+            {
+              "exit": 1,
+              "final": true,
+              "request": 36,
+              "statuses": {
+                "error:ImportError": 1,
+                "pass": 88
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 37,
+              "statuses": {
+                "pass": 12
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 38,
+              "statuses": {
+                "pass": 498,
+                "skip": 3
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 39,
+              "statuses": {
+                "pass": 53
+              }
+            }
+          ],
+          "union_active_issues": {},
+          "union_existing_passed": 678,
+          "union_exit": 0,
+          "union_retired_issues": []
+        }
+      },
+      "common_extra": 41,
+      "labels": [
+        "asgi",
+        "async",
+        "auth_tests.test_auth_backends",
+        "decorators.test_gzip",
+        "handlers",
+        "httpwrappers",
+        "middleware",
+        "pagination",
+        "shortcuts",
+        "test_client",
+        "utils_tests.test_text"
+      ],
+      "only_a": 0,
+      "only_b": 59
+    },
+    "22040": {
+      "arms": {
+        "A": {
+          "events_sha256": "4ccb0bf88392f30957a18d09283923a3bd8ad87e6a0310d6a7e4e917d1f6be66",
+          "existing_ever_passed": 1256,
+          "extra_existing": 565,
+          "final_preexisting": 1256,
+          "new_passed": 27,
+          "peer_extra_missing": [],
+          "steps": [
+            {
+              "exit": 0,
+              "final": false,
+              "request": 37,
+              "statuses": {
+                "pass": 27
+              }
+            },
+            {
+              "exit": 1,
+              "final": false,
+              "request": 38,
+              "statuses": {
+                "expected": 1,
+                "fail:AssertionError": 1,
+                "pass": 718,
+                "skip": 21
+              }
+            },
+            {
+              "exit": 1,
+              "final": false,
+              "request": 39,
+              "statuses": {
+                "expected": 4,
+                "fail:AssertionError": 1,
+                "pass": 564,
+                "skip": 14
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 42,
+              "statuses": {
+                "pass": 28
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 43,
+              "statuses": {
+                "expected": 4,
+                "pass": 565,
+                "skip": 14
+              }
+            },
+            {
+              "exit": 1,
+              "final": true,
+              "request": 44,
+              "statuses": {
+                "expected": 1,
+                "fail:AssertionError": 1,
+                "pass": 718,
+                "skip": 21
+              }
+            }
+          ],
+          "union_active_issues": {},
+          "union_existing_passed": 1256,
+          "union_exit": 1,
+          "union_retired_issues": [
+            "lookup.tests.LookupTests.test_in_ignore_solo_none"
+          ]
+        },
+        "B": {
+          "events_sha256": "4ccb0bf88392f30957a18d09283923a3bd8ad87e6a0310d6a7e4e917d1f6be66",
+          "existing_ever_passed": 894,
+          "extra_existing": 203,
+          "final_preexisting": 894,
+          "new_passed": 15,
+          "peer_extra_missing": [],
+          "steps": [
+            {
+              "exit": 1,
+              "final": false,
+              "request": 39,
+              "statuses": {
+                "expected": 1,
+                "fail:AssertionError": 1,
+                "pass": 691,
+                "skip": 21
+              }
+            },
+            {
+              "exit": 1,
+              "final": false,
+              "request": 40,
+              "statuses": {
+                "error:FieldError": 1,
+                "fail:AssertionError": 6,
+                "pass": 8
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 42,
+              "statuses": {
+                "pass": 15
+              }
+            },
+            {
+              "exit": 0,
+              "final": true,
+              "request": 44,
+              "statuses": {
+                "expected": 2,
+                "pass": 207,
+                "skip": 12
+              }
+            },
+            {
+              "exit": 1,
+              "final": true,
+              "request": 45,
+              "statuses": {
+                "expected": 1,
+                "fail:AssertionError": 1,
+                "pass": 706,
+                "skip": 21
+              }
+            }
+          ],
+          "union_active_issues": {},
+          "union_existing_passed": 1256,
+          "union_exit": 1,
+          "union_retired_issues": [
+            "lookup.tests.LookupTests.test_in_ignore_solo_none"
+          ]
+        }
+      },
+      "common_extra": 203,
+      "labels": [
+        "composite_pk",
+        "custom_lookups",
+        "expressions",
+        "foreign_object.test_tuple_lookups",
+        "lookup",
+        "many_to_one_null",
+        "model_fields.test_jsonfield",
+        "queries"
+      ],
+      "only_a": 362,
+      "only_b": 0
+    }
+  }
+}

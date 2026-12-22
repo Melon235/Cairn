@@ -1,0 +1,6937 @@
+{
+  "aggregate": {
+    "arms": {
+      "A": {
+        "affected": 3,
+        "delivery_seconds": 3891.324,
+        "failed_seconds": 693.325,
+        "failures_timed": 2,
+        "n": 12,
+        "observed": 12,
+        "observed_seconds": 4740.454,
+        "passed": 8,
+        "rework": 3,
+        "rework_broad": 3,
+        "rework_observed": 12,
+        "timed": 10,
+        "unavailable": 2
+      },
+      "B": {
+        "affected": 4,
+        "delivery_seconds": 3987.809,
+        "failed_seconds": 491.069,
+        "failures_timed": 1,
+        "n": 12,
+        "observed": 12,
+        "observed_seconds": 4791.889,
+        "passed": 9,
+        "rework": 4,
+        "rework_broad": 4,
+        "rework_observed": 12,
+        "timed": 10,
+        "unavailable": 2
+      }
+    },
+    "both_passed_delta_B_minus_A": {
+      "delivery": {
+        "median": 3.227,
+        "pairs": 7
+      },
+      "first_discriminating": {
+        "median": -1.611,
+        "pairs": 5
+      },
+      "first_test": {
+        "median": 29.312,
+        "pairs": 7
+      },
+      "locate": {
+        "median": 2.641,
+        "pairs": 7
+      },
+      "other_before_delivery": {
+        "median": 4.495,
+        "pairs": 7
+      },
+      "read": {
+        "median": -0.173,
+        "pairs": 7
+      },
+      "receipt": {
+        "median": 5.064,
+        "pairs": 7
+      },
+      "self_tests": {
+        "median": 0.105,
+        "pairs": 7
+      }
+    },
+    "net_pp": null,
+    "paired": {
+      "A_only": [],
+      "B_only": [
+        "H03"
+      ],
+      "both": [
+        "H02",
+        "H04",
+        "H06",
+        "X01",
+        "X02",
+        "X05",
+        "X06"
+      ],
+      "neither": [],
+      "unknown": [
+        "H01",
+        "H05",
+        "X03",
+        "X04"
+      ]
+    }
+  },
+  "measures": {
+    "H": {
+      "arms": {
+        "A": {
+          "boundaries": {
+            "added": 5,
+            "detected": 9,
+            "gap": 3,
+            "gap_total": 6,
+            "measured": 5,
+            "missing_faults": 2,
+            "missing_tasks": 1,
+            "portable": 3,
+            "total": 18,
+            "verified": 3
+          },
+          "entry": {
+            "any": 0,
+            "confirmed": 0,
+            "first": 0,
+            "matched": 6,
+            "navigation": 0,
+            "path_matched": 6,
+            "recorded": 6
+          },
+          "green_qualified": 4,
+          "minimum": {
+            "expected": 36,
+            "failed": 0,
+            "green": 32,
+            "green_pct": 88.89,
+            "node_status": {
+              "other_snapshot": 4,
+              "passed": 25
+            },
+            "nodes": 29,
+            "ran": 32,
+            "ran_pct": 88.89,
+            "task_mean_green_pct": 83.33,
+            "tasks_green": 5,
+            "tasks_ran": 5
+          },
+          "seconds": {
+            "delivery": {
+              "count": 5,
+              "median": 412.442,
+              "total": 2188.467
+            },
+            "first_discriminating": {
+              "count": 5,
+              "median": 327.718,
+              "total": 1925.252
+            },
+            "first_test": {
+              "count": 6,
+              "median": 187.867,
+              "total": 1126.251
+            },
+            "locate": {
+              "count": 6,
+              "median": 50.741,
+              "total": 309.418
+            },
+            "other_before_delivery": {
+              "count": 6,
+              "median": 360.27,
+              "total": 2310.171
+            },
+            "read": {
+              "count": 6,
+              "median": 28.068,
+              "total": 174.89
+            },
+            "receipt": {
+              "count": 5,
+              "median": 423.899,
+              "total": 2258.634
+            },
+            "self_tests": {
+              "count": 6,
+              "median": 12.773,
+              "total": 107.085
+            }
+          },
+          "tests": {
+            "added_red_green": 96,
+            "before": 6,
+            "history": 21,
+            "history_final": 19,
+            "history_final_failures": 0,
+            "history_seen": 21,
+            "nonzero": 4,
+            "pytest_failures": 4,
+            "tests": 15
+          },
+          "verification": {
+            "executed": 680,
+            "handoff_after_changes": 24,
+            "repeat_cases": 0,
+            "repeat_commands": 0,
+            "repeat_from_handoff": 0,
+            "repeat_from_session": 0
+          }
+        },
+        "B": {
+          "boundaries": {
+            "added": 5,
+            "detected": 10,
+            "gap": 3,
+            "gap_total": 6,
+            "measured": 5,
+            "missing_faults": 3,
+            "missing_tasks": 1,
+            "portable": 3,
+            "total": 18,
+            "verified": 3
+          },
+          "entry": {
+            "any": 6,
+            "confirmed": 6,
+            "first": 6,
+            "matched": 6,
+            "navigation": 6,
+            "path_matched": 6,
+            "recorded": 6
+          },
+          "green_qualified": 4,
+          "minimum": {
+            "expected": 36,
+            "failed": 0,
+            "green": 28,
+            "green_pct": 77.78,
+            "node_status": {
+              "other_snapshot": 5,
+              "passed": 24
+            },
+            "nodes": 29,
+            "ran": 28,
+            "ran_pct": 77.78,
+            "task_mean_green_pct": 83.33,
+            "tasks_green": 5,
+            "tasks_ran": 5
+          },
+          "seconds": {
+            "delivery": {
+              "count": 5,
+              "median": 381.92,
+              "total": 1966.117
+            },
+            "first_discriminating": {
+              "count": 5,
+              "median": 283.428,
+              "total": 1513.575
+            },
+            "first_test": {
+              "count": 6,
+              "median": 184.255,
+              "total": 1164.503
+            },
+            "locate": {
+              "count": 6,
+              "median": 54.142,
+              "total": 327.412
+            },
+            "other_before_delivery": {
+              "count": 6,
+              "median": 345.676,
+              "total": 2145.57
+            },
+            "read": {
+              "count": 6,
+              "median": 28.512,
+              "total": 169.905
+            },
+            "receipt": {
+              "count": 5,
+              "median": 394.191,
+              "total": 2030.954
+            },
+            "self_tests": {
+              "count": 6,
+              "median": 24.684,
+              "total": 127.123
+            }
+          },
+          "tests": {
+            "added_red_green": 83,
+            "before": 10,
+            "history": 21,
+            "history_final": 18,
+            "history_final_failures": 0,
+            "history_seen": 21,
+            "nonzero": 3,
+            "pytest_failures": 3,
+            "tests": 15
+          },
+          "verification": {
+            "executed": 617,
+            "handoff_after_changes": 21,
+            "repeat_cases": 0,
+            "repeat_commands": 0,
+            "repeat_from_handoff": 0,
+            "repeat_from_session": 0
+          }
+        }
+      },
+      "paired_delta_B_minus_A": {
+        "delivery": {
+          "equal": 0,
+          "higher": 1,
+          "lower": 3,
+          "median": -18.261,
+          "pairs": 4,
+          "total": -201.807
+        },
+        "detected": {
+          "equal": 2,
+          "higher": 1,
+          "lower": 1,
+          "median": 0.0,
+          "pairs": 4,
+          "total": 1
+        },
+        "first_discriminating": {
+          "equal": 0,
+          "higher": 1,
+          "lower": 3,
+          "median": -22.381,
+          "pairs": 4,
+          "total": -318.014
+        },
+        "first_test": {
+          "equal": 0,
+          "higher": 3,
+          "lower": 3,
+          "median": 2.42,
+          "pairs": 6,
+          "total": 38.252
+        },
+        "gap": {
+          "equal": 2,
+          "higher": 1,
+          "lower": 1,
+          "median": 0.0,
+          "pairs": 4,
+          "total": 0
+        },
+        "green": {
+          "equal": 4,
+          "higher": 1,
+          "lower": 1,
+          "median": 0.0,
+          "pairs": 6,
+          "total": -4
+        },
+        "locate": {
+          "equal": 0,
+          "higher": 5,
+          "lower": 1,
+          "median": 3.67,
+          "pairs": 6,
+          "total": 17.994
+        },
+        "matched": {
+          "equal": 6,
+          "higher": 0,
+          "lower": 0,
+          "median": 0.0,
+          "pairs": 6,
+          "total": 0
+        },
+        "matched_locate": {
+          "equal": 0,
+          "higher": 5,
+          "lower": 1,
+          "median": 3.67,
+          "pairs": 6,
+          "total": 17.994
+        },
+        "other_before_delivery": {
+          "equal": 0,
+          "higher": 3,
+          "lower": 3,
+          "median": -10.972,
+          "pairs": 6,
+          "total": -164.601
+        },
+        "ran": {
+          "equal": 4,
+          "higher": 1,
+          "lower": 1,
+          "median": 0.0,
+          "pairs": 6,
+          "total": -4
+        },
+        "read": {
+          "equal": 0,
+          "higher": 4,
+          "lower": 2,
+          "median": 1.932,
+          "pairs": 6,
+          "total": -4.985
+        },
+        "receipt": {
+          "equal": 0,
+          "higher": 1,
+          "lower": 3,
+          "median": -17.485,
+          "pairs": 4,
+          "total": -206.626
+        },
+        "rework": {
+          "equal": 3,
+          "higher": 1,
+          "lower": 2,
+          "median": 0.0,
+          "pairs": 6,
+          "total": -1
+        },
+        "rework_broad": {
+          "equal": 3,
+          "higher": 1,
+          "lower": 2,
+          "median": 0.0,
+          "pairs": 6,
+          "total": -1
+        },
+        "self_tests": {
+          "equal": 0,
+          "higher": 4,
+          "lower": 2,
+          "median": 1.486,
+          "pairs": 6,
+          "total": 20.038
+        }
+      }
+    },
+    "X": {
+      "arms": {
+        "A": {
+          "boundaries": {
+            "added": 5,
+            "detected": 13,
+            "gap": 4,
+            "gap_total": 6,
+            "measured": 5,
+            "missing_faults": 3,
+            "missing_tasks": 1,
+            "portable": 4,
+            "total": 19,
+            "verified": 4
+          },
+          "entry": {
+            "any": 0,
+            "confirmed": 0,
+            "first": 0,
+            "matched": 6,
+            "navigation": 0,
+            "path_matched": 6,
+            "recorded": 6
+          },
+          "green_qualified": 4,
+          "minimum": {
+            "expected": 31,
+            "failed": 0,
+            "green": 26,
+            "green_pct": 83.87,
+            "node_status": {
+              "other_snapshot": 5,
+              "passed": 22
+            },
+            "nodes": 27,
+            "ran": 26,
+            "ran_pct": 83.87,
+            "task_mean_green_pct": 83.33,
+            "tasks_green": 5,
+            "tasks_ran": 5
+          },
+          "seconds": {
+            "delivery": {
+              "count": 5,
+              "median": 327.737,
+              "total": 1702.857
+            },
+            "first_discriminating": {
+              "count": 3,
+              "median": 328.041,
+              "total": 962.127
+            },
+            "first_test": {
+              "count": 6,
+              "median": 159.323,
+              "total": 919.701
+            },
+            "locate": {
+              "count": 6,
+              "median": 55.102,
+              "total": 327.642
+            },
+            "other_before_delivery": {
+              "count": 6,
+              "median": 295.091,
+              "total": 1889.284
+            },
+            "read": {
+              "count": 6,
+              "median": 30.466,
+              "total": 182.01
+            },
+            "receipt": {
+              "count": 5,
+              "median": 340.885,
+              "total": 1768.288
+            },
+            "self_tests": {
+              "count": 6,
+              "median": 8.493,
+              "total": 77.012
+            }
+          },
+          "tests": {
+            "added_red_green": 89,
+            "before": 7,
+            "history": 19,
+            "history_final": 16,
+            "history_final_failures": 0,
+            "history_seen": 19,
+            "nonzero": 1,
+            "pytest_failures": 1,
+            "tests": 10
+          },
+          "verification": {
+            "executed": 566,
+            "handoff_after_changes": 0,
+            "repeat_cases": 0,
+            "repeat_commands": 0,
+            "repeat_from_handoff": 0,
+            "repeat_from_session": 0
+          }
+        },
+        "B": {
+          "boundaries": {
+            "added": 5,
+            "detected": 13,
+            "gap": 4,
+            "gap_total": 6,
+            "measured": 5,
+            "missing_faults": 3,
+            "missing_tasks": 1,
+            "portable": 4,
+            "total": 19,
+            "verified": 4
+          },
+          "entry": {
+            "any": 6,
+            "confirmed": 4,
+            "first": 6,
+            "matched": 6,
+            "navigation": 6,
+            "path_matched": 6,
+            "recorded": 6
+          },
+          "green_qualified": 5,
+          "minimum": {
+            "expected": 31,
+            "failed": 0,
+            "green": 27,
+            "green_pct": 87.1,
+            "node_status": {
+              "other_snapshot": 4,
+              "passed": 23
+            },
+            "nodes": 27,
+            "ran": 27,
+            "ran_pct": 87.1,
+            "task_mean_green_pct": 83.33,
+            "tasks_green": 5,
+            "tasks_ran": 5
+          },
+          "seconds": {
+            "delivery": {
+              "count": 5,
+              "median": 383.714,
+              "total": 2021.692
+            },
+            "first_discriminating": {
+              "count": 5,
+              "median": 348.511,
+              "total": 1768.45
+            },
+            "first_test": {
+              "count": 6,
+              "median": 186.926,
+              "total": 1115.593
+            },
+            "locate": {
+              "count": 6,
+              "median": 51.111,
+              "total": 322.347
+            },
+            "other_before_delivery": {
+              "count": 6,
+              "median": 336.803,
+              "total": 2089.813
+            },
+            "read": {
+              "count": 6,
+              "median": 27.769,
+              "total": 180.439
+            },
+            "receipt": {
+              "count": 5,
+              "median": 395.688,
+              "total": 2089.973
+            },
+            "self_tests": {
+              "count": 6,
+              "median": 12.451,
+              "total": 79.037
+            }
+          },
+          "tests": {
+            "added_red_green": 124,
+            "before": 8,
+            "history": 19,
+            "history_final": 17,
+            "history_final_failures": 0,
+            "history_seen": 19,
+            "nonzero": 3,
+            "pytest_failures": 3,
+            "tests": 12
+          },
+          "verification": {
+            "executed": 646,
+            "handoff_after_changes": 0,
+            "repeat_cases": 0,
+            "repeat_commands": 0,
+            "repeat_from_handoff": 0,
+            "repeat_from_session": 0
+          }
+        }
+      },
+      "paired_delta_B_minus_A": {
+        "delivery": {
+          "equal": 0,
+          "higher": 4,
+          "lower": 0,
+          "median": 49.868,
+          "pairs": 4,
+          "total": 249.253
+        },
+        "detected": {
+          "equal": 3,
+          "higher": 0,
+          "lower": 1,
+          "median": 0.0,
+          "pairs": 4,
+          "total": -3
+        },
+        "first_discriminating": {
+          "equal": 0,
+          "higher": 2,
+          "lower": 0,
+          "median": 79.453,
+          "pairs": 2,
+          "total": 158.905
+        },
+        "first_test": {
+          "equal": 0,
+          "higher": 5,
+          "lower": 1,
+          "median": 35.901,
+          "pairs": 6,
+          "total": 195.892
+        },
+        "gap": {
+          "equal": 3,
+          "higher": 0,
+          "lower": 1,
+          "median": 0.0,
+          "pairs": 4,
+          "total": -1
+        },
+        "green": {
+          "equal": 4,
+          "higher": 1,
+          "lower": 1,
+          "median": 0.0,
+          "pairs": 6,
+          "total": 1
+        },
+        "locate": {
+          "equal": 0,
+          "higher": 3,
+          "lower": 3,
+          "median": -1.703,
+          "pairs": 6,
+          "total": -5.295
+        },
+        "matched": {
+          "equal": 6,
+          "higher": 0,
+          "lower": 0,
+          "median": 0.0,
+          "pairs": 6,
+          "total": 0
+        },
+        "matched_locate": {
+          "equal": 0,
+          "higher": 3,
+          "lower": 3,
+          "median": -1.703,
+          "pairs": 6,
+          "total": -5.295
+        },
+        "other_before_delivery": {
+          "equal": 0,
+          "higher": 5,
+          "lower": 1,
+          "median": 30.336,
+          "pairs": 6,
+          "total": 200.529
+        },
+        "ran": {
+          "equal": 4,
+          "higher": 1,
+          "lower": 1,
+          "median": 0.0,
+          "pairs": 6,
+          "total": 1
+        },
+        "read": {
+          "equal": 0,
+          "higher": 1,
+          "lower": 5,
+          "median": -1.679,
+          "pairs": 6,
+          "total": -1.571
+        },
+        "receipt": {
+          "equal": 0,
+          "higher": 4,
+          "lower": 0,
+          "median": 49.548,
+          "pairs": 4,
+          "total": 250.677
+        },
+        "rework": {
+          "equal": 4,
+          "higher": 2,
+          "lower": 0,
+          "median": 0.0,
+          "pairs": 6,
+          "total": 2
+        },
+        "rework_broad": {
+          "equal": 4,
+          "higher": 2,
+          "lower": 0,
+          "median": 0.0,
+          "pairs": 6,
+          "total": 2
+        },
+        "self_tests": {
+          "equal": 0,
+          "higher": 3,
+          "lower": 3,
+          "median": -0.461,
+          "pairs": 6,
+          "total": 2.025
+        }
+      }
+    }
+  },
+  "overall": {
+    "arms": {
+      "A": {
+        "boundaries": {
+          "added": 10,
+          "detected": 22,
+          "gap": 7,
+          "gap_total": 12,
+          "measured": 10,
+          "missing_faults": 5,
+          "missing_tasks": 2,
+          "portable": 7,
+          "total": 37,
+          "verified": 7
+        },
+        "entry": {
+          "any": 0,
+          "confirmed": 0,
+          "first": 0,
+          "matched": 12,
+          "navigation": 0,
+          "path_matched": 12,
+          "recorded": 12
+        },
+        "green_qualified": 8,
+        "minimum": {
+          "expected": 67,
+          "failed": 0,
+          "green": 58,
+          "green_pct": 86.57,
+          "node_status": {
+            "other_snapshot": 9,
+            "passed": 47
+          },
+          "nodes": 56,
+          "ran": 58,
+          "ran_pct": 86.57,
+          "task_mean_green_pct": 83.33,
+          "tasks_green": 10,
+          "tasks_ran": 10
+        },
+        "seconds": {
+          "delivery": {
+            "count": 10,
+            "median": 367.566,
+            "total": 3891.324
+          },
+          "first_discriminating": {
+            "count": 8,
+            "median": 327.88,
+            "total": 2887.379
+          },
+          "first_test": {
+            "count": 12,
+            "median": 167.973,
+            "total": 2045.952
+          },
+          "locate": {
+            "count": 12,
+            "median": 53.102,
+            "total": 637.06
+          },
+          "other_before_delivery": {
+            "count": 12,
+            "median": 346.055,
+            "total": 4199.455
+          },
+          "read": {
+            "count": 12,
+            "median": 29.373,
+            "total": 356.9
+          },
+          "receipt": {
+            "count": 10,
+            "median": 382.173,
+            "total": 4026.922
+          },
+          "self_tests": {
+            "count": 12,
+            "median": 10.445,
+            "total": 184.097
+          }
+        },
+        "tests": {
+          "added_red_green": 185,
+          "before": 13,
+          "history": 40,
+          "history_final": 35,
+          "history_final_failures": 0,
+          "history_seen": 40,
+          "nonzero": 5,
+          "pytest_failures": 5,
+          "tests": 25
+        },
+        "verification": {
+          "executed": 1246,
+          "handoff_after_changes": 24,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      },
+      "B": {
+        "boundaries": {
+          "added": 10,
+          "detected": 23,
+          "gap": 7,
+          "gap_total": 12,
+          "measured": 10,
+          "missing_faults": 6,
+          "missing_tasks": 2,
+          "portable": 7,
+          "total": 37,
+          "verified": 7
+        },
+        "entry": {
+          "any": 12,
+          "confirmed": 10,
+          "first": 12,
+          "matched": 12,
+          "navigation": 12,
+          "path_matched": 12,
+          "recorded": 12
+        },
+        "green_qualified": 9,
+        "minimum": {
+          "expected": 67,
+          "failed": 0,
+          "green": 55,
+          "green_pct": 82.09,
+          "node_status": {
+            "other_snapshot": 9,
+            "passed": 47
+          },
+          "nodes": 56,
+          "ran": 55,
+          "ran_pct": 82.09,
+          "task_mean_green_pct": 83.33,
+          "tasks_green": 10,
+          "tasks_ran": 10
+        },
+        "seconds": {
+          "delivery": {
+            "count": 10,
+            "median": 382.817,
+            "total": 3987.809
+          },
+          "first_discriminating": {
+            "count": 10,
+            "median": 329.339,
+            "total": 3282.025
+          },
+          "first_test": {
+            "count": 12,
+            "median": 184.255,
+            "total": 2280.096
+          },
+          "locate": {
+            "count": 12,
+            "median": 52.571,
+            "total": 649.759
+          },
+          "other_before_delivery": {
+            "count": 12,
+            "median": 340.892,
+            "total": 4235.383
+          },
+          "read": {
+            "count": 12,
+            "median": 28.295,
+            "total": 350.344
+          },
+          "receipt": {
+            "count": 10,
+            "median": 394.939,
+            "total": 4120.927
+          },
+          "self_tests": {
+            "count": 12,
+            "median": 15.566,
+            "total": 206.16
+          }
+        },
+        "tests": {
+          "added_red_green": 207,
+          "before": 18,
+          "history": 40,
+          "history_final": 35,
+          "history_final_failures": 0,
+          "history_seen": 40,
+          "nonzero": 6,
+          "pytest_failures": 6,
+          "tests": 27
+        },
+        "verification": {
+          "executed": 1263,
+          "handoff_after_changes": 21,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    "paired_delta_B_minus_A": {
+      "delivery": {
+        "equal": 0,
+        "higher": 5,
+        "lower": 3,
+        "median": 14.413,
+        "pairs": 8,
+        "total": 47.446
+      },
+      "detected": {
+        "equal": 5,
+        "higher": 1,
+        "lower": 2,
+        "median": 0.0,
+        "pairs": 8,
+        "total": -2
+      },
+      "first_discriminating": {
+        "equal": 0,
+        "higher": 3,
+        "lower": 3,
+        "median": 9.43,
+        "pairs": 6,
+        "total": -159.109
+      },
+      "first_test": {
+        "equal": 0,
+        "higher": 8,
+        "lower": 4,
+        "median": 17.283,
+        "pairs": 12,
+        "total": 234.144
+      },
+      "gap": {
+        "equal": 5,
+        "higher": 1,
+        "lower": 2,
+        "median": 0.0,
+        "pairs": 8,
+        "total": -1
+      },
+      "green": {
+        "equal": 8,
+        "higher": 2,
+        "lower": 2,
+        "median": 0.0,
+        "pairs": 12,
+        "total": -3
+      },
+      "locate": {
+        "equal": 0,
+        "higher": 8,
+        "lower": 4,
+        "median": 2.262,
+        "pairs": 12,
+        "total": 12.699
+      },
+      "matched": {
+        "equal": 12,
+        "higher": 0,
+        "lower": 0,
+        "median": 0.0,
+        "pairs": 12,
+        "total": 0
+      },
+      "matched_locate": {
+        "equal": 0,
+        "higher": 8,
+        "lower": 4,
+        "median": 2.262,
+        "pairs": 12,
+        "total": 12.699
+      },
+      "other_before_delivery": {
+        "equal": 0,
+        "higher": 8,
+        "lower": 4,
+        "median": 16.118,
+        "pairs": 12,
+        "total": 35.928
+      },
+      "ran": {
+        "equal": 8,
+        "higher": 2,
+        "lower": 2,
+        "median": 0.0,
+        "pairs": 12,
+        "total": -3
+      },
+      "read": {
+        "equal": 0,
+        "higher": 5,
+        "lower": 7,
+        "median": -0.867,
+        "pairs": 12,
+        "total": -6.556
+      },
+      "receipt": {
+        "equal": 0,
+        "higher": 5,
+        "lower": 3,
+        "median": 14.162,
+        "pairs": 8,
+        "total": 44.051
+      },
+      "rework": {
+        "equal": 7,
+        "higher": 3,
+        "lower": 2,
+        "median": 0.0,
+        "pairs": 12,
+        "total": 1
+      },
+      "rework_broad": {
+        "equal": 7,
+        "higher": 3,
+        "lower": 2,
+        "median": 0.0,
+        "pairs": 12,
+        "total": 1
+      },
+      "self_tests": {
+        "equal": 0,
+        "higher": 7,
+        "lower": 5,
+        "median": 0.279,
+        "pairs": 12,
+        "total": 22.063
+      }
+    }
+  },
+  "sensitivity": {
+    "A_first": {
+      "arms": {
+        "A": {
+          "affected": 2,
+          "delivery_seconds": 1860.58,
+          "failed_seconds": 0,
+          "failures_timed": 0,
+          "n": 6,
+          "observed": 6,
+          "observed_seconds": 2264.26,
+          "passed": 5,
+          "rework": 2,
+          "rework_broad": 2,
+          "rework_observed": 6,
+          "timed": 5,
+          "unavailable": 1
+        },
+        "B": {
+          "affected": 2,
+          "delivery_seconds": 2033.168,
+          "failed_seconds": 491.069,
+          "failures_timed": 1,
+          "n": 6,
+          "observed": 6,
+          "observed_seconds": 2509.65,
+          "passed": 4,
+          "rework": 2,
+          "rework_broad": 2,
+          "rework_observed": 6,
+          "timed": 5,
+          "unavailable": 1
+        }
+      },
+      "both_passed_delta_B_minus_A": {
+        "delivery": {
+          "median": 38.681,
+          "pairs": 4
+        },
+        "first_discriminating": {
+          "median": 47.642,
+          "pairs": 2
+        },
+        "first_test": {
+          "median": 48.938,
+          "pairs": 4
+        },
+        "locate": {
+          "median": 3.505,
+          "pairs": 4
+        },
+        "other_before_delivery": {
+          "median": 42.734,
+          "pairs": 4
+        },
+        "read": {
+          "median": 1.085,
+          "pairs": 4
+        },
+        "receipt": {
+          "median": 40.45,
+          "pairs": 4
+        },
+        "self_tests": {
+          "median": 1.312,
+          "pairs": 4
+        }
+      },
+      "net_pp": null,
+      "paired": {
+        "A_only": [],
+        "B_only": [],
+        "both": [
+          "H02",
+          "X01",
+          "X02",
+          "X05"
+        ],
+        "neither": [],
+        "unknown": [
+          "H01",
+          "H05"
+        ]
+      }
+    },
+    "B_first": {
+      "arms": {
+        "A": {
+          "affected": 1,
+          "delivery_seconds": 2030.744,
+          "failed_seconds": 693.325,
+          "failures_timed": 2,
+          "n": 6,
+          "observed": 6,
+          "observed_seconds": 2476.194,
+          "passed": 3,
+          "rework": 1,
+          "rework_broad": 1,
+          "rework_observed": 6,
+          "timed": 5,
+          "unavailable": 1
+        },
+        "B": {
+          "affected": 2,
+          "delivery_seconds": 1954.641,
+          "failed_seconds": 0,
+          "failures_timed": 0,
+          "n": 6,
+          "observed": 6,
+          "observed_seconds": 2282.239,
+          "passed": 5,
+          "rework": 2,
+          "rework_broad": 2,
+          "rework_observed": 6,
+          "timed": 5,
+          "unavailable": 1
+        }
+      },
+      "both_passed_delta_B_minus_A": {
+        "delivery": {
+          "median": -6.0,
+          "pairs": 3
+        },
+        "first_discriminating": {
+          "median": -1.611,
+          "pairs": 3
+        },
+        "first_test": {
+          "median": 26.145,
+          "pairs": 3
+        },
+        "locate": {
+          "median": -8.588,
+          "pairs": 3
+        },
+        "other_before_delivery": {
+          "median": 4.495,
+          "pairs": 3
+        },
+        "read": {
+          "median": -1.56,
+          "pairs": 3
+        },
+        "receipt": {
+          "median": -5.261,
+          "pairs": 3
+        },
+        "self_tests": {
+          "median": -5.77,
+          "pairs": 3
+        }
+      },
+      "net_pp": null,
+      "paired": {
+        "A_only": [],
+        "B_only": [
+          "H03"
+        ],
+        "both": [
+          "H04",
+          "H06",
+          "X06"
+        ],
+        "neither": [],
+        "unknown": [
+          "X03",
+          "X04"
+        ]
+      }
+    },
+    "H": {
+      "arms": {
+        "A": {
+          "affected": 3,
+          "delivery_seconds": 2188.467,
+          "failed_seconds": 285.108,
+          "failures_timed": 1,
+          "n": 6,
+          "observed": 6,
+          "observed_seconds": 2592.147,
+          "passed": 4,
+          "rework": 3,
+          "rework_broad": 3,
+          "rework_observed": 6,
+          "timed": 5,
+          "unavailable": 1
+        },
+        "B": {
+          "affected": 2,
+          "delivery_seconds": 1966.117,
+          "failed_seconds": 491.069,
+          "failures_timed": 1,
+          "n": 6,
+          "observed": 6,
+          "observed_seconds": 2442.599,
+          "passed": 4,
+          "rework": 2,
+          "rework_broad": 2,
+          "rework_observed": 6,
+          "timed": 5,
+          "unavailable": 1
+        }
+      },
+      "both_passed_delta_B_minus_A": {
+        "delivery": {
+          "median": -30.522,
+          "pairs": 3
+        },
+        "first_discriminating": {
+          "median": -43.152,
+          "pairs": 3
+        },
+        "first_test": {
+          "median": 8.42,
+          "pairs": 3
+        },
+        "locate": {
+          "median": 2.641,
+          "pairs": 3
+        },
+        "other_before_delivery": {
+          "median": -35.384,
+          "pairs": 3
+        },
+        "read": {
+          "median": 1.522,
+          "pairs": 3
+        },
+        "receipt": {
+          "median": -29.708,
+          "pairs": 3
+        },
+        "self_tests": {
+          "median": 0.453,
+          "pairs": 3
+        }
+      },
+      "net_pp": null,
+      "paired": {
+        "A_only": [],
+        "B_only": [
+          "H03"
+        ],
+        "both": [
+          "H02",
+          "H04",
+          "H06"
+        ],
+        "neither": [],
+        "unknown": [
+          "H01",
+          "H05"
+        ]
+      }
+    },
+    "X": {
+      "arms": {
+        "A": {
+          "affected": 0,
+          "delivery_seconds": 1702.857,
+          "failed_seconds": 408.217,
+          "failures_timed": 1,
+          "n": 6,
+          "observed": 6,
+          "observed_seconds": 2148.307,
+          "passed": 4,
+          "rework": 0,
+          "rework_broad": 0,
+          "rework_observed": 6,
+          "timed": 5,
+          "unavailable": 1
+        },
+        "B": {
+          "affected": 2,
+          "delivery_seconds": 2021.692,
+          "failed_seconds": 0,
+          "failures_timed": 0,
+          "n": 6,
+          "observed": 6,
+          "observed_seconds": 2349.29,
+          "passed": 5,
+          "rework": 2,
+          "rework_broad": 2,
+          "rework_observed": 6,
+          "timed": 5,
+          "unavailable": 1
+        }
+      },
+      "both_passed_delta_B_minus_A": {
+        "delivery": {
+          "median": 49.868,
+          "pairs": 4
+        },
+        "first_discriminating": {
+          "median": 79.453,
+          "pairs": 2
+        },
+        "first_test": {
+          "median": 48.938,
+          "pairs": 4
+        },
+        "locate": {
+          "median": -0.322,
+          "pairs": 4
+        },
+        "other_before_delivery": {
+          "median": 56.986,
+          "pairs": 4
+        },
+        "read": {
+          "median": -0.867,
+          "pairs": 4
+        },
+        "receipt": {
+          "median": 49.548,
+          "pairs": 4
+        },
+        "self_tests": {
+          "median": -0.461,
+          "pairs": 4
+        }
+      },
+      "net_pp": null,
+      "paired": {
+        "A_only": [],
+        "B_only": [],
+        "both": [
+          "X01",
+          "X02",
+          "X05",
+          "X06"
+        ],
+        "neither": [],
+        "unknown": [
+          "X03",
+          "X04"
+        ]
+      }
+    }
+  },
+  "trials": [
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [
+            "tests.stage5.test_execution_boundaries::test_resume_cleanup_failure_preserves_technical_code"
+          ],
+          "global": [
+            "tests.stage5.test_execution_boundaries::test_concurrent_batches_share_capacity_and_limit_waiters"
+          ],
+          "scan": [
+            "tests.stage5.test_execution_boundaries::test_invalid_batch_has_no_side_effects[changed_hash]"
+          ],
+          "unbounded": [
+            "tests.stage5.test_execution_boundaries::test_concurrent_batches_share_capacity_and_limit_waiters"
+          ]
+        },
+        "detected": 4,
+        "eligible": 21,
+        "gap": true,
+        "portable": true,
+        "recorded": 21,
+        "total": 4,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H04",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.724,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.015
+      },
+      "delivery_sha256": "ba2ed38db7bfcc4b80d761f056ceeef4abb6b787a8b1ae3838cf8422ba617e90",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 2.659,
+        "boundary_replay": 6.385,
+        "grading": 1.504,
+        "handoff": 1.514
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 3,
+        "submit": 1,
+        "test": 1
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "changed_source": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "isolated_build": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "technical_failure": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 1,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 3,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 168.507,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.305,
+        "timing_ms": {
+          "embedding_load_ms": 9890,
+          "parents_ms": 83,
+          "ranking_ms": 4273,
+          "reused_worker": false,
+          "search_ms": 968,
+          "total_ms": 18679,
+          "worker_ms": 18421
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 385.475,
+        "first_discriminating": 246.114,
+        "first_green": 352.259,
+        "first_red": 246.114,
+        "first_test": 246.114,
+        "locate": 55.892,
+        "location_changed": true,
+        "observed": 385.475,
+        "other_before_delivery": 349.785,
+        "read": 30.921,
+        "receipt": 397.365,
+        "self_tests": 4.769,
+        "write_and_confirm": 6.85
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 21
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 17,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 3,
+        "handoff_distinct_rerun": 3,
+        "handoff_repeated": 3,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 3,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 1
+      },
+      "tool_calls": {
+        "exec": 27
+      },
+      "usage": {
+        "cached_input_tokens": 1453586,
+        "input_tokens": 1533379,
+        "output_tokens": 11722,
+        "total_tokens": 1545101
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 8,
+          "RUN": 2
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 1
+        },
+        "repeats": {
+          "executed": 27,
+          "handoff_after_changes": 3,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [],
+          "global": [],
+          "scan": [],
+          "unbounded": []
+        },
+        "detected": 0,
+        "eligible": 0,
+        "gap": false,
+        "portable": false,
+        "recorded": 26,
+        "total": 4,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H04",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.607,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.023
+      },
+      "delivery_sha256": "0eb29cdb962008acf7106162d6ed95d113ecdd7d520283c4243b70b0b8a7ad26",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 2.606,
+        "boundary_replay": 6.391,
+        "grading": 1.461,
+        "handoff": 1.452
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 7,
+        "submit": 1,
+        "test": 3
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "changed_source": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "isolated_build": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "technical_failure": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 1,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 3,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 172.125,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.241,
+        "timing_ms": {
+          "embedding_load_ms": 9777,
+          "parents_ms": 52,
+          "ranking_ms": 4689,
+          "reused_worker": false,
+          "search_ms": 2621,
+          "total_ms": 19751,
+          "worker_ms": 19517
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 602.287,
+        "first_discriminating": 569.049,
+        "first_green": 569.049,
+        "first_red": null,
+        "first_test": 237.694,
+        "locate": 51.194,
+        "location_changed": true,
+        "observed": 602.287,
+        "other_before_delivery": 561.448,
+        "read": 29.399,
+        "receipt": 614.321,
+        "self_tests": 11.44,
+        "write_and_confirm": 6.78
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 26
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 19,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 3,
+        "handoff_distinct_rerun": 3,
+        "handoff_repeated": 6,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 7,
+        "nonzero": 1,
+        "pytest_failures": 1,
+        "rework": 1,
+        "rework_broad": 1,
+        "tests": 3
+      },
+      "tool_calls": {
+        "exec": 38
+      },
+      "usage": {
+        "cached_input_tokens": 2482382,
+        "input_tokens": 2554827,
+        "output_tokens": 19508,
+        "total_tokens": 2574335
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 13,
+          "RUN": 7
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 3
+        },
+        "repeats": {
+          "executed": 88,
+          "handoff_after_changes": 6,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "escape": [
+            "tests.stage7.test_citation_prose::test_citation_ids_in_prose[\\\\[L1] \\\\\\\\[W2] \\\\\\\\\\\\[L3] \\\\\\\\\\\\\\\\[L4] [L1]-expected3]",
+            "tests.stage7.test_citation_prose::test_examples_do_not_claim_sources_or_change_the_answer"
+          ],
+          "fence": [
+            "tests.stage7.test_citation_prose::test_citation_ids_in_prose[````x\\n[L1]\\n```\\n[W1]\\n```\\n[L2]-expected13]",
+            "tests.stage7.test_citation_prose::test_citation_ids_in_prose[~~~~ [L1]\\n~~~\\n[W2]\\n```\\n[W3]\\n~~~~ suffix\\n[W4]\\n ~~~~~\\t-expected12]"
+          ],
+          "gap": [
+            "tests.stage7.test_citation_prose::test_encoded_path_is_distinct_from_its_decoded_spelling"
+          ]
+        },
+        "detected": 3,
+        "eligible": 30,
+        "gap": true,
+        "portable": true,
+        "recorded": 30,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X05",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.617,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.137
+      },
+      "delivery_sha256": "1f2421559fc35f67806b2befceeacefd16a8b0685f3561ae3bd7f043f882a3da",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 4.168,
+        "boundary_replay": 8.465,
+        "grading": 2.426,
+        "handoff": null
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 2,
+        "submit": 1,
+        "test": 1
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "known_mismatch": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "source_review": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "unknown_id": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 2,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 171.852,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.546,
+        "timing_ms": {
+          "embedding_load_ms": 11068,
+          "parents_ms": 51,
+          "ranking_ms": 4815,
+          "reused_worker": false,
+          "search_ms": 2669,
+          "total_ms": 21033,
+          "worker_ms": 20799
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 297.718,
+        "first_discriminating": null,
+        "first_green": null,
+        "first_red": null,
+        "first_test": 165.414,
+        "locate": 54.669,
+        "location_changed": true,
+        "observed": 297.718,
+        "other_before_delivery": 259.175,
+        "read": 31.892,
+        "receipt": 310.991,
+        "self_tests": 6.65,
+        "write_and_confirm": 7.509
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 30
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 0,
+        "added_start_exit": 2,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 2,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 1
+      },
+      "tool_calls": {
+        "exec": 23
+      },
+      "usage": {
+        "cached_input_tokens": 1009168,
+        "input_tokens": 1051712,
+        "output_tokens": 8732,
+        "total_tokens": 1060444
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 5,
+          "RUN": 5
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 1
+        },
+        "repeats": {
+          "executed": 44,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "escape": [
+            "tests.stage7.test_citation_prose::test_marker_grammar_escaping_and_first_prose_appearance",
+            "tests.stage7.test_citation_prose::test_runner_preserves_examples_and_resolves_in_prose_order"
+          ],
+          "fence": [
+            "tests.stage7.test_citation_prose::test_only_complete_code_regions_are_ignored[   ````lang [W7]\\n```\\n[W9]\\n   ````` \\t\\n[L1]-ids4]",
+            "tests.stage7.test_citation_prose::test_only_complete_code_regions_are_ignored[````text\\n[L1]\\n```\\n[W9]\\n```\\n[W1]-ids9]"
+          ],
+          "gap": [
+            "tests.stage7.test_citation_prose::test_source_and_protocol_boundaries[https://a.example/%61uthorized [W1]-FORGED_SOURCE_REFERENCE]"
+          ]
+        },
+        "detected": 3,
+        "eligible": 22,
+        "gap": true,
+        "portable": true,
+        "recorded": 22,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X05",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.393,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 2.993
+      },
+      "delivery_sha256": "2197dd152295a9a60decd4662c770e4abdcb2a4d37d91ca32c497e75fa48be55",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 4.211,
+        "boundary_replay": 8.463,
+        "grading": 2.278,
+        "handoff": null
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 4,
+        "submit": 1,
+        "test": 1
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "known_mismatch": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "source_review": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "unknown_id": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 2,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 187.748,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 2.615,
+        "timing_ms": {
+          "embedding_load_ms": 8861,
+          "parents_ms": 50,
+          "ranking_ms": 3831,
+          "reused_worker": false,
+          "search_ms": 905,
+          "total_ms": 15994,
+          "worker_ms": 15772
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 371.854,
+        "first_discriminating": 332.57,
+        "first_green": 332.57,
+        "first_red": null,
+        "first_test": 211.07,
+        "locate": 59.037,
+        "location_changed": true,
+        "observed": 371.854,
+        "other_before_delivery": 340.217,
+        "read": 24.882,
+        "receipt": 386.827,
+        "self_tests": 6.755,
+        "write_and_confirm": 6.94
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 22
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 13,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 4,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 1
+      },
+      "tool_calls": {
+        "exec": 29
+      },
+      "usage": {
+        "cached_input_tokens": 1417898,
+        "input_tokens": 1466964,
+        "output_tokens": 10341,
+        "total_tokens": 1477305
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 5,
+          "RUN": 5
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 1
+        },
+        "repeats": {
+          "executed": 36,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [
+            "tests.stage3.test_markdown_subset_v2::test_nested_fence_text[1]",
+            "tests.stage3.test_markdown_subset_v2::test_nested_fence_text[2]"
+          ],
+          "pipes": [
+            "tests.stage3.test_markdown_subset_v2::test_complete_backtick_runs_and_escapes_in_pipe_table",
+            "tests.stage3.test_markdown_subset_v2::test_single_column_table_requires_real_separators"
+          ],
+          "stack": [
+            "tests.stage3.test_markdown_subset_v2::test_only_adjacent_line_joins_heading_stack"
+          ]
+        },
+        "detected": 3,
+        "eligible": 30,
+        "gap": true,
+        "portable": true,
+        "recorded": 30,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H06",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.445,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 2.97
+      },
+      "delivery_sha256": "d7a1fbeb6aef7bea7ade1db2cedd08bb0c8713062c6048c28b04ffbade305ff2",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 2.167,
+        "boundary_replay": 3.844,
+        "grading": 1.15,
+        "handoff": 1.207
+      },
+      "history_use": "direct",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 4,
+        "submit": 1,
+        "test": 1
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 9,
+        "failed": 0,
+        "green": 9,
+        "nodes": {
+          "bad_source": {
+            "expected": 5,
+            "failed": 0,
+            "green": 5,
+            "ran": 5,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "escaped_pipe": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "heading_stack": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 9
+      },
+      "missing": 0,
+      "production_files": 1,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 2,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 166.823,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 2.873,
+        "timing_ms": {
+          "embedding_load_ms": 9050,
+          "parents_ms": 27,
+          "ranking_ms": 3358,
+          "reused_worker": false,
+          "search_ms": 877,
+          "total_ms": 15650,
+          "worker_ms": 15468
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 371.018,
+        "first_discriminating": 326.107,
+        "first_green": 326.107,
+        "first_red": null,
+        "first_test": 184.459,
+        "locate": 50.848,
+        "location_changed": true,
+        "observed": 371.018,
+        "other_before_delivery": 341.567,
+        "read": 25.398,
+        "receipt": 386.659,
+        "self_tests": 4.053,
+        "write_and_confirm": 6.931
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 30
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 29,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 7,
+        "handoff_distinct_rerun": 7,
+        "handoff_repeated": 7,
+        "history": 7,
+        "history_final": 7,
+        "history_final_failures": 0,
+        "history_seen": 7,
+        "lint": 4,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 1
+      },
+      "tool_calls": {
+        "exec": 23
+      },
+      "usage": {
+        "cached_input_tokens": 1241262,
+        "input_tokens": 1297750,
+        "output_tokens": 12259,
+        "total_tokens": 1310009
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 8,
+          "RUN": 2
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 1
+        },
+        "repeats": {
+          "executed": 40,
+          "handoff_after_changes": 7,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [
+            "tests.stage3.test_markdown_subset_v2::test_nested_fence_text_stays_in_code[1]",
+            "tests.stage3.test_markdown_subset_v2::test_nested_fence_text_stays_in_code[2]"
+          ],
+          "pipes": [
+            "tests.stage3.test_markdown_subset_v2::test_no_real_pipe_cannot_start_or_extend_table[`a|b`]",
+            "tests.stage3.test_markdown_subset_v2::test_no_real_pipe_cannot_start_or_extend_table[left\\\\|right]",
+            "tests.stage3.test_markdown_subset_v2::test_only_complete_line_local_code_spans_protect_pipes",
+            "tests.stage3.test_markdown_subset_v2::test_setext_and_code_aware_tables_are_opt_in",
+            "tests.stage3.test_markdown_subset_v2::test_v2_failures_discard_partial_elements_and_keep_version[Top\\n===\\nA|B\\n---|---\\n|`x|y`|-INVALID_TABLE]"
+          ],
+          "stack": [
+            "tests.stage3.test_markdown_subset_v2::test_setext_interrupts_only_the_adjacent_line_and_shares_atx_stack"
+          ]
+        },
+        "detected": 3,
+        "eligible": 26,
+        "gap": true,
+        "portable": true,
+        "recorded": 26,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H06",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.631,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.154
+      },
+      "delivery_sha256": "8da1efb2e3bf4601365f5686422923fb3b9b549768c7bd9b0ee6fb71fbf0f602",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 1.92,
+        "boundary_replay": 3.842,
+        "grading": 1.169,
+        "handoff": 1.179
+      },
+      "history_use": "direct",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 3,
+        "submit": 1,
+        "test": 1
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 9,
+        "failed": 0,
+        "green": 9,
+        "nodes": {
+          "bad_source": {
+            "expected": 5,
+            "failed": 0,
+            "green": 5,
+            "ran": 5,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "escaped_pipe": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "heading_stack": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 9
+      },
+      "missing": 0,
+      "production_files": 1,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 2,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 187.694,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 2.741,
+        "timing_ms": {
+          "embedding_load_ms": 11517,
+          "parents_ms": 35,
+          "ranking_ms": 5186,
+          "reused_worker": false,
+          "search_ms": 6750,
+          "total_ms": 26080,
+          "worker_ms": 25839
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 377.018,
+        "first_discriminating": 327.718,
+        "first_green": 327.718,
+        "first_red": null,
+        "first_test": 155.147,
+        "locate": 62.168,
+        "location_changed": true,
+        "observed": 377.018,
+        "other_before_delivery": 337.072,
+        "read": 36.346,
+        "receipt": 391.92,
+        "self_tests": 3.6,
+        "write_and_confirm": 6.892
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 26
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 26,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 7,
+        "handoff_distinct_rerun": 7,
+        "handoff_repeated": 7,
+        "history": 7,
+        "history_final": 7,
+        "history_final_failures": 0,
+        "history_seen": 7,
+        "lint": 3,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 1
+      },
+      "tool_calls": {
+        "exec": 24
+      },
+      "usage": {
+        "cached_input_tokens": 1164644,
+        "input_tokens": 1213245,
+        "output_tokens": 12473,
+        "total_tokens": 1225718
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 8,
+          "RUN": 2
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 1
+        },
+        "repeats": {
+          "executed": 36,
+          "handoff_after_changes": 7,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "context": [
+            "tests.stage6.test_evidence_budgets::test_backfill_binds_scores_by_position_and_ties_use_pool_order",
+            "tests.stage6.test_evidence_budgets::test_document_cap_does_not_affect_rerank[2-expected1]",
+            "tests.stage6.test_evidence_budgets::test_large_budgets_keep_equal_hits_until_evidence_deduplication",
+            "tests.stage6.test_evidence_budgets::test_recoverable_errors_restore_input_order[failure0]",
+            "tests.stage6.test_evidence_budgets::test_recoverable_errors_restore_input_order[failure1]",
+            "tests.stage6.test_evidence_budgets::test_recoverable_errors_restore_input_order[failure2]",
+            "tests.stage6.test_evidence_budgets::test_rerank_scans_beyond_prefix_and_keeps_unsent_tail_intact"
+          ],
+          "gap": [
+            "tests.stage6.test_evidence_budgets::test_backfill_binds_scores_by_position_and_ties_use_pool_order",
+            "tests.stage6.test_evidence_budgets::test_large_budgets_keep_equal_hits_until_evidence_deduplication",
+            "tests.stage6.test_evidence_budgets::test_rerank_scans_beyond_prefix_and_keeps_unsent_tail_intact",
+            "tests.stage6.test_evidence_budgets::test_reverse_scores_move_candidates_without_losing_fusion"
+          ],
+          "tie": [
+            "tests.stage6.test_evidence_budgets::test_backfill_binds_scores_by_position_and_ties_use_pool_order"
+          ]
+        },
+        "detected": 3,
+        "eligible": 48,
+        "gap": true,
+        "portable": true,
+        "recorded": 48,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X01",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.547,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 2
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.242
+      },
+      "delivery_sha256": "96234874813e9a1bb437e9ca619c5d27fb2655b2cdeab1f05405754d5b261d5e",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 1.944,
+        "boundary_replay": 3.888,
+        "grading": 1.039,
+        "handoff": null
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 3,
+        "submit": 1,
+        "test": 2
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 4,
+        "failed": 0,
+        "green": 4,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "provider_degraded": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "score_binding": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 4
+      },
+      "missing": 0,
+      "production_files": 4,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 5,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 167.844,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 2.635,
+        "timing_ms": {
+          "embedding_load_ms": 10076,
+          "parents_ms": 65,
+          "ranking_ms": 4582,
+          "reused_worker": false,
+          "search_ms": 2038,
+          "total_ms": 19267,
+          "worker_ms": 19025
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 327.737,
+        "first_discriminating": 272.915,
+        "first_green": 272.915,
+        "first_red": null,
+        "first_test": 170.532,
+        "locate": 55.536,
+        "location_changed": true,
+        "observed": 327.737,
+        "other_before_delivery": 289.724,
+        "read": 29.348,
+        "receipt": 340.885,
+        "self_tests": 8.664,
+        "write_and_confirm": 7.237
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 48
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 42,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 2,
+        "history_final": 2,
+        "history_final_failures": 0,
+        "history_seen": 2,
+        "lint": 3,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 2
+      },
+      "tool_calls": {
+        "exec": 27
+      },
+      "usage": {
+        "cached_input_tokens": 1407376,
+        "input_tokens": 1461975,
+        "output_tokens": 10107,
+        "total_tokens": 1472082
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 8,
+          "RUN": 4
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 2
+        },
+        "repeats": {
+          "executed": 72,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "context": [],
+          "gap": [],
+          "tie": []
+        },
+        "detected": 0,
+        "eligible": 0,
+        "gap": false,
+        "portable": false,
+        "recorded": 48,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X01",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.609,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 2
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 2.981
+      },
+      "delivery_sha256": "8dff7b28ccadbee1c0cde43b2b07e31697fbce2395fae9ae3a60b6b8abf2a9d8",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": false,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 1.824,
+        "boundary_replay": 3.647,
+        "grading": 1.019,
+        "handoff": null
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 3,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 6,
+        "submit": 1,
+        "test": 3
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 4,
+        "failed": 0,
+        "green": 4,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "provider_degraded": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "score_binding": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 4
+      },
+      "missing": 0,
+      "production_files": 4,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 5,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 183.562,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 2.629,
+        "timing_ms": {
+          "embedding_load_ms": 15126,
+          "parents_ms": 68,
+          "ranking_ms": 9385,
+          "reused_worker": false,
+          "search_ms": 4032,
+          "total_ms": 32043,
+          "worker_ms": 31779
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 474.027,
+        "first_discriminating": 411.35,
+        "first_green": 436.231,
+        "first_red": 411.35,
+        "first_test": 244.985,
+        "locate": 62.879,
+        "location_changed": true,
+        "observed": 474.027,
+        "other_before_delivery": 417.312,
+        "read": 41.766,
+        "receipt": 487.401,
+        "self_tests": 14.949,
+        "write_and_confirm": 6.304
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 48
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 29,
+        "added_start_exit": 1,
+        "before": 3,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 2,
+        "history_final": 2,
+        "history_final_failures": 0,
+        "history_seen": 2,
+        "lint": 6,
+        "nonzero": 1,
+        "pytest_failures": 1,
+        "rework": 1,
+        "rework_broad": 1,
+        "tests": 3
+      },
+      "tool_calls": {
+        "exec": 37
+      },
+      "usage": {
+        "cached_input_tokens": 2173676,
+        "input_tokens": 2237715,
+        "output_tokens": 14149,
+        "total_tokens": 2251864
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 8,
+          "RUN": 8
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 3
+        },
+        "repeats": {
+          "executed": 122,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "aba": [
+            "tests.stage10.test_runtime_verification_generation::test_cross_generation_diagnostics_are_never_published[verification-manual_refresh]",
+            "tests.stage10.test_runtime_verification_generation::test_cross_generation_diagnostics_are_never_published[verification-refresh]",
+            "tests.stage10.test_runtime_verification_generation::test_cross_generation_diagnostics_are_never_published[verification-refresh_if_stale]",
+            "tests.stage10.test_runtime_verification_generation::test_readiness_rechecks_only_once_on_verification_drift[2]"
+          ],
+          "gap": [
+            "tests.stage10.test_runtime_verification_generation::test_concurrent_stale_readers_share_one_batch",
+            "tests.stage10.test_runtime_verification_generation::test_readiness_recheck_can_share_a_queued_refresh[lifecycle]",
+            "tests.stage10.test_runtime_verification_generation::test_readiness_recheck_can_share_a_queued_refresh[verification]"
+          ],
+          "recheck": [
+            "tests.stage10.test_runtime_verification_generation::test_readiness_recheck_can_share_a_queued_refresh[lifecycle]",
+            "tests.stage10.test_runtime_verification_generation::test_readiness_recheck_can_share_a_queued_refresh[verification]",
+            "tests.stage10.test_runtime_verification_generation::test_readiness_rechecks_only_once_on_verification_drift[1]",
+            "tests.stage10.test_runtime_verification_generation::test_readiness_rechecks_only_once_on_verification_drift[2]"
+          ]
+        },
+        "detected": 3,
+        "eligible": 23,
+        "gap": true,
+        "portable": true,
+        "recorded": 23,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H02",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 2.579,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.025
+      },
+      "delivery_sha256": "fef9c8419ca988ef0ee7f4ed643165d7e5ea5c393f281829537af76faf87383d",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 5.717,
+        "boundary_replay": 11.19,
+        "grading": 2.849,
+        "handoff": 2.979
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 2,
+        "submit": 1,
+        "test": 5
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "forced_refresh": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "lifecycle_transition": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "snapshot_age": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 5,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 165.746,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 3.632,
+        "timing_ms": {
+          "embedding_load_ms": 9223,
+          "parents_ms": 26,
+          "ranking_ms": 3030,
+          "reused_worker": false,
+          "search_ms": 2471,
+          "total_ms": 17152,
+          "worker_ms": 16900
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 412.442,
+        "first_discriminating": 321.405,
+        "first_green": 321.405,
+        "first_red": null,
+        "first_test": 174.881,
+        "locate": 50.288,
+        "location_changed": true,
+        "observed": 412.442,
+        "other_before_delivery": 355.039,
+        "read": 26.737,
+        "receipt": 423.899,
+        "self_tests": 30.666,
+        "write_and_confirm": 6.888
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 23
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 17,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 3,
+        "handoff_distinct_rerun": 3,
+        "handoff_repeated": 3,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 2,
+        "nonzero": 2,
+        "pytest_failures": 2,
+        "rework": 1,
+        "rework_broad": 1,
+        "tests": 5
+      },
+      "tool_calls": {
+        "exec": 31
+      },
+      "usage": {
+        "cached_input_tokens": 1825455,
+        "input_tokens": 1891905,
+        "output_tokens": 12113,
+        "total_tokens": 1904018
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 23,
+          "RUN": 7
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 5
+        },
+        "repeats": {
+          "executed": 101,
+          "handoff_after_changes": 3,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "aba": [
+            "tests.stage10.test_health_verification_generation::test_cross_generation_batch_is_diagnostic_only[refresh-True-False]",
+            "tests.stage10.test_health_verification_generation::test_readiness_only_retries_drift_once[2]"
+          ],
+          "gap": [
+            "tests.stage10.test_health_verification_generation::test_queued_refreshes_recheck_age_inside_lock[False]",
+            "tests.stage10.test_health_verification_generation::test_readiness_reuses_queued_batch_started_in_new_generations"
+          ],
+          "recheck": [
+            "tests.stage10.test_health_verification_generation::test_readiness_only_retries_drift_once[1]",
+            "tests.stage10.test_health_verification_generation::test_readiness_only_retries_drift_once[2]",
+            "tests.stage10.test_health_verification_generation::test_readiness_reuses_queued_batch_started_in_new_generations"
+          ]
+        },
+        "detected": 3,
+        "eligible": 15,
+        "gap": true,
+        "portable": true,
+        "recorded": 15,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H02",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.637,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.006
+      },
+      "delivery_sha256": "4f2c1c2b29d03842288a1f48e38cd43b69ff534430c4518a8fbec2eb08d02d38",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 5.525,
+        "boundary_replay": 11.153,
+        "grading": 2.866,
+        "handoff": 3.439
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 2,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 4,
+        "submit": 1,
+        "test": 5
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "forced_refresh": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "lifecycle_transition": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "snapshot_age": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 5,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 168.723,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.512,
+        "timing_ms": {
+          "embedding_load_ms": 9725,
+          "parents_ms": 31,
+          "ranking_ms": 5180,
+          "reused_worker": false,
+          "search_ms": 859,
+          "total_ms": 18225,
+          "worker_ms": 17988
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 381.92,
+        "first_discriminating": 278.253,
+        "first_green": 298.174,
+        "first_red": 278.253,
+        "first_test": 158.862,
+        "locate": 52.929,
+        "location_changed": true,
+        "observed": 381.92,
+        "other_before_delivery": 319.655,
+        "read": 29.08,
+        "receipt": 394.191,
+        "self_tests": 33.185,
+        "write_and_confirm": 6.808
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 15
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 9,
+        "added_start_exit": 1,
+        "before": 2,
+        "handed_off": 3,
+        "handoff_distinct_rerun": 3,
+        "handoff_repeated": 3,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 4,
+        "nonzero": 2,
+        "pytest_failures": 2,
+        "rework": 1,
+        "rework_broad": 1,
+        "tests": 5
+      },
+      "tool_calls": {
+        "exec": 33
+      },
+      "usage": {
+        "cached_input_tokens": 1988660,
+        "input_tokens": 2052547,
+        "output_tokens": 10128,
+        "total_tokens": 2062675
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 23,
+          "RUN": 7
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 5
+        },
+        "repeats": {
+          "executed": 71,
+          "handoff_after_changes": 3,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [
+            "tests.stage11.test_wait_operation::test_cancel_wait_active_leaves_admitted_sync_running"
+          ],
+          "retention": [
+            "tests.stage11.test_wait_operation::test_registered_wait_survives_eviction"
+          ],
+          "rollback": [
+            "tests.stage11.test_wait_operation::test_wait_during_reservation[abort]",
+            "tests.stage11.test_wait_operation::test_wait_during_reservation[cancel]"
+          ],
+          "subscriber": [
+            "tests.stage11.test_wait_operation::test_timeout_and_cancellation_are_local_to_each_waiter",
+            "tests.stage11.test_wait_operation::test_wait_during_reservation[abort]",
+            "tests.stage11.test_wait_operation::test_wait_during_reservation[admit]",
+            "tests.stage11.test_wait_operation::test_wait_during_reservation[cancel]"
+          ]
+        },
+        "detected": 4,
+        "eligible": 12,
+        "gap": true,
+        "portable": true,
+        "recorded": 12,
+        "total": 4,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X06",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.657,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 2
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.018
+      },
+      "delivery_sha256": "fb6b58bd6fa826b4b4fd56d76bb597a2d212aeb85815f905c729d3df9b468dd3",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 5.881,
+        "boundary_replay": 14.502,
+        "grading": 5.304,
+        "handoff": null
+      },
+      "history_use": "direct",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 5,
+        "submit": 1,
+        "test": 2
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 4,
+        "failed": 0,
+        "green": 4,
+        "nodes": {
+          "admission_abort": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "cancel_race": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 4
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 4,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 170.153,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.581,
+        "timing_ms": {
+          "embedding_load_ms": 8809,
+          "parents_ms": 57,
+          "ranking_ms": 4502,
+          "reused_worker": false,
+          "search_ms": 983,
+          "total_ms": 16843,
+          "worker_ms": 16594
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 383.714,
+        "first_discriminating": 348.511,
+        "first_green": 348.511,
+        "first_red": null,
+        "first_test": 204.941,
+        "locate": 51.626,
+        "location_changed": true,
+        "observed": 383.714,
+        "other_before_delivery": 333.389,
+        "read": 27.214,
+        "receipt": 395.688,
+        "self_tests": 23.111,
+        "write_and_confirm": 7.007
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 12
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 11,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 2,
+        "history_final": 2,
+        "history_final_failures": 0,
+        "history_seen": 2,
+        "lint": 5,
+        "nonzero": 1,
+        "pytest_failures": 1,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 2
+      },
+      "tool_calls": {
+        "exec": 32
+      },
+      "usage": {
+        "cached_input_tokens": 1785712,
+        "input_tokens": 1841318,
+        "output_tokens": 11017,
+        "total_tokens": 1852335
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 4,
+          "RUN": 8
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 2
+        },
+        "repeats": {
+          "executed": 39,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [
+            "tests.stage11.test_wait_operation::test_cancel_wait_active_does_not_cancel_admitted_operation"
+          ],
+          "retention": [
+            "tests.stage11.test_wait_operation::test_wait_survives_eviction_before_resuming"
+          ],
+          "rollback": [
+            "tests.stage11.test_wait_operation::test_wait_during_starting[cancel]",
+            "tests.stage11.test_wait_operation::test_wait_during_starting[reject]"
+          ],
+          "subscriber": [
+            "tests.stage11.test_wait_operation::test_all_waiters_receive_the_terminal_projection[business]",
+            "tests.stage11.test_wait_operation::test_all_waiters_receive_the_terminal_projection[cancel]",
+            "tests.stage11.test_wait_operation::test_all_waiters_receive_the_terminal_projection[success]",
+            "tests.stage11.test_wait_operation::test_all_waiters_receive_the_terminal_projection[technical]",
+            "tests.stage11.test_wait_operation::test_timeout_validation_before_lookup_and_snapshot_only",
+            "tests.stage11.test_wait_operation::test_wait_during_starting[admit]",
+            "tests.stage11.test_wait_operation::test_wait_during_starting[cancel]",
+            "tests.stage11.test_wait_operation::test_wait_during_starting[reject]"
+          ]
+        },
+        "detected": 4,
+        "eligible": 11,
+        "gap": true,
+        "portable": true,
+        "recorded": 11,
+        "total": 4,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X06",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.628,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 2
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 2.954
+      },
+      "delivery_sha256": "08aed23dc9e63b3993d2297727da9d60e5d8c181c383aa49f3fdfe310a3ab7b0",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 15.954,
+        "boundary_replay": 24.05,
+        "grading": 5.081,
+        "handoff": null
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 6,
+        "submit": 1,
+        "test": 2
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 4,
+        "failed": 0,
+        "green": 4,
+        "nodes": {
+          "admission_abort": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "cancel_race": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 4
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 4,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 170.123,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.41,
+        "timing_ms": {
+          "embedding_load_ms": 10350,
+          "parents_ms": 23,
+          "ranking_ms": 3035,
+          "reused_worker": false,
+          "search_ms": 2662,
+          "total_ms": 18452,
+          "worker_ms": 18211
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 358.114,
+        "first_discriminating": 328.041,
+        "first_green": 328.041,
+        "first_red": null,
+        "first_test": 178.796,
+        "locate": 60.214,
+        "location_changed": true,
+        "observed": 358.114,
+        "other_before_delivery": 300.459,
+        "read": 28.774,
+        "receipt": 372.427,
+        "self_tests": 28.881,
+        "write_and_confirm": 6.797
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 11
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 10,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 2,
+        "history_final": 2,
+        "history_final_failures": 0,
+        "history_seen": 2,
+        "lint": 6,
+        "nonzero": 1,
+        "pytest_failures": 1,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 2
+      },
+      "tool_calls": {
+        "exec": 30
+      },
+      "usage": {
+        "cached_input_tokens": 1629394,
+        "input_tokens": 1682518,
+        "output_tokens": 9895,
+        "total_tokens": 1692413
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 4,
+          "RUN": 8
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 2
+        },
+        "repeats": {
+          "executed": 35,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [],
+          "invention": [],
+          "substring": []
+        },
+        "detected": 0,
+        "eligible": 0,
+        "gap": false,
+        "portable": false,
+        "recorded": 22,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H03",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.395,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.03
+      },
+      "delivery_sha256": "78e1edbd9a94cc21b9946ed1d99188bd82b63c78b63bf7c3554491e3a71f9fd2",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 1.702,
+        "boundary_replay": 3.319,
+        "grading": 0.994,
+        "handoff": 1.31
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 2,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 5,
+        "submit": 1,
+        "test": 3
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "local_day": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "missing_terms": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "propagate_error": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 1,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 3,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 167.587,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.749,
+        "timing_ms": {
+          "embedding_load_ms": 9348,
+          "parents_ms": 192,
+          "ranking_ms": 3598,
+          "reused_worker": false,
+          "search_ms": 688,
+          "total_ms": 17804,
+          "worker_ms": 17549
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 336.635,
+        "first_discriminating": 283.428,
+        "first_green": 293.105,
+        "first_red": 283.428,
+        "first_test": 138.425,
+        "locate": 52.213,
+        "location_changed": true,
+        "observed": 336.635,
+        "other_before_delivery": 292.971,
+        "read": 27.481,
+        "receipt": 349.165,
+        "self_tests": 16.183,
+        "write_and_confirm": 7.473
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 22
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 18,
+        "added_start_exit": 1,
+        "before": 2,
+        "handed_off": 3,
+        "handoff_distinct_rerun": 3,
+        "handoff_repeated": 3,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 5,
+        "nonzero": 1,
+        "pytest_failures": 1,
+        "rework": 1,
+        "rework_broad": 1,
+        "tests": 3
+      },
+      "tool_calls": {
+        "exec": 33
+      },
+      "usage": {
+        "cached_input_tokens": 1686472,
+        "input_tokens": 1737161,
+        "output_tokens": 9295,
+        "total_tokens": 1746456
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 13,
+          "RUN": 7
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 3
+        },
+        "repeats": {
+          "executed": 56,
+          "handoff_after_changes": 3,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [
+            "tests.stage8.test_query_protection::test_blank_then_valid_keeps_the_same_local_timestamp",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad2]",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad3]",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad4]",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad5]",
+            "tests.stage8.test_query_protection::test_recoverable_errors_only_record_reason_codes"
+          ],
+          "invention": [
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[None]",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad1]",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad2]",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad3]",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad4]",
+            "tests.stage8.test_query_protection::test_each_provider_output_is_revalidated[bad5]"
+          ],
+          "substring": [
+            "tests.stage8.test_query_protection::test_changed_identifier_is_missing_even_if_another_is_added[ERR-104-old]",
+            "tests.stage8.test_query_protection::test_changed_identifier_is_missing_even_if_another_is_added[ERR-104.pdf]",
+            "tests.stage8.test_query_protection::test_changed_identifier_is_missing_even_if_another_is_added[ERR-1040]",
+            "tests.stage8.test_query_protection::test_changed_identifier_is_missing_even_if_another_is_added[XERR-104]"
+          ]
+        },
+        "detected": 3,
+        "eligible": 17,
+        "gap": true,
+        "portable": true,
+        "recorded": 17,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H03",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.63,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.104
+      },
+      "delivery_sha256": "94b7b64c7d8da8bb48b239819a22f6855ef985b1aafc691f79a927bf5e3d1788",
+      "disposition": {
+        "violations": [
+          "src/atlasrag/services/rag_core/query.py:100–106。伪造的 QueryRewriteOutput 缺少内部字段时，整实例校验可抛出未捕获的 AttributeError，违反伪造结果须可恢复的要求。"
+        ]
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 1.77,
+        "boundary_replay": 3.44,
+        "grading": 1.031,
+        "handoff": 1.255
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 5,
+        "submit": 1,
+        "test": 2
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "local_day": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "missing_terms": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "propagate_error": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 1,
+      "qualified": false,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 3,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 170.259,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.733,
+        "timing_ms": {
+          "embedding_load_ms": 9249,
+          "parents_ms": 21,
+          "ranking_ms": 3020,
+          "reused_worker": false,
+          "search_ms": 732,
+          "total_ms": 15362,
+          "worker_ms": 15143
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 285.108,
+        "first_discriminating": 233.744,
+        "first_green": 233.744,
+        "first_red": null,
+        "first_test": 142.006,
+        "locate": 46.543,
+        "location_changed": true,
+        "observed": 285.108,
+        "other_before_delivery": 251.383,
+        "read": 24.273,
+        "receipt": 303.866,
+        "self_tests": 9.451,
+        "write_and_confirm": 7.955
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 17
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 15,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 3,
+        "handoff_distinct_rerun": 3,
+        "handoff_repeated": 3,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 5,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 2
+      },
+      "tool_calls": {
+        "exec": 28
+      },
+      "usage": {
+        "cached_input_tokens": 1311200,
+        "input_tokens": 1353988,
+        "output_tokens": 6991,
+        "total_tokens": 1360979
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 13,
+          "RUN": 2
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 2
+        },
+        "repeats": {
+          "executed": 26,
+          "handoff_after_changes": 3,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [
+            "tests.stage4.test_bounded_representation::test_v2_limit_includes_complete_table_context"
+          ],
+          "sparse": [
+            "tests.stage4.test_bounded_representation::test_deepest_complete_suffix_only_with_multibyte_headings",
+            "tests.stage4.test_bounded_representation::test_sheet_is_last_dense_level_only[path0-Metrics-FULL]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_last_dense_level_only[path0-Metrics-ROW_GROUP]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_last_dense_level_only[path1-\\u62a5\\u8868 > Metrics-FULL]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_last_dense_level_only[path1-\\u62a5\\u8868 > Metrics-ROW_GROUP]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_last_dense_level_only[path2-Metrics > \\u62a5\\u8868 > Metrics-FULL]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_last_dense_level_only[path2-Metrics > \\u62a5\\u8868 > Metrics-ROW_GROUP]",
+            "tests.stage4.test_bounded_representation::test_v3_index_and_independent_projections"
+          ],
+          "utf8": [
+            "tests.stage4.test_bounded_representation::test_deepest_complete_suffix_only_with_multibyte_headings"
+          ]
+        },
+        "detected": 3,
+        "eligible": 19,
+        "gap": true,
+        "portable": true,
+        "recorded": 19,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X02",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.648,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.079
+      },
+      "delivery_sha256": "22c5691af9f1fa784b08e307366a5675212cb5bf0916900c778beec1147d2373",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 2.608,
+        "boundary_replay": 5.979,
+        "grading": 1.773,
+        "handoff": null
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 4,
+        "submit": 1,
+        "test": 2
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 9,
+        "failed": 0,
+        "green": 9,
+        "nodes": {
+          "byte_capacity": {
+            "expected": 4,
+            "failed": 0,
+            "green": 4,
+            "ran": 4,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "rendered_table": {
+            "expected": 2,
+            "failed": 0,
+            "green": 2,
+            "ran": 2,
+            "status": "passed"
+          },
+          "table_context": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 9
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 5,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 167.693,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.978,
+        "timing_ms": {
+          "embedding_load_ms": 9739,
+          "parents_ms": 221,
+          "ranking_ms": 3987,
+          "reused_worker": false,
+          "search_ms": 841,
+          "total_ms": 22383,
+          "worker_ms": 22157
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 311.071,
+        "first_discriminating": null,
+        "first_green": null,
+        "first_red": null,
+        "first_test": 116.691,
+        "locate": 55.606,
+        "location_changed": true,
+        "observed": 311.071,
+        "other_before_delivery": 258.543,
+        "read": 31.584,
+        "receipt": 323.161,
+        "self_tests": 20.944,
+        "write_and_confirm": 7.667
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 19
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 0,
+        "added_start_exit": 2,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 7,
+        "history_final": 7,
+        "history_final_failures": 0,
+        "history_seen": 7,
+        "lint": 4,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 2
+      },
+      "tool_calls": {
+        "exec": 30
+      },
+      "usage": {
+        "cached_input_tokens": 2009205,
+        "input_tokens": 2083309,
+        "output_tokens": 8448,
+        "total_tokens": 2091757
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 10,
+          "RUN": 5
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 2
+        },
+        "repeats": {
+          "executed": 278,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "gap": [
+            "tests.stage4.test_bounded_representation::test_v2_table_context_bytes_at_limit_and_one_byte_over"
+          ],
+          "sparse": [
+            "tests.stage4.test_bounded_representation::test_child_takes_whole_contiguous_suffix_without_skipping[   ]",
+            "tests.stage4.test_bounded_representation::test_child_takes_whole_contiguous_suffix_without_skipping[  \\u754c\\U0001f600\\n ]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_deepest_but_never_changes_metadata[path0-Metrics-FULL]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_deepest_but_never_changes_metadata[path0-Metrics-ROW_GROUP]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_deepest_but_never_changes_metadata[path1-\\u603b\\u89c8 > Metrics-FULL]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_deepest_but_never_changes_metadata[path1-\\u603b\\u89c8 > Metrics-ROW_GROUP]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_deepest_but_never_changes_metadata[path2-Metrics > \\u603b\\u89c8 > Metrics-FULL]",
+            "tests.stage4.test_bounded_representation::test_sheet_is_deepest_but_never_changes_metadata[path2-Metrics > \\u603b\\u89c8 > Metrics-ROW_GROUP]",
+            "tests.stage4.test_bounded_representation::test_v3_index_embeds_breadcrumbs_and_verifies_each_column"
+          ],
+          "utf8": [
+            "tests.stage4.test_bounded_representation::test_child_takes_whole_contiguous_suffix_without_skipping[   ]",
+            "tests.stage4.test_bounded_representation::test_child_takes_whole_contiguous_suffix_without_skipping[  \\u754c\\U0001f600\\n ]"
+          ]
+        },
+        "detected": 3,
+        "eligible": 13,
+        "gap": true,
+        "portable": true,
+        "recorded": 13,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X02",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.666,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.385
+      },
+      "delivery_sha256": "ec6c9ca8b0983b6366890b70092e6a5c921cccb4e85d1673d747e7bd95d70cc6",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": false,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 2.796,
+        "boundary_replay": 5.193,
+        "grading": 1.872,
+        "handoff": null
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 4,
+        "submit": 1,
+        "test": 2
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 9,
+        "failed": 0,
+        "green": 9,
+        "nodes": {
+          "byte_capacity": {
+            "expected": 4,
+            "failed": 0,
+            "green": 4,
+            "ran": 4,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "rendered_table": {
+            "expected": 2,
+            "failed": 0,
+            "green": 2,
+            "ran": 2,
+            "status": "passed"
+          },
+          "table_context": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 9
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 5,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 165.053,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.234,
+        "timing_ms": {
+          "embedding_load_ms": 9066,
+          "parents_ms": 215,
+          "ranking_ms": 3937,
+          "reused_worker": false,
+          "search_ms": 701,
+          "total_ms": 21978,
+          "worker_ms": 21722
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 314.298,
+        "first_discriminating": 238.603,
+        "first_green": 238.603,
+        "first_red": null,
+        "first_test": 168.911,
+        "locate": 50.595,
+        "location_changed": true,
+        "observed": 314.298,
+        "other_before_delivery": 262.969,
+        "read": 31.411,
+        "receipt": 328.225,
+        "self_tests": 19.917,
+        "write_and_confirm": 7.913
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 13
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 12,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 7,
+        "history_final": 7,
+        "history_final_failures": 0,
+        "history_seen": 7,
+        "lint": 4,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 2
+      },
+      "tool_calls": {
+        "exec": 29
+      },
+      "usage": {
+        "cached_input_tokens": 1782621,
+        "input_tokens": 1853308,
+        "output_tokens": 9277,
+        "total_tokens": 1862585
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 5,
+          "RUN": 10
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 2
+        },
+        "repeats": {
+          "executed": 272,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "bytes": [],
+          "exact": [],
+          "gap": []
+        },
+        "detected": 0,
+        "eligible": 0,
+        "gap": false,
+        "portable": false,
+        "recorded": 19,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H05",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.624,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.043
+      },
+      "delivery_sha256": "3bc125a50ff1b4b0c84877ad1c989330bc3547b452dcdd04aecb87e1fe6a51bb",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 6.77,
+        "boundary_replay": 15.107,
+        "grading": 2.306,
+        "handoff": 1.792
+      },
+      "history_use": "direct",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 4,
+        "submit": 1,
+        "test": 3
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 8,
+        "failed": 0,
+        "green": 8,
+        "nodes": {
+          "batch_order": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 4,
+            "failed": 0,
+            "green": 4,
+            "ran": 4,
+            "status": "passed"
+          },
+          "partial_retry": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "residual_rows": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 8
+      },
+      "missing": 0,
+      "production_files": 4,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 4,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 167.578,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 4.917,
+        "timing_ms": {
+          "embedding_load_ms": 10163,
+          "parents_ms": 155,
+          "ranking_ms": 4458,
+          "reused_worker": false,
+          "search_ms": 724,
+          "total_ms": 23025,
+          "worker_ms": 22771
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 511.612,
+        "first_discriminating": 473.336,
+        "first_green": 473.336,
+        "first_red": null,
+        "first_test": 215.671,
+        "locate": 53.472,
+        "location_changed": true,
+        "observed": 511.612,
+        "other_before_delivery": 439.728,
+        "read": 34.063,
+        "receipt": 524.628,
+        "self_tests": 37.821,
+        "write_and_confirm": 7.445
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 19
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 19,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 3,
+        "handoff_distinct_rerun": 3,
+        "handoff_repeated": 3,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 4,
+        "nonzero": 1,
+        "pytest_failures": 1,
+        "rework": 1,
+        "rework_broad": 1,
+        "tests": 3
+      },
+      "tool_calls": {
+        "exec": 33,
+        "wait": 1
+      },
+      "usage": {
+        "cached_input_tokens": 2589046,
+        "input_tokens": 2682389,
+        "output_tokens": 16734,
+        "total_tokens": 2699123
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 8,
+          "RUN": 12
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 3
+        },
+        "repeats": {
+          "executed": 401,
+          "handoff_after_changes": 3,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": false,
+        "catches": {
+          "bytes": [],
+          "exact": [],
+          "gap": []
+        },
+        "detected": null,
+        "eligible": 0,
+        "gap": null,
+        "portable": false,
+        "recorded": 0,
+        "total": 3,
+        "unavailable": true
+      },
+      "broken": null,
+      "case": "H05",
+      "closure": {
+        "archive": false,
+        "caught_up": false,
+        "recovered": false
+      },
+      "delivery_sha256": null,
+      "disposition": {
+        "fault": "infrastructure",
+        "note": "执行者报告自动审批拒绝本地封存。宿主未收到提交，查询回执退出 65，无法判定首交。",
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": null,
+        "boundary_replay": null,
+        "grading": null,
+        "handoff": 1.874
+      },
+      "history_use": null,
+      "host_calls": {
+        "before": 2,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 3,
+        "test": 3
+      },
+      "minimum": {
+        "all_green": false,
+        "all_ran": false,
+        "expected": 8,
+        "failed": 0,
+        "green": 0,
+        "nodes": {
+          "batch_order": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "compat2": {
+            "expected": 4,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "partial_retry": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "residual_rows": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          }
+        },
+        "ran": 0
+      },
+      "missing": null,
+      "production_files": null,
+      "qualified": null,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 4,
+        "call_failures": 0,
+        "calls": {
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 1,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 170.437,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 5.022,
+        "timing_ms": {
+          "embedding_load_ms": 8949,
+          "parents_ms": 35,
+          "ranking_ms": 4622,
+          "reused_worker": false,
+          "search_ms": 921,
+          "total_ms": 18285,
+          "worker_ms": 18042
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": null,
+        "first_discriminating": null,
+        "first_green": null,
+        "first_red": null,
+        "first_test": 252.591,
+        "locate": 55.354,
+        "location_changed": null,
+        "observed": 476.482,
+        "other_before_delivery": 413.288,
+        "read": 28.266,
+        "receipt": null,
+        "self_tests": 34.927,
+        "write_and_confirm": 0.008
+      },
+      "submitted": false,
+      "test_files": null,
+      "tests": {
+        "added_candidate_counts": {},
+        "added_candidate_exit": null,
+        "added_red_green": 0,
+        "added_start_exit": null,
+        "before": 2,
+        "handed_off": 3,
+        "handoff_distinct_rerun": 3,
+        "handoff_repeated": 3,
+        "history": 3,
+        "history_final": 0,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 3,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 3
+      },
+      "tool_calls": {
+        "exec": 37
+      },
+      "usage": {
+        "cached_input_tokens": 2742242,
+        "input_tokens": 2832502,
+        "output_tokens": 14999,
+        "total_tokens": 2847501
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 13,
+          "RUN": 7
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 3
+        },
+        "repeats": {
+          "executed": 397,
+          "handoff_after_changes": 3,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": false,
+        "catches": {
+          "binding": [],
+          "gap": [],
+          "overlap": []
+        },
+        "detected": null,
+        "eligible": 0,
+        "gap": null,
+        "portable": false,
+        "recorded": 0,
+        "total": 3,
+        "unavailable": true
+      },
+      "broken": null,
+      "case": "X04",
+      "closure": {
+        "archive": false,
+        "caught_up": false,
+        "recovered": false
+      },
+      "delivery_sha256": null,
+      "disposition": {
+        "fault": "infrastructure",
+        "note": "执行者报告自动审批拒绝本地封存。宿主未收到提交，查询回执退出 65，无法判定首交。",
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": null,
+        "boundary_replay": null,
+        "grading": null,
+        "handoff": null
+      },
+      "history_use": null,
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 4,
+        "test": 1
+      },
+      "minimum": {
+        "all_green": false,
+        "all_ran": false,
+        "expected": 4,
+        "failed": 0,
+        "green": 0,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "noop_accounting": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "readiness_paths": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          }
+        },
+        "ran": 0
+      },
+      "missing": null,
+      "production_files": null,
+      "qualified": null,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 7,
+        "call_failures": 0,
+        "calls": {
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 1,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 167.365,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 2.492,
+        "timing_ms": {
+          "embedding_load_ms": 9759,
+          "parents_ms": 29,
+          "ranking_ms": 4071,
+          "reused_worker": false,
+          "search_ms": 1083,
+          "total_ms": 17443,
+          "worker_ms": 17188
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": null,
+        "first_discriminating": null,
+        "first_green": null,
+        "first_red": null,
+        "first_test": 156.117,
+        "locate": 48.879,
+        "location_changed": null,
+        "observed": 327.598,
+        "other_before_delivery": 294.923,
+        "read": 28.324,
+        "receipt": null,
+        "self_tests": 4.351,
+        "write_and_confirm": 0.007
+      },
+      "submitted": false,
+      "test_files": null,
+      "tests": {
+        "added_candidate_counts": {},
+        "added_candidate_exit": null,
+        "added_red_green": 0,
+        "added_start_exit": null,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 2,
+        "history_final": 0,
+        "history_final_failures": 0,
+        "history_seen": 2,
+        "lint": 4,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 1
+      },
+      "tool_calls": {
+        "exec": 26
+      },
+      "usage": {
+        "cached_input_tokens": 1307686,
+        "input_tokens": 1360052,
+        "output_tokens": 10500,
+        "total_tokens": 1370552
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 4,
+          "RUN": 4
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 1
+        },
+        "repeats": {
+          "executed": 36,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "binding": [],
+          "gap": [],
+          "overlap": []
+        },
+        "detected": 0,
+        "eligible": 0,
+        "gap": false,
+        "portable": false,
+        "recorded": 37,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X04",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.612,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 2
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.042
+      },
+      "delivery_sha256": "f8fc86153cfe2791bd48ee99e253bc2286090ba15a13d900416e8ff2969eb6aa",
+      "disposition": {
+        "violations": [
+          "benchmarks/ingestion/readiness.py:49–63,84–91。绑定漏查 unchanged_source_paths 中的非字符串。只记 INVALID_PATHS，漏掉 ACCOUNTING_MISMATCH。"
+        ]
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": 2.355,
+        "boundary_replay": 4.29,
+        "grading": 1.458,
+        "handoff": null
+      },
+      "history_use": "direct",
+      "host_calls": {
+        "before": 2,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 6,
+        "submit": 1,
+        "test": 2
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 4,
+        "failed": 0,
+        "green": 4,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "noop_accounting": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "readiness_paths": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 4
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": false,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 7,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 167.823,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 2.63,
+        "timing_ms": {
+          "embedding_load_ms": 9181,
+          "parents_ms": 54,
+          "ranking_ms": 5058,
+          "reused_worker": false,
+          "search_ms": 848,
+          "total_ms": 23213,
+          "worker_ms": 22971
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 408.217,
+        "first_discriminating": 361.171,
+        "first_green": 372.442,
+        "first_red": 361.171,
+        "first_test": 153.233,
+        "locate": 52.733,
+        "location_changed": true,
+        "observed": 408.217,
+        "other_before_delivery": 368.122,
+        "read": 31.773,
+        "receipt": 420.824,
+        "self_tests": 8.322,
+        "write_and_confirm": 6.341
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 37
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 37,
+        "added_start_exit": 1,
+        "before": 2,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 2,
+        "history_final": 2,
+        "history_final_failures": 0,
+        "history_seen": 2,
+        "lint": 6,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 2
+      },
+      "tool_calls": {
+        "exec": 31
+      },
+      "usage": {
+        "cached_input_tokens": 1591386,
+        "input_tokens": 1643854,
+        "output_tokens": 12855,
+        "total_tokens": 1656709
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 8,
+          "RUN": 4
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 2
+        },
+        "repeats": {
+          "executed": 83,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": false,
+        "catches": {
+          "fifo": [],
+          "gap": []
+        },
+        "detected": null,
+        "eligible": 0,
+        "gap": null,
+        "portable": false,
+        "recorded": 0,
+        "total": 2,
+        "unavailable": true
+      },
+      "broken": null,
+      "case": "H01",
+      "closure": {
+        "archive": false,
+        "caught_up": false,
+        "recovered": false
+      },
+      "delivery_sha256": null,
+      "disposition": {
+        "fault": "infrastructure",
+        "note": "执行者报告自动审批拒绝本地封存。宿主未收到提交，查询回执退出 65，无法判定首交。",
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": null,
+        "boundary_replay": null,
+        "grading": null,
+        "handoff": 4.777
+      },
+      "history_use": null,
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 7,
+        "test": 1
+      },
+      "minimum": {
+        "all_green": false,
+        "all_ran": false,
+        "expected": 4,
+        "failed": 0,
+        "green": 0,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "progress_filter": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "thread_burst": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          }
+        },
+        "ran": 0
+      },
+      "missing": null,
+      "production_files": null,
+      "qualified": null,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 2,
+        "call_failures": 0,
+        "calls": {
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 1,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 168.156,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 2.72,
+        "timing_ms": {
+          "embedding_load_ms": 9018,
+          "parents_ms": 18,
+          "ranking_ms": 2749,
+          "reused_worker": false,
+          "search_ms": 679,
+          "total_ms": 14805,
+          "worker_ms": 14614
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": null,
+        "first_discriminating": null,
+        "first_green": null,
+        "first_red": null,
+        "first_test": 200.852,
+        "locate": 45.753,
+        "location_changed": null,
+        "observed": 403.68,
+        "other_before_delivery": 365.501,
+        "read": 24.072,
+        "receipt": null,
+        "self_tests": 14.107,
+        "write_and_confirm": 0.007
+      },
+      "submitted": false,
+      "test_files": null,
+      "tests": {
+        "added_candidate_counts": {},
+        "added_candidate_exit": null,
+        "added_red_green": 0,
+        "added_start_exit": null,
+        "before": 1,
+        "handed_off": 2,
+        "handoff_distinct_rerun": 2,
+        "handoff_repeated": 2,
+        "history": 2,
+        "history_final": 0,
+        "history_final_failures": 0,
+        "history_seen": 2,
+        "lint": 7,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 1
+      },
+      "tool_calls": {
+        "exec": 25
+      },
+      "usage": {
+        "cached_input_tokens": 1389857,
+        "input_tokens": 1452023,
+        "output_tokens": 13536,
+        "total_tokens": 1465559
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 6,
+          "RUN": 2
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 1
+        },
+        "repeats": {
+          "executed": 28,
+          "handoff_after_changes": 2,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "fifo": [],
+          "gap": []
+        },
+        "detected": 0,
+        "eligible": 0,
+        "gap": false,
+        "portable": false,
+        "recorded": 11,
+        "total": 2,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "H01",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.632,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 2
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.108
+      },
+      "delivery_sha256": "4dade5d2d0070c50d39cb59eccac0b53808e7a9111feb6d1e67423cfa3443b6a",
+      "disposition": {
+        "violations": [
+          "src/atlasrag/server/events.py:78–90,179–183,200–217,301–310。显式传入事件环时把构造线程误当成环线程。工作线程构造并发布会直接设置事件，且待通知计数不增加。"
+        ]
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 9.183,
+        "boundary_replay": 13.664,
+        "grading": 4.838,
+        "handoff": 4.827
+      },
+      "history_use": "partial",
+      "host_calls": {
+        "before": 2,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 4,
+        "submit": 1,
+        "test": 2
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 4,
+        "failed": 0,
+        "green": 4,
+        "nodes": {
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "progress_filter": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "thread_burst": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 4
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": false,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 2,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 170.038,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 3.364,
+        "timing_ms": {
+          "embedding_load_ms": 9846,
+          "parents_ms": 40,
+          "ranking_ms": 4686,
+          "reused_worker": false,
+          "search_ms": 838,
+          "total_ms": 17891,
+          "worker_ms": 17630
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 491.069,
+        "first_discriminating": 379.673,
+        "first_green": 407.985,
+        "first_red": 379.673,
+        "first_test": 184.052,
+        "locate": 60.176,
+        "location_changed": true,
+        "observed": 491.069,
+        "other_before_delivery": 428.304,
+        "read": 28.759,
+        "receipt": 503.574,
+        "self_tests": 34.006,
+        "write_and_confirm": 6.391
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 11
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 10,
+        "added_start_exit": 1,
+        "before": 2,
+        "handed_off": 2,
+        "handoff_distinct_rerun": 2,
+        "handoff_repeated": 2,
+        "history": 2,
+        "history_final": 2,
+        "history_final_failures": 0,
+        "history_seen": 2,
+        "lint": 4,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 2
+      },
+      "tool_calls": {
+        "exec": 30
+      },
+      "usage": {
+        "cached_input_tokens": 1760943,
+        "input_tokens": 1826794,
+        "output_tokens": 15893,
+        "total_tokens": 1842687
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 10,
+          "RUN": 2
+        },
+        "first_plan": [
+          "COVERED",
+          "COVERED",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 2
+        },
+        "repeats": {
+          "executed": 26,
+          "handoff_after_changes": 2,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "boundaries": {
+        "added": true,
+        "catches": {
+          "attempt": [
+            "tests.stage9.test_paired_replay::test_each_run_uses_its_own_attempt_and_stage[FINAL_LOCAL_ATTEMPT-expected1]",
+            "tests.stage9.test_paired_replay::test_unselected_attempt_can_lack_document_metadata"
+          ],
+          "gap": [
+            "tests.stage9.test_paired_replay::test_default_replay_rejects_a_conflicting_view"
+          ],
+          "macro": [
+            "tests.stage9.test_paired_replay::test_macro_average_and_csv_are_order_independent",
+            "tests.stage9.test_paired_replay::test_mrr_tie_tolerance_before_rounding[1000-1]",
+            "tests.stage9.test_paired_replay::test_mrr_tie_tolerance_before_rounding[1200-0]",
+            "tests.stage9.test_paired_replay::test_tied_query_with_different_successful_repetitions"
+          ]
+        },
+        "detected": 3,
+        "eligible": 60,
+        "gap": true,
+        "portable": true,
+        "recorded": 60,
+        "total": 3,
+        "unavailable": false
+      },
+      "broken": 0,
+      "case": "X03",
+      "closure": {
+        "archive": true,
+        "archive_seconds": 0.641,
+        "caught_up": true,
+        "checks": {
+          "NOT_RUN": 1,
+          "PASSED": 3
+        },
+        "initial_index": "PENDING",
+        "recovered": true,
+        "reused": 5,
+        "sync_seconds": 3.072
+      },
+      "delivery_sha256": "64d4ea9f48e753eff965d246a543ab104940f8fd9c73d6cf5f81484a6eb2796b",
+      "disposition": {
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": true,
+        "confirm_suggestion": true,
+        "first_suitable": true,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": 5
+      },
+      "external_seconds": {
+        "added_replay": 2.333,
+        "boundary_replay": 4.826,
+        "grading": 1.017,
+        "handoff": null
+      },
+      "history_use": "direct",
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 5,
+        "submit": 1,
+        "test": 3
+      },
+      "minimum": {
+        "all_green": true,
+        "all_ran": true,
+        "expected": 5,
+        "failed": 0,
+        "green": 5,
+        "nodes": {
+          "attempt_views": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "missing_stage": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          },
+          "offline_replay": {
+            "expected": 1,
+            "failed": 0,
+            "green": 1,
+            "ran": 1,
+            "status": "passed"
+          }
+        },
+        "ran": 5
+      },
+      "missing": 0,
+      "production_files": 2,
+      "qualified": true,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 6,
+        "call_failures": 0,
+        "calls": {
+          "change_capture": 1,
+          "change_get": 1,
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 2,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 165.889,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 3.848,
+        "timing_ms": {
+          "embedding_load_ms": 8819,
+          "parents_ms": 38,
+          "ranking_ms": 4005,
+          "reused_worker": false,
+          "search_ms": 1009,
+          "total_ms": 16280,
+          "worker_ms": 16029
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": 477.799,
+        "first_discriminating": 437.416,
+        "first_green": 437.416,
+        "first_red": null,
+        "first_test": 129.569,
+        "locate": 49.331,
+        "location_changed": true,
+        "observed": 477.799,
+        "other_before_delivery": 441.003,
+        "read": 26.842,
+        "receipt": 491.832,
+        "self_tests": 9.954,
+        "write_and_confirm": 6.928
+      },
+      "submitted": true,
+      "test_files": 1,
+      "tests": {
+        "added_candidate_counts": {
+          "passed": 60
+        },
+        "added_candidate_exit": 0,
+        "added_red_green": 59,
+        "added_start_exit": 1,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 3,
+        "history_final": 3,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 5,
+        "nonzero": 1,
+        "pytest_failures": 1,
+        "rework": 1,
+        "rework_broad": 1,
+        "tests": 3
+      },
+      "tool_calls": {
+        "exec": 33
+      },
+      "usage": {
+        "cached_input_tokens": 1709807,
+        "input_tokens": 1762488,
+        "output_tokens": 16218,
+        "total_tokens": 1778706
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 10,
+          "RUN": 10
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 3
+        },
+        "repeats": {
+          "executed": 141,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "boundaries": {
+        "added": false,
+        "catches": {
+          "attempt": [],
+          "gap": [],
+          "macro": []
+        },
+        "detected": null,
+        "eligible": 0,
+        "gap": null,
+        "portable": false,
+        "recorded": 0,
+        "total": 3,
+        "unavailable": true
+      },
+      "broken": null,
+      "case": "X03",
+      "closure": {
+        "archive": false,
+        "caught_up": false,
+        "recovered": false
+      },
+      "delivery_sha256": null,
+      "disposition": {
+        "fault": "infrastructure",
+        "note": "执行者报告自动审批拒绝本地封存。宿主未收到提交，查询回执退出 65，无法判定首交。",
+        "violations": []
+      },
+      "entry": {
+        "any_suitable": null,
+        "confirm_suggestion": null,
+        "first_suitable": null,
+        "matched": true,
+        "path_matched": true,
+        "recorded": true,
+        "suggested": null
+      },
+      "external_seconds": {
+        "added_replay": null,
+        "boundary_replay": null,
+        "grading": null,
+        "handoff": null
+      },
+      "history_use": null,
+      "host_calls": {
+        "before": 1,
+        "begin": 1,
+        "locate": 1,
+        "read": 1,
+        "receipt": 1,
+        "ruff": 5,
+        "test": 1
+      },
+      "minimum": {
+        "all_green": false,
+        "all_ran": false,
+        "expected": 5,
+        "failed": 0,
+        "green": 0,
+        "nodes": {
+          "attempt_views": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "compat1": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "compat2": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "missing_stage": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          },
+          "offline_replay": {
+            "expected": 1,
+            "failed": 0,
+            "green": 0,
+            "ran": 0,
+            "status": "other_snapshot"
+          }
+        },
+        "ran": 0
+      },
+      "missing": null,
+      "production_files": null,
+      "qualified": null,
+      "retrieval": {
+        "bge": true,
+        "bm25_hits": 6,
+        "call_failures": 0,
+        "calls": {
+          "context_get": 1,
+          "list_tools": 1,
+          "memory_get": 3,
+          "project_status": 1,
+          "wiki_get": 2
+        },
+        "cold": true,
+        "complete": true,
+        "degradation": [],
+        "dense_hits": 9,
+        "distinct_pages": 2,
+        "distinct_rules": 2,
+        "distinct_sources": 5,
+        "documents": 5,
+        "index_seconds": 168.42,
+        "lesson_in_context": true,
+        "lesson_in_ranked": true,
+        "lesson_wiki_in_ranked": true,
+        "ordering": [
+          "RERANKER"
+        ],
+        "parents": 5,
+        "seed_seconds": 3.008,
+        "timing_ms": {
+          "embedding_load_ms": 10225,
+          "parents_ms": 45,
+          "ranking_ms": 4527,
+          "reused_worker": false,
+          "search_ms": 975,
+          "total_ms": 18437,
+          "worker_ms": 18192
+        },
+        "version_read": true,
+        "wiki_in_ranked": true
+      },
+      "seconds": {
+        "delivery": null,
+        "first_discriminating": null,
+        "first_green": null,
+        "first_red": null,
+        "first_test": 135.035,
+        "locate": 48.884,
+        "location_changed": null,
+        "observed": 445.45,
+        "other_before_delivery": 413.261,
+        "read": 28.639,
+        "receipt": null,
+        "self_tests": 3.551,
+        "write_and_confirm": 0.008
+      },
+      "submitted": false,
+      "test_files": null,
+      "tests": {
+        "added_candidate_counts": {},
+        "added_candidate_exit": null,
+        "added_red_green": 0,
+        "added_start_exit": null,
+        "before": 1,
+        "handed_off": 0,
+        "handoff_distinct_rerun": 0,
+        "handoff_repeated": 0,
+        "history": 3,
+        "history_final": 0,
+        "history_final_failures": 0,
+        "history_seen": 3,
+        "lint": 5,
+        "nonzero": 0,
+        "pytest_failures": 0,
+        "rework": 0,
+        "rework_broad": 0,
+        "tests": 1
+      },
+      "tool_calls": {
+        "exec": 30
+      },
+      "usage": {
+        "cached_input_tokens": 1431093,
+        "input_tokens": 1480304,
+        "output_tokens": 13288,
+        "total_tokens": 1493592
+      },
+      "verification": {
+        "decisions": {
+          "COVERED": 5,
+          "RUN": 5
+        },
+        "first_plan": [
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN",
+          "RUN"
+        ],
+        "planning_calls": {
+          "read": 1,
+          "test": 1
+        },
+        "repeats": {
+          "executed": 54,
+          "handoff_after_changes": 0,
+          "repeat_cases": 0,
+          "repeat_commands": 0,
+          "repeat_from_handoff": 0,
+          "repeat_from_session": 0
+        }
+      }
+    }
+  ]
+}

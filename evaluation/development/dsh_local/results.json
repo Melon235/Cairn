@@ -1,0 +1,1686 @@
+{
+  "blocked_requests": {
+    "no-bge": 0,
+    "stale": 0
+  },
+  "carry": {
+    "read": {
+      "current": {
+        "batch_bytes": 15800,
+        "calls": 33,
+        "covered_lines": 768,
+        "peak_tool_bytes": 46664,
+        "per_request": [
+          {
+            "count": 0,
+            "new": 0,
+            "recall": 2566,
+            "tools": 0
+          },
+          {
+            "count": 1,
+            "new": 119,
+            "recall": 2566,
+            "tools": 119
+          },
+          {
+            "count": 2,
+            "new": 568,
+            "recall": 2566,
+            "tools": 687
+          },
+          {
+            "count": 3,
+            "new": 119,
+            "recall": 2566,
+            "tools": 806
+          },
+          {
+            "count": 4,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 7141
+          },
+          {
+            "count": 5,
+            "new": 100,
+            "recall": 2566,
+            "tools": 7241
+          },
+          {
+            "count": 6,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 13576
+          },
+          {
+            "count": 7,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 19911
+          },
+          {
+            "count": 8,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 26246
+          },
+          {
+            "count": 9,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 32581
+          },
+          {
+            "count": 10,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 38916
+          },
+          {
+            "count": 11,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 45251
+          },
+          {
+            "count": 12,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 27610
+          },
+          {
+            "count": 13,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 33945
+          },
+          {
+            "count": 14,
+            "new": 6335,
+            "recall": 2566,
+            "tools": 40280
+          },
+          {
+            "count": 15,
+            "new": 6384,
+            "recall": 2566,
+            "tools": 46664
+          },
+          {
+            "count": 16,
+            "new": 6384,
+            "recall": 2566,
+            "tools": 29072
+          },
+          {
+            "count": 20,
+            "new": 15800,
+            "recall": 2566,
+            "tools": 44872
+          },
+          {
+            "count": 24,
+            "new": 13132,
+            "recall": 2566,
+            "tools": 33932
+          },
+          {
+            "count": 25,
+            "new": 573,
+            "recall": 2566,
+            "tools": 34505
+          },
+          {
+            "count": 26,
+            "new": 573,
+            "recall": 2566,
+            "tools": 35078
+          },
+          {
+            "count": 27,
+            "new": 573,
+            "recall": 2566,
+            "tools": 35651
+          },
+          {
+            "count": 28,
+            "new": 573,
+            "recall": 2566,
+            "tools": 36224
+          },
+          {
+            "count": 29,
+            "new": 573,
+            "recall": 2566,
+            "tools": 36797
+          },
+          {
+            "count": 30,
+            "new": 573,
+            "recall": 2566,
+            "tools": 37370
+          },
+          {
+            "count": 31,
+            "new": 573,
+            "recall": 2566,
+            "tools": 37943
+          },
+          {
+            "count": 32,
+            "new": 573,
+            "recall": 2566,
+            "tools": 38516
+          },
+          {
+            "count": 33,
+            "new": 98,
+            "recall": 2566,
+            "tools": 38614
+          }
+        ],
+        "ranking": "ATLAS_BGE+LOCAL_BM25",
+        "recall_bytes": 71848,
+        "recovered_displays": 12,
+        "recovery_probes": 1,
+        "recovery_request_bytes": 74412,
+        "request_body_bytes": 1943665,
+        "requests": 28,
+        "retrieval": {
+          "admitted": 3,
+          "bm25_hits": 8,
+          "current": true,
+          "dense_hits": 10,
+          "ordering": "RERANKER",
+          "parent_channels": [
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            }
+          ],
+          "parents": 5,
+          "query_bytes": 22,
+          "reasons": [],
+          "requested": "atlas-required",
+          "scored": 5,
+          "task_bytes": 22
+        },
+        "tests": [
+          "ASSERTION_FAILED",
+          "PASS_SIGNAL"
+        ],
+        "tool_bytes": 779548
+      },
+      "original": {
+        "batch_bytes": 25536,
+        "calls": 33,
+        "covered_lines": 768,
+        "peak_tool_bytes": 120374,
+        "per_request": [
+          {
+            "count": 0,
+            "new": 0,
+            "recall": 3606,
+            "tools": 0
+          },
+          {
+            "count": 1,
+            "new": 119,
+            "recall": 3606,
+            "tools": 119
+          },
+          {
+            "count": 2,
+            "new": 568,
+            "recall": 3606,
+            "tools": 687
+          },
+          {
+            "count": 3,
+            "new": 119,
+            "recall": 3606,
+            "tools": 806
+          },
+          {
+            "count": 4,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 7141
+          },
+          {
+            "count": 5,
+            "new": 100,
+            "recall": 3606,
+            "tools": 7241
+          },
+          {
+            "count": 6,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 13576
+          },
+          {
+            "count": 7,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 19911
+          },
+          {
+            "count": 8,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 26246
+          },
+          {
+            "count": 9,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 32581
+          },
+          {
+            "count": 10,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 38916
+          },
+          {
+            "count": 11,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 45251
+          },
+          {
+            "count": 12,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 51586
+          },
+          {
+            "count": 13,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 57921
+          },
+          {
+            "count": 14,
+            "new": 6335,
+            "recall": 3606,
+            "tools": 64256
+          },
+          {
+            "count": 15,
+            "new": 6384,
+            "recall": 3606,
+            "tools": 70640
+          },
+          {
+            "count": 16,
+            "new": 6384,
+            "recall": 3606,
+            "tools": 77024
+          },
+          {
+            "count": 20,
+            "new": 25536,
+            "recall": 3606,
+            "tools": 102560
+          },
+          {
+            "count": 24,
+            "new": 13132,
+            "recall": 3606,
+            "tools": 115692
+          },
+          {
+            "count": 25,
+            "new": 573,
+            "recall": 3606,
+            "tools": 116265
+          },
+          {
+            "count": 26,
+            "new": 573,
+            "recall": 3606,
+            "tools": 116838
+          },
+          {
+            "count": 27,
+            "new": 573,
+            "recall": 3606,
+            "tools": 117411
+          },
+          {
+            "count": 28,
+            "new": 573,
+            "recall": 3606,
+            "tools": 117984
+          },
+          {
+            "count": 29,
+            "new": 573,
+            "recall": 3606,
+            "tools": 118557
+          },
+          {
+            "count": 30,
+            "new": 573,
+            "recall": 3606,
+            "tools": 119130
+          },
+          {
+            "count": 31,
+            "new": 573,
+            "recall": 3606,
+            "tools": 119703
+          },
+          {
+            "count": 32,
+            "new": 573,
+            "recall": 3606,
+            "tools": 120276
+          },
+          {
+            "count": 33,
+            "new": 98,
+            "recall": 3606,
+            "tools": 120374
+          }
+        ],
+        "ranking": "LOCAL_BM25",
+        "recall_bytes": 100968,
+        "recovered_displays": 0,
+        "recovery_probes": 0,
+        "recovery_request_bytes": 0,
+        "request_body_bytes": 2887037,
+        "requests": 28,
+        "retrieval": null,
+        "tests": [
+          "ASSERTION_FAILED",
+          "PASS_SIGNAL"
+        ],
+        "tool_bytes": 1798692
+      }
+    },
+    "shell": {
+      "current": {
+        "batch_bytes": 13304,
+        "calls": 33,
+        "covered_lines": 768,
+        "peak_tool_bytes": 49914,
+        "per_request": [
+          {
+            "count": 0,
+            "new": 0,
+            "recall": 2566,
+            "tools": 0
+          },
+          {
+            "count": 1,
+            "new": 120,
+            "recall": 2566,
+            "tools": 120
+          },
+          {
+            "count": 2,
+            "new": 568,
+            "recall": 2566,
+            "tools": 688
+          },
+          {
+            "count": 3,
+            "new": 120,
+            "recall": 2566,
+            "tools": 808
+          },
+          {
+            "count": 4,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 6798
+          },
+          {
+            "count": 5,
+            "new": 90,
+            "recall": 2566,
+            "tools": 6888
+          },
+          {
+            "count": 6,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 12878
+          },
+          {
+            "count": 7,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 18868
+          },
+          {
+            "count": 8,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 24858
+          },
+          {
+            "count": 9,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 30848
+          },
+          {
+            "count": 10,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 36838
+          },
+          {
+            "count": 11,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 42828
+          },
+          {
+            "count": 12,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 48818
+          },
+          {
+            "count": 13,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 31848
+          },
+          {
+            "count": 14,
+            "new": 5990,
+            "recall": 2566,
+            "tools": 37838
+          },
+          {
+            "count": 15,
+            "new": 6038,
+            "recall": 2566,
+            "tools": 43876
+          },
+          {
+            "count": 16,
+            "new": 6038,
+            "recall": 2566,
+            "tools": 49914
+          },
+          {
+            "count": 20,
+            "new": 13304,
+            "recall": 2566,
+            "tools": 28778
+          },
+          {
+            "count": 24,
+            "new": 14604,
+            "recall": 2566,
+            "tools": 43382
+          },
+          {
+            "count": 25,
+            "new": 374,
+            "recall": 2566,
+            "tools": 43756
+          },
+          {
+            "count": 26,
+            "new": 374,
+            "recall": 2566,
+            "tools": 44130
+          },
+          {
+            "count": 27,
+            "new": 374,
+            "recall": 2566,
+            "tools": 44504
+          },
+          {
+            "count": 28,
+            "new": 374,
+            "recall": 2566,
+            "tools": 44878
+          },
+          {
+            "count": 29,
+            "new": 374,
+            "recall": 2566,
+            "tools": 45252
+          },
+          {
+            "count": 30,
+            "new": 374,
+            "recall": 2566,
+            "tools": 45626
+          },
+          {
+            "count": 31,
+            "new": 374,
+            "recall": 2566,
+            "tools": 46000
+          },
+          {
+            "count": 32,
+            "new": 374,
+            "recall": 2566,
+            "tools": 46374
+          },
+          {
+            "count": 33,
+            "new": 98,
+            "recall": 2566,
+            "tools": 46472
+          }
+        ],
+        "ranking": "ATLAS_BGE+LOCAL_BM25",
+        "recall_bytes": 71848,
+        "recovered_displays": 10,
+        "recovery_probes": 1,
+        "recovery_request_bytes": 84040,
+        "request_body_bytes": 1830696,
+        "requests": 28,
+        "retrieval": {
+          "admitted": 3,
+          "bm25_hits": 8,
+          "current": true,
+          "dense_hits": 10,
+          "ordering": "RERANKER",
+          "parent_channels": [
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            }
+          ],
+          "parents": 5,
+          "query_bytes": 22,
+          "reasons": [],
+          "requested": "atlas-required",
+          "scored": 5,
+          "task_bytes": 22
+        },
+        "tests": [
+          "ASSERTION_FAILED",
+          "PASS_SIGNAL"
+        ],
+        "tool_bytes": 873866
+      },
+      "original": {
+        "batch_bytes": 24152,
+        "calls": 33,
+        "covered_lines": 768,
+        "peak_tool_bytes": 120620,
+        "per_request": [
+          {
+            "count": 0,
+            "new": 0,
+            "recall": 3606,
+            "tools": 0
+          },
+          {
+            "count": 1,
+            "new": 120,
+            "recall": 3606,
+            "tools": 120
+          },
+          {
+            "count": 2,
+            "new": 568,
+            "recall": 3606,
+            "tools": 688
+          },
+          {
+            "count": 3,
+            "new": 120,
+            "recall": 3606,
+            "tools": 808
+          },
+          {
+            "count": 4,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 6798
+          },
+          {
+            "count": 5,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 12788
+          },
+          {
+            "count": 6,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 18778
+          },
+          {
+            "count": 7,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 24768
+          },
+          {
+            "count": 8,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 30758
+          },
+          {
+            "count": 9,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 36748
+          },
+          {
+            "count": 10,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 42738
+          },
+          {
+            "count": 11,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 48728
+          },
+          {
+            "count": 12,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 54718
+          },
+          {
+            "count": 13,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 60708
+          },
+          {
+            "count": 14,
+            "new": 5990,
+            "recall": 3606,
+            "tools": 66698
+          },
+          {
+            "count": 15,
+            "new": 6038,
+            "recall": 3606,
+            "tools": 72736
+          },
+          {
+            "count": 16,
+            "new": 6038,
+            "recall": 3606,
+            "tools": 78774
+          },
+          {
+            "count": 20,
+            "new": 24152,
+            "recall": 3606,
+            "tools": 102926
+          },
+          {
+            "count": 24,
+            "new": 14604,
+            "recall": 3606,
+            "tools": 117530
+          },
+          {
+            "count": 25,
+            "new": 374,
+            "recall": 3606,
+            "tools": 117904
+          },
+          {
+            "count": 26,
+            "new": 374,
+            "recall": 3606,
+            "tools": 118278
+          },
+          {
+            "count": 27,
+            "new": 374,
+            "recall": 3606,
+            "tools": 118652
+          },
+          {
+            "count": 28,
+            "new": 374,
+            "recall": 3606,
+            "tools": 119026
+          },
+          {
+            "count": 29,
+            "new": 374,
+            "recall": 3606,
+            "tools": 119400
+          },
+          {
+            "count": 30,
+            "new": 374,
+            "recall": 3606,
+            "tools": 119774
+          },
+          {
+            "count": 31,
+            "new": 374,
+            "recall": 3606,
+            "tools": 120148
+          },
+          {
+            "count": 32,
+            "new": 374,
+            "recall": 3606,
+            "tools": 120522
+          },
+          {
+            "count": 33,
+            "new": 98,
+            "recall": 3606,
+            "tools": 120620
+          }
+        ],
+        "ranking": "LOCAL_BM25",
+        "recall_bytes": 100968,
+        "recovered_displays": 0,
+        "recovery_probes": 0,
+        "recovery_request_bytes": 0,
+        "request_body_bytes": 2838043,
+        "requests": 28,
+        "retrieval": null,
+        "tests": [
+          "ASSERTION_FAILED",
+          "PASS_SIGNAL"
+        ],
+        "tool_bytes": 1852134
+      }
+    }
+  },
+  "cases": {
+    "22025": {
+      "index": {
+        "built_documents": 648,
+        "documents": 648,
+        "pipeline": "91562c1705cc9f7cac47cf8447422afccc225bf2904aff3bb490d5c356c853f1",
+        "reused_documents": 0
+      },
+      "preflight": {
+        "displayBytes": 3648,
+        "evidence": 5,
+        "links": 1,
+        "more": 3,
+        "partial": true,
+        "ranking": "ATLAS_BGE+LOCAL_BM25",
+        "retrieval": {
+          "admitted": 2,
+          "bm25_hits": 20,
+          "current": true,
+          "dense_hits": 20,
+          "ordering": "RERANKER",
+          "parent_channels": [
+            {
+              "bm25": true,
+              "dense": false,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": false,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            }
+          ],
+          "parents": 5,
+          "query_bytes": 653,
+          "reasons": [],
+          "requested": "atlas-required",
+          "scored": 5,
+          "task_bytes": 1949
+        },
+        "rules": 0,
+        "wiki": 1
+      },
+      "profiles": {
+        "atlas-required": {
+          "adjacent": [],
+          "all_primary": [
+            "django/http/response.py",
+            "django/test/client.py",
+            "django/utils/asyncio.py",
+            "django/utils/text.py"
+          ],
+          "atlas_positions": {
+            "E3": 4,
+            "E5": 3
+          },
+          "deferred": [
+            "Regression in ForwardManyToOneDescriptor.get_prefetch_qu",
+            "django/core/paginator.py",
+            "django/contrib/admin/forms.py"
+          ],
+          "distractors": [],
+          "facts": [
+            "django/utils/asyncio.py",
+            "django/utils/text.py",
+            "django/test/client.py",
+            "django/http/response.py"
+          ],
+          "fragments": {
+            "D1": {
+              "bytes": 1163,
+              "complete": true
+            },
+            "E1": {
+              "bytes": 1117,
+              "complete": true
+            },
+            "W1": {
+              "bytes": 304,
+              "complete": true
+            }
+          },
+          "hits": 3,
+          "json_bytes": 3332,
+          "kinds": [
+            "LESSON",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT"
+          ],
+          "labels": [
+            "decorators.test_gzip.GzipPageTests.test_async_streaming_response_yields_chunks_incrementally"
+          ],
+          "lessons": [
+            "Regression in acompress_sequence"
+          ],
+          "links": 1,
+          "loopback_requests": 4,
+          "mode": "atlas-required",
+          "partial": true,
+          "primary_count": 8,
+          "question": "22025",
+          "ranking": "ATLAS_BGE+LOCAL_BM25",
+          "recall_bytes": 3648,
+          "relations": [
+            [
+              "E1",
+              "implemented_by",
+              "E3"
+            ]
+          ],
+          "retrieval": {
+            "admitted": 2,
+            "bm25_hits": 20,
+            "current": true,
+            "dense_hits": 20,
+            "ordering": "RERANKER",
+            "parent_channels": [
+              {
+                "bm25": true,
+                "dense": false,
+                "reranked": true
+              },
+              {
+                "bm25": true,
+                "dense": false,
+                "reranked": true
+              },
+              {
+                "bm25": true,
+                "dense": true,
+                "reranked": true
+              },
+              {
+                "bm25": true,
+                "dense": true,
+                "reranked": true
+              },
+              {
+                "bm25": true,
+                "dense": true,
+                "reranked": true
+              }
+            ],
+            "parents": 5,
+            "query_bytes": 653,
+            "reasons": [],
+            "requested": "atlas-required",
+            "scored": 5,
+            "task_bytes": 1949
+          },
+          "rules": 0,
+          "scripted_reads": [
+            "W1",
+            "E1",
+            "D1"
+          ],
+          "shown": 3,
+          "sources": {
+            "W1": [
+              "E1"
+            ]
+          },
+          "start": "4fab678a0739d54401ccee7eb587553657c9f76e",
+          "titles": {
+            "D1": "Regression in ForwardManyToOneDescriptor.get_prefetch_qu",
+            "D2": "django/core/paginator.py",
+            "D3": "django/contrib/admin/forms.py",
+            "E1": "Regression in acompress_sequence",
+            "E2": "django/utils/asyncio.py",
+            "E3": "django/utils/text.py",
+            "E4": "django/test/client.py",
+            "E5": "django/http/response.py",
+            "W1": "Fixed #36293 -- Avoided buffering streaming responses in GZipMiddleware."
+          },
+          "wiki": [
+            "Fixed #36293 -- Avoided buffering streaming responses in GZipMiddleware."
+          ]
+        },
+        "lexical": {
+          "adjacent": [],
+          "all_primary": [
+            "django/http/response.py",
+            "django/test/client.py",
+            "django/utils/asyncio.py",
+            "django/utils/text.py"
+          ],
+          "atlas_positions": {},
+          "deferred": [
+            "Regression in ForwardManyToOneDescriptor.get_prefetch_qu",
+            "django/core/paginator.py",
+            "django/contrib/admin/forms.py"
+          ],
+          "distractors": [],
+          "facts": [
+            "django/utils/asyncio.py",
+            "django/utils/text.py",
+            "django/test/client.py",
+            "django/http/response.py"
+          ],
+          "fragments": {
+            "D1": {
+              "bytes": 1163,
+              "complete": true
+            },
+            "E1": {
+              "bytes": 1117,
+              "complete": true
+            },
+            "W1": {
+              "bytes": 304,
+              "complete": true
+            }
+          },
+          "hits": 3,
+          "json_bytes": 3308,
+          "kinds": [
+            "LESSON",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT"
+          ],
+          "labels": [
+            "decorators.test_gzip.GzipPageTests.test_async_streaming_response_yields_chunks_incrementally"
+          ],
+          "lessons": [
+            "Regression in acompress_sequence"
+          ],
+          "links": 1,
+          "loopback_requests": 4,
+          "mode": "lexical",
+          "partial": true,
+          "primary_count": 8,
+          "question": "22025",
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 3624,
+          "relations": [
+            [
+              "E1",
+              "implemented_by",
+              "E3"
+            ]
+          ],
+          "retrieval": {
+            "admitted": 0,
+            "bm25_hits": 0,
+            "current": false,
+            "dense_hits": 0,
+            "ordering": "NONE",
+            "parent_channels": [],
+            "parents": 0,
+            "query_bytes": 653,
+            "reasons": [],
+            "requested": "lexical",
+            "scored": 0,
+            "task_bytes": 1949
+          },
+          "rules": 0,
+          "scripted_reads": [
+            "W1",
+            "E1",
+            "D1"
+          ],
+          "shown": 3,
+          "sources": {
+            "W1": [
+              "E1"
+            ]
+          },
+          "start": "4fab678a0739d54401ccee7eb587553657c9f76e",
+          "titles": {
+            "D1": "Regression in ForwardManyToOneDescriptor.get_prefetch_qu",
+            "D2": "django/core/paginator.py",
+            "D3": "django/contrib/admin/forms.py",
+            "E1": "Regression in acompress_sequence",
+            "E2": "django/utils/asyncio.py",
+            "E3": "django/utils/text.py",
+            "E4": "django/test/client.py",
+            "E5": "django/http/response.py",
+            "W1": "Fixed #36293 -- Avoided buffering streaming responses in GZipMiddleware."
+          },
+          "wiki": [
+            "Fixed #36293 -- Avoided buffering streaming responses in GZipMiddleware."
+          ]
+        },
+        "original": {
+          "adjacent": [],
+          "all_primary": [
+            "django/core/paginator.py",
+            "django/utils/text.py"
+          ],
+          "atlas_positions": {},
+          "deferred": [],
+          "distractors": [
+            "django/core/management/base.py"
+          ],
+          "facts": [
+            "django/core/management/base.py",
+            "django/utils/text.py",
+            "django/core/paginator.py"
+          ],
+          "fragments": {},
+          "hits": 2,
+          "json_bytes": 3733,
+          "kinds": [
+            "LESSON",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT"
+          ],
+          "labels": [],
+          "lessons": [
+            "Regression in acompress_sequence"
+          ],
+          "links": 1,
+          "loopback_requests": 1,
+          "mode": "original",
+          "partial": true,
+          "primary_count": 8,
+          "question": "22025",
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 4063,
+          "relations": [
+            [
+              "E1",
+              "implemented_by",
+              "E3"
+            ]
+          ],
+          "retrieval": null,
+          "rules": 0,
+          "scripted_reads": [],
+          "shown": 3,
+          "sources": {},
+          "start": "4fab678a0739d54401ccee7eb587553657c9f76e",
+          "titles": {
+            "E1": "Regression in acompress_sequence",
+            "E2": "django/core/management/base.py",
+            "E3": "django/utils/text.py",
+            "E4": "django/core/paginator.py"
+          },
+          "wiki": []
+        }
+      }
+    },
+    "22040": {
+      "index": {
+        "built_documents": 648,
+        "documents": 648,
+        "pipeline": "91562c1705cc9f7cac47cf8447422afccc225bf2904aff3bb490d5c356c853f1",
+        "reused_documents": 0
+      },
+      "preflight": {
+        "displayBytes": 3422,
+        "evidence": 4,
+        "links": 1,
+        "more": 3,
+        "partial": true,
+        "ranking": "ATLAS_BGE+LOCAL_BM25",
+        "retrieval": {
+          "admitted": 1,
+          "bm25_hits": 20,
+          "current": true,
+          "dense_hits": 20,
+          "ordering": "RERANKER",
+          "parent_channels": [
+            {
+              "bm25": false,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": false,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": false,
+              "dense": true,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": false,
+              "reranked": true
+            },
+            {
+              "bm25": true,
+              "dense": true,
+              "reranked": true
+            }
+          ],
+          "parents": 5,
+          "query_bytes": 599,
+          "reasons": [],
+          "requested": "atlas-required",
+          "scored": 5,
+          "task_bytes": 2027
+        },
+        "rules": 0,
+        "wiki": 1
+      },
+      "profiles": {
+        "atlas-required": {
+          "adjacent": [
+            "django/db/models/fields/json.py"
+          ],
+          "all_primary": [
+            "django/db/models/lookups.py",
+            "django/db/models/sql/query.py"
+          ],
+          "atlas_positions": {
+            "E2": 1
+          },
+          "deferred": [
+            "Regression in Query._subquery_fields_len",
+            "django/db/models/query.py",
+            "django/db/models/fields/tuple_lookups.py"
+          ],
+          "distractors": [],
+          "facts": [
+            "django/db/models/lookups.py",
+            "django/db/models/fields/json.py",
+            "django/db/models/sql/query.py"
+          ],
+          "fragments": {
+            "D1": {
+              "bytes": 1116,
+              "complete": true
+            },
+            "E1": {
+              "bytes": 1151,
+              "complete": true
+            },
+            "W1": {
+              "bytes": 317,
+              "complete": true
+            }
+          },
+          "hits": 2,
+          "json_bytes": 3106,
+          "kinds": [
+            "LESSON",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT"
+          ],
+          "labels": [
+            "model_fields.test_jsonfield.TestQuerying.test_in_value_explicit_output_field"
+          ],
+          "lessons": [
+            "Regression in JSONIn.resolve_expression_parameter"
+          ],
+          "links": 1,
+          "loopback_requests": 4,
+          "mode": "atlas-required",
+          "partial": true,
+          "primary_count": 2,
+          "question": "22040",
+          "ranking": "ATLAS_BGE+LOCAL_BM25",
+          "recall_bytes": 3422,
+          "relations": [
+            [
+              "E1",
+              "implemented_by",
+              "E3"
+            ]
+          ],
+          "retrieval": {
+            "admitted": 1,
+            "bm25_hits": 20,
+            "current": true,
+            "dense_hits": 20,
+            "ordering": "RERANKER",
+            "parent_channels": [
+              {
+                "bm25": false,
+                "dense": true,
+                "reranked": true
+              },
+              {
+                "bm25": false,
+                "dense": true,
+                "reranked": true
+              },
+              {
+                "bm25": false,
+                "dense": true,
+                "reranked": true
+              },
+              {
+                "bm25": true,
+                "dense": false,
+                "reranked": true
+              },
+              {
+                "bm25": true,
+                "dense": true,
+                "reranked": true
+              }
+            ],
+            "parents": 5,
+            "query_bytes": 599,
+            "reasons": [],
+            "requested": "atlas-required",
+            "scored": 5,
+            "task_bytes": 2027
+          },
+          "rules": 0,
+          "scripted_reads": [
+            "W1",
+            "E1",
+            "D1"
+          ],
+          "shown": 3,
+          "sources": {
+            "W1": [
+              "E1"
+            ]
+          },
+          "start": "1d2ebc1a6649140abc35c23ed390010f7fe76779",
+          "titles": {
+            "D1": "Regression in Query._subquery_fields_len",
+            "D2": "django/db/models/query.py",
+            "D3": "django/db/models/fields/tuple_lookups.py",
+            "E1": "Regression in JSONIn.resolve_expression_parameter",
+            "E2": "django/db/models/lookups.py",
+            "E3": "django/db/models/fields/json.py",
+            "E4": "django/db/models/sql/query.py",
+            "W1": "Fixed #37403 -- Fixed JSONField __in crash on SQLite with Value(None) expressions."
+          },
+          "wiki": [
+            "Fixed #37403 -- Fixed JSONField __in crash on SQLite with Value(None) expressions."
+          ]
+        },
+        "lexical": {
+          "adjacent": [
+            "django/db/models/fields/json.py"
+          ],
+          "all_primary": [
+            "django/db/models/lookups.py",
+            "django/db/models/sql/query.py"
+          ],
+          "atlas_positions": {},
+          "deferred": [
+            "Regression in Query._subquery_fields_len",
+            "django/db/models/query.py",
+            "django/contrib/admin/filters.py"
+          ],
+          "distractors": [],
+          "facts": [
+            "django/db/models/lookups.py",
+            "django/db/models/fields/json.py",
+            "django/db/models/sql/query.py"
+          ],
+          "fragments": {
+            "D1": {
+              "bytes": 1116,
+              "complete": true
+            },
+            "E1": {
+              "bytes": 1151,
+              "complete": true
+            },
+            "W1": {
+              "bytes": 317,
+              "complete": true
+            }
+          },
+          "hits": 2,
+          "json_bytes": 3364,
+          "kinds": [
+            "LESSON",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT"
+          ],
+          "labels": [
+            "model_fields.test_jsonfield.TestQuerying.test_in_value_explicit_output_field"
+          ],
+          "lessons": [
+            "Regression in JSONIn.resolve_expression_parameter"
+          ],
+          "links": 1,
+          "loopback_requests": 4,
+          "mode": "lexical",
+          "partial": true,
+          "primary_count": 2,
+          "question": "22040",
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 3680,
+          "relations": [
+            [
+              "E1",
+              "implemented_by",
+              "E3"
+            ]
+          ],
+          "retrieval": {
+            "admitted": 0,
+            "bm25_hits": 0,
+            "current": false,
+            "dense_hits": 0,
+            "ordering": "NONE",
+            "parent_channels": [],
+            "parents": 0,
+            "query_bytes": 599,
+            "reasons": [],
+            "requested": "lexical",
+            "scored": 0,
+            "task_bytes": 2027
+          },
+          "rules": 0,
+          "scripted_reads": [
+            "W1",
+            "E1",
+            "D1"
+          ],
+          "shown": 3,
+          "sources": {
+            "W1": [
+              "E1"
+            ]
+          },
+          "start": "1d2ebc1a6649140abc35c23ed390010f7fe76779",
+          "titles": {
+            "D1": "Regression in Query._subquery_fields_len",
+            "D2": "django/db/models/query.py",
+            "D3": "django/contrib/admin/filters.py",
+            "E1": "Regression in JSONIn.resolve_expression_parameter",
+            "E2": "django/db/models/lookups.py",
+            "E3": "django/db/models/fields/json.py",
+            "E4": "django/db/models/sql/query.py",
+            "W1": "Fixed #37403 -- Fixed JSONField __in crash on SQLite with Value(None) expressions."
+          },
+          "wiki": [
+            "Fixed #37403 -- Fixed JSONField __in crash on SQLite with Value(None) expressions."
+          ]
+        },
+        "original": {
+          "adjacent": [
+            "django/db/models/fields/json.py"
+          ],
+          "all_primary": [],
+          "atlas_positions": {},
+          "deferred": [
+            "Regression in Query._subquery_fields_len"
+          ],
+          "distractors": [
+            "django/contrib/gis/gdal/geomtype.py",
+            "django/contrib/sessions/models.py"
+          ],
+          "facts": [
+            "django/contrib/gis/gdal/geomtype.py",
+            "django/db/models/fields/json.py",
+            "django/contrib/sessions/models.py"
+          ],
+          "fragments": {},
+          "hits": 0,
+          "json_bytes": 3751,
+          "kinds": [
+            "LESSON",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT",
+            "IMPLEMENTATION_FACT"
+          ],
+          "labels": [],
+          "lessons": [
+            "Regression in JSONIn.resolve_expression_parameter"
+          ],
+          "links": 1,
+          "loopback_requests": 1,
+          "mode": "original",
+          "partial": true,
+          "primary_count": 2,
+          "question": "22040",
+          "ranking": "LOCAL_BM25",
+          "recall_bytes": 4167,
+          "relations": [
+            [
+              "E1",
+              "implemented_by",
+              "E3"
+            ]
+          ],
+          "retrieval": null,
+          "rules": 0,
+          "scripted_reads": [],
+          "shown": 3,
+          "sources": {},
+          "start": "1d2ebc1a6649140abc35c23ed390010f7fe76779",
+          "titles": {
+            "D1": "Regression in Query._subquery_fields_len",
+            "E1": "Regression in JSONIn.resolve_expression_parameter",
+            "E2": "django/contrib/gis/gdal/geomtype.py",
+            "E3": "django/db/models/fields/json.py",
+            "E4": "django/contrib/sessions/models.py"
+          },
+          "wiki": []
+        }
+      }
+    }
+  },
+  "controls": {
+    "missing_path": {
+      "bm25_hits": 5,
+      "correct_lesson": false,
+      "dense_hits": 9,
+      "hybrid": 0,
+      "lexical": 0,
+      "scored": 5,
+      "selected": []
+    },
+    "translation": {
+      "bm25_hits": 0,
+      "correct_lesson": true,
+      "dense_hits": 9,
+      "hybrid": 1,
+      "lexical": 0,
+      "scored": 5,
+      "selected": [
+        "Regression in refund"
+      ]
+    },
+    "unrelated": {
+      "bm25_hits": 0,
+      "correct_lesson": false,
+      "dense_hits": 9,
+      "hybrid": 0,
+      "lexical": 0,
+      "scored": 5,
+      "selected": []
+    }
+  },
+  "fallback": {
+    "admitted": 3,
+    "bm25_hits": 8,
+    "current": false,
+    "dense_hits": 11,
+    "ordering": "RRF",
+    "parent_channels": [
+      {
+        "bm25": true,
+        "dense": true,
+        "reranked": false
+      },
+      {
+        "bm25": true,
+        "dense": true,
+        "reranked": false
+      },
+      {
+        "bm25": true,
+        "dense": true,
+        "reranked": false
+      },
+      {
+        "bm25": true,
+        "dense": true,
+        "reranked": false
+      },
+      {
+        "bm25": true,
+        "dense": true,
+        "reranked": false
+      }
+    ],
+    "parents": 5,
+    "query_bytes": 22,
+    "reasons": [
+      "RERANKER_DEGRADED"
+    ],
+    "requested": "auto",
+    "scored": 0,
+    "task_bytes": 22
+  },
+  "implementation_sha256": "f010a227edeb19b7317166604d4c6984c8502a492924a5651b0fb4fdd6a822b2",
+  "inputs": {
+    "dsh_local/initial-22025.json": "32740c6251fb20b812f4ddb45c60f4aa9a0a56b53248f931c118265d607c3d21",
+    "dsh_local/protocol.md": "6ee138dfca01ea51c130f341be9c659409ef49e78a46cdb48331667bca70157c",
+    "dsh_local/targets.json": "7d848308f26e5ef6c3e4fbccf89db37bd63279d8b5743e782c734bdc49318486",
+    "dsh_memory/frozen.json": "2da3cc64c29409cb4aa2a41d7ea3b032e35dd43c4ce200bcdfbc577aebd875fc",
+    "dsh_memory/results.json": "e0d51d8007216d3bd894f4488011fd90543ac45093300a4928066b757d44024a"
+  },
+  "previous": {
+    "22025": {
+      "citations": 0,
+      "degraded": false,
+      "detail_reads": 0,
+      "included": 40,
+      "ranking": "LOCAL_BM25",
+      "read_bytes": 3416518,
+      "recall_bytes": 162520,
+      "requests": 40,
+      "shell_bytes": 5506905,
+      "titles": {
+        "E1": "Regression in acompress_sequence",
+        "E2": "django/core/management/base.py",
+        "E3": "django/utils/text.py",
+        "E4": "django/core/paginator.py"
+      },
+      "tool_bytes": 8942745
+    },
+    "22040": {
+      "citations": 0,
+      "degraded": false,
+      "detail_reads": 0,
+      "included": 46,
+      "ranking": "LOCAL_BM25",
+      "read_bytes": 951792,
+      "recall_bytes": 191682,
+      "requests": 46,
+      "shell_bytes": 9670432,
+      "titles": {
+        "D1": "Regression in Query._subquery_fields_len",
+        "E1": "Regression in JSONIn.resolve_expression_parameter",
+        "E2": "django/contrib/gis/gdal/geomtype.py",
+        "E3": "django/db/models/fields/json.py",
+        "E4": "django/contrib/sessions/models.py"
+      },
+      "tool_bytes": 10622224
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "complete": false,
+  "missing_settlements": [],
+  "reconciled": 22,
+  "reconciled_calls": 58,
+  "reconciled_estimate_usd": 0.005257722,
+  "reserved_or_peak_usd": 0.010515444,
+  "started": 22,
+  "thresholds": {
+    "Q01": null,
+    "Q02": null,
+    "Q03": null
+  }
+}

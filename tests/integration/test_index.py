@@ -18,11 +18,12 @@ class Adapter:
     def __init__(self):
         self.history = []
         self.wrong = False
+        self.stored = {}
 
     def invoke(self, data):
         self.history.append(data)
         if data["action"] == "build":
-            documents = {}
+            documents = {name: self.stored[name] for name in data["reuse"]}
             for name, content_hash in data["manifest"].items():
                 doc = "doc_" + digest({"relative_source_path": name})
                 rev = "rev_" + digest(
@@ -38,6 +39,7 @@ class Adapter:
                     parents={"parent": sha(b"parent text")},
                     hits={"hit": {"context_id": "parent", "sha256": sha(b"child")}},
                 )
+                self.stored[name] = documents[name]
             return dict(documents=documents, pipeline=atlas.PIPELINE)
         doc = next(iter(data["documents"].values()))
         return dict(

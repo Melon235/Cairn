@@ -1,0 +1,78 @@
+{
+  "admitted_files": 39,
+  "bytes": 157932,
+  "empty_markers": 35,
+  "files": 1066,
+  "history_drafts": 1029,
+  "lines": 10283,
+  "parse_omissions": 0,
+  "routes": 1024,
+  "scope": [
+    "app/core",
+    "app/rates/z00",
+    "tests/public"
+  ],
+  "states": {
+    "baseline": {
+      "changed": [],
+      "checks": 4096,
+      "correct": 1024,
+      "local": {
+        "failed": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "passed": {
+        "boolean": 0,
+        "legacy": 1024,
+        "multi": 0,
+        "zero": 0
+      },
+      "zip_sha256": "945726ffb6f7d0eda4ce2af477a321927807e2e01082ffb9e48f5aac6ffd9151"
+    },
+    "complete": {
+      "changed": [
+        "app/adapter.py",
+        "app/core/contract.py",
+        "app/core/fees.py",
+        "app/core/message.py"
+      ],
+      "checks": 4096,
+      "correct": 4096,
+      "local": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "passed": {
+        "boolean": 1024,
+        "legacy": 1024,
+        "multi": 1024,
+        "zero": 1024
+      },
+      "zip_sha256": "f13b01629885fcc4132f733dff2635ee22474d5ffdd261b4bcd7feca528523d9"
+    },
+    "partial": {
+      "changed": [
+        "app/core/contract.py",
+        "app/core/fees.py",
+        "app/core/message.py"
+      ],
+      "checks": 4096,
+      "correct": 1024,
+      "local": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "passed": {
+        "boolean": 0,
+        "legacy": 1024,
+        "multi": 0,
+        "zero": 0
+      },
+      "zip_sha256": "cde291ce909fbd8299352eb2f73dc16d238eec18f7e6ea982f072bf4058dbcf6"
+    }
+  },
+  "wide_error": "SCOPE_DENIED"
+}

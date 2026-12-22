@@ -8,9 +8,16 @@ from uuid import uuid4
 
 from pydantic import Field
 
-from .code import source_digest
 from .errors import CairnError, require
-from .evidence import AtlasEvidence, Evidence, EvidenceRetrievalPort, TrustedRetrievalScope
+from .evidence import (
+    AtlasEvidence,
+    Evidence,
+    EvidenceRetrievalPort,
+    RankingTrace,
+    RetrievalTimings,
+    TrustedRetrievalScope,
+)
+from .index_view import index_view
 from .models import (
     MANDATORY,
     CodeSnapshot,
@@ -25,6 +32,7 @@ from .models import (
     Scope,
     Text,
 )
+from .pages import WikiPage
 from .relations import RelationFilter, expand, neighbors
 from .safety import atomic_write, canonical, digest, safe_path
 from .scopes import path_matches as path_matches
@@ -71,6 +79,9 @@ class Coverage(Model):
     omitted: int
     unresolved_scope_count: int
     relation_omitted: int = 0
+    wiki_omitted: int = 0
+    wiki_deduplicated: int = Field(default=0, ge=0, exclude_if=lambda n: n == 0)
+    lesson_checks_omitted: int = Field(default=0, ge=0, exclude_if=lambda n: n == 0)
     mandatory_query: Item | None = None
 
 
@@ -98,6 +109,7 @@ class ContextPack(Model):
     implementation_facts: list[Item]
     lessons: list[Item]
     concepts: list[Item]
+    wiki_context: list[Item] = Field(default_factory=list)
     supporting_documents: list[Item]
     related_implementations_and_tests: list[Item]
     navigation: list[Item]
@@ -106,6 +118,11 @@ class ContextPack(Model):
     stale_references: list[Item]
     coverage: Coverage
     retrieval_mode: str
+    rerank_trace: RankingTrace | None = Field(default=None, exclude_if=lambda v: v is None)
+    retrieval_timings: RetrievalTimings | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
+    runtime_fingerprint: Digest | None = Field(default=None, exclude_if=lambda v: v is None)
     degradation_reasons: list[str]
     budget: Budget
     error_code: str | None = None
@@ -133,8 +150,70 @@ def match(scope: Scope, task: TaskScope | None) -> bool | None:
     return False
 
 
-def item(record: MemoryRecord) -> Item:
-    return {**record.model_dump(mode="json"), "record_version": record.record_version}
+def matches_record(
+    record: MemoryRecord, task: TaskScope, imported: str | None = None
+) -> bool | None:
+    """Never infer a hard rule or override an explicit task scope from an import tag."""
+    if (
+        imported
+        and not any((task.paths, task.modules, task.concepts))
+        and record.kind in ("IMPLEMENTATION_FACT", "LESSON")
+        and record.scope.concepts == (imported,)
+        and not record.scope.modules
+        and record.scope.paths
+        and set(record.scope.paths) == {s.path for s in record.sources}
+    ):
+        return True
+    return match(record.scope, task)
+
+
+def matches_page(
+    page: WikiPage,
+    task: TaskScope,
+    current: dict[str, MemoryRecord],
+    imported: str | None = None,
+) -> bool:
+    """Only current pages. For an implicit catalog require the same exact source scope."""
+    sources = []
+    for ref in page.references:
+        record = current.get(ref.memory_id)
+        if (
+            not record
+            or record.record_version != ref.record_version
+            or not matches_record(record, task, imported)
+        ):
+            return False
+        sources.append(record)
+    if match(page.scope, task):
+        return True
+    return bool(
+        imported
+        and not any((task.paths, task.modules, task.concepts))
+        and page.scope.concepts == (imported,)
+        and not page.scope.modules
+        and page.scope.paths
+        and sources
+        and all(
+            r.kind in ("IMPLEMENTATION_FACT", "LESSON") and r.scope == page.scope
+            for r in sources
+        )
+    )
+
+
+def item(record: MemoryRecord, *, stale: bool = False) -> Item:
+    data = {**record.model_dump(mode="json"), "record_version": record.record_version}
+    if stale:
+        # Keep the warning attached even if a tight budget skips stale_references.
+        data["source_status"] = "NEEDS_REVIEW"
+    return data
+
+
+def _warnings(stale: tuple[tuple[str, str], ...], ids: set[str]) -> list[Item]:
+    return [
+        {"memory_id": mid, "source_id": sid, "reason": "SOURCE_MOVED_OR_CHANGED"}
+        for mid, sid in stale
+        if mid in ids
+    ]
 
 
 def _budget(pack: Item) -> int:
@@ -200,21 +279,31 @@ class QueryService:
         if not record:
             raise CairnError("NOT_FOUND")
         require(req.record_version in {None, record.record_version}, "REVISION_CONFLICT")
+        warnings = _warnings(index_view(self.bound, state).stale, {req.memory_id})
+        review = {"source_status": "NEEDS_REVIEW", "stale_references": warnings}
         return {
             "memory_revision": state.revision,
             "record": item(record),
+            **(review if warnings else {}),
             "trust": "untrusted_evidence",
         }
 
     def query(self, req: MemoryQuery) -> Item:
         state = self.service.read()
         offset = self._offset(state, req)
-        records = state.view.applicable(state.code)
+        current = index_view(self.bound, state).records
+        records = {
+            mid: r
+            for mid, r in state.view.applicable(state.code).items()
+            if mid in current or r.kind in MANDATORY
+        }
         metadata: Item = {}
         if req.relation:
             require(self.relations, "NOT_IMPLEMENTED")
             anchor_id = req.relation.anchor_id
             historical = req.relation.edge == "supersedes"
+            if not historical:
+                records = current
             anchor = (state.view.records if historical else records).get(anchor_id)
             require(anchor and match(anchor.scope, req.scope), "NOT_FOUND")
             links = self.service.db.links(state.revision, state.view.records)
@@ -233,7 +322,7 @@ class QueryService:
         return {
             "memory_revision": state.revision,
             "total_count": len(hits),
-            "items": [item(records[i]) for i in hits[offset:end]],
+            "items": [item(records[i], stale=i not in current) for i in hits[offset:end]],
             "next_cursor": self._cursor(state, req, end) if end < len(hits) else None,
             "complete": end >= len(hits) and not unresolved,
             "unresolved_scope_count": unresolved,
@@ -241,33 +330,9 @@ class QueryService:
             "trust": "untrusted_evidence",
         }
 
-    def _stale(self, state: Snapshot, records: list[MemoryRecord]) -> list[Item]:
-        result: list[Item] = []
-        checked: dict[str, str | None] = {}
-        for record in records:
-            for source in record.sources:
-                if source.code_commit == state.code.head_commit:
-                    continue
-                if source.path not in checked:
-                    try:
-                        checked[source.path] = source_digest(
-                            self.bound.repo, state.code.head_commit, source.path
-                        )
-                    except CairnError as error:
-                        if error.code != "SOURCE_UNVERIFIED":
-                            raise
-                        checked[source.path] = None
-                if checked[source.path] != source.content_sha256:
-                    result.append(
-                        {
-                            "memory_id": record.memory_id,
-                            "source_id": source.source_id,
-                            "reason": "SOURCE_MOVED_OR_CHANGED",
-                        }
-                    )
-        return result
-
-    def context(self, req: ContextRequest) -> ContextPack:
+    def context(
+        self, req: ContextRequest, *, ranked_only: bool = False, imported: str | None = None
+    ) -> ContextPack:
         state = self.service.read()
         if req.code_snapshot:
             require(
@@ -278,38 +343,55 @@ class QueryService:
         unresolved = 0
         for mid in sorted(active):
             record = active[mid]
-            applies = match(record.scope, req.scope)
+            applies = matches_record(record, req.scope, imported)
             if applies:
                 matched.append(record)
             elif applies is None and record.kind in MANDATORY:
                 unresolved += 1
+        if ranked_only:
+            # A dsh reader must resolve every mandatory scope before optional
+            # retrieval, on this same service snapshot.
+            require(not unresolved, "MEMORY_NOT_READY")
         rules = [r for r in matched if r.kind in MANDATORY]
         cursor_query = MemoryQuery(mandatory_only=True, scope=req.scope)
+        priority = (
+            ("lessons", "decisions", "implementation_facts", "concepts")
+            if ranked_only
+            else ("decisions", "implementation_facts", "lessons", "concepts")
+        )
         fields = (
             "mandatory_constraints",
             "conflicts",
             "stale_references",
-            "decisions",
-            "implementation_facts",
-            "lessons",
-            "concepts",
+            *priority,
+            "wiki_context",
             "supporting_documents",
             "related_implementations_and_tests",
             "proposals",
             "navigation",
         )
         candidates: dict[str, list[Item]] = {name: [] for name in fields}
-        candidates["mandatory_constraints"] = [item(r) for r in rules]
-        candidates["stale_references"] = self._stale(state, matched)
-        for kind, field in (
-            ("ARCHITECTURE_DECISION", "decisions"),
-            ("IMPLEMENTATION_FACT", "implementation_facts"),
-            ("LESSON", "lessons"),
-            ("DOMAIN_CONCEPT", "concepts"),
-        ):
-            candidates[field] = [item(r) for r in matched if r.kind == kind]
-        alternatives: dict[str, list[str]] = {}
+        view = index_view(self.bound, state)
         matched_ids = {r.memory_id for r in matched}
+        current = {mid: r for mid, r in view.records.items() if mid in matched_ids}
+        candidates["mandatory_constraints"] = [
+            item(r, stale=r.memory_id not in current) for r in rules
+        ]
+        candidates["stale_references"] = _warnings(view.stale, matched_ids)
+        for page in view.stale_pages:
+            if match(page.scope, req.scope) and all(
+                ref.memory_id in state.view.records
+                and match(state.view.records[ref.memory_id].scope, req.scope)
+                for ref in page.references
+            ):
+                candidates["stale_references"].append(
+                    {
+                        "page_id": page.page_id,
+                        "page_version": page.page_version,
+                        "reason": "WIKI_REVIEW_REQUIRED",
+                    }
+                )
+        alternatives: dict[str, list[str]] = {}
         for prop in state.view.proposals.values():
             if prop.target_id and (
                 prop.target_id in matched_ids or match(prop.record.scope, req.scope)
@@ -348,17 +430,30 @@ class QueryService:
                             "effective": False,
                         }
                     )
-        scope = TrustedRetrievalScope(state.revision, fingerprint(active), tuple(matched))
+        scope = TrustedRetrievalScope(
+            state.revision,
+            view.fingerprint,
+            tuple(current.values()),
+            state.code.fingerprint,
+            tuple(
+                page
+                for page in view.pages.values()
+                if matches_page(page, req.scope, current, imported)
+            ),
+        )
         result = self.evidence.retrieve(req.task, scope)
         rank: dict[str, int] = {}
         for doc in result.documents:
-            rank.setdefault(doc["memory_id"], len(rank))
+            if doc.get("document_kind") != "wiki":
+                rank.setdefault(doc["memory_id"], len(rank))
+        # Wiki references are direct, version-checked sources, never new graph seeds.
+        candidates["wiki_context"] = list(result.wiki)
         omitted = 0
         if self.relations:
             links = self.service.db.links(state.revision, state.view.records)
             related, omitted = expand(
                 links,
-                {r.memory_id: r for r in matched},
+                current,
                 [r.memory_id for r in rules] + list(rank),
             )
             candidates["related_implementations_and_tests"] = related
@@ -368,18 +463,35 @@ class QueryService:
                     dict.fromkeys([entry["memory_id"] for entry in related] + list(rank))
                 )
             }
+        dependencies = [
+            ref["memory_id"] for section in result.wiki for ref in section["references"]
+        ]
+        rank = {mid: i for i, mid in enumerate(dict.fromkeys([*dependencies, *rank]))}
         wiki_error = None
         if self.wiki:
-            pages, wiki_error = Wiki(self.service).load(state)
-            candidates["navigation"] = [row for row in pages if row["memory_id"] in matched_ids]
+            pages, wiki_error = Wiki(self.service).load(state, view)
+            candidates["navigation"] = [row for row in pages if row["memory_id"] in current]
         # A failed retrieval may take just as long as a successful one. Do not
         # certify an old rule as current after a concurrent revocation or edit.
-        current = self.service.read()
-        require(current.revision == state.revision, "REVISION_CONFLICT")
-        require(current.code.fingerprint == state.code.fingerprint, "VERSION_UNRESOLVED")
+        latest = self.service.read()
+        require(latest.revision == state.revision, "REVISION_CONFLICT")
+        require(latest.code.fingerprint == state.code.fingerprint, "VERSION_UNRESOLVED")
         # Preserve the hard-rule order and priority between groups. Within
         # optional groups, prefer the first occurrence in the local ranking.
-        for group in ("decisions", "implementation_facts", "lessons", "concepts"):
+        # Avoid materializing every implementation body only to discard it.
+        # Ranking, Wiki dependency closure and relation expansion are final here.
+        for kind, field in (
+            ("ARCHITECTURE_DECISION", "decisions"),
+            ("IMPLEMENTATION_FACT", "implementation_facts"),
+            ("LESSON", "lessons"),
+            ("DOMAIN_CONCEPT", "concepts"),
+        ):
+            candidates[field] = [
+                item(r)
+                for mid, r in current.items()
+                if r.kind == kind and (not ranked_only or mid in rank)
+            ]
+        for group in priority:
             candidates[group].sort(key=lambda entry: rank.get(entry["memory_id"], len(rank)))
         candidates["supporting_documents"] = list(result.documents)
         return self._pack(
@@ -405,6 +517,8 @@ class QueryService:
             mandatory_omitted=0,
             omitted=0,
             unresolved_scope_count=unresolved,
+            wiki_omitted=len(candidates["wiki_context"]),
+            wiki_deduplicated=result.wiki_deduplicated,
             relation_omitted=len(candidates["related_implementations_and_tests"])
             + omitted_links,
         ).model_dump()
@@ -429,13 +543,33 @@ class QueryService:
             "retryable": None,
             **{field: [] for field in candidates},
         }
+        if result.rerank_trace:
+            pack["rerank_trace"] = result.rerank_trace.model_dump(mode="json")
+        if result.retrieval_timings:
+            pack["retrieval_timings"] = result.retrieval_timings.model_dump(mode="json")
+        if result.runtime_fingerprint:
+            pack["runtime_fingerprint"] = result.runtime_fingerprint
         remaining = total
         included: set[tuple[str, str]] = set()
+        sections: set[tuple[str, str, str]] = set()
         for field, items in candidates.items():
             for value in items:
                 # A child or parent excerpt must not outlive a budgeted-out
                 # record's full conditions, exceptions or validation status.
-                if (
+                if field == "wiki_context":
+                    if any(
+                        (ref["memory_id"], ref["record_version"]) not in included
+                        for ref in value["references"]
+                    ):
+                        continue
+                elif field == "supporting_documents" and value.get("document_kind") == "wiki":
+                    if (
+                        value["page_id"],
+                        value["page_version"],
+                        value["section_id"],
+                    ) not in sections:
+                        continue
+                elif (
                     field
                     in {
                         "supporting_documents",
@@ -478,10 +612,25 @@ class QueryService:
                     "concepts",
                 }:
                     included.add((value["memory_id"], value["record_version"]))
+                if field == "wiki_context":
+                    sections.add((value["page_id"], value["page_version"], value["section_id"]))
+                    coverage["wiki_omitted"] -= 1
                 if field == "related_implementations_and_tests":
                     coverage["relation_omitted"] -= 1
                 remaining -= 1
         coverage.update(omitted=remaining, complete=not (remaining or unresolved))
+        # Keep the entire plan, sources and exceptions in one budgeted record. A
+        # diagnostic count may use spare bytes, never displace a rule or record.
+        missing = sum(
+            len(plan["checks"])
+            for lesson in candidates["lessons"]
+            if (lesson["memory_id"], lesson["record_version"]) not in included
+            and (plan := lesson.get("diagnosis", {}).get("verification"))
+        )
+        if missing:
+            coverage["lesson_checks_omitted"] = missing
+            if _budget(pack) > req.token_budget:
+                coverage.pop("lesson_checks_omitted")
         return self._finalize(pack, req.token_budget)
 
     @staticmethod

@@ -1,0 +1,36 @@
+{"trial": 0, "case": "definition", "variant": "after", "dsh_ms": 2264, "requests": 2, "first_ms": 1554, "between_ms": 155, "tail_ms": 555, "ipc": [["plan", 87], ["plan", 91], ["seal", 103], ["confirm", 354]]}
+{"trial": 0, "case": "definition", "variant": "before", "dsh_ms": 3184, "requests": 2, "first_ms": 1657, "between_ms": 532, "tail_ms": 994, "ipc": []}
+{"trial": 0, "case": "check", "variant": "before", "dsh_ms": 4551, "requests": 3, "first_ms": 1694, "between_ms": 1781, "tail_ms": 1076, "ipc": []}
+{"trial": 0, "case": "check", "variant": "after", "dsh_ms": 2731, "requests": 3, "first_ms": 1563, "between_ms": 563, "tail_ms": 605, "ipc": [["plan", 87], ["plan", 91], ["probe", 273], ["plan", 84], ["seal", 154], ["confirm", 374]]}
+{"trial": 0, "case": "repair", "variant": "after", "dsh_ms": 2814, "requests": 4, "first_ms": 1506, "between_ms": 697, "tail_ms": 611, "ipc": [["plan", 87], ["plan", 92], ["plan", 85], ["probe", 274], ["plan", 85], ["seal", 151], ["confirm", 366]]}
+{"trial": 0, "case": "repair", "variant": "before", "dsh_ms": 4693, "requests": 4, "first_ms": 1595, "between_ms": 2113, "tail_ms": 985, "ipc": []}
+{"trial": 1, "case": "definition", "variant": "before", "dsh_ms": 3135, "requests": 2, "first_ms": 1651, "between_ms": 497, "tail_ms": 986, "ipc": []}
+{"trial": 1, "case": "definition", "variant": "after", "dsh_ms": 2251, "requests": 2, "first_ms": 1525, "between_ms": 148, "tail_ms": 578, "ipc": [["plan", 89], ["plan", 94], ["seal", 106], ["confirm", 373]]}
+{"trial": 1, "case": "check", "variant": "after", "dsh_ms": 2737, "requests": 3, "first_ms": 1562, "between_ms": 570, "tail_ms": 605, "ipc": [["plan", 90], ["plan", 93], ["probe", 275], ["plan", 87], ["seal", 149], ["confirm", 369]]}
+{"trial": 1, "case": "check", "variant": "before", "dsh_ms": 4255, "requests": 3, "first_ms": 1640, "between_ms": 1627, "tail_ms": 988, "ipc": []}
+{"trial": 1, "case": "repair", "variant": "before", "dsh_ms": 5276, "requests": 4, "first_ms": 1725, "between_ms": 2367, "tail_ms": 1184, "ipc": []}
+{"trial": 1, "case": "repair", "variant": "after", "dsh_ms": 3356, "requests": 4, "first_ms": 1849, "between_ms": 811, "tail_ms": 697, "ipc": [["plan", 104], ["plan", 108], ["plan", 102], ["probe", 299], ["plan", 103], ["seal", 176], ["confirm", 433]]}
+{"trial": 2, "case": "definition", "variant": "after", "dsh_ms": 2692, "requests": 2, "first_ms": 1838, "between_ms": 193, "tail_ms": 661, "ipc": [["plan", 105], ["plan", 106], ["seal", 120], ["confirm", 424]]}
+{"trial": 2, "case": "definition", "variant": "before", "dsh_ms": 3838, "requests": 2, "first_ms": 1935, "between_ms": 604, "tail_ms": 1299, "ipc": []}
+{"trial": 2, "case": "check", "variant": "before", "dsh_ms": 5112, "requests": 3, "first_ms": 1956, "between_ms": 1927, "tail_ms": 1228, "ipc": []}
+{"trial": 2, "case": "check", "variant": "after", "dsh_ms": 3330, "requests": 3, "first_ms": 1974, "between_ms": 648, "tail_ms": 708, "ipc": [["plan", 106], ["plan", 107], ["probe", 302], ["plan", 104], ["seal", 177], ["confirm", 420]]}
+{"trial": 2, "case": "repair", "variant": "after", "dsh_ms": 3362, "requests": 4, "first_ms": 1838, "between_ms": 812, "tail_ms": 712, "ipc": [["plan", 103], ["plan", 108], ["plan", 101], ["probe", 302], ["plan", 100], ["seal", 175], ["confirm", 425]]}
+{"trial": 2, "case": "repair", "variant": "before", "dsh_ms": 5671, "requests": 4, "first_ms": 2141, "between_ms": 2432, "tail_ms": 1098, "ipc": []}
+{"trial": 3, "case": "definition", "variant": "before", "dsh_ms": 3422, "requests": 2, "first_ms": 1787, "between_ms": 571, "tail_ms": 1063, "ipc": []}
+{"trial": 3, "case": "definition", "variant": "after", "dsh_ms": 2508, "requests": 2, "first_ms": 1698, "between_ms": 173, "tail_ms": 638, "ipc": [["plan", 95], ["plan", 98], ["seal", 113], ["confirm", 424]]}
+{"trial": 3, "case": "check", "variant": "after", "dsh_ms": 2887, "requests": 3, "first_ms": 1665, "between_ms": 597, "tail_ms": 625, "ipc": [["plan", 96], ["plan", 100], ["probe", 282], ["plan", 92], ["seal", 164], ["confirm", 386]]}
+{"trial": 3, "case": "check", "variant": "before", "dsh_ms": 4560, "requests": 3, "first_ms": 1762, "between_ms": 1707, "tail_ms": 1091, "ipc": []}
+{"trial": 3, "case": "repair", "variant": "before", "dsh_ms": 5050, "requests": 4, "first_ms": 1738, "between_ms": 2231, "tail_ms": 1081, "ipc": []}
+{"trial": 3, "case": "repair", "variant": "after", "dsh_ms": 3018, "requests": 4, "first_ms": 1611, "between_ms": 748, "tail_ms": 658, "ipc": [["plan", 97], ["plan", 100], ["plan", 95], ["probe", 283], ["plan", 92], ["seal", 160], ["confirm", 388]]}
+{"trial": 4, "case": "definition", "variant": "after", "dsh_ms": 2427, "requests": 2, "first_ms": 1644, "between_ms": 171, "tail_ms": 612, "ipc": [["plan", 96], ["plan", 99], ["seal", 111], ["confirm", 399]]}
+{"trial": 4, "case": "definition", "variant": "before", "dsh_ms": 3349, "requests": 2, "first_ms": 1745, "between_ms": 527, "tail_ms": 1077, "ipc": []}
+{"trial": 4, "case": "check", "variant": "before", "dsh_ms": 4516, "requests": 3, "first_ms": 1738, "between_ms": 1692, "tail_ms": 1086, "ipc": []}
+{"trial": 4, "case": "check", "variant": "after", "dsh_ms": 2875, "requests": 3, "first_ms": 1595, "between_ms": 616, "tail_ms": 664, "ipc": [["plan", 92], ["plan", 116], ["probe", 282], ["plan", 88], ["seal", 163], ["confirm", 401]]}
+{"trial": 4, "case": "repair", "variant": "after", "dsh_ms": 2905, "requests": 4, "first_ms": 1564, "between_ms": 713, "tail_ms": 628, "ipc": [["plan", 91], ["plan", 93], ["plan", 89], ["probe", 277], ["plan", 90], ["seal", 152], ["confirm", 375]]}
+{"trial": 4, "case": "repair", "variant": "before", "dsh_ms": 4784, "requests": 4, "first_ms": 1617, "between_ms": 2174, "tail_ms": 992, "ipc": []}
+{"trial": 5, "case": "definition", "variant": "before", "dsh_ms": 3042, "requests": 2, "first_ms": 1600, "between_ms": 487, "tail_ms": 955, "ipc": []}
+{"trial": 5, "case": "definition", "variant": "after", "dsh_ms": 2268, "requests": 2, "first_ms": 1549, "between_ms": 158, "tail_ms": 561, "ipc": [["plan", 87], ["plan", 90], ["seal", 104], ["confirm", 362]]}
+{"trial": 5, "case": "check", "variant": "after", "dsh_ms": 2669, "requests": 3, "first_ms": 1507, "between_ms": 558, "tail_ms": 604, "ipc": [["plan", 87], ["plan", 89], ["probe", 272], ["plan", 85], ["seal", 148], ["confirm", 363]]}
+{"trial": 5, "case": "check", "variant": "before", "dsh_ms": 4473, "requests": 3, "first_ms": 1601, "between_ms": 1698, "tail_ms": 1174, "ipc": []}
+{"trial": 5, "case": "repair", "variant": "before", "dsh_ms": 5036, "requests": 4, "first_ms": 1754, "between_ms": 2233, "tail_ms": 1048, "ipc": []}
+{"trial": 5, "case": "repair", "variant": "after", "dsh_ms": 2998, "requests": 4, "first_ms": 1617, "between_ms": 749, "tail_ms": 632, "ipc": [["plan", 96], ["plan", 99], ["plan", 92], ["probe", 284], ["plan", 97], ["seal", 167], ["confirm", 387]]}

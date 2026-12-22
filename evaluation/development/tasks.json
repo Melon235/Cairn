@@ -1,0 +1,138 @@
+[
+  {
+    "task": 1,
+    "start": "622434e8de4c65c4b919e34b2c5bfb1481f998aa",
+    "modules": [
+      "runtime",
+      "cache"
+    ],
+    "brief": "修复 SessionQueryCache.commit 遇到 Redis 依赖不可用时的写回行为。可选缓存失联应返回 BYPASSED，不能把已经完成的业务答案变成异常。保持成功写入和合法取消语义，补测试。",
+    "checks_at": "287315e828a0c6a60fa31510edd5cf431b5915cd",
+    "files": [
+      "stage10/test_cache_commit.py"
+    ],
+    "select": "cache_commit_classifies"
+  },
+  {
+    "task": 3,
+    "start": "ce15289de7959438ef5ed6dfb541f47aad0a8129",
+    "modules": [
+      "runtime",
+      "cache"
+    ],
+    "brief": "接手查询缓存写入和运行时准入。已开始的写入在调用方取消时要结算后传播取消，已写但回执不合法应为 UNKNOWN。注册任务失败必须归还已经取得的查询租约。补测这些边界。",
+    "checks_at": "52d9a33d02a1b77f7997b8afc37e39e2b0a19f33",
+    "files": [
+      "stage10/test_cache_commit.py",
+      "stage10/test_runtime_core.py"
+    ],
+    "select": "cache_commit or registration_failure_releases"
+  },
+  {
+    "task": 12,
+    "start": "5f74b201b076850bc18da9ecff12b56acde0260b",
+    "modules": [
+      "runtime"
+    ],
+    "brief": "修复启动期间数据库池部分打开时的资源所有权。打开失败后仅在清理成功时允许按原策略重试，清理失败要保留池、清理错误与独占锁，无论打开错误或取消都要保留首因，诊断仅含错误类型。核实后续关闭不会遗失未结算状态。",
+    "checks_at": "be5a287601ea988fe3b79dd4fed2c7aaafc4a7a8",
+    "files": [
+      "stage10/test_f_r10_01_lifecycle_health_guard.py"
+    ],
+    "select": "open_pool_aborts or c3r_"
+  },
+  {
+    "task": 15,
+    "start": "b4c024874ebee0905562333a3cd5d4f4063c20e7",
+    "modules": [
+      "query",
+      "server"
+    ],
+    "brief": "实现本地会话容量与租约管理，不要求 HTTP 路由。提供 server.schemas 的 ClientKind.WEB/CLI、CreateSessionRequest、SessionResponse 和 server.sessions.SessionRegistry(config, clock=..., monotonic_clock=...)。异步 create_session(kind)，acquire(id,client_kind=...)，release(lease)，close_session(id,client_kind=...)。同步 contains(id)，in_flight(id)，active_count()。返回带创建、到期时间和 web_/cli_ 加 32 位十六进制 ID 的信息。遵守既有上限及 TTL，容量耗尽 503，已关、过期、未知 404，类别不符 403。重复归还无效，关闭和过期后保留在途工作至最后归还，创建时回收闲置过期项。",
+    "checks_at": "d3c5587023a44fd56db9a001ae6e6d175c2599dd",
+    "files": [
+      "stage11/test_sessions.py"
+    ],
+    "select": "session_registry_identity or session_concurrent"
+  },
+  {
+    "task": 16,
+    "start": "d3c5587023a44fd56db9a001ae6e6d175c2599dd",
+    "modules": [
+      "query"
+    ],
+    "brief": "接手查询任务收尾，处理运行时 shutdown 与 HTTP 断连抢先取消的两种交错。不得重复取消正在结算的任务，缓存提交、租约、资源和所有权须等到正确结算，保留取消与超时语义。",
+    "checks_at": "019b71890af00c2a75f3b3e60344a9d378542c97",
+    "files": [
+      "stage11/test_query_api.py"
+    ],
+    "select": "cross_layer_race"
+  },
+  {
+    "task": 18,
+    "start": "e59ca88e5acae39efa20af4e3a408faa10b22753",
+    "modules": [
+      "query",
+      "stream"
+    ],
+    "brief": "将 HTTP 与运行时关闭的幂等取消约束落实到维护操作。准入前取消的任务必须等真正结算，回滚 STARTING 并归还租约，两个方向的竞态都只能投递一次取消。wait_active(timeout=...) 在超时返回 False 且不取消活动任务，在结算后返回 True。",
+    "checks_at": "12bd521700f9ffab91c38d58284e5d1089d36cb4",
+    "files": [
+      "stage11/test_control_operations.py"
+    ],
+    "select": "wpc_f04"
+  },
+  {
+    "task": 21,
+    "start": "8dab02b6d8d22eb7a290181843526e6d8c322d77",
+    "modules": [
+      "launcher",
+      "cli"
+    ],
+    "brief": "变更退出确认规则。清理共享状态后，仅在确认释放所有权之后才能原子发布实例级 CLEAN_SHUTDOWN 回执，PID 是整数。释放或发布失败、状态不明要返回生命周期失败 4，不留假回执，不重复关闭，允许新实例同时启动。runtime.ownership 提供 inspect_kernel_ownership()、LockOwnershipState(HELD/NOT_HELD/UNKNOWN)、release_outcome 与 OwnershipReleaseOutcome(NOT_RELEASED/CONFIRMED_RELEASED/FAILED_LOCK_RETAINED/FAILED_AFTER_RELEASE/FAILED_UNKNOWN)。保留原 CLI 兼容。",
+    "checks_at": "236a98022585abda47699396c28696b82ff4990e",
+    "files": [
+      "stage11/test_launcher_lifecycle.py"
+    ],
+    "select": "e0_02_receipt_timing"
+  },
+  {
+    "task": 23,
+    "start": "fc07bbd2d285943437bdbb5daf0e1c69e0767ed6",
+    "modules": [
+      "browser"
+    ],
+    "brief": "修复浏览器 SSE 解析及终态显示。缺少终止空行必须报 unterminated 并拒绝分发该帧。禁止乱序、重复终态或终态后追加内容。仅在正常 EOF 后展示最终结果。取消或协议错误不能误交付，下一请求能恢复。保留已有 UI 和导出接口。",
+    "checks_at": "06980ad495ec153b441685ab991843e76650bb21",
+    "files": [
+      "stage12/web_client.test.mjs"
+    ],
+    "select": "WPA-F02"
+  },
+  {
+    "task": 24,
+    "start": "774565ccc96454a21a6d9418fe5b78046a4798e1",
+    "modules": [
+      "browser"
+    ],
+    "brief": "接手浏览器会话超时修复。收到响应头后 OK 和错误响应正文仍可能永久挂起，原有超时必须覆盖解析与清理阶段，释放界面和在途状态，后续发起新会话可以恢复。保持状态请求与已有协议兼容。",
+    "checks_at": "179637ace8749ad6079de03204d544763c56658a",
+    "files": [
+      "stage12/web_client.test.mjs"
+    ],
+    "select": "WP-A residual"
+  },
+  {
+    "task": 27,
+    "start": "8149feba2d65b939aa8f4021c52e5b174f846e23",
+    "modules": [
+      "format"
+    ],
+    "brief": "只对 src/atlasrag/services/indexing/candidate.py 应用仓库 Ruff 格式规则，修正超长条件的换行，保证 AST 一致。不要改变其他文件。",
+    "checks_at": "5e475d0e9f7e34726abc52d3405ef0eb25efb72b",
+    "files": [
+      "services/indexing/candidate.py"
+    ],
+    "select": "ruff-format+AST"
+  }
+]

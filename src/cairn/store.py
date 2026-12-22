@@ -14,10 +14,12 @@ from .safety import MAX_FILE, private_dir, safe_path, scan
 
 REF = "refs/heads/main"
 _ID = r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}"
+_BINDING = rf"channels/workspaces/{_ID}/binding\.json"
+_WIKI = rf"channels/workspaces/{_ID}/wiki/{_ID}\.json"
 _ALLOWED = re.compile(
     rf"(?:project|policy)\.json|(?:proposals|receipts|evidence)/{_ID}\.json|"
     rf"channels/(?:main|workspaces/{_ID})/(?:records/{_ID}\.md|tombstones/{_ID}\.json)|"
-    rf"channels/workspaces/{_ID}/binding\.json"
+    rf"{_BINDING}|{_WIKI}"
 )
 Failpoint = Callable[[str], None]
 
@@ -28,6 +30,15 @@ def no_fault(point: str) -> None:
 
 def check_name(name: str) -> None:
     require(_ALLOWED.fullmatch(name))
+
+
+def is_binding_path(name: str) -> bool:
+    # "binding" is also a valid page ID. A suffix alone is ambiguous.
+    return re.fullmatch(_BINDING, name) is not None
+
+
+def is_wiki_path(name: str) -> bool:
+    return re.fullmatch(_WIKI, name) is not None
 
 
 def blobs(repo: Path, revision: str) -> dict[str, bytes]:

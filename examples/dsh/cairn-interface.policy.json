@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "policy_id": "interface-review-v1",
+  "project_id": "shop",
+  "workspace_id": "dev",
+  "review_owner": "interface-maintainer",
+  "roots": ["src/cairn"],
+  "execution_mode": "isolated",
+  "claim_templates": [
+    {
+      "key": "server",
+      "predicate": "defines_symbol",
+      "path": "src/cairn/server.py",
+      "subject": "serve",
+      "kind": "async_function",
+      "requirement": "must_hold"
+    },
+    {
+      "key": "inventory",
+      "predicate": "tool_set_equals",
+      "subject": "TOOLS",
+      "requirement": "must_hold",
+      "probe_group": "discovery",
+      "expected": [
+        "archive_request",
+        "archive_status",
+        "change_capture",
+        "change_get",
+        "context_get",
+        "memory_get",
+        "memory_query",
+        "project_status",
+        "wiki_get"
+      ]
+    },
+    {
+      "key": "capture",
+      "predicate": "schema_equals",
+      "subject": "change_capture",
+      "requirement": "must_hold",
+      "probe_group": "discovery",
+      "expected": "a1da2963092b7ff22d07ffe5d4f1abff8c5db42e1a2142b1f8d15c6d499ad7e9"
+    },
+    {
+      "key": "upper_bound",
+      "predicate": "accepts_fixture",
+      "subject": "ChangeRequest.model_validate",
+      "requirement": "answer",
+      "probe_group": "limits",
+      "conditions": {"operation": "create", "dimension": "modules"},
+      "expected": "accepted"
+    }
+  ],
+  "probe_groups": [
+    {
+      "id": "discovery",
+      "adapter": "mcp_inventory",
+      "endpoint_id": "cairn_mcp_v1"
+    },
+    {
+      "id": "limits",
+      "adapter": "request_fixture",
+      "endpoint_id": "cairn_change_request_v1",
+      "fixture_ids": ["modules-127", "modules-128", "modules-129"]
+    }
+  ]
+}

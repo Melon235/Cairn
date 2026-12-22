@@ -1,0 +1,730 @@
+{
+  "atlas": "4ab49bd38b2c30f9d25e9f8c9b3dea4eb396f3e4",
+  "product": "6a9840b1dabaca881a1c90180d2931266df70dd5",
+  "projects": [
+    {
+      "attempts": [
+        {
+          "eligible": {
+            "2": 32,
+            "3-4": 20,
+            "5-8": 13
+          },
+          "excluded": {
+            "scope": 198,
+            "title": 37
+          },
+          "total": 65,
+          "window": 300
+        }
+      ],
+      "base": "ab0f0ab2d4b726b8c6c7a059cf24e5848c18b5d0",
+      "cases": [
+        {
+          "absent": [],
+          "commit": "aa972ca710203e56025ae767206fee413201dbbb",
+          "distance": 293,
+          "expected": [
+            "0e034dee0cff7748",
+            "433c31f9d7ce1d45",
+            "4ce386ff3cd2cfbd",
+            "c22a79ec7595ee43",
+            "cbe6ceafc13c12c4"
+          ],
+          "id": "pandas-01",
+          "merged_at": "2026-12-17T23:16:58Z",
+          "parent": "e35d5b51e0840656d780ccf0b679d3ba2bb7abeb",
+          "pr": 72293,
+          "rank": "007a495be8070a9f8e555c2013706841b2339a6d6e93b6d2ac4c6f8b874d7110",
+          "stratum": "5-8",
+          "task_hash": "8782bde9d74be4f2a7792759b7d487ed88d813b1db6595e2f368631b00be96c4",
+          "test_count": 1,
+          "tests_digest": "514b5f7af4703239dc13f0d9bd1694dfd83a60d4d99b6618c1b4f718834d5c48"
+        },
+        {
+          "absent": [],
+          "commit": "531177f1bbd10ac1ba456e90e56134f03c360efa",
+          "distance": 198,
+          "expected": [
+            "127090619eb465c7",
+            "4485d1a118c9f3e6",
+            "b159a3044365605b"
+          ],
+          "id": "pandas-02",
+          "merged_at": "2026-12-08T02:18:09Z",
+          "parent": "64c75037e3be906ba9d9545ff314f5ad931f3ed6",
+          "pr": 72545,
+          "rank": "04ef101febb4e66fd3c3228e7ff895c26674aa9f30cca37017681f3797d6e07c",
+          "stratum": "3-4",
+          "task_hash": "d266597e6ca28b5a3b3c1828ac2f0bdc0d83c4d44a17ecd425947614ed9e2f72",
+          "test_count": 2,
+          "tests_digest": "cc03b9127ca0151702c57782d4dd4e860bf8987c0294f8f83da26c55f3f2b4f6"
+        },
+        {
+          "absent": [],
+          "commit": "28e12c15e627de9d920fc80103dbed9721b26df2",
+          "distance": 115,
+          "expected": [
+            "277261daa277895c",
+            "f1063419b4c49fce"
+          ],
+          "id": "pandas-03",
+          "merged_at": "2026-12-02T02:09:46Z",
+          "parent": "2f8a5c46573458a94accaaed8f533b53b49bf4d3",
+          "pr": 72277,
+          "rank": "054fdc79bc2dc6677acab8e745da5948bc1831bfa339654c653bf25a81808226",
+          "stratum": "2",
+          "task_hash": "ce3496eb47618f57001051f4ca51d7164a3599173fbc500da694a9a89a4132a2",
+          "test_count": 4,
+          "tests_digest": "7586d80df6a8d3a1836d43c13a1cb631ec8001788d4420b08399c4025b0a5651"
+        },
+        {
+          "absent": [],
+          "commit": "4fb5aa8510a8f8151686c8d78b4ce7ff00809b1a",
+          "distance": 34,
+          "expected": [
+            "48474e12ddbd1952",
+            "b159a3044365605b",
+            "fe5afa45cbf72435"
+          ],
+          "id": "pandas-04",
+          "merged_at": "2026-11-18T16:02:31Z",
+          "parent": "269b4876efc1bfc114db37e465fb008512670b9e",
+          "pr": 72190,
+          "rank": "0bfa21f78c4b459bc88bc9ebf9db258a31e799aa76f71eea072b8a1a74524b1b",
+          "stratum": "3-4",
+          "task_hash": "9ee29e9a7e969aa0302d6a9a70191747dfa6415dee5c2cb2de9e456a82a6d436",
+          "test_count": 2,
+          "tests_digest": "ee032c265e9e454811fff5c6930f8e1d74cf9cf29b62df5bef3b3c055a92ed04"
+        },
+        {
+          "absent": [],
+          "commit": "d3a35f9b0d127a4c0c7e8148fd0430c90f8977a8",
+          "distance": 296,
+          "expected": [
+            "010e53fe6b45c627",
+            "0a29295ba475228a",
+            "34e57eb03f9ae573",
+            "431f5519b959dcae",
+            "644f045fb97d930d",
+            "8cf038d53bd4e9e6"
+          ],
+          "id": "pandas-05",
+          "merged_at": "2026-12-18T04:37:48Z",
+          "parent": "68d84e66b088b75ed9fa4e15808c7f221a056c5a",
+          "pr": 72566,
+          "rank": "1d6aed4a45e65db2fc783e96ff5af3a879ecfc48a365e98e8e54ef5bd57f4803",
+          "stratum": "5-8",
+          "task_hash": "08bbb0d456f0202e34759e8b6b405e47add7c4e9a4fe4bfc2de6acf2ee9d8d54",
+          "test_count": 7,
+          "tests_digest": "dbcc7bb570e958741e5de212b95b2d9c232b5b97f15c1eb8c14d390cf64879ed"
+        },
+        {
+          "absent": [],
+          "commit": "20144bb711c96d67deeb92d46aeaf1d8d71af9e4",
+          "distance": 142,
+          "expected": [
+            "010e53fe6b45c627",
+            "0e034dee0cff7748",
+            "0f9b46cd52f90848",
+            "55f847c381670564",
+            "9338038da0467a00",
+            "bb9cd965d1a86014",
+            "c22a79ec7595ee43",
+            "cbe6ceafc13c12c4"
+          ],
+          "id": "pandas-06",
+          "merged_at": "2026-12-04T01:36:10Z",
+          "parent": "dce5c022399b6e63f54a39d436c356913b3fc806",
+          "pr": 72317,
+          "rank": "2a42b7477076a1198e711e7c118ad4d4b39e5e8307e1beed5e1dc8649dfd6210",
+          "stratum": "5-8",
+          "task_hash": "b8582d7b706644c32be5ecc7bdd09ee92d25e90926562e5f861097bfaed77c9e",
+          "test_count": 1,
+          "tests_digest": "d6f9850e253b7211bd3c666c75d6c22d2f541f5fa21996a2e18f53a6d11fe89f"
+        },
+        {
+          "absent": [],
+          "commit": "db49075ab6d27feda59a278204856965c8bd4830",
+          "distance": 155,
+          "expected": [
+            "0f9b46cd52f90848",
+            "ebd2f09e7307d6db",
+            "f6a5460ce54bf123"
+          ],
+          "id": "pandas-07",
+          "merged_at": "2026-12-04T17:23:01Z",
+          "parent": "64f201e029050bb93e244fcc59eb56ff20b85949",
+          "pr": 72590,
+          "rank": "14879056176ca5f1a478bdc41521202496de641aa08081d27e0d36d782206f6a",
+          "stratum": "3-4",
+          "task_hash": "e4b4afaa8d3870a9729dc02841ce2e5496260db16183668006e8ec6354343113",
+          "test_count": 5,
+          "tests_digest": "8c201bf1f19399f01eb5274228b8c2ae8307fe6f3ff9ae5edd47108ddfeb3273"
+        },
+        {
+          "absent": [],
+          "commit": "d7fa569f2b3a3686289fb34dd9aa2e0ac7cda277",
+          "distance": 53,
+          "expected": [
+            "ad15580b484d8dcd",
+            "b159a3044365605b"
+          ],
+          "id": "pandas-08",
+          "merged_at": "2026-11-19T18:34:44Z",
+          "parent": "d5f4d6536dd428e7f25734157a3343f95e0b0197",
+          "pr": 72211,
+          "rank": "11422c8517a7031fdb6ccb42c3d1261267dd0e9dfa143350d68bb52181922785",
+          "stratum": "2",
+          "task_hash": "cf237d140c0cb3863d3e655691c191d4d507d966e34cf624b41aacfc0265001e",
+          "test_count": 1,
+          "tests_digest": "f37d67794f396260e150aeaac1e8f5529484938f009d95a5c16185abb2dffb50"
+        },
+        {
+          "absent": [],
+          "commit": "2e82c4ed4bdeec5ed13253a20421e25b8571955d",
+          "distance": 144,
+          "expected": [
+            "02da5e82356bfe6d",
+            "9e92d5fc47ae7503",
+            "ad15580b484d8dcd",
+            "e2d0d63316e34325"
+          ],
+          "id": "pandas-09",
+          "merged_at": "2026-12-04T02:47:46Z",
+          "parent": "95cef4ae7320a656124885d34d3d44b01ebd4651",
+          "pr": 72429,
+          "rank": "35f658ccdb132eb17ad30993bf8b4bc355098b266e43313ba12e9509b5f963e7",
+          "stratum": "3-4",
+          "task_hash": "0d2153be9bf6dd2bc58dbca885234a74334f34c2495d8ec6668cb32bd5ca8964",
+          "test_count": 1,
+          "tests_digest": "0246e160eb423b191fe3b93b34b4aa6364ddbccbdeab2cef0f450b85aff0b243"
+        },
+        {
+          "absent": [],
+          "commit": "13fa1b31da2f31bb24eb1c432ed25147e3a283f8",
+          "distance": 45,
+          "expected": [
+            "02da5e82356bfe6d",
+            "0e034dee0cff7748",
+            "398df10501b2dd78",
+            "55f847c381670564",
+            "c22a79ec7595ee43",
+            "c7b41504697bcf3f",
+            "cbe6ceafc13c12c4",
+            "e2dae25181286015"
+          ],
+          "id": "pandas-10",
+          "merged_at": "2026-11-18T18:01:13Z",
+          "parent": "4f02479444c1da515b14c27fa028f521665ba98d",
+          "pr": 72081,
+          "rank": "6d513198a894500d95015047fb2ed7e4d7861ff21f2792b6be010803493a11e1",
+          "stratum": "5-8",
+          "task_hash": "9fa8b53f5d48b9acaf73a89a8899c12600f2b3c9b5e88ec2c20cb02ea8b9829b",
+          "test_count": 2,
+          "tests_digest": "a64058b4bbf731298375d2440fb7c88992f15422fc15b8497627d80f6a9717f4"
+        }
+      ],
+      "confirmed_sha256": "03a07a53935053e781a18f9117ca9be28ca925e5bfc9ab545c2d589c23b2b9d6",
+      "cut": {
+        "base": "ab0f0ab2d4b726b8c6c7a059cf24e5848c18b5d0",
+        "objects": 6233,
+        "reachable_sha256": "944c0785466f6a9aa8d4e7fb2306d2dc000c2b754267a96b3838a51957720ff8",
+        "tree": "fa144e0eb6f2d5e17348f236b55dbfdf817d3f78"
+      },
+      "history": 256,
+      "judge_sha256": "f5ce466cd76481f955cbfd15667eca1c8cd41df71e94d12697b51c63e6d07e0c",
+      "project": "pandas",
+      "queries_sha256": "a9fe601d8a9db63d483ce7a1bbf1f7f18e3fc3b5d415b92fca7d1c849c2c11d3",
+      "rejected": [],
+      "repository": "pandas-dev/pandas",
+      "source": "pandas",
+      "source_files": 298,
+      "tests": "tests",
+      "tip": "1a55f968ebbc9edf54235d744c60711c067081b8",
+      "tracked_files": 2697
+    },
+    {
+      "attempts": [
+        {
+          "eligible": {
+            "2": 2,
+            "3-4": 5,
+            "5-8": 8
+          },
+          "excluded": {
+            "scope": 151,
+            "title": 134
+          },
+          "total": 15,
+          "window": 300
+        }
+      ],
+      "base": "01af04241b1305e7bdb8687c45381c5638275d2f",
+      "cases": [
+        {
+          "absent": [
+            "a4ada7c005162fb3"
+          ],
+          "commit": "5e0b3ef9e17be10dab6ded07c69cf9ed4d11e633",
+          "distance": 36,
+          "expected": [
+            "12105af696ed4e33",
+            "359d3ab492cb7e72",
+            "38dd97557ef258ad",
+            "7d6087c59ee2005a",
+            "a4ada7c005162fb3"
+          ],
+          "id": "sphinx-01",
+          "merged_at": "2025-10-06T20:09:04Z",
+          "parent": "046151a2d5ae1f00f40e2176c35a50f997afd314",
+          "pr": 13931,
+          "rank": "391b73ecbcdfcc183069d5211c3de3e5f3de40c7d51e556c630e327d8805fbd9",
+          "stratum": "5-8",
+          "task_hash": "8442b7f8175264e88ac361f5e1b6df32355793bc7e37227edcdaacc511298cc3",
+          "test_count": 2,
+          "tests_digest": "6900a7ed987f9390d5f5d4b3bae47f650e4e9f665b3e93e85128de580e775c59"
+        },
+        {
+          "absent": [],
+          "commit": "b127b9478aa4654a82eeadf1a1e89715d3927608",
+          "distance": 229,
+          "expected": [
+            "33aa58f007a6952a",
+            "a1b0072aaeb76498",
+            "aa239f72d9336687",
+            "e5412383eca82d88"
+          ],
+          "id": "sphinx-02",
+          "merged_at": "2025-12-31T14:58:12Z",
+          "parent": "20f1c46790d370b50fa7396cca3e1cc658ce9f89",
+          "pr": 14219,
+          "rank": "325e8378eefeacf1df676e74f265eba11d9c4b645392d85c78a9001c388de906",
+          "stratum": "3-4",
+          "task_hash": "31c401e5521abf6948e246686f3a9e53b89d9d3465d23ce1ace5f4a794af663a",
+          "test_count": 3,
+          "tests_digest": "3c5025fd62b93581a9f425793bf6ebee30213db3c2f26c91401bfd1c546fac5a"
+        },
+        {
+          "absent": [],
+          "commit": "f1941789674e08cb3088ca3452998c3e4bd3088a",
+          "distance": 49,
+          "expected": [
+            "12105af696ed4e33",
+            "d5ef88886b0d6d0a"
+          ],
+          "id": "sphinx-03",
+          "merged_at": "2025-10-17T00:56:54Z",
+          "parent": "a8f2b9629b012126a2a8fa2103f7dab360bfea0b",
+          "pr": 13961,
+          "rank": "8c498495772231399c0e858816a2163bfb796e3d7144695a40fbb8eba49508ca",
+          "stratum": "2",
+          "task_hash": "3d4ffdac79f4ff5386b7d283f23ed0ba6202b2b57e05fa4a1f706a8201af00cf",
+          "test_count": 1,
+          "tests_digest": "77a9df69c3b5554f18d87d817c7d5b8784cde7092d09e2ea0caf45260e7712a0"
+        },
+        {
+          "absent": [],
+          "commit": "44a98961b2811c9be117fa9a5508e1b8908d3d60",
+          "distance": 33,
+          "expected": [
+            "2a081ca59bc460d5",
+            "33aa58f007a6952a",
+            "661116941dc190a5",
+            "a6f5f8cfc163a807"
+          ],
+          "id": "sphinx-04",
+          "merged_at": "2025-10-05T23:10:35Z",
+          "parent": "42aa5114baa69391f44943ed8f0f7c58104bb1b5",
+          "pr": 13714,
+          "rank": "3a3f643b2a6b0ac1704f43a2fce22ab7447f1bf1020403ac5ddef15a402ca3ff",
+          "stratum": "3-4",
+          "task_hash": "f06afa79218387cc56212b865a63410c012cd27a86da710e1a419f7747705f55",
+          "test_count": 2,
+          "tests_digest": "03b8f5c174ea76772d6d92bf9a818a821147c7b20cf4d250b6a98b23abc05f46"
+        },
+        {
+          "absent": [
+            "39efb79110eb7f4d"
+          ],
+          "commit": "ff3e1d23e30891da3110f6fc9fba4f94f3662b91",
+          "distance": 55,
+          "expected": [
+            "16ad47326594d250",
+            "38dd97557ef258ad",
+            "39efb79110eb7f4d",
+            "5ac6e9b256e202d8",
+            "d5ef88886b0d6d0a"
+          ],
+          "id": "sphinx-05",
+          "merged_at": "2025-10-19T17:23:27Z",
+          "parent": "a4a8accbd5c586299da670e74903e20bcb3eff45",
+          "pr": 13970,
+          "rank": "68e72dca8d171338ba3d47b5ccacb70f6f95dc7e145159f3164e838fa269db71",
+          "stratum": "5-8",
+          "task_hash": "a20d0ebf6584d2a2c7ceaff8b742272a000be1a59e16e2e5f5b2cd8c252b326e",
+          "test_count": 2,
+          "tests_digest": "69ac772783776c795bb655dfdac9218db3feb91a6ea058940401281454b464ce"
+        },
+        {
+          "absent": [
+            "39efb79110eb7f4d"
+          ],
+          "commit": "78148440556d3e5962771c1025c85b253ccd73c8",
+          "distance": 6,
+          "expected": [
+            "12105af696ed4e33",
+            "16ad47326594d250",
+            "38dd97557ef258ad",
+            "39efb79110eb7f4d",
+            "800bd58dbc0c6d16"
+          ],
+          "id": "sphinx-06",
+          "merged_at": "2025-08-08T02:16:35Z",
+          "parent": "85a12e255a81eccaabd6caab733efca67efa373f",
+          "pr": 13820,
+          "rank": "6957216bb5df2f1f21f3ae9b613f57dc3ce4bd9baecf553bd3916457522ccfab",
+          "stratum": "5-8",
+          "task_hash": "766a992575daf99ba07adc1147ae551db8e23e4b6bc91d83d53e5c116bda1f26",
+          "test_count": 1,
+          "tests_digest": "b064ffee99ddcee70afe50129d1a0c4a180986cacb12ca4afa1f88aa20296a18"
+        },
+        {
+          "absent": [],
+          "commit": "412cebf1660c54966245a88269516e54d0a85c37",
+          "distance": 261,
+          "expected": [
+            "3f7ba0400200bef1",
+            "55ffd16590843e6f",
+            "c6c6aeb7f48c1b0a"
+          ],
+          "id": "sphinx-07",
+          "merged_at": "2026-10-20T23:41:01Z",
+          "parent": "b5f1afb2138035471745dfba3745b0f6265cbc7b",
+          "pr": 14766,
+          "rank": "5cd68c88f7e385d2e32dc710dd89db27ec2d81c0227170d518f1c2d146405c5b",
+          "stratum": "3-4",
+          "task_hash": "098e7aa9b5809c3f14ffa1ebee6730f361bc8682411d77dc4448d526ccf2b96e",
+          "test_count": 8,
+          "tests_digest": "0a10a8987739202fb0f3ca8b8de7805093dd500fc746a8fc1c436ac940fbad52"
+        },
+        {
+          "absent": [],
+          "commit": "f3e8999a5336f529fa0ea43d2b3758ddeeb7cd94",
+          "distance": 37,
+          "expected": [
+            "12105af696ed4e33",
+            "38dd97557ef258ad"
+          ],
+          "id": "sphinx-08",
+          "merged_at": "2025-10-06T23:42:42Z",
+          "parent": "5e0b3ef9e17be10dab6ded07c69cf9ed4d11e633",
+          "pr": 13935,
+          "rank": "c4815c3f29218f2453169c97a0fffbb69118aed41d3b6b12c6baa5a7606e9ea3",
+          "stratum": "2",
+          "task_hash": "5445c0e77e12736fd1af13b1bf04edf342e55c7b82cfafd09429e8ac1c27a51b",
+          "test_count": 1,
+          "tests_digest": "77a9df69c3b5554f18d87d817c7d5b8784cde7092d09e2ea0caf45260e7712a0"
+        },
+        {
+          "absent": [],
+          "commit": "b9650d5d26273aba9fc49a78b14a085235f8ebd2",
+          "distance": 202,
+          "expected": [
+            "52b2222209341fe9",
+            "9d0060a67c60a7fc",
+            "c85eee25f14cb7bc"
+          ],
+          "id": "sphinx-09",
+          "merged_at": "2025-12-15T19:55:28Z",
+          "parent": "9257a4f1bb88d562bb22ed6ca8657bf7838c4b56",
+          "pr": 14182,
+          "rank": "6abc383de40a6c48c6ac288b6942e1ab6380074f3e09d32a120dbc1a430da5a3",
+          "stratum": "3-4",
+          "task_hash": "46d2e12b774b9576cb20b2907b4fe0c77bef9ada81eb3f751712499b9aca5630",
+          "test_count": 8,
+          "tests_digest": "ac89a3765047655ff85a4ac09f336d20a0c364bb81c0adc5c9d8737b4057943c"
+        },
+        {
+          "absent": [],
+          "commit": "6127d76bb47036a9c23d5fab7cc9663953acecd7",
+          "distance": 77,
+          "expected": [
+            "25e482a89a8ffd9d",
+            "38dd97557ef258ad",
+            "5ac6e9b256e202d8",
+            "800bd58dbc0c6d16",
+            "eefa6af48e09cec7"
+          ],
+          "id": "sphinx-10",
+          "merged_at": "2025-11-04T19:03:32Z",
+          "parent": "8ca7120987e3304242f1759e81c211062fa03e76",
+          "pr": 14031,
+          "rank": "6c1c2451917908d14516da1b374a18ae504f7b8ae4de08db4e04c76ebe3a78e1",
+          "stratum": "5-8",
+          "task_hash": "10025a9cb36af7c392d8816bd535abd8faf413f0f16ef82a8e2e0f8edcc7628c",
+          "test_count": 1,
+          "tests_digest": "77a9df69c3b5554f18d87d817c7d5b8784cde7092d09e2ea0caf45260e7712a0"
+        }
+      ],
+      "confirmed_sha256": "6b1c40c3caeb34a09ac9f734ceb04065729fca959e8f4ec070c446264addfe3c",
+      "cut": {
+        "base": "01af04241b1305e7bdb8687c45381c5638275d2f",
+        "objects": 4495,
+        "reachable_sha256": "ca3d326b6dab5917809c5f46394abf61f242d14e6beefa513be61816cc7f2a45",
+        "tree": "5e802f19ca40eaa8461dce35a717b87c5ece75aa"
+      },
+      "history": 256,
+      "judge_sha256": "719f82380aab6a41547a77062d98bc5baa42d32d8be2e4eb42b464e6b44e3b38",
+      "project": "sphinx",
+      "queries_sha256": "7222ef5b2597705ae6d6a0314eb476f1170e9d5ba169517d9868122170a9bd11",
+      "rejected": [],
+      "repository": "sphinx-doc/sphinx",
+      "source": "sphinx",
+      "source_files": 221,
+      "tests": "tests",
+      "tip": "456bf308c6fdf530a7f3e03098462470381bca93",
+      "tracked_files": 2004
+    },
+    {
+      "attempts": [
+        {
+          "eligible": {
+            "2": 18,
+            "3-4": 12,
+            "5-8": 6
+          },
+          "excluded": {
+            "scope": 215,
+            "title": 48
+          },
+          "total": 37,
+          "window": 300
+        }
+      ],
+      "base": "c51546779a3afed0dcbd5ac14b5d7b8fc615d285",
+      "cases": [
+        {
+          "absent": [],
+          "commit": "510e4aa407bc8db18f373e53b36914ac6172d3ce",
+          "distance": 238,
+          "expected": [
+            "0796bb3a468ad83a",
+            "0cc2ae423b6854ce",
+            "340be4cc45133210",
+            "bf8bd8753697738d",
+            "e21308729d7f41fc"
+          ],
+          "id": "astropy-01",
+          "merged_at": "2026-11-19T14:37:23Z",
+          "parent": "910cdbf17efb693ad9aba9b880524316fdb5b678",
+          "pr": 20893,
+          "rank": "2cff7c82ef6b55b8067ea3969772a87806f8e1bafe7722fe64dbe63c6470fde6",
+          "stratum": "5-8",
+          "task_hash": "ab2e425b696ce11fe6d0c96068887a0fe9c714124b9753fbd1700cb9ed239db1",
+          "test_count": 1,
+          "tests_digest": "1a0ca9b57e1d66ecbb7039b8d2a7a9fabb552f9ec56dcf62dea1c02fcae34448"
+        },
+        {
+          "absent": [],
+          "commit": "4843904c67ff839f8105c68b304af543f4821c48",
+          "distance": 189,
+          "expected": [
+            "1e27ef9fa8f5895b",
+            "2bc67a737aea6010",
+            "f52c7426d3fb150f"
+          ],
+          "id": "astropy-02",
+          "merged_at": "2026-11-03T17:06:35Z",
+          "parent": "5489952f1a75cee5bf13afaeb51cb5655bc8ccbb",
+          "pr": 20716,
+          "rank": "2f9118a82940c463fb0d1b4c03f7e01393356a6984692eacc4f23c36795e7d14",
+          "stratum": "3-4",
+          "task_hash": "4963f37ddfce9584dd24163a8a21b89de505692eec6326bc7545f70ef0b3c0ab",
+          "test_count": 2,
+          "tests_digest": "2420e311c5e2f98ad4bd5efe2e157e1cf18db1bb2ac1df89cba7e2c70398abd3"
+        },
+        {
+          "absent": [],
+          "commit": "b58ff9edfb709dec8be7cd93763b49fc0afe616c",
+          "distance": 22,
+          "expected": [
+            "8f23caf9c3e33b07",
+            "f29aee6c576a0c16"
+          ],
+          "id": "astropy-03",
+          "merged_at": "2026-08-31T12:43:17Z",
+          "parent": "dba191a70f7616f105a0676515575cdde1e50f82",
+          "pr": 19853,
+          "rank": "014b8555b5fc009015f10d36285c98dabbb458ef2beeed257293f4cb3a14bd4a",
+          "stratum": "2",
+          "task_hash": "5b672d6868e099fa35652499af446f0b99d2ffe5a6767e10839f3ad67e14cafd",
+          "test_count": 1,
+          "tests_digest": "cf9fb70ff209cbcaa247e6ecceca8138fda19d3366182c2c8ede7c32d2d9059d"
+        },
+        {
+          "absent": [],
+          "commit": "8027ada9220ceedff0ef9511f7fd3712b9cbc4a4",
+          "distance": 139,
+          "expected": [
+            "24b939f6b8fca5b5",
+            "9af69440198879fe",
+            "b95f2db1ca37901b"
+          ],
+          "id": "astropy-04",
+          "merged_at": "2026-10-15T13:04:16Z",
+          "parent": "ed7ace61feed948701a39f5fc15e3b2d934cef85",
+          "pr": 20391,
+          "rank": "3447bdb87df6d117f42078780c850bbee09aa34d217d493df3552badc8099536",
+          "stratum": "3-4",
+          "task_hash": "1780d86a94add822f95959e4711fc5e4e4fea7faff9a189bc992042d8833c9c5",
+          "test_count": 3,
+          "tests_digest": "a1eaba5f308ad059ecf5b7deb653b36ee01b1f3ae96e1a9a37d19fabc4418c64"
+        },
+        {
+          "absent": [],
+          "commit": "b9cde4e22d41e53818fbfae27274f84fc03358c8",
+          "distance": 162,
+          "expected": [
+            "3fea6615adcf1d82",
+            "597f6d912c6bf0c9",
+            "5b24ceee7c0a7665",
+            "d42238f73259afc6",
+            "feb627ebd3667540"
+          ],
+          "id": "astropy-05",
+          "merged_at": "2026-10-20T18:06:00Z",
+          "parent": "0bfd49c46455184672cd3234234fd1321e897ab2",
+          "pr": 20599,
+          "rank": "5392427358dcebd99cea91990afa6f5dcd8776e94802a7b83cc722bcb1d1cb38",
+          "stratum": "5-8",
+          "task_hash": "73048cf924fb2a1be4970df25273af0de68fd48deb177b4663b0624d802e663e",
+          "test_count": 6,
+          "tests_digest": "a487e8a21facc4d601f1f47d861b7bf7deca6904fe5e552d21932d0c277f7651"
+        },
+        {
+          "absent": [],
+          "commit": "e4deff82f3d0cdcd432a2ba5305e6f50f9dae1fb",
+          "distance": 248,
+          "expected": [
+            "5c4645f4284e330e",
+            "5d5090a6d3055e77",
+            "89e339cf5c88bfb9",
+            "a82522b4f4b732f0",
+            "b03c142471c0e8c2",
+            "f36e268c3fd9fc39",
+            "facbb628f6f90355"
+          ],
+          "id": "astropy-06",
+          "merged_at": "2026-11-20T20:52:45Z",
+          "parent": "43ba3a7ac73d835e6cff9bc1f5c2e56cfc42b682",
+          "pr": 18987,
+          "rank": "5906976644f3b337e401c280143c77f6069f06eb465c7bb34318ec25badb6665",
+          "stratum": "5-8",
+          "task_hash": "d5e42cf0d1ed4b3ecfe377ab5a6b745bf6a4aed62e406165a2a7126bdd37845f",
+          "test_count": 6,
+          "tests_digest": "4dc426a8ad70c1c324f97172c6dfa9e7e5d9b00e40c1e67526c47401f2bed8af"
+        },
+        {
+          "absent": [],
+          "commit": "62e141c41f9b6ed8f5a2913e4239aca1199472ca",
+          "distance": 98,
+          "expected": [
+            "009bc93676ba1b28",
+            "05ce5fead2625466",
+            "51e8f22335d5f4e4"
+          ],
+          "id": "astropy-07",
+          "merged_at": "2026-10-01T11:11:50Z",
+          "parent": "c55a2b2067449501c0cf02957472543a8682b781",
+          "pr": 20516,
+          "rank": "3957f588a7e8d2cdba6244ad9f68d20c43fd513af0707544d63825c7ecf22993",
+          "stratum": "3-4",
+          "task_hash": "2a5e9a358f9db8ad047fc218247a5a715bad73de2c21560b746e846aae8cd11c",
+          "test_count": 2,
+          "tests_digest": "23e9965c87429cf8391cb008ce2d6e9d09055601ace65c26631f3074eb8178ec"
+        },
+        {
+          "absent": [],
+          "commit": "9ff6cf53367df993fcf9a6dc3b094e1b97d84e61",
+          "distance": 88,
+          "expected": [
+            "5c4645f4284e330e",
+            "5d5090a6d3055e77"
+          ],
+          "id": "astropy-08",
+          "merged_at": "2026-09-28T16:49:13Z",
+          "parent": "d896ca852a9598f0b8bc85dece429427285bb870",
+          "pr": 20465,
+          "rank": "1ac9fba02946d14f9492043039a92ab931719ff42844f4f556f57c06ba57e7c8",
+          "stratum": "2",
+          "task_hash": "189f9fdffa56fe1f4c8746bbd878ce54fc38304aa618056848b40982bf6b19f0",
+          "test_count": 1,
+          "tests_digest": "4251dfc122baba92c519087c5cef55712e404c7c3ad6401d7926aeb5e6cf65c9"
+        },
+        {
+          "absent": [],
+          "commit": "57c012b6714f4c92b8d366b6eae21f8db9c6071f",
+          "distance": 290,
+          "expected": [
+            "20e277c83b93734a",
+            "3a3e67a8a92300e1",
+            "5b24ceee7c0a7665",
+            "f9356dd1f0a4028c"
+          ],
+          "id": "astropy-09",
+          "merged_at": "2026-12-06T12:07:12Z",
+          "parent": "49b93477f921b42e10541771cf1525d27efc5fcb",
+          "pr": 21038,
+          "rank": "63279f0ffe2d5acde9af07832877f64c0d30d1011af32efe4fffcf50126922ea",
+          "stratum": "3-4",
+          "task_hash": "705374dab84c3023ea550082527cd6362ff578457d39e76ea840dd072b285caa",
+          "test_count": 1,
+          "tests_digest": "40c780ef3e15e1ca46112d01c4216e4b2710d707974458e8dffe832e2bd6c0a0"
+        },
+        {
+          "absent": [],
+          "commit": "6d8942ee65820c5295431846f8bd80dc3579c69b",
+          "distance": 42,
+          "expected": [
+            "158feab387244b1b",
+            "44291899bfd7a486",
+            "6fbc4c6df35c1c11",
+            "843b9f3571b8b9a4",
+            "89508e3801165684",
+            "8ad192ac24cf6997",
+            "e6570127f4b4d644"
+          ],
+          "id": "astropy-10",
+          "merged_at": "2026-09-08T19:06:48Z",
+          "parent": "12fdd1f03e654a81b6bbcc3d7a2b8a9882c13b47",
+          "pr": 20345,
+          "rank": "7b58f722238ae413a9551ac89e28d5e1fcd5badd835ebae47794573575af2f94",
+          "stratum": "5-8",
+          "task_hash": "08cd6263ac641d57dcd3386ee1c1704064d416a4d6840371829b858e6c9d6e2b",
+          "test_count": 1,
+          "tests_digest": "6e420914a047f73c93607a8ce97449feb75967dbe8f596e61f092d9ba8ed199d"
+        }
+      ],
+      "confirmed_sha256": "c1ed63b7b7f293de98c760abe53cd8aebb2df6d0e6793d3c67b165b9b6d3d382",
+      "cut": {
+        "base": "c51546779a3afed0dcbd5ac14b5d7b8fc615d285",
+        "objects": 33581,
+        "reachable_sha256": "d15ba5f31313e6f8eda7c1839c4e67690ffe7887dc0cd9d95203b29fe7f4892a",
+        "tree": "b45a76da3e8e4ef57a3436181a5294495efd6940"
+      },
+      "history": 256,
+      "judge_sha256": "a3c79f42dace089c0b3bfb9b01d0bab0e4f575e9f58cf0e7a65c5b71cae70f6e",
+      "project": "astropy",
+      "queries_sha256": "d47833c0cccacb7de870810d3ab559ebcd586c400d9d59d18e050a09baab7b43",
+      "rejected": [],
+      "repository": "astropy/astropy",
+      "source": "astropy",
+      "source_files": 527,
+      "tests": "tests",
+      "tip": "859c5de8489f6e115d2672aff21be24dacd377b3",
+      "tracked_files": 1967
+    }
+  ],
+  "protocol": "7eef01b1a3ba5f7b91ddd3a74646916d3c500ac1"
+}

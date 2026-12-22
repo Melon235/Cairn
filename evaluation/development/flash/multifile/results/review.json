@@ -1,0 +1,448 @@
+{
+  "completion": {
+    "RETRY.md": "8d634214ab9f26383b4df2ba52cb9214a530e898f025d3217e12c0a54126b527",
+    "accounting.py": "08da0afdcbadab9568c69183af306b8082631f5b772f9a10bd93f87a9929b152",
+    "protocol.json": "520ad938ef8bad94d5b57b53db303ece549679b0a23bc4d2ae846b1c0fe1f96c",
+    "remaining.py": "eee149388995ec99273d08c6184700f1c17dc767d7778e89c6e8053475713a92"
+  },
+  "continuation": {
+    "AMENDMENT.md": "c675325053539ae09f80c72f0ab21dcecd946255331b3ec1f41d9909b176ef83",
+    "protocol.json": "520ad938ef8bad94d5b57b53db303ece549679b0a23bc4d2ae846b1c0fe1f96c",
+    "resume.py": "97073ad6d25bd2f17ddfbc14484f4eb25e9582263b74054cff177f1618c82c74",
+    "review_stop.py": "76cbaca69ad0d283a1e7f924a73383619163676d93882ad144a0a7870f533b62"
+  },
+  "rejected": {
+    "M08-G": {
+      "code": 1,
+      "events": [
+        {
+          "begin": 1797754003039,
+          "bytes": 4298,
+          "carried": 0,
+          "delivered": [],
+          "kind": "main",
+          "n": 1,
+          "recall": 913,
+          "tools": [
+            "cairn_read",
+            "read",
+            "run_checks"
+          ],
+          "type": "request"
+        },
+        {
+          "elapsed": 426,
+          "model": "deepseek-flash",
+          "n": 1,
+          "status": 200,
+          "type": "settled",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 512,
+            "input_tokens": 721,
+            "output_tokens": 76
+          },
+          "why": "tool_use"
+        },
+        {
+          "ms": 16,
+          "name": "read",
+          "type": "tool_time"
+        },
+        {
+          "digest": "5ed844d7409d8f4f82dcee18fc3aa6253ea6c598a1898c1a74464f8b66ff9159",
+          "edits": 0,
+          "full": true,
+          "id": "961955b4217127f2c92a5e8b31225fd1e7f737e43cca12e3d941e919ea56bbb2",
+          "name": "read",
+          "observed": null,
+          "ok": true,
+          "path": "app/credit_note.py",
+          "receipt": null,
+          "source": "ee4fa3f8c8ac98c2fd80f97f342fc6740160df90d543a28d6746e8f1f9732512",
+          "type": "result"
+        },
+        {
+          "ms": 35,
+          "name": "read",
+          "type": "tool_time"
+        },
+        {
+          "digest": "6633b0c3ad3ed67c7416fadf557383ed8adf908190e6d4b8737282bf3d63f897",
+          "edits": 0,
+          "full": true,
+          "id": "0e98ecf2d49af5ed826b55b8f273b8b49baac76711d0323dbc0bde3ab4ebbcae",
+          "name": "read",
+          "observed": null,
+          "ok": true,
+          "path": "tests/test_credit_note.py",
+          "receipt": null,
+          "source": "ee4fa3f8c8ac98c2fd80f97f342fc6740160df90d543a28d6746e8f1f9732512",
+          "type": "result"
+        },
+        {
+          "begin": 1797754003575,
+          "bytes": 5821,
+          "carried": 940,
+          "delivered": [
+            {
+              "bytes": 345,
+              "digest": "5ed844d7409d8f4f82dcee18fc3aa6253ea6c598a1898c1a74464f8b66ff9159",
+              "id": "961955b4217127f2c92a5e8b31225fd1e7f737e43cca12e3d941e919ea56bbb2"
+            },
+            {
+              "bytes": 595,
+              "digest": "6633b0c3ad3ed67c7416fadf557383ed8adf908190e6d4b8737282bf3d63f897",
+              "id": "0e98ecf2d49af5ed826b55b8f273b8b49baac76711d0323dbc0bde3ab4ebbcae"
+            }
+          ],
+          "kind": "main",
+          "n": 2,
+          "recall": 913,
+          "tools": [
+            "cairn_read",
+            "read",
+            "run_checks"
+          ],
+          "type": "request"
+        },
+        {
+          "elapsed": 376,
+          "model": "deepseek-flash",
+          "n": 2,
+          "status": 200,
+          "type": "settled",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 1280,
+            "input_tokens": 397,
+            "output_tokens": 74
+          },
+          "why": "tool_use"
+        },
+        {
+          "ms": 6,
+          "name": "read",
+          "type": "tool_time"
+        },
+        {
+          "digest": "8e8757fdb87877cff1c562c3408508b31c1e2cdb884082469ff44331457ec793",
+          "edits": 0,
+          "full": true,
+          "id": "3d15615feaccf31b6d46a74fea071555d569b761cb14bd2b45f2e55f22927904",
+          "name": "read",
+          "observed": null,
+          "ok": true,
+          "path": "app/apply_floor.py",
+          "receipt": null,
+          "source": "ee4fa3f8c8ac98c2fd80f97f342fc6740160df90d543a28d6746e8f1f9732512",
+          "type": "result"
+        },
+        {
+          "ms": 11,
+          "name": "read",
+          "type": "tool_time"
+        },
+        {
+          "digest": "2844bbb9eca549171832a288accd9d1aed709f1e3956e910aac5054331bd5890",
+          "edits": 0,
+          "full": true,
+          "id": "f1adbb4b931c677774027e6498884fc7fe8d9da3919c569642cb5d2e9860f80b",
+          "name": "read",
+          "observed": null,
+          "ok": true,
+          "path": "app/rebate.py",
+          "receipt": null,
+          "source": "ee4fa3f8c8ac98c2fd80f97f342fc6740160df90d543a28d6746e8f1f9732512",
+          "type": "result"
+        },
+        {
+          "begin": 1797754003997,
+          "bytes": 6724,
+          "carried": 1285,
+          "delivered": [
+            {
+              "bytes": 345,
+              "digest": "5ed844d7409d8f4f82dcee18fc3aa6253ea6c598a1898c1a74464f8b66ff9159",
+              "id": "961955b4217127f2c92a5e8b31225fd1e7f737e43cca12e3d941e919ea56bbb2"
+            },
+            {
+              "bytes": 595,
+              "digest": "6633b0c3ad3ed67c7416fadf557383ed8adf908190e6d4b8737282bf3d63f897",
+              "id": "0e98ecf2d49af5ed826b55b8f273b8b49baac76711d0323dbc0bde3ab4ebbcae"
+            },
+            {
+              "bytes": 176,
+              "digest": "8e8757fdb87877cff1c562c3408508b31c1e2cdb884082469ff44331457ec793",
+              "id": "3d15615feaccf31b6d46a74fea071555d569b761cb14bd2b45f2e55f22927904"
+            },
+            {
+              "bytes": 169,
+              "digest": "2844bbb9eca549171832a288accd9d1aed709f1e3956e910aac5054331bd5890",
+              "id": "f1adbb4b931c677774027e6498884fc7fe8d9da3919c569642cb5d2e9860f80b"
+            }
+          ],
+          "kind": "main",
+          "n": 3,
+          "recall": 913,
+          "tools": [
+            "cairn_read",
+            "read",
+            "run_checks"
+          ],
+          "type": "request"
+        },
+        {
+          "elapsed": 453,
+          "model": "deepseek-flash",
+          "n": 3,
+          "status": 200,
+          "type": "settled",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 1664,
+            "input_tokens": 231,
+            "output_tokens": 24
+          },
+          "why": "tool_use"
+        },
+        {
+          "reason": "scope",
+          "type": "halt"
+        },
+        {
+          "digest": "742c1c58802ce769c5e93f25d14b574df77fb9a0e4ff550e968c983f5d409c52",
+          "edits": 0,
+          "full": false,
+          "id": "fd63056c18855ba664423a4b33ed92861775e8b1fcca70bf3e01833628d88e99",
+          "name": "cairn_verify",
+          "observed": null,
+          "ok": false,
+          "path": null,
+          "receipt": null,
+          "source": "ee4fa3f8c8ac98c2fd80f97f342fc6740160df90d543a28d6746e8f1f9732512",
+          "type": "result"
+        },
+        {
+          "reason": "concurrent",
+          "type": "halt"
+        }
+      ],
+      "evidence": [],
+      "overflow": false,
+      "recalled": true,
+      "timeout": false
+    }
+  },
+  "requests": {
+    "REQUESTS.md": "09310eaed4adfe8941b6b43b790d373fb094c629ff3b02c2174aa7f6a9bb8425",
+    "metered.mjs": "19f15fe173d977b15b580f0c3bb9ceba78bdfdb50a02eebea3b305479a033b39",
+    "protocol.json": "520ad938ef8bad94d5b57b53db303ece549679b0a23bc4d2ae846b1c0fe1f96c",
+    "request_account.py": "c3bb5cc96c4331fd0365fc87b5829d16d4be7d8e778a40ac7bc46ad1036dd69a",
+    "request_host.py": "5e5d34a1e6598d03f8465e419780a5f777e14b7598c170f16b6f17c96e47bb15",
+    "request_run.py": "a481f91ef0ca14ef7d047d18b8eec555982b6ac1a926cb7faddb2c8eda59c701"
+  },
+  "restored": {
+    "arms": [
+      "B",
+      "A"
+    ],
+    "facts_sha256": "f68ab1c282c1603f2c407f40b2d51c9d4c86da6b4d098594e33a5e72e5dc09c0",
+    "head": "0b71aae9c81337f3eb2bc7f49bb899a5d9dbf94e",
+    "memory": "cbd78757dcc1f7e0bc365c523c1745128351debfe3882fafe7f6c837275fbb11"
+  },
+  "tls": {
+    "M21-A": {
+      "attempts": 1,
+      "ms": 46
+    },
+    "M21-B": {
+      "attempts": 1,
+      "ms": 45
+    },
+    "M21-G-retry": {
+      "attempts": 1,
+      "ms": 119
+    },
+    "M22-A": {
+      "attempts": 1,
+      "ms": 48
+    },
+    "M22-B": {
+      "attempts": 1,
+      "ms": 66
+    },
+    "M22-G": {
+      "attempts": 1,
+      "ms": 44
+    },
+    "M23-A": {
+      "attempts": 1,
+      "ms": 48
+    },
+    "M23-B": {
+      "attempts": 1,
+      "ms": 42
+    },
+    "M23-G": {
+      "attempts": 1,
+      "ms": 79
+    },
+    "M24-A": {
+      "attempts": 1,
+      "ms": 46
+    },
+    "M24-B": {
+      "attempts": 1,
+      "ms": 114
+    },
+    "M24-G": {
+      "attempts": 1,
+      "ms": 40
+    },
+    "M25-A": {
+      "attempts": 1,
+      "ms": 45
+    },
+    "M25-B": {
+      "attempts": 1,
+      "ms": 39
+    },
+    "M25-G": {
+      "attempts": 1,
+      "ms": 42
+    },
+    "M26-A": {
+      "attempts": 1,
+      "ms": 46
+    },
+    "M26-B": {
+      "attempts": 1,
+      "ms": 40
+    },
+    "M26-G": {
+      "attempts": 1,
+      "ms": 47
+    },
+    "M27-A": {
+      "attempts": 1,
+      "ms": 40
+    },
+    "M27-B": {
+      "attempts": 1,
+      "ms": 49
+    },
+    "M27-G": {
+      "attempts": 1,
+      "ms": 47
+    },
+    "M28-A": {
+      "attempts": 1,
+      "ms": 131
+    },
+    "M28-B": {
+      "attempts": 1,
+      "ms": 47
+    },
+    "M28-G": {
+      "attempts": 1,
+      "ms": 55
+    },
+    "M29-A": {
+      "attempts": 1,
+      "ms": 41
+    },
+    "M29-B": {
+      "attempts": 1,
+      "ms": 82
+    },
+    "M29-G": {
+      "attempts": 1,
+      "ms": 52
+    },
+    "M30-A": {
+      "attempts": 1,
+      "ms": 47
+    },
+    "M30-B": {
+      "attempts": 1,
+      "ms": 49
+    },
+    "M30-G": {
+      "attempts": 1,
+      "ms": 41
+    },
+    "M31-A": {
+      "attempts": 1,
+      "ms": 38
+    },
+    "M31-B": {
+      "attempts": 1,
+      "ms": 45
+    },
+    "M31-G": {
+      "attempts": 1,
+      "ms": 50
+    },
+    "M32-A": {
+      "attempts": 1,
+      "ms": 68
+    },
+    "M32-B": {
+      "attempts": 1,
+      "ms": 61
+    },
+    "M32-G": {
+      "attempts": 1,
+      "ms": 42
+    },
+    "M33-A": {
+      "attempts": 1,
+      "ms": 41
+    },
+    "M33-B": {
+      "attempts": 1,
+      "ms": 46
+    },
+    "M33-G": {
+      "attempts": 1,
+      "ms": 79
+    },
+    "M34-A": {
+      "attempts": 1,
+      "ms": 81
+    },
+    "M34-B": {
+      "attempts": 1,
+      "ms": 86
+    },
+    "M34-G": {
+      "attempts": 1,
+      "ms": 49
+    },
+    "M35-A": {
+      "attempts": 1,
+      "ms": 40
+    },
+    "M35-B": {
+      "attempts": 1,
+      "ms": 51
+    },
+    "M35-G": {
+      "attempts": 1,
+      "ms": 47
+    },
+    "M36-A": {
+      "attempts": 1,
+      "ms": 40
+    },
+    "M36-B": {
+      "attempts": 1,
+      "ms": 58
+    },
+    "M36-G": {
+      "attempts": 1,
+      "ms": 76
+    }
+  }
+}

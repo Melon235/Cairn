@@ -1,0 +1,85 @@
+{
+  "22025": {
+    "title": "Deterministic cleanup of async iterators",
+    "task": "Async generators can keep resources alive after a Django consumer stops early. Ensure deterministic cleanup on cancellation, error, and partial consumption across Django's async iteration paths. Cover both streaming responses and their test-client wrappers, async page iteration, async gzip compression, and async ORM and authentication consumers and the async list shortcut. Keep plain async iterators that have no aclose() working. Expose django.utils.asyncio.maybe_aclosing(iterator) as an async context manager that yields that iterator unchanged and awaits aclose() on exit when available. Preserve existing result, streaming and prefetch behavior.",
+    "suites": [
+      "async",
+      "httpwrappers",
+      "pagination",
+      "test_client",
+      "utils_tests.test_text",
+      "shortcuts",
+      "auth_tests.test_auth_backends"
+    ],
+    "target": [
+      "async.tests",
+      "httpwrappers",
+      "pagination",
+      "test_client.tests",
+      "utils_tests.test_text"
+    ],
+    "faults": [
+      "response",
+      "page",
+      "gzip",
+      "client"
+    ]
+  },
+  "22040": {
+    "title": "NULL membership across joins and negation",
+    "task": "Make Django ORM membership filters consistent when a direct __in list contains None. Matching must include NULL, including for [None] alone or None mixed with ordinary values, on a nullable field or a path traversing a nullable relation. Exclude must complement the result, preserving rows on a missing relation when None is not a member. Do not generate needless null guards or outer joins on negated lookups. Keep empty-list, subquery and normal unhashable-value behavior. The old zero-query shortcut for a sole None may be superseded, while the result for a non-nullable column must stay correct.",
+    "suites": [
+      "lookup",
+      "queries",
+      "many_to_one_null",
+      "custom_lookups"
+    ],
+    "target": [
+      "lookup"
+    ],
+    "faults": [
+      "mixed",
+      "positive_join",
+      "negative_join"
+    ],
+    "retired": [
+      "lookup.tests.LookupTests.test_in_ignore_solo_none"
+    ]
+  },
+  "22177": {
+    "title": "Safe peer fetch of deferred fields",
+    "task": "Fix FETCH_PEERS for deferred model fields. After a queryset is evaluated another peer can have a local unsaved value, lose its primary key, or have its database row deleted by another query. Accessing a deferred value should preserve local changes, ignore peers without a primary key, and load surviving peers without a KeyError. If the accessed row itself disappeared, raise the model's DoesNotExist and still load surviving peers. Retain single-query batching, correct database selection and existing behavior for an unsaved instance.",
+    "suites": [
+      "defer",
+      "defer_regress",
+      "prefetch_related",
+      "many_to_one"
+    ],
+    "target": [
+      "defer"
+    ],
+    "faults": [
+      "overwrite",
+      "missing_peer",
+      "missing_self"
+    ]
+  },
+  "22331": {
+    "title": "Ordered asynchronous signal dispatch",
+    "task": "Concurrent async signal receivers can interleave work on a shared database connection. Make Signal.send(), asend(), send_robust() and asend_robust() wait for sync receivers first, then await async receivers one at a time in connection order, including when they yield. Preserve response ordering and context variable visibility. Ordinary dispatch must propagate the original exception and avoid running later receivers. Robust dispatch must still log, include the exception as that receiver's response and continue.",
+    "suites": [
+      "signals",
+      "m2m_signals",
+      "migrate_signals"
+    ],
+    "target": [
+      "signals"
+    ],
+    "faults": [
+      "send",
+      "asend",
+      "send_robust",
+      "asend_robust"
+    ]
+  }
+}
