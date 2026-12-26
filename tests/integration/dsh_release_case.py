@@ -228,3 +228,42 @@ def test_packaged_interface_example_with_two_real_groups(tmp_path, repo, service
     assert answers["inventory"]["evidence"] == answers["capture"]["evidence"]
     assert answers["inventory"]["evidence"] != answers["upper_bound"]["evidence"]
     assert before == (snapshot(repo).fingerprint, service.store.head())
+
+
+def test_product_check_after_model_exit(service, repo, tmp_path):
+    from cairn.git import git
+    from evaluation.development.flash.construction.exercise import tree, write
+
+    from .dsh_product_case import SECOND, policy
+
+    write(repo, tree("partial") | {"tests/public/test_rate.py": SECOND})
+    git(repo, "add", "--", ".")
+    git(repo, "commit", "-qm", "Synthetic delivery")
+    pin = service.store.head()
+    dsh, env = settings(tmp_path, tmp_path / "cfg")
+    env["CAIRN_BWRAP"] = os.environ["CAIRN_BWRAP"]
+    path = tmp_path / "private-review.json"
+    path.write_text(json.dumps(policy()))
+    path.chmod(0o600)
+    approved = sha(path.read_bytes())
+    for digest, status in [(approved, 2), ("a" * 64, 1)]:
+        with local_messages(tmp_path, env, lambda _: ([], "DONE")) as requests:
+            out = run_flash(
+                tmp_path,
+                repo,
+                env,
+                dsh,
+                ["--release-policy", path, "--release-sha256", digest],
+                b"Review the delivery.",
+                temporary=True,
+            )
+        assert out.returncode == status, out.stderr[-400:]
+        if status == 2:
+            assert len(requests) == 1 and b"Cairn release BLOCKED" in out.stderr
+            assert out.stdout.strip() == b"DONE"
+            assert all(
+                s not in json.dumps(requests) for s in (str(path), approved, "boolean-1023")
+            )
+        else:
+            assert not requests
+    assert service.store.head() == pin

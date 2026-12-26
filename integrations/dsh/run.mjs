@@ -76,10 +76,40 @@ export async function recallCheck(opts, task) {
   };
 }
 
+// The external policy and expected answers never enter the dsh profile, the
+// model's tool catalogue or its messages. Run only after the session exits.
+export function releaseCheck(opts, executable, preflight) {
+  const policy=opts["release-policy"], pin=opts["release-sha256"];
+  if (policy===undefined && pin===undefined) return 0;
+  if (!policy || !isAbsolute(policy) || !/^[0-9a-f]{64}$/.test(pin ?? "")) {
+    throw new Error("Supply an absolute --release-policy and its approved --release-sha256");
+  }
+  const args=["dsh-release","--policy",policy,"--policy-sha256",pin];
+  if (preflight) args.push("--validate-only");
+  const env={LANG:"C.UTF-8",PYTHONDONTWRITEBYTECODE:"1"};
+  for (const k of ["PATH","HOME","CAIRN_CONFIG","CAIRN_BWRAP"]) {
+    if (process.env[k]) env[k]=process.env[k];
+  }
+  const out=spawnSync(executable,args,{env,encoding:"utf8",timeout:150000,maxBuffer:262144});
+  if (out.error || ![0,2].includes(out.status)) throw new Error("Cairn release unavailable");
+  const row=JSON.parse(out.stdout);
+  if (row.schema!==1 || row.policy_sha256!==pin) throw new Error("Cairn release identity mismatch");
+  if (preflight) {
+    if (row.configuration_only!==true || out.status!==0) throw new Error("Cairn release configuration rejected");
+    return 0;
+  }
+  const pass=out.status===0 && row.disposition==="PASSED" && row.product?.status==="PASSED" &&
+    Array.isArray(row.modules) && row.modules.length && row.modules.every(m=>m.status==="PASSED");
+  console.error("Cairn release",pass ? "PASSED" : row.disposition==="BLOCKED" ? "BLOCKED" : "UNCONFIRMED",
+    row.artifact_sha256, row.snapshot);
+  return pass ? 0 : 2;
+}
+
 export function launch(opts, task) {
   const binary = opts.dsh ? entry(opts.dsh) : binaryPath();
   const executable = resolve(opts.cairn);
   accessSync(executable, constants.X_OK);
+  releaseCheck(opts,executable,true);
   const managed = !opts["env-only"];
   const original = process.env.DSH_HOME || join(homedir(), ".dsh");
   const credentials = resolve(original, ".credentials.yaml");
@@ -116,7 +146,7 @@ export function launch(opts, task) {
       }
       console.log("dsh profile resolves cairn-dsh and deepseek-flash (configuration only)");
     }
-    return 0;
+    return opts.check ? 0 : releaseCheck(opts,executable,false);
   } finally {
     rmSync(home, { recursive: true, force: true });
   }
@@ -142,6 +172,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
       retrieval: { type: "string" },
       "reader-socket": { type: "string" },
       "recall-check": { type: "boolean" },
+      "release-policy": { type: "string" }, "release-sha256": { type: "string" },
       "atlas-local": { type: "boolean", default: false },
       "memory-bytes": { type: "string" },
       "entry-limit": { type: "string" },
@@ -155,6 +186,9 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
   const task = values.check ? "" : positionals[0] === "-" ? readFileSync(0, "utf8") : positionals[0];
   if (!values.check && !task.trim()) throw new Error("Empty task");
   if (values["recall-check"]) {
+    if (values["release-policy"]!==undefined || values["release-sha256"]!==undefined) {
+      throw new Error("A recall preflight cannot run a release check");
+    }
     if (values.check) throw new Error("Choose --check or --recall-check");
     console.log(JSON.stringify(await recallCheck(values, task)));
   } else process.exitCode = launch(values, task);

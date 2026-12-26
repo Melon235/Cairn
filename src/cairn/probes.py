@@ -87,6 +87,12 @@ def runtime_identity(repo: Path, policy: PolicyManifest) -> str:
 
 
 def sources(repo: Path, roots: tuple[str, ...]) -> dict[str, bytes]:
+    return collect_python(repo, roots, 512, MAX_WORKSPACE)
+
+
+def collect_python(
+    repo: Path, roots: tuple[str, ...], max_files: int, max_bytes: int
+) -> dict[str, bytes]:
     # Never mount the working directory, .git, user home, config or a writable venv.
     entries = git(
         repo, "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", *roots
@@ -105,7 +111,7 @@ def sources(repo: Path, roots: tuple[str, ...]) -> dict[str, bytes]:
         with path.open("rb") as f:
             data = f.read(MAX_FILE + 1)
         total += len(data)
-        require(total <= MAX_WORKSPACE and len(files) < 512)
+        require(total <= max_bytes and len(files) < max_files)
         scan(data)
         files[name] = data
     require(files)
@@ -163,11 +169,11 @@ def prepare(
     return job
 
 
-def _command(box: Path, workspace: Path) -> list[str]:
+def sandbox_prefix(box: Path) -> list[str]:
     require(sys.platform == "linux" and sys.version_info[:2] == (3, 11))
     binary = Path(sys.executable).resolve()
     lib = RUNTIME / "lib"
-    args = [
+    return [
         str(box),
         "--unshare-all",
         "--unshare-user",
@@ -207,6 +213,12 @@ def _command(box: Path, workspace: Path) -> list[str]:
         "--ro-bind",
         str(lib),
         "/runtime/lib",
+    ]
+
+
+def _command(box: Path, workspace: Path) -> list[str]:
+    args = [
+        *sandbox_prefix(box),
         "--ro-bind",
         str(PACKAGES),
         "/packages",

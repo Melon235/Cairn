@@ -116,6 +116,12 @@ def parser() -> argparse.ArgumentParser:
     commands.add_parser(
         "dsh-read", help="Read an exact memory or published Wiki section from stdin."
     )
+    build = commands.add_parser(
+        "dsh-release", help="Check approved modules and a packaged Python JSON-lines app."
+    )
+    build.add_argument("--policy", required=True, type=Path)
+    build.add_argument("--policy-sha256", required=True)
+    build.add_argument("--validate-only", action="store_true")
     assess = commands.add_parser("dsh-assess", help="Private dsh verification protocol.")
     assess.add_argument("--host-json", required=True, action="store_true")
     mode = assess.add_mutually_exclusive_group()
@@ -263,6 +269,10 @@ def execute(args: argparse.Namespace) -> object:
         bound = registration(args.config)
     else:
         bound = load(args.config)
+    if args.command == "dsh-release":
+        from .dsh_release import release
+
+        return release(bound, args.policy, args.policy_sha256, validate_only=args.validate_only)
     if args.command in {"plan-checks", "plan-handoff", "dsh-lesson"}:
         if args.request == "-":
             raw = sys.stdin.buffer.read(MAX_FILE + 1)
@@ -424,6 +434,12 @@ def main() -> int:
     else:
         if result is not None:
             print(json.dumps(result, ensure_ascii=False))
+        if (
+            args.command == "dsh-release"
+            and not args.validate_only
+            and (not isinstance(result, dict) or result.get("disposition") != "PASSED")
+        ):
+            return 2
         return 0
     print(json.dumps(error.public()), file=sys.stderr)
     return 1

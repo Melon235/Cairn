@@ -105,6 +105,11 @@ def check_json(raw: bytes) -> None:
 def load_policy(
     path: Path, cwd: Path, expected: str | None = None
 ) -> tuple[PolicyManifest, str]:
+    raw = read_private_policy(path, cwd, expected)
+    return PolicyManifest.model_validate_json(raw), sha(raw)
+
+
+def read_private_policy(path: Path, cwd: Path, expected: str | None) -> bytes:
     require(path.is_absolute() and safe_path(path) == path and not path.is_relative_to(cwd))
     meta = path.stat()
     require(path.is_file() and meta.st_uid == os.getuid() and meta.st_mode & 0o077 == 0)
@@ -112,10 +117,9 @@ def load_policy(
     require(parent.st_uid == os.getuid() and parent.st_mode & 0o022 == 0)
     with path.open("rb") as f:
         raw = f.read(MAX_IPC + 1)
-    actual = sha(raw)
-    require(expected is None or actual == expected, "REVISION_CONFLICT")
+    require(expected is None or sha(raw) == expected, "REVISION_CONFLICT")
     check_json(raw)
-    return PolicyManifest.model_validate_json(raw), actual
+    return raw
 
 
 def present_plan(

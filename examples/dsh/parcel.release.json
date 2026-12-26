@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "project_id": "shop",
+  "workspace_id": "dev",
+  "package_roots": [
+    "__main__.py",
+    "app"
+  ],
+  "modules": [
+    {
+      "key": "quote",
+      "roots": [
+        "app/core",
+        "app/rates/z00"
+      ],
+      "tests": [
+        "tests/public"
+      ],
+      "minimum": [
+        {
+          "key": "quote",
+          "expected_cases": [
+            "54de2b66a08aad5ec18faac8e566b2ce57081da65974e16018044e66fd40be9c"
+          ],
+          "test": {
+            "runner": "pytest",
+            "path": "tests/public/test_quote.py",
+            "symbol": "test_quantity",
+            "content_sha256": "e8cb8bcadc00187963900da7249f0bba07ab0e43d252608f76b25de71fee002d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "rates",
+      "roots": [
+        "app/rates/z31"
+      ],
+      "tests": [
+        "tests/public"
+      ],
+      "minimum": [
+        {
+          "key": "rates",
+          "expected_cases": [
+            "919d9d916bd60ca21af87ac9b5980628275bdbfdf6e0d6367e2718e5960aab25"
+          ],
+          "test": {
+            "runner": "pytest",
+            "path": "tests/public/test_rate.py",
+            "symbol": "test_rate",
+            "content_sha256": "af8a6b8ceefd633726dfc904e44440d472dd4f6b5c23548f1c8b75a1b1b0ab90"
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "key": "legacy-0",
+      "request": {
+        "route": 0,
+        "grams": 200
+      },
+      "expected": {
+        "blocks": 1,
+        "total": 40
+      }
+    },
+    {
+      "key": "multi-0",
+      "request": {
+        "route": 0,
+        "grams": 201,
+        "quantity": 3
+      },
+      "expected": {
+        "blocks": 6,
+        "total": 150
+      }
+    },
+    {
+      "key": "zero-0",
+      "request": {
+        "route": 0,
+        "grams": 7,
+        "quantity": 0
+      },
+      "expected": {
+        "error": "invalid"
+      }
+    },
+    {
+      "key": "boolean-0",
+      "request": {
+        "route": 0,
+        "grams": 10,
+        "quantity": true
+      },
+      "expected": {
+        "error": "invalid"
+      }
+    }
+  ]
+}

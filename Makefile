@@ -88,6 +88,10 @@ test-dsh-multifile:
 test-dsh-construction:
 	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC $(TEST) -s tests/integration/dsh_construction_case.py
 
+.PHONY: test-dsh-product
+test-dsh-product:
+	env -u DEEPSEEK_API_KEY -u CAIRN_DSN -u CAIRN_CONFIG $(TEST) -s tests/integration/dsh_product_case.py
+
 .PHONY: test-dsh-probes test-dsh-probe-limits
 test-dsh-probes:
 	$(TEST) -s tests/integration/dsh_probe_case.py -k 'not probe_limits'
