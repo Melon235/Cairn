@@ -1,0 +1,86 @@
+# 在 Codex Cloud 接手 Cairn
+
+从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
+
+## 可直接发给 Cloud 的第一条消息
+
+```text
+请在当前 Codex Cloud 环境接手 Melon235/Cairn。先核对远端和 codex/cairn-p1 分支，阅读 CLOUD.md、evaluation/development/flash/P1.md 和 construction/trial/PLAN.md（相对于 P1.md）。按下文从公开复核开始，确认 Cloud 的隔离能力，复核之前的 MCP 接口超时，再做 Yard 和完整离线验收。保留失败记录、3 秒共享预算和全部隔离要求。每完成一阶段就提交并推送到 codex/cairn-p1，核对远端 SHA，不改变 main、不开自动任务。只在 Codex Cloud 工作，项目只用官方 DeepSeek Flash，离线阶段不用密钥、不发模型请求。不要把旧私钥、凭据、启动许可或原始日志带进仓库。先交付 Cloud 环境差异、通过和未通过项、阶段提交链接。付费前按本文迁移授权和账本，重核未消耗额度，不能通过重建环境重置预算。遇到确需我授权的变化先说明。
+```
+
+## 配置和安装
+
+在 Codex 的 `Work in → Cloud` 选择或创建专用环境，关联 `Melon235/Cairn`。如果设置时默认签出 `main`，在干净的仓库根目录执行下列命令。已有本地同名分支时切换过去，检查差异，只做快进更新。若有未保存改动或分叉，先保留现场。不要强推、重置或把本机开发历史合并进来。
+
+```bash
+git fetch --no-tags origin refs/heads/codex/cairn-p1:refs/remotes/origin/codex/cairn-p1
+git switch codex/cairn-p1
+git merge --ff-only origin/codex/cairn-p1
+git rev-parse HEAD origin/codex/cairn-p1
+```
+
+两行 SHA 应相同。若单分支检出无法自动创建跟踪分支，首次可用 `git switch -c codex/cairn-p1 origin/codex/cairn-p1`。只需准备一次依赖。仓库根目录的 **Install script** 可使用下列命令。初次先不添加模型凭据、生产 DSN 或外部模型域名。
+
+```bash
+bash cloud/codex/run.sh setup
+```
+
+- 基础环境需要 Linux、Bash、Git、Make、Python 3 和 venv、Node ≥22。脚本使用 uv 0.12.8、Python 3.11.16 和根目录 `uv.lock` 安装到 `.venv`。如果缺少 uv，使用专用缓存中的小型虚拟环境安装。
+- 完整宿主环境改用 `bash cloud/codex/run.sh setup-host`。这也会做基础安装。按 [dsh 依赖锁](cloud/codex/package-lock.json) 在仓库外安装 `@deepseek-ai/dsh@0.2.2-rc.1`，禁用 npm 安装脚本。需要 npm 和 Node ≥24.9，交互 shell 与 `/usr/local/bin:/usr/bin:/bin` 需解析到同一版本。已有受信宿主时可只做基础安装，另设绝对路径 `DSH_BIN`。不要覆盖个人 dsh profile。
+- 完整检查还需要能创建用户与网络命名空间的 Bubblewrap、Cloud 虚拟机内的 Docker Unix socket 和 `postgres:17.8-alpine`。镜像未缓存时在环境准备环节执行 `docker pull postgres:17.8-alpine`。可通过 `CAIRN_BWRAP` 指定仓库外的可信二进制文件，通过 `DOCKER_HOST` 指定本机 Unix socket。测试创建一次性 PostgreSQL，结束时自行停止。
+- 按需开放 GitHub、包管理器以及下载解释器或容器镜像所需的域名。缓存好依赖再做离线检查。确认设置报告后发布环境，使用该环境开始新任务。仓库更新后复查分支和缓存。参见 [Codex Cloud 环境设置](https://learn.chatgpt.com/docs/environments/cloud-environments)。
+
+## 在 Cloud 里分步核验
+
+从仓库根目录手动执行[迁移入口](cloud/codex/run.sh)。每行可独立执行。`public` 可在安装基础依赖后先跑。后续四行需要完整宿主。没有一条会申请付费许可、调用付费入口或写正式记忆。
+
+```bash
+bash cloud/codex/run.sh public
+bash cloud/codex/run.sh doctor
+bash cloud/codex/run.sh interface
+bash cloud/codex/run.sh yard
+bash cloud/codex/run.sh offline
+```
+
+| 步骤 | 要保留的证据与判断 |
+|---|---|
+| `public` | `make verify-dsh-public` 的退出状态和各套件计数。核对 420 次归档判断，其中复用 375、重定位 40、重查 5。浅克隆可运行。 |
+| `doctor` | [预检](cloud/codex/doctor.py)输出当前提交、108 份冻结材料、两个历史提交及其 Python 对象、Node 版本、dsh 指纹、实际隔离启动和镜像情况。它会列出与原冻结环境的差异。预检通过只代表可继续离线复核。 |
+| `interface` | 真实 dsh 脚本回环中两个探针均返回 `OBSERVED`，共享 3,000 ms。127 和 128 个模块获准，129 被拒。旧环境曾录得 3,004 ms 和 3,006 ms 超时。若重现，保留日志，区分依赖导入、握手与查询成本，禁止延长验收预算掩盖超时。 |
+| `yard` | 24 份完整参考通过、24 份只覆盖公开样例的实现均被隐藏输入识别、两类附加控制通过。核对 12 个连续回环位置、首次断连恢复、64/65 次变更边界。 |
+| `offline` | 全量宿主套件与独立事实检查均成功，`audit.py --full-run` 仅从本次日志重算。首步计时去掉 10 对预热，100 对正式样本额外耗时中位数 ≤500 ms、P95 ≤1,200 ms。缺测或整套失败时保留已测数据并报告缺口。 |
+
+宿主日志写入脚本打印的私有临时目录，`offline` 成功时另有 `audit.json`。原始日志可能含路径、环境或任务正文，不提交。先把无敏感数据的失败原因、计数和时间写入阶段报告。`doctor` 遇到运行时变化会提示。源文件或历史对象缺失时，仍可分别做可用的离线诊断，不能签发付费准入。若缺少 Docker 或命名空间，保留 `public` 的结果，先在 Cloud 解决隔离问题，不能裸跑候选代码、挂载宿主私有文件或切换执行平台。
+
+浅克隆缺少 [E08](evaluation/development/flash/behavior.py) 的两个公开版本时，在准备环节补齐公开分支历史。`verify-dsh-history` 依赖另存的 106 个旧提交，公开复核使用归档投影，勿为此引入私有历史。
+
+```bash
+if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+  git fetch --no-tags --unshallow origin refs/heads/codex/cairn-p1
+fi
+```
+
+## 真实试点的迁移边界
+
+[阶段记录](evaluation/development/flash/P1.md)记载迁移前的工程数据。[P1.5 快照](https://github.com/Melon235/Cairn/commit/5900bfbb1d956954ef82e3f5f1320ef44995b1a8)仅交付试验实现及[预注册方案](evaluation/development/flash/construction/trial/PLAN.md)。迁移交接时真实请求为 0，会话为 0，支出为 0 美元。校准结果不能用来声称插件提高了构建成功率。
+
+1. 保留[原始协议](evaluation/development/flash/construction/trial/protocol.json)及其规范化摘要 `10d091cf6463681338e140c9bcbff6092cb7df2e7b95968df3aa401548a20f7c`。原记录使用 Node 22.22.2。Cloud 按 dsh 声明的版本准备，运行时字段即使只改变 Node 版本也会触发 `protocol.verify` 拒绝。新建 Cloud 版本的预注册，逐项说明解释器、沙箱、宿主和必要源码变化，不覆盖旧记录。确认三组干预、工单、隐藏判分、顺序、模型、费用和停止规则。先完成离线复核，再提交公开的差异说明和新摘要。
+2. [现有入口](evaluation/development/flash/construction/trial/runner.py)将私有目录、许可摘要、签名公钥、离线证明与运行时绑定。不可在 Cloud 复用旧签名私钥或复制本机的 dsh 凭据。用 Cloud 专用的身份与持久化私密账本，重新绑定验收回执，在新环境中先做断连与恢复演练。不得关闭签名、隔离或余额校验。不能保证账本连续时暂停真实运行。
+3. 离线阶段不要添加任何 DeepSeek 密钥。真实阶段之前再验证仅限 `api.deepseek.com` 的 HTTPS 凭据路径、代理与原有 TLS 检查是否兼容。现有代码要求由 dsh 托管的凭据文件，拒绝直接注入 `DEEPSEEK_API_KEY`。Cloud 网络密钥的占位符机制需要单独验证。密钥不进对话、Git、构建快照、日志或任务视图。没有安全兼容路径时先报告具体障碍。
+4. 仅官方 `deepseek-flash`，关闭思考，不用其他模型判分。只发送已批准的合成工单、可见项目和受控工具结果。三组为原生 dsh、词法记忆、词法记忆加验证。6 条需求线 × 4 轮 × 3 组，72 个位置。仅首请求无 HTTP 状态、无用量且无工具结果时可重试，每位置最多一次，全程至多 6 次，合计不超过 78 个会话、10 美元。每次请求前按最坏费用持久化预留，失联按完整预留计。核对最新费率及既有账本，不因换环境或重开会话重置额度。正常答错和产品失败继续计入分母，保留失败树。若需扩展授权范围，先说明变化并取得授权。
+5. 发布结果前用 [recount](evaluation/development/flash/construction/trial/recount.py) 的 `--regrade` 在隔离环境逐条复算。主比较按需求线，以第 4 轮每组 6 条的严格发布数计。另报成品行为、局部通过但成品失败、首次尝试敏感性、完整耗时、每次成功发布的成本和未核实上界。不能把 72 个位置解释成 72 个独立项目。
+
+## 每阶段保存到 GitHub
+
+按公开复核、宿主复核与修复、Cloud 预注册、实际测评与复算分别记录进度。每阶段提交实现及脱敏报告，写清提交基线、环境差异、实际执行命令、通过数、失败数、跳过项、剩余问题和累计费用。发布前核对仓库、目标分支及待提交文件。只暂存明确批准的路径。排除凭据、私钥、试点许可、个人日志、未经审查的回执和原始输出。每阶段在 Cloud 内分别提交和推送，禁止强推。已有更新时先保留双方改动并复核。只读权限或分支保护阻止推送时报告本地提交和具体原因。
+
+```bash
+git diff --cached --check
+git diff --cached --stat
+# 核对暂存内容，完成该阶段的 git commit 后再执行下列三行。
+git push origin HEAD:refs/heads/codex/cairn-p1
+git rev-parse HEAD
+git ls-remote --heads origin refs/heads/codex/cairn-p1
+```
+
+核对本地和远端提交号一致，向项目负责人交付该阶段的 GitHub 提交链接。
