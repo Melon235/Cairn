@@ -301,7 +301,9 @@ make test-dsh-host
 
 不写 match 时在每次任务应用模板。all_terms 要求全部命中。scope 限定三个维度的精确子集。valid_from 和 valid_until 为 Git 提交的左闭右开区间。模糊来源、变动的 source_refs 和自然语言例外需要复核。解析每版最多 16 个文件、1 MiB、六层结构引用、每节点 32 个直接依赖、闭包 128 个声明。分析器不导入项目。运行时谓词只可据新观察判定。
 
-历史回归在具备原 Git 对象的完整仓库通过 `.venv/bin/python -IB evaluation/development/flash/replay.py` 运行。固定清单来自 106 个第一父链版本之前实测的 MCP 发现与 Schema 观察，gold 不由当前提取器生成。回放不运行旧代码。
+浅克隆或源码包中运行 `make verify-dsh-public`。只需 Python 3.11、Node 22 和 `uv sync --frozen` 安装的依赖。该命令运行格式、类型、单元、契约和 Node 测试，复算单轮、续跑、多文件和耗时记录，并用[归档投影](../../evaluation/development/flash/evidence/facets.json)重新做 420 次刷新决策，逐行核对历史记录。投影只含摘要、路径、定位和版本信息。固定标签来自 106 个第一父链版本实测的 MCP 发现和 Schema 观察。CI 浅检出且只读，无需模型凭据、数据库或 Git 历史。
+
+保留原始 106 个提交的仓库可另跑 `make verify-dsh-history`，从 Git 对象重建投影并逐字节比对。浅克隆缺少对象时这个专用命令会失败。要实际执行隔离用例可运行 `make verify-dsh-offline`，另需完整公开历史中的两个行为快照、Linux 用户命名空间、可信的 `DSH_BIN` 和 `CAIRN_BWRAP` 绝对路径及本机 Docker 中已缓存的 `postgres:17.8-alpine`。该命令使用一次性数据库和本机回环应答。公开 CI 只复算归档，不替代这组实测。
 
 ## 在本轮验证和交付
 

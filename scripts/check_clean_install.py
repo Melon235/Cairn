@@ -29,6 +29,7 @@ HELP = {
     "dsh-reader": ["--socket", "--retrieval", "vector", "--idle-seconds", "--keep-models"],
     "dsh-identify": ["--help"],
     "dsh-assess": ["--host-json", "--validate-policy", "--turn-worker"],
+    "dsh-release": ["--policy", "--policy-sha256", "--validate-only"],
     "dsh-faults": ["--source-root", "--tests-root", "--commits"],
     "dsh-lesson": ["request"],
     "plan-checks": ["request"],
@@ -83,6 +84,8 @@ def inspect_release(artifacts, clean):
             "integrations/dsh/turn-ledger.mjs",
             "integrations/dsh/final-answer.mjs",
             "evaluation/development/flash/audit.py",
+            "evaluation/development/flash/replay.py",
+            "evaluation/development/flash/evidence/facets.json",
             "evaluation/development/flash/check.sh",
             "evaluation/development/flash/RESULTS.md",
             "evaluation/development/flash/results.csv",
@@ -165,6 +168,7 @@ def inspect_release(artifacts, clean):
             "docs/acceptance.md",
             "examples/mcp.toml",
             "examples/dsh/cairn-interface.policy.json",
+            "examples/dsh/parcel.release.json",
             "examples/mcp-rerank.toml",
             "examples/rerank.env.example",
             "evaluation/development/tasks.json",
@@ -311,8 +315,12 @@ def check(base):
     assert qualified["result_files"] == {
         f.name: hashlib.sha256(f.read_bytes()).hexdigest()
         for f in evidence.iterdir()
-        if f.name != "qualification.json"
+        if f.name not in {"qualification.json", "facets.json"}
     }
+    replay = json.loads(
+        run(python, "-IB", "evaluation/development/flash/replay.py", output=True)
+    )
+    assert replay == dict(TN=415, TP=5, current=94, legacy=12)
     print("Recounted packaged offline Flash evidence", flush=True)
     pilot = json.loads(
         run(python, "-SB", "-m", "evaluation.development.flash.pilot.recount", output=True)
@@ -358,10 +366,33 @@ def check(base):
             profile,
             "--cairn",
             cli,
-            "--retrieval",
-            "atlas-required",
             output=True,
         )
+        patches = json.loads((profile / "profiles/cairn/cordis.patch.yml").read_bytes())
+        config = patches[-1]["insert"][0]["config"]
+        assert (config["preset"], config["retrieval"]) == ("flash", "lexical")
+        rejected = subprocess.run(
+            [
+                "node",
+                "integrations/dsh/install.mjs",
+                "--env-only",
+                "--home",
+                profile,
+                "--name",
+                "legacy",
+                "--cairn",
+                cli,
+                "--retrieval",
+                "atlas-required",
+            ],
+            cwd=clean,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert rejected.returncode and "POLICY_UNSUPPORTED" in rejected.stderr
+        assert not (profile / "profiles/legacy").exists()
         plugin = profile / "profiles/cairn/node_modules/cairn-dsh/index.mjs"
         run(
             "node",

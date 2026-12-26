@@ -38,6 +38,24 @@ def test_check(n):
 """
 
 
+def copy_release_sources(repo):
+    """Run the committed public app in a temporary project against fixed expectations."""
+    entries = {}
+    # These checks run against the committed release, keeping the
+    # previously observed public contract fixed. Historical reproduction
+    # is separate (E08 / verify-dsh-history). No private parent required.
+    for row in git(BASE, "ls-tree", "-rlz", "HEAD", "--", "src/cairn").split(b"\0"):
+        if row.endswith(b".py"):
+            meta, name = row.split(b"\t")
+            mode, kind_name, oid, size = meta.split()
+            assert (mode, kind_name) == (b"100644", b"blob")
+            entries[name.decode()] = (oid.decode(), int(size))
+    assert "src/cairn/claims.py" in entries and "src/cairn/cli.py" in entries
+    for path, data in read_blobs(BASE, entries):
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_bytes(data)
+
+
 def inputs(repo, service, src=ONE, *, kind="pytest_minimum"):
     policy = dict(
         schema=1,
@@ -69,17 +87,7 @@ def inputs(repo, service, src=ONE, *, kind="pytest_minimum"):
             )
         ]
     else:
-        entries = {}
-        for row in git(BASE, "ls-tree", "-rlz", GOLD["revision"], "--", "src/cairn").split(
-            b"\0"
-        ):
-            if row.endswith(b".py"):
-                meta, name = row.split(b"\t")
-                _, _, oid, size = meta.split()
-                entries[name.decode()] = (oid.decode(), int(size))
-        for path, data in read_blobs(BASE, entries):
-            (repo / path).parent.mkdir(parents=True, exist_ok=True)
-            (repo / path).write_bytes(data)
+        copy_release_sources(repo)
         if kind == "request_fixture":
             group.update(
                 endpoint_id="cairn_change_request_v1",

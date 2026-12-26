@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline P0 only. No API, no profile installation in the real HOME, no reuse of a DB.
+# Offline checks only. No API, no profile installation in the real HOME, no reuse of a DB.
 set +x
 set -euo pipefail
 umask 077
@@ -21,8 +21,11 @@ if [[ ! -x "$python_bin" ]]; then
     echo 'Set up the virtual environment with uv sync --frozen first.' >&2
     exit 1
 fi
-make -j1 BIN="$bin" verify test-dsh
-"$python_bin" -IB evaluation/development/flash/replay.py
+case "${2:-full}" in
+    full) make -j1 BIN="$bin" verify-dsh-public ;;
+    interface) ;; # Run the original two probes with their shared deadline.
+    *) echo "Unknown offline suite" >&2; exit 2 ;;
+esac
 image=postgres:17.8-alpine
 context_host=$(docker context inspect --format '{{.Endpoints.docker.Host}}')
 if [[ "$context_host" != unix://* || "${DOCKER_HOST:-$context_host}" != unix://* ]]; then
@@ -55,9 +58,15 @@ export CAIRN_DSN="postgresql://postgres:${POSTGRES_PASSWORD}@${endpoint}/cairn_f
 unset POSTGRES_PASSWORD
 for ((attempt=1; attempt<=60; attempt++)); do
     if docker exec "$test_id" pg_isready -q -h 127.0.0.1 -U postgres -d cairn_flash; then
+        if [[ "${2:-full}" == interface ]]; then
+            "$python_bin" -B -m pytest -qs \
+                tests/integration/dsh_release_case.py::test_packaged_interface_example_with_two_real_groups
+            exit 0
+        fi
         "$python_bin" -B -m pytest -q tests/integration/test_mcp.py
         make -j1 BIN="$bin" test-dsh-host test-dsh-flash test-dsh-answers test-dsh-probes \
-            test-dsh-probe-limits test-dsh-first-step test-dsh-calibration test-dsh-pilot
+            test-dsh-probe-limits test-dsh-first-step test-dsh-calibration test-dsh-pilot \
+            test-dsh-required-reads test-dsh-product
         exit 0
     fi
     sleep 1

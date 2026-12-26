@@ -103,8 +103,10 @@ test-dsh-probe-limits:
 test-dsh-first-step:
 	$(TEST) -s tests/integration/dsh_latency_case.py
 
-.PHONY: test-dsh-calibration test-dsh-pilot test-dsh-pilot-stop test-dsh-continuation
+.PHONY: verify-dsh-interface test-dsh-calibration test-dsh-pilot test-dsh-pilot-stop test-dsh-continuation
 .PHONY: test-dsh-comparison verify-dsh-offline
+verify-dsh-interface:
+	bash evaluation/development/flash/check.sh "$(BIN)" interface
 test-dsh-calibration:
 	$(TEST) -s tests/integration/dsh_calibration_case.py tests/integration/dsh_ablation_case.py \
 		tests/integration/dsh_release_case.py
@@ -121,6 +123,20 @@ test-dsh-comparison:
 	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC -u CAIRN_DSN $(TEST) -s tests/integration/dsh_comparison_case.py
 verify-dsh-offline:
 	bash evaluation/development/flash/check.sh "$(BIN)"
+
+FLASH = evaluation/development/flash
+.PHONY: verify-dsh-public test-dsh-records verify-dsh-history
+verify-dsh-public:
+	$(MAKE) -j1 BIN="$(BIN)" verify test-dsh test-dsh-records
+test-dsh-records:
+	$(PYTHON) -IB $(FLASH)/replay.py
+	$(PYTHON) -IB $(FLASH)/audit.py >/dev/null
+	$(PYTHON) -ESB -m evaluation.development.flash.pilot.recount >/dev/null
+	$(PYTHON) -ESB -m evaluation.development.flash.pilot.comparison >/dev/null
+	$(PYTHON) -ESB $(FLASH)/latency/report.py >/dev/null
+	$(PYTHON) -ESB -m evaluation.development.flash.multifile.tally >/dev/null
+verify-dsh-history:
+	$(PYTHON) -IB $(FLASH)/replay.py --history
 
 .PHONY: test-dsh-reader test-dsh-reader-atlas
 test-dsh-reader:

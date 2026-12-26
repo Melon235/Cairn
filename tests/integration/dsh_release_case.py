@@ -14,7 +14,7 @@ from cairn.code import snapshot
 from cairn.safety import canonical, sha
 
 from .dsh_flash_case import assessment_flags, events, local_messages, run_flash, static_policy
-from .dsh_probe_case import call, inputs, install, start
+from .dsh_probe_case import call, copy_release_sources, inputs, install, start
 from .dsh_support import workspace
 from .dsh_transport import PLUGIN, settings
 
@@ -172,24 +172,9 @@ def test_cancel_active_runner_reaps_descendants(service, repo, tmp_path, persist
 
 
 def test_packaged_interface_example_with_two_real_groups(tmp_path, repo, service):
-    """Only frozen public Cairn source is mounted, never a live project or its memory."""
+    """Run the published example against committed sources with no private Git parent."""
     root = PLUGIN.parents[1]
-    pin = json.loads(
-        (root / "evaluation/development/flash/evidence/candidate.json").read_bytes()
-    )
-    for path, expected in pin["sha256"].items():
-        if path.startswith("src/cairn/") and path.endswith(".py"):
-            # The subject under verification is the historical public example.
-            # Keep running today's host against that exact, hashed fixture.
-            raw = (root / path).read_bytes()
-            if sha(raw) != expected:
-                raw = subprocess.check_output(
-                    ["git", "show", f"{pin['commit']}:{path}"], cwd=root
-                )
-            assert sha(raw) == expected
-            f = repo / path
-            f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_bytes(raw)
+    copy_release_sources(repo)
     before = snapshot(repo).fingerprint, service.store.head()
     dsh, env = settings(tmp_path, tmp_path / "cfg")
     env["CAIRN_BWRAP"] = os.environ.get("CAIRN_BWRAP", "/usr/bin/bwrap")
@@ -207,6 +192,15 @@ def test_packaged_interface_example_with_two_real_groups(tmp_path, repo, service
             assert grant is not None
             selected.append(grant[1])
             return [("cairn_verify", {"ref": grant[1]})], ""
+        # Diagnose a slow discovery separately from a changed interface.
+        # Only expose timings and dispositions, never the tool payload.
+        probes = [
+            (r["outcome"], r["elapsed_ms"]) if r["event"] == "observed" else (r["reason"], 0)
+            for r in events(tmp_path)
+            if r["event"] in ("observed", "denied")
+        ]
+        print("Interface probes (status, ms)", probes, flush=True)
+        assert [s for s, _ in probes] == ["OBSERVED", "OBSERVED"], probes
         assert all(f"modules-{n} accepted" in history for n in (127, 128))
         assert "modules-129 rejected" in history
         return [], f"Counterexample [C:{selected[0]}@1] [C:{selected[1]}@2]"

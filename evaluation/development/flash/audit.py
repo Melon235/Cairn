@@ -306,7 +306,10 @@ def recount(host, facts):
     assert suites[0] >= 412 and suites[1] >= 166
     # Keep the original transcript recountable. A current run must include
     # the full answer suite and cancellation of both worker protocols.
-    if "test-dsh-answers" in text or "dsh_answer_case.py" in text or node[0] >= 172:
+    if "dsh_product_case.py" in text or node[0] >= 180:
+        assert suites[2:] == [5, 3, 56, 14, 33, 2, 1, 8, 36, 40, 10]
+        assert node[0] >= 180
+    elif "test-dsh-answers" in text or "dsh_answer_case.py" in text or node[0] >= 172:
         assert suites[2:] == [5, 3, 54, 14, 33, 2, 1, 7, 36]
         assert node[0] >= 172
     else:
@@ -314,7 +317,7 @@ def recount(host, facts):
     assert len(node) == 2 and node[0] >= 156 and node[1] == 3
     for name in ("fail", "skipped", "cancelled", "todo"):
         assert re.findall(rf"^# {name} (\d+)$", text, re.M) == ["0", "0"]
-    assert summary.findall(facts.read_text()) == ["155"]
+    assert summary.findall(facts.read_text()) == (["156"] if node[0] >= 180 else ["155"])
     rows = []
     for line in text.splitlines():
         line = line.lstrip(".")

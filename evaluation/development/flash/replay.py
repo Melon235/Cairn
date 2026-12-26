@@ -1,6 +1,7 @@
-"""E08/E10 calibration. All git input is immutable, no historical code runs."""
+"""Compare frozen E08/E10 inputs or regenerate them from the original Git DAG."""
 
 import ast
+import csv
 import json
 from collections import Counter
 from itertools import pairwise
@@ -8,8 +9,9 @@ from pathlib import Path
 
 from cairn.claim_checks import in_version
 from cairn.claim_dependencies import Sources, decide_refresh
-from cairn.claims import Inventory
+from cairn.claims import DependencyFacet, Inventory
 from cairn.git import check_oid, git
+from cairn.safety import canonical, digest, sha
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -33,8 +35,7 @@ def declared(tree):
     return tuple(sorted(ast.literal_eval(expected)))
 
 
-def run():
-    rows = json.loads((HERE / "inventory.json").read_bytes())
+def history(rows):
     revs = [check_oid(r["revision"]) for r in rows]
     assert (
         git(REPO, "rev-list", "--reverse", "--first-parent", revs[0] + "^.." + revs[-1])
@@ -84,6 +85,64 @@ def run():
                 )
                 for name in ("tools", *row["schemas"])
             }
+    return projections, results
+
+
+ARCHIVE = HERE / "evidence" / "facets.json"
+PIN = "9065fc444fd6eaeea503724b6157056f92aefa24fcc12a8405f7a23cc385e04a"
+
+
+def freeze(rows, projections, counts):
+    # Keep allowlisted source locations and hashes, never source bytes or Git objects.
+    values = {}
+    trees = {}
+    for tree, facets in projections.items():
+        refs = {}
+        for key, item in facets.items():
+            value = item.model_dump(mode="json")
+            paths = [item.input_id, *(a.path for a in item.anchors)]
+            if item.omissions or not all(path.startswith("src/cairn/") for path in paths):
+                raise ValueError("Unexpected source in projection")
+            refs[key] = digest(value)
+            values[refs[key]] = value
+        trees[tree] = refs
+    return (
+        canonical(
+            dict(schema=1, inventory=digest(rows), trees=trees, values=values, counts=counts)
+        )
+        + b"\n"
+    )
+
+
+def archived(rows, raw):
+    if sha(raw) != PIN:
+        raise ValueError("Changed projection archive")
+    data = json.loads(raw)
+    if data["schema"] != 1 or data["inventory"] != digest(rows):
+        raise ValueError("Wrong inventory or input ordering")
+    if set(data["trees"]) != {r["tree"] for r in rows}:
+        raise ValueError("Missing source tree")
+    items = {}
+    for key, value in data["values"].items():
+        if key != digest(value):
+            raise ValueError("Wrong projection")
+        items[key] = DependencyFacet.model_validate_json(canonical(value))
+    projections = {
+        tree: {k: items[v] for k, v in refs.items()} for tree, refs in data["trees"].items()
+    }
+    return projections, Counter(data["counts"])
+
+
+def run(*, use_history=False):
+    if not __debug__:
+        raise RuntimeError("Run calibration with assertions enabled")
+    rows = json.loads((HERE / "inventory.json").read_bytes())
+    raw = ARCHIVE.read_bytes()
+    projections, results = archived(rows, raw)
+    if use_history:
+        projections, results = history(rows)
+        if freeze(rows, projections, results) != raw:
+            raise ValueError("Git history and portable inputs differ")
     failures = []
     decisions = []
     for before, after in pairwise(rows):
@@ -114,6 +173,20 @@ def run():
             ] += 1
             if changed and (not triggered or change == "UNKNOWN"):
                 failures.append((name, after["revision"]))
+    with (HERE / "evidence" / "replay.tsv").open(newline="") as f:
+        truth = list(csv.DictReader(f, delimiter="\t"))
+    actual = [
+        dict(
+            before=d["before"][:12],
+            after=d["after"][:12],
+            facet=d["facet"],
+            changed=str(int(d["actual_changed"])),
+            decision=d["refresh"],
+        )
+        for d in decisions
+    ]
+    if len(actual) != 420 or actual != truth:
+        raise ValueError("A recorded comparison changed")
     print(json.dumps(dict(results), sort_keys=True))
     assert not failures, failures
     assert results["legacy"] == 12 and results["current"] == 94
@@ -129,8 +202,11 @@ if __name__ == "__main__":
 
     args = argparse.ArgumentParser()
     args.add_argument("--details", type=Path)
+    args.add_argument(
+        "--history", action="store_true", help="Also rebuild from 106 pinned Git commits"
+    )
     options = args.parse_args()
-    checks = run()
+    checks = run(use_history=options.history)
     if options.details:
         with options.details.open("x", encoding="utf-8") as f:
             for row in checks:
