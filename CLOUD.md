@@ -30,6 +30,21 @@ bash cloud/codex/run.sh setup
 - 完整检查还需要能创建用户与网络命名空间的 Bubblewrap、Cloud 虚拟机内的 Docker Unix socket 和 `postgres:17.8-alpine`。镜像未缓存时在环境准备环节执行 `docker pull postgres:17.8-alpine`。可通过 `CAIRN_BWRAP` 指定仓库外的可信二进制文件，通过 `DOCKER_HOST` 指定本机 Unix socket。测试创建一次性 PostgreSQL，结束时自行停止。
 - 按需开放 GitHub、包管理器以及下载解释器或容器镜像所需的域名。缓存好依赖再做离线检查。确认设置报告后发布环境，使用该环境开始新任务。仓库更新后复查分支和缓存。参见 [Codex Cloud 环境设置](https://learn.chatgpt.com/docs/environments/cloud-environments)。
 
+## 已发布的 Debian Cloud 环境
+
+这个镜像已在仓库外准备 `/workspace/.cairn-p1/home` 与和系统逐字节相同的 `/workspace/.cairn-p1/bwrap`。恢复旧快照后先核对分支并快进到已审核的提交。直接用仓库内的 [host.sh](cloud/codex/host.sh) 代替旧快照的四模式入口。需要普通账号可创建嵌套用户和网络命名空间、使用本机 Docker socket，且安装了 systemd-socket-activate 和 systemd-socket-proxyd。若命令沙箱限制这些能力，按平台流程申请在云主机执行，禁止关闭隔离。
+
+```bash
+cd /workspace/Cairn
+bash cloud/codex/host.sh smoke
+# 逐项运行，示例
+bash cloud/codex/host.sh interface
+```
+
+其余模式与下方 run.sh 相同。只有 setup 与 setup-host 使用包源网络。离线主控挂载只读源码、依赖、同一份 Node 及经过比对的 Bubblewrap，用新的 HOME 和网络命名空间。public 不挂 Docker。smoke 先跑 doctor，再经本次容器专用的 Unix socket 中继访问 VM 的 127.0.0.1 随机端口，执行 PostgreSQL 查询并测内层隔离。interface、yard、offline 在使用各自临时库前也跑此探测。中继仅转发本次 PostgreSQL 端口，不转发任意地址。候选进程另建网络和挂载命名空间，拿不到中继、Docker、主控 HOME 和日志。
+
+每次离线命令打印独立的 Cloud 私有临时目录。退出后在同一机器上检查 `controller.log` 及对应阶段文件，阶段失败也保留日志。只导出脱敏统计。目录不随 Git 或环境刷新保存，禁止打入快照。命令强制中断后核对带 `org.cairn.test=flash-offline` 标签的容器，只清理本次创建的资源。
+
 ## 在 Cloud 里分步核验
 
 从仓库根目录手动执行[迁移入口](cloud/codex/run.sh)。每行可独立执行。`public` 可在安装基础依赖后先跑。后续四行需要完整宿主。没有一条会申请付费许可、调用付费入口或写正式记忆。

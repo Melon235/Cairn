@@ -24,7 +24,7 @@ fi
 case "${2:-full}" in
     full) make -j1 BIN="$bin" verify-dsh-public ;;
     yard) make -j1 BIN="$bin" test-dsh-yard-transport test-dsh-yard ;;
-    interface) ;; # Run the original two probes with their shared deadline.
+    interface|smoke) ;; # Cloud smoke or original two probes with their shared deadline.
     *) echo "Unknown offline suite" >&2; exit 2 ;;
 esac
 image=postgres:17.8-alpine
@@ -45,7 +45,19 @@ test_id=$(docker run --rm --detach --pull=never \
     --env POSTGRES_DB=cairn_flash --env POSTGRES_PASSWORD "$image")
 # Only stop the container started by this invocation. Leave the caller's DB alone.
 stop_test_database() {
+    if [[ -n ${relay_pid:-} ]]; then
+        kill "$relay_pid" 2>/dev/null || :
+        wait "$relay_pid" 2>/dev/null || :
+    fi
     docker stop --time 10 "$test_id" >/dev/null
+    # --rm can complete asynchronously after stop on rootless Docker.
+    for i in {1..50}; do
+        remaining=$(docker ps -aq --filter "id=$test_id") || return 1
+        [[ -n $remaining ]] || return 0
+        sleep 0.1
+    done
+    echo "Disposable database removal not confirmed." >&2
+    return 1
 }
 trap stop_test_database EXIT
 trap 'exit 130' INT
@@ -55,10 +67,25 @@ if [[ ! "$endpoint" =~ ^127\.0\.0\.1:[0-9]+$ ]]; then
     echo "Expected a single Docker loopback port." >&2
     exit 1
 fi
+# In the Cloud controller's isolated network, forward only our published
+# loopback endpoint. No DSN or password is passed to either relay.
+if [[ -d /run/cairn-pg ]]; then
+    echo "$test_id" >/run/cairn-pg/pending
+    mv /run/cairn-pg/{pending,id}
+    for i in {1..100}; do [[ ! -S /run/cairn-pg/pg.sock ]] || break; sleep 0.1; done
+    test -S /run/cairn-pg/pg.sock
+    env -i /usr/bin/systemd-socket-activate --listen="$endpoint" \
+        /usr/lib/systemd/systemd-socket-proxyd /run/cairn-pg/pg.sock &
+    relay_pid=$!
+fi
 export CAIRN_DSN="postgresql://postgres:${POSTGRES_PASSWORD}@${endpoint}/cairn_flash"
 unset POSTGRES_PASSWORD
 for ((attempt=1; attempt<=60; attempt++)); do
     if docker exec "$test_id" pg_isready -q -h 127.0.0.1 -U postgres -d cairn_flash; then
+        if [[ -d /run/cairn-pg || ${2:-full} == smoke ]]; then
+            "$python_bin" -IB cloud/codex/smoke.py
+            if [[ ${2:-full} == smoke ]]; then exit 0; fi
+        fi
         if [[ "${2:-full}" == interface ]]; then
             "$python_bin" -B -m pytest -qs \
                 tests/integration/dsh_release_case.py::test_packaged_interface_example_with_two_real_groups

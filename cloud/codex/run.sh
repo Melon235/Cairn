@@ -6,11 +6,11 @@ umask 077
 cd "$(dirname "$0")/../.."
 mode=${1:-help}
 usage() {
-    echo 'Usage: bash cloud/codex/run.sh {setup|setup-host|public|doctor|interface|yard|offline}'
+    echo 'Usage: bash cloud/codex/run.sh {setup|setup-host|public|doctor|smoke|interface|yard|offline}'
 }
 case "$mode" in
     help|-h|--help) usage; exit 0 ;;
-    setup|setup-host|public|doctor|interface|yard|offline) ;;
+    setup|setup-host|public|doctor|smoke|interface|yard|offline) ;;
     *) usage >&2; exit 2 ;;
 esac
 [[ $# == 1 ]] || { usage >&2; exit 2; }
@@ -68,10 +68,17 @@ fi
 dsh=${DSH_BIN:-"$host/node_modules/.bin/dsh"}
 box=${CAIRN_BWRAP:-/usr/bin/bwrap}
 # Test with a fresh home. The test process never inherits vault or provider variables.
-out=$(mktemp -d /tmp/cairn-cloud.XXXXXXXX)
-mkdir "$out/home"
-echo "Private diagnostic directory: $out"
-clean=(env -i HOME="$out/home" PATH="$PATH" LANG=C.UTF-8 GIT_TERMINAL_PROMPT=0
+if [[ -d /run/cairn-report ]]; then
+    out=/run/cairn-report
+    [[ -O $out && ! -L $out && $(stat -c %a "$out") == 700 ]]
+    exec >"$out/controller.log" 2>&1
+else
+    out=$(mktemp -d /tmp/cairn-cloud.XXXXXXXX)
+    echo "Private diagnostic directory: $out"
+fi
+test_home=$(mktemp -d /tmp/cairn-home.XXXXXXXX)
+clean=(env -i HOME="$test_home" PATH="$PATH" LANG=C.UTF-8 GIT_TERMINAL_PROMPT=0
+       RUFF_CACHE_DIR="$test_home/ruff" MYPY_CACHE_DIR="$test_home/mypy"
        PYTHONDONTWRITEBYTECODE=1 GIT_NO_LAZY_FETCH=1 NO_COLOR=1)
 if [[ $mode == public ]]; then
     exec "${clean[@]}" make -j1 verify-dsh-public
@@ -85,9 +92,10 @@ if [[ -n ${DOCKER_HOST:-} ]]; then
     clean+=(DOCKER_HOST="$DOCKER_HOST")
 fi
 clean+=(DSH_BIN="$dsh" CAIRN_DSH_TEST_BIN="$dsh" CAIRN_BWRAP="$box")
-"${clean[@]}" "$python" -IB cloud/codex/doctor.py "$mode"
+"${clean[@]}" "$python" -IB cloud/codex/doctor.py "${mode/smoke/doctor}"
 case "$mode" in
     doctor) exit 0 ;;
+    smoke) "${clean[@]}" bash evaluation/development/flash/check.sh .venv/bin smoke ;;
     interface|yard)
         "${clean[@]}" make -j1 "verify-dsh-$mode" >"$out/$mode.log" 2>&1
         ;;
