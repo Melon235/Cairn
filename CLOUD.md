@@ -6,12 +6,14 @@
 
 P1.5 的唯一启动已消耗。37 个位置已签收，第 38 个位置保留开放租约，后续 34 个位置未启动。保留 `STARTED.json` 和原账本。见[部分结算](cloud/codex/Cloud-04.md)、[独立重判](cloud/codex/Cloud-05.md)和 [P1.6 排查与恢复边界](cloud/codex/Cloud-06.md)。
 
-在已配置的 Cloud 主机运行下列离线命令。`test` 只用合成数据和临时身份。`inspect` 仅适用于仍有原始证据的主机，成功时仍应显示 `FROZEN`。两者均不需要模型凭据。
+在已配置的 Cloud 主机运行下列离线命令。`test` 只用合成数据和临时身份。`inspect` 仅适用于仍有原始证据的主机，成功时仍应显示 `FROZEN`。均不需要模型凭据。
 
 ```bash
 bash cloud/codex/p16/offline.sh test
 bash cloud/codex/p16/offline.sh inspect
 ```
+
+全排程压力测试另用本机 Docker 和已缓存的 `postgres:17.8-alpine`。运行 `bash cloud/codex/p16/stress.sh`，等待 `VERIFIED`、`CLEAN` 和退出码 0。72 个位置都使用真实 dsh 和本地脚本响应，临时账本与原批次隔离。首次完整演练约 92 分钟。详见 [Cloud-07 故障注入与正式恢复评估](cloud/codex/Cloud-07.md)。
 
 ## 可直接发给 Cloud 的第一条消息
 

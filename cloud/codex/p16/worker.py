@@ -69,7 +69,7 @@ def native(relay, chain):
     return chain[-1] | _bytes(result["patch"]), result["raw"]
 
 
-def evaluate(job):
+def evaluate(job, *, seed=None, folder=None):
     slot = job["slot"]
     if job["action"] == "grade":
         before = _bytes(job["before"])
@@ -78,21 +78,22 @@ def evaluate(job):
         return judge(before, after, slot["feature"], slot["stage"], job["finished"])
     require(
         job["action"] == "session"
-        and slot["arm"] == "N"
+        and (slot["arm"] == "N" or (seed is not None and "CAIRN_DSN" in os.environ))
         and job["lease"]["transport"] == "loopback",
-        "Native fixture only",
+        "Loopback fixture only",
     )
     chain = [_bytes(t) for t in job["snapshots"]]
     prior = chain[-1]
     dsh = Path(os.environ["CAIRN_DSH_TEST_BIN"])
-    folder = Path("/run/session")
-    state = host.prepare(
-        Path("/run/seed"), folder, slot, chain, "yardnative", dsh, folder / "synthetic.yaml"
-    )
+    folder = folder or Path("/run/session")
+    project = seed.name if seed is not None else "yardnative"
+    seed = seed or Path("/run/seed")
+    reused = (seed / "index.json").exists()
+    state = host.prepare(seed, folder, slot, chain, project, dsh, folder / "synthetic.yaml")
     save(folder / "lease", job["lease"])
     state[-1].update(channel="/ipc/messages", grant=job["grant"])
     after, raw = session.launch(state, folder, dsh, prior, folder / "lease", port=job["port"])
-    raw.update(prior=tree_hash(prior), seed_reused=False)
+    raw.update(prior=tree_hash(prior), seed_reused=reused)
     return dict(raw=raw, patch={k: after[k].decode() for k in changed(prior, after)})
 
 

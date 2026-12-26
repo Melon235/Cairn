@@ -22,7 +22,8 @@ case "$1" in
         command=(-m cloud.codex.p16.incident)
         ;;
     test)
-        command=(-m pytest -q -p no:cacheprovider --tb=short tests/integration/p16_case.py)
+        command=(-m pytest -q -p no:cacheprovider --tb=short tests/integration/p16_case.py
+                 tests/integration/p16_limits.py)
         ;;
     *) exit 2 ;;
 esac
