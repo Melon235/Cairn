@@ -7,7 +7,7 @@ ulimit -c 0
 cd /workspace/Cairn
 [[ $# == 1 && -z ${GITHUB_ACTIONS:-} && -S /var/run/docker.sock ]]
 case "$1" in
-    product) ;;
+    product|profile|index|benchmark|scale) ;;
     *) exit 2 ;;
 esac
 host=/workspace/.cairn-p1

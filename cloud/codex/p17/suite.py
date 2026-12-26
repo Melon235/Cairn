@@ -15,6 +15,10 @@ from evaluation.development.flash.construction.trial.ledger import require
 UV = isolate.CACHE / "uv-0.12.8/bin/uv"
 CACHE = isolate.HOME / ".cache/uv"
 CASES = {
+    "scale": ("p17_scale.py",),
+    "benchmark": ("p17_benchmark.py",),
+    "index": ("p17_index.py",),
+    "profile": ("p17_profile.py",),
     "product": ("p17_product.py", "p17_release.py", "dsh_product_case.py"),
 }
 
