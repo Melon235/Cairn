@@ -8,6 +8,8 @@
 
 历史导入的新入口见[阶段 B 记录](cloud/codex/Cloud-09.md)和[使用说明](docs/history-index.md)。用 `bash cloud/codex/p17/check.sh index` 测试中断和故障。另有 `profile`、`benchmark`、`scale` 分别测原实现分项、真实 Cairn 源码和合成大工程。计时任务应独占主机，等待每次退出 0 和 `CLEAN` 后再执行下一项。
 
+[阶段 C](cloud/codex/Cloud-10.md)用断网回环和本机独立签名进程检查接管及预留。依次运行 `bash cloud/codex/p17/check.sh limits`、`bash cloud/codex/p17/check.sh preflight` 和 `bash cloud/codex/p17/check.sh stress`。整批验收需要同一次运行的 `FENCED`、`VERIFIED`、`CLEAN` 和退出码 0。跨实例恢复仍需另外验证。禁止把演练断点用于正式发送。
+
 ## 当前试点状态与 P1.6 离线复核
 
 P1.5 的唯一启动已消耗。37 个位置已签收，第 38 个位置保留开放租约，后续 34 个位置未启动。保留 `STARTED.json` 和原账本。见[部分结算](cloud/codex/Cloud-04.md)、[独立重判](cloud/codex/Cloud-05.md)和 [P1.6 排查与恢复边界](cloud/codex/Cloud-06.md)。

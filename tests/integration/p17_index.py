@@ -306,3 +306,72 @@ def test_fault_on_hint_write_cannot_undo_accepted_facts(project, monkeypatch):
     second = build(project.bound, "src")
     assert second == {**first, "created": 0, "receipts": []}
     assert len(project.read().view.records) == 2
+
+
+@pytest.mark.parametrize(
+    "cut", ["before_ref", "after_ref", "before_pg_commit", "after_pg_commit"]
+)
+def test_indexer_kill_and_new_installed_process(project, repo, tmp_path, cut):
+    """No cleanup handlers or shared Python objects survive a hard process exit."""
+    import signal
+
+    for n in range(31):
+        (repo / f"src/part{n}.py").write_text(f"def part_{n}(): return {n}\n")
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "Interrupt a two-batch index")
+    project.repair()
+    cfg = tmp_path / "cfg"
+    child = """
+import os,signal,sys
+from cairn import dsh_history
+from cairn.binding import load
+from cairn.history_index.writer import _HistoryWriter
+from pathlib import Path
+
+def interrupt(point):
+    if point==sys.argv[2]:
+        os.kill(os.getpid(),signal.SIGKILL)
+
+dsh_history.publish(_HistoryWriter(load(Path(sys.argv[1])),fault=interrupt),"src","tests",1800)
+"""
+    exited = subprocess.run(
+        [sys.executable, "-IBc", child, cfg, cut],
+        cwd=repo,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        check=False,
+        timeout=60,
+    )
+    assert exited.returncode == -signal.SIGKILL
+    assert not _location(project.bound).exists()
+
+    # First access after the kill is a new client, including any necessary DB repair.
+    def restore():
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-IBm",
+                "cairn.history_index",
+                "--config",
+                cfg,
+                "--source-root",
+                "src",
+            ],
+            cwd=repo,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            check=True,
+            timeout=60,
+        )
+        return json.loads(result.stdout)
+
+    resumed = restore()
+    assert resumed["created"] == (33 if cut == "before_ref" else 1)
+    warm = restore()
+    assert warm == {**resumed, "created": 0, "receipts": [], "reused": True}
+    final = project.read()
+    logged = receipts(final.files)
+    assert sorted(len(r.accepted_ids) for r in logged) == [1, 32]
+    assert len(final.view.records) == 33 and {
+        key for row in logged for key in row.accepted_ids
+    } == set(final.view.records)

@@ -1,15 +1,32 @@
 #!/usr/bin/env bash
-# Disposable, offline installed-wheel checks. Only the supervisor sees Docker.
+# Disposable wheel tests and offline rehearsals. Only the supervisor sees Docker.
 set +x
 set -euo pipefail
 umask 077
 ulimit -c 0
 cd /workspace/Cairn
-[[ $# == 1 && -z ${GITHUB_ACTIONS:-} && -S /var/run/docker.sock ]]
+[[ $# == 1 && -z ${GITHUB_ACTIONS:-} ]]
+services=(--ro-bind /var/run/docker.sock /run/docker.sock)
 case "$1" in
-    product|profile|index|benchmark|scale) ;;
+    product|profile|index|benchmark|scale) command=(cloud.codex.p17.suite supervisor "$1") ;;
+    preflight|stress) command=(tests.integration.p17_stack supervisor "$1") ;;
+    placement)
+        services=(--unshare-net)
+        command=(cloud.codex.p17.placement)
+        ;;
+    timing|compiled|storage)
+        services=(--unshare-net --ro-bind /workspace/.cairn-p1/bwrap /usr/bin/bwrap)
+        command=(cloud.codex.p17.probe_timing)
+        if [[ $1 == compiled ]]; then command+=(pair); fi
+        if [[ $1 == storage ]]; then command+=(storage); fi
+        ;;
+    limits)
+        services=(--unshare-net)
+        command=(pytest -q -p no:cacheprovider --tb=short tests/integration/p17_limits.py)
+        ;;
     *) exit 2 ;;
 esac
+if [[ ${services[0]} == --ro-bind ]]; then [[ -S /var/run/docker.sock ]]; fi
 host=/workspace/.cairn-p1
 rt=/opt/codex/runtimes/codex-primary-runtime/dependencies
 [[ -O $host && ! -L $host && -O $host/bwrap && ! -L $host/bwrap ]]
@@ -22,9 +39,9 @@ exec env -i PATH=/usr/local/bin:/usr/bin:/bin /usr/bin/bwrap \
     --ro-bind "$rt" "$rt" --ro-bind /etc/passwd /etc/passwd --ro-bind /etc/group /etc/group \
     --ro-bind /etc/hosts /etc/hosts --ro-bind /etc/nsswitch.conf /etc/nsswitch.conf \
     --proc /proc --dev /dev --tmpfs /tmp --dir /run --symlink /run /var/run \
-    --ro-bind /var/run/docker.sock /run/docker.sock --ro-bind "$PWD" "$PWD" \
+    "${services[@]}" --ro-bind "$PWD" "$PWD" \
     --ro-bind "$host/bwrap" "$host/bwrap" --ro-bind "$host/home/.cache" "$host/home/.cache" \
     --ro-bind "$host/home/.local/share/uv/python" "$host/home/.local/share/uv/python" \
     --chdir "$PWD" --clearenv --setenv PATH /usr/local/bin:/usr/bin:/bin \
     --setenv HOME /tmp --setenv LANG C.UTF-8 -- \
-    .venv/bin/python -B -m cloud.codex.p17.suite supervisor "$1"
+    .venv/bin/python -B -m "${command[@]}"
