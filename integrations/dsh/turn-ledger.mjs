@@ -7,6 +7,7 @@ import {bindAnswer,finalStream,receiveRead,rememberRead,verifyCitations} from ".
 
 const nonce=()=>randomBytes(16).toString("hex");
 const readonly=new Set(["cairn_read","cairn_verify","read","glob","grep"]);
+const editors=new Set(["edit","write","apply_patch","str_replace_editor"]);
 const byteLength=s=>Buffer.byteLength(s,"utf8");
 const reject=code=>{ throw new Error(code); };
 const record=(s,event,fields={})=>s.file?.record(event,{epoch:s.epoch,...fields});
@@ -21,6 +22,7 @@ function invalidate(s,reason) {
   s.controller.abort();
   s.controller=new AbortController();
   s.dirty=true;
+  s.suspended=false;
   s.draft=undefined;
   s.opening=undefined;
   s.grants.clear();
@@ -39,7 +41,8 @@ function checkStable(before,next) {
   for (const field of Object.keys(before.pin)) {
     if (field!=="code_fingerprint" && before.pin[field]!==next.pin[field]) reject("VIEW_DRIFT");
   }
-  if (before.pin_id===next.pin_id && before.plan_id!==next.plan_id) reject("VIEW_DRIFT");
+  if ((before.pin_id===next.pin_id)!==(before.pin.code_fingerprint===next.pin.code_fingerprint) ||
+      (before.pin_id===next.pin_id && before.plan_id!==next.plan_id)) reject("VIEW_DRIFT");
 }
 
 function issue(s,text,delta) {
@@ -212,7 +215,7 @@ async function refresh(s,api,signal,decision) {
     reject("VIEW_DRIFT");
   }
   await s.tail;
-  const epoch=s.epoch;
+  const {epoch,barrier}=s;
   await current(s,api,signal);
   const body={refresh:true,input:s.input};
   // A previous projection is a hint only. Leave space for the IPC header and
@@ -222,11 +225,18 @@ async function refresh(s,api,signal,decision) {
   }
   const plan=await s.bridge.send(s,"plan",body,signal);
   signal.throwIfAborted();
-  if (s.closed || s.epoch!==epoch || s.writes) reject("VIEW_DRIFT");
+  if (s.closed || s.epoch!==epoch || s.barrier!==barrier || s.writes) reject("VIEW_DRIFT");
   checkStable(s.plan,plan);
   const changed=s.plan.pin_id!==plan.pin_id;
+  if (!changed && s.suspended) {
+    // No command parsing. Resume only after the trusted collector has checked
+    // the entire pin, the policy and the plan. Keep grant object identity.
+    s.suspended=s.dirty=false;
+    api.reads?.suspend?.(s.agent.session,false);
+    record(s,"resumed",{changes:s.changes});
+  }
   if (!changed && !s.dirty) return decision;
-  if (!s.dirty) invalidate(s,"EXTERNAL_CHANGE");
+  if (!s.dirty || s.suspended) invalidate(s,"EXTERNAL_CHANGE");
   if (plan.impact) {
     const actions=Object.values(plan.impact.actions);
     record(s,"impact",{mode:plan.impact.kind,files:plan.impact.changed_files,
@@ -237,10 +247,11 @@ async function refresh(s,api,signal,decision) {
   if (changed) {
     api.reads?.revoke?.(s.agent.session);
     s.results.clear();
+    if (s.changes>=s.maxChanges) reject("BUDGET_EXHAUSTED");
+    ++s.changes;
   } else api.reads?.suspend?.(s.agent.session,false);
   s.input={...s.input,snapshot:plan.pin.code_fingerprint};
   s.plan=plan;
-  if (++s.changes>4) reject("BUDGET_EXHAUSTED");
   s.dirty=false;
   const text=issue(s,"",true);
   const message=api.createUserMessage({content:[{type:"text",text}],
@@ -350,8 +361,15 @@ export function createHost(ctx,config,api,bridge) {
       const session=exec.agent?.session;
       const s=ledgers.get(session);
       if (!s || readonly.has(exec.name)) return next();
-      s.writes++;
-      invalidate(s,"POSSIBLE_WRITE");
+      ++s.writes;
+      ++s.barrier;
+      // An unknown tool can write, even when it looks like a simple shell read.
+      // Freeze all authority while it runs. Editors and probes in flight must
+      // still be revoked immediately, even if an edit later turns out to fail.
+      if (!editors.has(exec.name) && !s.stopping && !s.inflight.size && (!s.dirty || s.suspended)) {
+        s.suspended=s.dirty=true;
+        record(s,"suspended");
+      } else invalidate(s,"POSSIBLE_WRITE");
       api.reads?.suspend?.(session,true);
       try {
         await s.tail;
@@ -366,7 +384,7 @@ export function createHost(ctx,config,api,bridge) {
       if (!s) return;
       if (exec.name==="read") {
         rememberRead(s,exec,result);
-      } else if (["edit","write","apply_patch","str_replace_editor"].includes(exec.name) &&
+      } else if (editors.has(exec.name) &&
                  exec.agent===s.agent && exec.parent===undefined && !result.isError) {
         s.edited=true;
       } else if (exec.name==="cairn_verify") {
@@ -387,9 +405,12 @@ export function createHost(ctx,config,api,bridge) {
       try {
         if (s.turn!==turn || s.agent!==agent) reject("VIEW_DRIFT");
         return await refresh(s,api,signal,decision);
-      } catch {
+      } catch (err) {
+        const reason=statusCodes.has(err?.message) ? err.message : "CHECK_INCOMPLETE";
+        record(s,"refresh_failed",{reason,changes:s.changes,limit:s.maxChanges});
         close(agent.session);
-        reject("Cairn VIEW_DRIFT. Restart the task with a stable, approved workspace.");
+        if (reason==="BUDGET_EXHAUSTED") reject("Cairn BUDGET_EXHAUSTED. Start a new turn to continue checking.");
+        reject("Cairn "+reason+". Restart the task with a stable, approved workspace.");
       }
     },{prepend:true});
     ctx.on("agent/turn-stopping",async ({agent,turn,signal})=>{
@@ -405,7 +426,8 @@ export function createHost(ctx,config,api,bridge) {
       scope:config.scope,minimum:config.minimum};
     const s={cwd,tag:nonce(),key:randomBytes(32),epoch:0,turn,agent,userId:user.id,signal,
       assist,reads:new Map(),initialSnapshot:memory.snapshot,
-      input,bridge,warm,closed:false,dirty:false,stopping:false,changes:0,writes:0,starts:0,requests:0,
+      input,bridge,warm,closed:false,dirty:false,suspended:false,barrier:0,stopping:false,
+      changes:0,maxChanges:config.maxChanges ?? 4,writes:0,starts:0,requests:0,
       remaining:{metadata:3000,tests:30000},tail:Promise.resolve(),controller:new AbortController(),
       pending:new Map(),delivered:new Map(),grants:new Map(),inflight:new Map(),results:new Map()};
     ledgers.set(agent.session,s);

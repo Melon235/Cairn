@@ -36,7 +36,9 @@ export function flashProfile() {
 }
 
 export function flashOptions(options) {
-  const {preset, assessment, verificationPolicy, evidenceDir} = options;
+  const {preset, assessment, verificationPolicy, evidenceDir, maxChanges} = options;
+  if (maxChanges!==undefined && (assessment!=="assist" || !Number.isSafeInteger(maxChanges) ||
+      maxChanges<1 || maxChanges>64)) throw new Error("maxChanges requires assist and an integer from 1 to 64");
   if (preset === undefined && assessment === undefined && verificationPolicy === undefined && evidenceDir === undefined) return;
   const active = assessment === "shadow" || assessment === "assist";
   if (preset !== "flash" || options.atlasLocal || ![undefined,"lexical"].includes(options.retrieval) ||
@@ -50,6 +52,7 @@ export function flashOptions(options) {
     throw new Error("memoryBytes must be 512..8192");
   }
   return {preset, assessment:assessment ?? "off", retrieval:"lexical", details:true,
+    ...(maxChanges!==undefined ? {maxChanges} : {}),
     ...(active ? {verificationPolicy} : {}),
     ...(evidenceDir !== undefined ? {evidenceDir} : {}),
     memoryBytes:Math.min(memoryBytes, 4096 - 424 - (assessment === "assist" ? 512 : 0))};
@@ -57,10 +60,12 @@ export function flashOptions(options) {
 
 export const flashFlags = {
   preset:{type:"string"}, assessment:{type:"string"}, "verification-policy":{type:"string"}, "evidence-dir":{type:"string"},
+  "max-changes":{type:"string"},
 };
 
 export function fromFlags(values) {
   return {preset:values.preset, assessment:values.assessment,
+    maxChanges:values["max-changes"]===undefined ? undefined : Number(values["max-changes"]),
     verificationPolicy:values["verification-policy"], evidenceDir:values["evidence-dir"]};
 }
 

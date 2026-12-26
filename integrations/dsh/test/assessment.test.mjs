@@ -51,14 +51,14 @@ function sign(s,response) {
   response.receipt.proof=createHmac("sha256",s.key).update("cairn-probe-v1\0"+s.tag+body).digest("hex");
 }
 
-async function fixtureHost() {
+async function fixtureHost(options={}) {
   const controller=new AbortController(), signal=controller.signal;
   const session={id:"same-id"}, agent={session};
   const cwd=process.cwd();
   let ledger, tool;
   const api={cwd,starts:0,valid:true,plan:plan(),messages:[],rows:[],active:0,
     createUserMessage:makeMessage,defineTool:def=>def,ensure:async()=>api.cwd,
-    reads:{revoke:()=>api.revoked=true}};
+    reads:{revoke:()=>api.revoked=true,suspend:(_,value)=>api.paused=value}};
   const ctx={on:(name,handler)=>ctx[name]=handler, tools:{register:t=>tool=t}};
   const bridge={
     check(){ if (!api.valid) throw new Error("VIEW_DRIFT"); },
@@ -66,6 +66,7 @@ async function fixtureHost() {
       ledger=s;
       if (op==="plan") {
         api.lastPlanInput=data;
+        if (api.onPlan) await api.onPlan();
         return api.plan;
       }
       if (op==="seal") return {pin_id:s.plan.pin_id,disposition:data.receipts.length===2 ? "CHECKED":"INCOMPLETE",minimum:[]};
@@ -79,7 +80,7 @@ async function fixtureHost() {
     },
     confirm:()=>api.valid,
   };
-  const begin=createHost(ctx,config,api,bridge);
+  const begin=createHost(ctx,{...config,...options},api,bridge);
   async function stream(messages=api.messages,purpose) {
     const stream=ctx["llm/stream"]({sessionId:session.id,messages,purpose,model:"deepseek-flash"},async function*(){
       yield {type:"usage",usage:{inputTokens:4,outputTokens:2,cacheReadTokens:3,reasoningTokens:1}};
@@ -100,6 +101,7 @@ async function fixtureHost() {
   const end=(reason="completed",turn=1)=>ctx["session/event"](session,{type:"turn/end",data:{turn,reason:{kind:reason}}});
   const stop=()=>ctx["agent/turn-stopping"]({agent,turn:1,signal});
   const write=(fn=async()=>{})=>ctx["tools/execute"]({agent,name:"edit"},fn);
+  const shell=(fn=async()=>{})=>ctx["tools/execute"]({agent,name:"bash",arguments:{command:"pwd"}},fn);
   const cite=ref=>ctx["session/event"](session,{type:"assistant/message",data:{message:{
     content:[{type:"text",text:"[C:"+ref+"]"}]}}});
   const refresh=async()=>{
@@ -116,7 +118,7 @@ async function fixtureHost() {
     ctx["tools/result"](exec,{content});
     return {role:"tool",toolCallId:exec.callId,content};
   }
-  Object.assign(api,{ctx,session,agent,signal,call,start,stream,write,refresh,cite,end,stop});
+  Object.assign(api,{ctx,session,agent,signal,call,start,stream,write,shell,refresh,cite,end,stop});
   api.refs=await start();
   return api;
 }
@@ -360,16 +362,95 @@ test("E09 extra explanations never displace an existing grant or exceed the refr
   }
 });
 
-test("only four changes can issue replacement grants",async()=>{
+test("the default limit measures real changes and reports budget exhaustion",async()=>{
   const a=await fixtureHost();
   for (let i=0;i<4;i++) {
     await a.write();
+    a.plan=plan(hash("edit "+i));
     await a.refresh();
   }
   await a.write();
-  await assert.rejects(a.refresh(),/VIEW_DRIFT/);
+  a.plan=plan(hash("one too many"));
+  await assert.rejects(a.refresh(),/BUDGET_EXHAUSTED/);
+  assert.equal(a.rows.at(-2).reason,"BUDGET_EXHAUSTED");
+  assert.equal(a.rows.at(-2).changes,4);
   assert.equal(a.s.grants.size,0);
   assert.equal(a.rows.at(-1).disposition,"UNCONFIRMED");
+});
+
+test("100 shell reads freeze authority, then reuse the same delivered proof without history growth",async()=>{
+  const a=await fixtureHost();
+  const [ref,second]=a.refs;
+  await a.stream([await a.call(ref)]);
+  for (let i=0;i<100;i++) {
+    await a.shell();
+    assert.equal(a.paused,true);
+    await assert.rejects(a.call(ref),/UNBOUND_REF/);
+    a.cite(ref+"@1");
+    assert.equal(a.rows.at(-1).valid,false);
+    assert.deepEqual(await a.refresh(),a.refs);
+    assert.equal(a.paused,false);
+  }
+  assert.equal(a.s.changes,0);
+  assert.equal(a.rows.filter(row=>row.event==="resumed").length,100);
+  assert.equal(a.messages.length,1);
+  a.cite(ref+"@1");
+  assert.equal(a.rows.at(-1).valid,true);
+  await a.call(ref);
+  await a.call(second);
+  assert.equal(a.starts,2);
+  await a.stop();
+  a.end();
+  assert.equal(a.rows.at(-1).disposition,"CHECKED");
+});
+
+test("the actual pin overrides a read-looking shell command; no-op edits still revoke",async()=>{
+  const a=await fixtureHost();
+  await a.stream([await a.call(a.refs[0])]);
+  await a.shell();
+  a.plan=plan(hash("unexpected"));
+  const [next]=await a.refresh();
+  assert.equal(a.s.changes,1);
+  assert.equal(a.s.results.size+a.s.delivered.size,0);
+  assert.notEqual(next,a.refs[0]);
+  assert.equal(a.revoked,true);
+  await a.write();
+  await a.shell();
+  assert.notEqual((await a.refresh())[0],next);
+  assert.equal(a.s.changes,1);
+  a.end("aborted");
+});
+
+test("a tool racing refresh or an actual identity change cannot restore authority",async()=>{
+  for (const kind of ["overlap","policy","plan","pin"]) {
+    const a=await fixtureHost();
+    await a.shell();
+    a.plan=plan();
+    if (kind==="overlap") a.onPlan=()=>a.shell();
+    if (kind==="policy") a.valid=false;
+    if (kind==="plan") a.plan.plan_id=hash("other");
+    if (kind==="pin") a.plan.pin.code_fingerprint=hash("other");
+    await assert.rejects(a.refresh(),/VIEW_DRIFT/);
+    assert.equal(a.s.grants.size,0);
+    assert.equal(a.rows.at(-1).disposition,"UNCONFIRMED");
+  }
+});
+
+test("approved long turns increase only the change budget",async()=>{
+  const opt={...config,preset:"flash",verificationPolicy:"/approved"};
+  for (const maxChanges of [-1,0,0.5,null,65,"10",Infinity]) {
+    assert.throws(()=>flashOptions({...opt,maxChanges}),/maxChanges/);
+  }
+  assert.throws(()=>flashOptions({...opt,assessment:"shadow",maxChanges:8}),/maxChanges/);
+  const a=await fixtureHost(flashOptions({...opt,maxChanges:16}));
+  for (let i=1;i<=16;i++) {
+    await a.write();
+    a.plan=plan(hash("change "+i));
+    await a.refresh();
+  }
+  assert.equal(a.s.changes,16);
+  assert.equal(a.s.remaining.tests,30000);
+  a.end("aborted");
 });
 
 test("a later unmanaged failure displaces successful session evidence",async()=>{

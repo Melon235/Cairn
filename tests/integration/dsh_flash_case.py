@@ -44,7 +44,7 @@ globalThis.fetch=(url, options)=>{
 
 
 @contextmanager
-def local_messages(home, env, choose, *, pressure=False, timings=None):
+def local_messages(home, env, choose, *, pressure=False, timings=None, limit=16):
     received, errors = [], []
 
     class Handler(BaseHTTPRequestHandler):
@@ -59,7 +59,7 @@ def local_messages(home, env, choose, *, pressure=False, timings=None):
                 if timings is not None:
                     timings.append(float(self.headers["x-loopback-first-ms"]))
                 received.append(message)
-                assert len(received) <= 16 and message["model"] == "deepseek-flash"
+                assert len(received) <= limit and message["model"] == "deepseek-flash"
                 calls, answer = choose(message)
                 respond(self, len(received), calls, answer)
             except Exception as exc:
@@ -358,6 +358,44 @@ def test_flash_shadow_matrix(service, repo, tmp_path, empty):
 def events(home):
     (log,) = (home / "trace").glob("assessment-*.jsonl")
     return [json.loads(line) for line in log.read_text().splitlines()]
+
+
+def test_long_turn_unchanged_shell(service, repo, tmp_path):
+    """Exercise suspension, real tool results and worker rotation at frame 64."""
+    workspace(service, repo)
+    pin = service.store.head()
+    dsh, env = settings(tmp_path, tmp_path / "cfg")
+    flags = assessment_flags(tmp_path, static_policy(), "assist") + ["--max-changes", "1"]
+    replies = 0
+
+    def choose(msg):
+        nonlocal replies
+        if replies:
+            (result,) = [
+                block
+                for item in msg["messages"][-3:]
+                for block in item["content"]
+                if isinstance(block, dict)
+                and block.get("type") == "tool_result"
+                and block.get("tool_use_id") == f"tool_{replies}_0"
+            ]
+            assert not result.get("is_error")
+            assert str(repo) in json.dumps(result["content"])
+        replies += 1
+        if replies <= 100:
+            return [
+                ("bash", {"command": "pwd", "description": "Show the working directory"})
+            ], ""
+        return [], "DONE"
+
+    with local_messages(tmp_path, env, choose, limit=101):
+        out = run_flash(tmp_path, repo, env, dsh, flags, b"Inspect the workspace.")
+    assert out.returncode == 0 and out.stdout.strip() == b"DONE", out.stderr[-600:]
+    trace = events(tmp_path)
+    assert trace[-1]["disposition"] == "CHECKED" and trace[-1]["requests"] == 101
+    assert [r["changes"] for r in trace if r["event"] == "resumed"] == [0] * 100
+    assert sum(r["event"] == "displayed" for r in trace) == 1
+    assert service.store.head() == pin
 
 
 def approved_flags(home, env, target):

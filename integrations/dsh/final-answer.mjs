@@ -97,7 +97,7 @@ function missingReads(s,rule,draft) {
 // Validity depends on both delivery and the retained result. A later failed
 // unmanaged run, a revocation or a replacement attempt invalidates old citations.
 export function currentReceipt(s,ref) {
-  if (!code.test(ref)) return;
+  if (s.closed || s.dirty || s.writes || !code.test(ref)) return;
   const hit=s.delivered.get(ref);
   if (!hit) return;
   const item=s.plan.items[hit.slot-1];
