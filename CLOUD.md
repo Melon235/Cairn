@@ -2,6 +2,17 @@
 
 从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
 
+## 当前试点状态与 P1.6 离线复核
+
+P1.5 的唯一启动已消耗。37 个位置已签收，第 38 个位置保留开放租约，后续 34 个位置未启动。保留 `STARTED.json` 和原账本。见[部分结算](cloud/codex/Cloud-04.md)、[独立重判](cloud/codex/Cloud-05.md)和 [P1.6 排查与恢复边界](cloud/codex/Cloud-06.md)。
+
+在已配置的 Cloud 主机运行下列离线命令。`test` 只用合成数据和临时身份。`inspect` 仅适用于仍有原始证据的主机，成功时仍应显示 `FROZEN`。两者均不需要模型凭据。
+
+```bash
+bash cloud/codex/p16/offline.sh test
+bash cloud/codex/p16/offline.sh inspect
+```
+
 ## 可直接发给 Cloud 的第一条消息
 
 ```text
