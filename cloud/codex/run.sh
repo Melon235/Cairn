@@ -79,6 +79,7 @@ fi
 test_home=$(mktemp -d /tmp/cairn-home.XXXXXXXX)
 clean=(env -i HOME="$test_home" PATH="$PATH" LANG=C.UTF-8 GIT_TERMINAL_PROMPT=0
        RUFF_CACHE_DIR="$test_home/ruff" MYPY_CACHE_DIR="$test_home/mypy"
+       PYTEST_ADDOPTS="-o cache_dir=$test_home/pytest"
        PYTHONDONTWRITEBYTECODE=1 GIT_NO_LAZY_FETCH=1 NO_COLOR=1)
 if [[ $mode == public ]]; then
     exec "${clean[@]}" make -j1 verify-dsh-public

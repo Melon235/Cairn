@@ -91,6 +91,26 @@ def test_rejected_activation_has_no_transport(service, repo, tmp_path):
     assert result.returncode and not wire and b"FLASH_ACTIVATION_FAILED" in result.stderr
 
 
+def direct_children(parent):
+    """Find the actual runner even on kernels without CONFIG_PROC_CHILDREN."""
+    proc = Path("/proc")
+    if (proc / "thread-self/children").is_file():
+        return (proc / f"{parent}/task/{parent}/children").read_text().split()
+
+    children = []
+    for process in proc.iterdir():
+        if not process.name.isdecimal():
+            continue
+        try:
+            # stat fields 3 and 4 follow the last ')' of the process name.
+            fields = (process / "stat").read_bytes().rpartition(b")")[2].split()
+        except (FileNotFoundError, ProcessLookupError):
+            continue  # The process exited during enumeration.
+        if int(fields[1]) == parent:
+            children.append(process.name)
+    return children
+
+
 @pytest.mark.parametrize("persistent", [False, True])
 def test_cancel_active_runner_reaps_descendants(service, repo, tmp_path, persistent):
     source = b"def test_check():\n    import time\n    time.sleep(60)\n"
@@ -141,7 +161,7 @@ def test_cancel_active_runner_reaps_descendants(service, repo, tmp_path, persist
         end = time.monotonic() + 6
         folder = None
         while not folder and time.monotonic() < end:
-            for pid in Path(f"/proc/{child.pid}/task/{child.pid}/children").read_text().split():
+            for pid in direct_children(child.pid):
                 try:
                     args = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\x00")
                 except FileNotFoundError:

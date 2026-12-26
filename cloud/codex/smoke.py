@@ -3,6 +3,7 @@
 import os
 import socket
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -30,9 +31,10 @@ def main():
     if not __debug__:
         raise SystemExit("Assertions required")
     assert not {"DEEPSEEK_API_KEY", "OPENAI_API_KEY", "POSTGRES_PASSWORD"} & os.environ.keys()
-    if Path("/run/cairn-pg").exists():
+    if sys.argv[1:] == ["--cloud"]:
         assert all(name == "lo" for _, name in socket.if_nameindex())
-        assert Path("/run/docker.sock").is_socket()
+        for name in ("docker.sock", "cairn-pg", "cairn-report"):
+            assert not (Path("/run") / name).exists()
     dsn = os.environ["CAIRN_DSN"]
     url = urlsplit(dsn)
     assert url.hostname == "127.0.0.1" and url.port and url.path == "/cairn_flash"

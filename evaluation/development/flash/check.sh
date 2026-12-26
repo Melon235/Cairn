@@ -80,23 +80,34 @@ if [[ -d /run/cairn-pg ]]; then
 fi
 export CAIRN_DSN="postgresql://postgres:${POSTGRES_PASSWORD}@${endpoint}/cairn_flash"
 unset POSTGRES_PASSWORD
+suite=()
+smoke_args=()
+if [[ -d /run/cairn-pg ]]; then
+    # The controller owns Docker, the relay and the report directory. Hide
+    # all three from the test host. dsh masks /tmp for its bash tool, so keep
+    # pytest's synthetic check executable on a separate, ephemeral mount.
+    suite=("$CAIRN_BWRAP" --unshare-user --unshare-pid --die-with-parent --cap-drop ALL
+           --ro-bind / / --bind /tmp /tmp --dev /dev --proc /proc
+           --tmpfs /run --setenv TMPDIR /run --)
+    smoke_args=(--cloud)
+fi
 for ((attempt=1; attempt<=60; attempt++)); do
     if docker exec "$test_id" pg_isready -q -h 127.0.0.1 -U postgres -d cairn_flash; then
         if [[ -d /run/cairn-pg || ${2:-full} == smoke ]]; then
-            "$python_bin" -IB cloud/codex/smoke.py
+            "${suite[@]}" "$python_bin" -IB cloud/codex/smoke.py "${smoke_args[@]}"
             if [[ ${2:-full} == smoke ]]; then exit 0; fi
         fi
         if [[ "${2:-full}" == interface ]]; then
-            "$python_bin" -B -m pytest -qs \
+            "${suite[@]}" "$python_bin" -B -m pytest -qs \
                 tests/integration/dsh_release_case.py::test_packaged_interface_example_with_two_real_groups
             exit 0
         fi
         if [[ "${2:-full}" == yard ]]; then
-            make -j1 BIN="$bin" test-dsh-yard-host test-dsh-turn-length
+            "${suite[@]}" make -j1 BIN="$bin" test-dsh-yard-host test-dsh-turn-length
             exit 0
         fi
-        "$python_bin" -B -m pytest -q tests/integration/test_mcp.py
-        make -j1 BIN="$bin" test-dsh-host test-dsh-flash test-dsh-answers test-dsh-probes \
+        "${suite[@]}" "$python_bin" -B -m pytest -q tests/integration/test_mcp.py
+        "${suite[@]}" make -j1 BIN="$bin" test-dsh-host test-dsh-flash test-dsh-answers test-dsh-probes \
             test-dsh-probe-limits test-dsh-first-step test-dsh-calibration test-dsh-pilot \
             test-dsh-required-reads test-dsh-product
         exit 0

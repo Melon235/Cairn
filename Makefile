@@ -62,7 +62,7 @@ eval-memory-recorded:
 
 .PHONY: test-dsh
 test-dsh:
-	env -u DEEPSEEK_API_KEY -u CAIRN_DSN -u CAIRN_CONFIG node --test integrations/dsh/test/*.test.mjs
+	env -u DEEPSEEK_API_KEY -u CAIRN_DSN -u CAIRN_CONFIG node --test --test-reporter=tap integrations/dsh/test/*.test.mjs
 
 .PHONY: test-dsh-flash
 test-dsh-flash:
@@ -111,7 +111,7 @@ test-dsh-calibration:
 	$(TEST) -s tests/integration/dsh_calibration_case.py tests/integration/dsh_ablation_case.py \
 		tests/integration/dsh_release_case.py
 test-dsh-pilot:
-	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC node evaluation/development/flash/pilot/transport.test.mjs
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC node --test-reporter=tap evaluation/development/flash/pilot/transport.test.mjs
 	$(TEST) -s tests/integration/dsh_pilot_case.py
 test-dsh-pilot-stop:
 	$(PYTHON) -SB -m evaluation.development.flash.pilot.recount
