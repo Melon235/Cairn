@@ -2,6 +2,10 @@
 
 从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
 
+## P1.7 开发验收
+
+在本机重新打包安装并检查 CLI、MCP、打包入口、升级和恢复，运行 `bash cloud/codex/p17/check.sh product`。详见[阶段 A 记录](cloud/codex/Cloud-08.md)和[操作说明](docs/installed-acceptance.md)。P1.7 使用独立入口，原登记的源码检查只覆盖原范围。后续正式验证需另外固定包含新增子包的完整源码与安装产物。
+
 ## 当前试点状态与 P1.6 离线复核
 
 P1.5 的唯一启动已消耗。37 个位置已签收，第 38 个位置保留开放租约，后续 34 个位置未启动。保留 `STARTED.json` 和原账本。见[部分结算](cloud/codex/Cloud-04.md)、[独立重判](cloud/codex/Cloud-05.md)和 [P1.6 排查与恢复边界](cloud/codex/Cloud-06.md)。

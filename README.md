@@ -1,6 +1,6 @@
 # Cairn
 
-**Codex Cloud 开发与测评**　从 [Cloud 迁移与交接说明](https://github.com/Melon235/Cairn/blob/codex/cairn-p1/CLOUD.md) 接手。参看 [P1.1–P1.5 交付记录](evaluation/development/flash/P1.md)和 [Yard 连续构建方案](evaluation/development/flash/construction/trial/PLAN.md)。迁移时真实试点尚未启动。
+**Codex Cloud 开发与测评**　从 [Cloud 迁移与交接说明](https://github.com/Melon235/Cairn/blob/codex/cairn-p1/CLOUD.md) 接手。参看 [P1.1–P1.5 交付记录](evaluation/development/flash/P1.md)和 [Yard 连续构建方案](evaluation/development/flash/construction/trial/PLAN.md)。原 P1.5 试点在第 38 位冻结，已有[独立重判](cloud/codex/Cloud-05.md)和[断网压力测试](cloud/codex/Cloud-07.md)。新开发从[已安装客户端与成品验证](cloud/codex/Cloud-08.md)接续。
 
 本分支在之前的公开快照上按阶段发布 P1 的实现和可离线复算的评测材料。原始本地开发历史与私有工作日志不随分支发布。可在安装依赖后执行 `make verify`，用 `.venv/bin/python -SB -m evaluation.development.flash.multifile.tally` 复算[多文件试验](evaluation/development/flash/multifile/results/README.md)。报告中的历史提交号用于标识原始版本。需要从这些提交提取旧源码的对照实验需另备相应的 Git 历史。
 
