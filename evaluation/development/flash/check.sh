@@ -25,6 +25,7 @@ case "${2:-full}" in
     full) make -j1 BIN="$bin" verify-dsh-public ;;
     yard) make -j1 BIN="$bin" test-dsh-yard-transport test-dsh-yard ;;
     interface|smoke) ;; # Cloud smoke or original two probes with their shared deadline.
+    rehearse|controls) test -d /run/cairn-pg ;;
     *) echo "Unknown offline suite" >&2; exit 2 ;;
 esac
 image=postgres:17.8-alpine
@@ -96,6 +97,17 @@ for ((attempt=1; attempt<=60; attempt++)); do
         if [[ -d /run/cairn-pg || ${2:-full} == smoke ]]; then
             "${suite[@]}" "$python_bin" -IB cloud/codex/smoke.py "${smoke_args[@]}"
             if [[ ${2:-full} == smoke ]]; then exit 0; fi
+        fi
+        if [[ "${2:-full}" == controls ]]; then
+            "${suite[@]}" "$python_bin" -B -m pytest -q tests/integration/cloud03_controls.py \
+                tests/unit/test_yard_trial.py tests/unit/test_yard_diagnostics.py
+            "${suite[@]}" node --test --test-reporter=tap \
+                evaluation/development/flash/construction/trial/meter.test.mjs
+            exit 0
+        fi
+        if [[ "${2:-full}" == rehearse ]]; then
+            "${suite[@]}" "$python_bin" -B -m pytest -qs tests/integration/cloud03_case.py
+            exit 0
         fi
         if [[ "${2:-full}" == interface ]]; then
             "${suite[@]}" "$python_bin" -B -m pytest -qs \

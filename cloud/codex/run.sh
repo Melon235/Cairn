@@ -6,11 +6,11 @@ umask 077
 cd "$(dirname "$0")/../.."
 mode=${1:-help}
 usage() {
-    echo 'Usage: bash cloud/codex/run.sh {setup|setup-host|public|doctor|smoke|interface|yard|offline}'
+    echo 'Usage: bash cloud/codex/run.sh {setup|setup-host|public|doctor|smoke|interface|yard|offline|rehearse|controls}'
 }
 case "$mode" in
     help|-h|--help) usage; exit 0 ;;
-    setup|setup-host|public|doctor|smoke|interface|yard|offline) ;;
+    setup|setup-host|public|doctor|smoke|interface|yard|offline|rehearse|controls) ;;
     *) usage >&2; exit 2 ;;
 esac
 [[ $# == 1 ]] || { usage >&2; exit 2; }
@@ -93,10 +93,16 @@ if [[ -n ${DOCKER_HOST:-} ]]; then
     clean+=(DOCKER_HOST="$DOCKER_HOST")
 fi
 clean+=(DSH_BIN="$dsh" CAIRN_DSH_TEST_BIN="$dsh" CAIRN_BWRAP="$box")
-"${clean[@]}" "$python" -IB cloud/codex/doctor.py "${mode/smoke/doctor}"
+preflight=$mode
+if [[ $mode == smoke || $mode == rehearse || $mode == controls ]]; then preflight=doctor; fi
+"${clean[@]}" "$python" -IB cloud/codex/doctor.py "$preflight"
 case "$mode" in
     doctor) exit 0 ;;
     smoke) "${clean[@]}" bash evaluation/development/flash/check.sh .venv/bin smoke ;;
+    rehearse|controls)
+        test -d /run/cairn-pg
+        "${clean[@]}" bash evaluation/development/flash/check.sh .venv/bin "$mode" >"$out/$mode.log" 2>&1
+        ;;
     interface|yard)
         "${clean[@]}" make -j1 "verify-dsh-$mode" >"$out/$mode.log" 2>&1
         ;;

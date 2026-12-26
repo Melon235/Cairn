@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "controls": true,
+    "disconnect": true,
+    "evidence": {
+      "audit.json": "bff9cf5013b09fabd82253a5633646d475d847a59df33562772156fc5b73a3c9",
+      "checks.log": "12bf1430c72543734a8610e5bc0c61c81988a2409d32abb872bdae35df5971b8",
+      "controls.log": "b6a10b622ef464bf6e89cd631844e4d1755a3dd05a2b822e2ec799d90be5fc7a",
+      "facts.log": "5724a9c6b497df9691e2b3e47539efec58fb97b9358bc721477916eb72a5e690",
+      "rehearse.log": "93438c9b5feb0e264f3f7a59248d49cc6329cb0a4c24d54e52c5e384e85bc6d3",
+      "yard.log": "3e84e0f29f59d64c904ce0a36d2e80ad6bc4c89dc66adc1d27d976a487f3c3bf"
+    },
+    "launch_authorized": false,
+    "limit_nusd": 10000000000,
+    "offline": true,
+    "positions": 72,
+    "purpose": "offline-preflight-only",
+    "registration": "5ff958c25853ac61fec4d6f304e00b0c86f71991fa2079dc9a987ee2fd505447",
+    "rehearsal": 12,
+    "retries": 6
+  },
+  "signature": "513727098d2a60dce8dc2cf348dddcbe885039032690d9482f78e01e59b0ba3d10a46482b13b8e29e2ec6f8d81932cf7324916209bd194c7cfc4391de8a57b0e"
+}

@@ -1,0 +1,109 @@
+{
+  "base": "456f5ad9887ea2f02588f1ba3e579ebeb6406335",
+  "binaries": {
+    "ca": "b67dce2c84359d6ba0b0ffbb980c819737cb6fc94aa85ead330ae1e957c69e69",
+    "node": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa"
+  },
+  "cloud_protocol": "5730512ad65f3ad3bd92555882b43e9d35bb39693755d56f3b0751055b2fc78d",
+  "executors": {
+    "Makefile": "5d91cba0eba53cfe69c68aca95def37618d84d4d20be2d3e44198db4021b06f4",
+    "cloud/codex/doctor.py": "84650c8201d40b2ba275f131a199ce024c1770f9cdec7b0e93d919fd129af0e7",
+    "cloud/codex/host.sh": "7c9e6f6604201593d3ce6554d4e4cd2c0b6fca2c37d608a96e79bdb7e09ddddd",
+    "cloud/codex/p15/__init__.py": "d86e07fb4eb47b642adbb9ed481b05e512ac8f091d6de0e968bd15a706e02c0b",
+    "cloud/codex/p15/bridge.mjs": "6d0f65d41aebbc0bd5c41e7c9d6cefa38c00950e136f6a450460f2f1aaa4faee",
+    "cloud/codex/p15/claim.py": "ea5324949d5bb6d28fa238f918a4e9634bf8b89a68529947d158c223e4715531",
+    "cloud/codex/p15/gate.py": "309331390d6970e875ef6307961f0a837f84dc889d83b23fb0fa36b32554b223",
+    "cloud/codex/p15/identity.py": "b22a57e05a80874e43129593c6aba584dbf3af6501ce6990cd940e5b3ca54540",
+    "cloud/codex/p15/registration.py": "a356d75f4670b0229f86586988de18fa663fef323fe9fbbf6a0f0e7a610009b5",
+    "cloud/codex/p15/review.mjs": "08f166c229adc21a5811a96a865e8368d402fc80e06e3a49f62091eecf89fea3",
+    "cloud/codex/p15/session.py": "f75d2c9a1283faf57db44f220b741f1f62644f42117fb1f01cf5c3b035b16412",
+    "cloud/codex/p15/tls.py": "3d399e1c7f0255a7ace29bd1582def0c6eac1c87d4d1d92009eda7c02c43ecca",
+    "cloud/codex/package-lock.json": "f9ca3054f449343ba15cd3fcf0e6be091c06d9edc863e43355fdd8aef3917c9e",
+    "cloud/codex/package.json": "ccdbfdc2f06558340e7a9062e73ff1fa171c38f832960d01aaa28d952dc4e5dd",
+    "cloud/codex/run.sh": "61853c20c7de3a96d1142db80e1333f67f4033c837bb2b9b83e5373a371112f9",
+    "cloud/codex/smoke.py": "633ab9b8b78b98b09153517d8d805d2a75bc05bdf62b52b164719b13a9b5cc0c",
+    "evaluation/development/flash/audit.py": "e86698c2fb2e1a2bbe03866115e94ceb33700e51ac4d5075aef63d5cd6b172bd",
+    "evaluation/development/flash/check.sh": "907609f1547e793d148939bffb773cfae3d571fe539684471025551de9b39db2",
+    "evaluation/development/flash/construction/trial/diagnostics.py": "ff4ec1ab0dfccbae6cdc82f7aa475612df94d6dfb0f25d5aaa4cfb3fce1f2b82",
+    "evaluation/development/flash/construction/trial/meter.test.mjs": "49ea927abb7ef36f57539379d93dfa372e7daee6992d1f1d0f6ad189de19dcae",
+    "evaluation/development/flash/construction/trial/recount.py": "89c5caac8f321755a1ef54e89cb6db7a684c2fa4afe9c062eb767f78994d9098",
+    "tests/integration/cloud03_case.py": "c9a7cb715fec358e7ec34b1494c3e129f959a4e88584273e2f10c6fd45967305",
+    "tests/integration/cloud03_controls.py": "0e9c045b387b3495dfad8b5a1378558f78d189c5aa47a23e1bf73f7a1599ecf9",
+    "tests/integration/dsh_release_case.py": "166a9c8970525751ff2817aeed5d564e52d460839778452239fad544b70de1a8",
+    "tests/integration/dsh_transport.py": "36c11da50f8a8ccafbb7ce01fe760f4ec932041a87bbd0a6f80d92a7fb8466cb",
+    "tests/integration/dsh_yard_case.py": "e10a705f8398ee411afeeb96ec6fea1811cb8d33f84440b8a9264d1a5b6573c8",
+    "tests/integration/dsh_yard_host_case.py": "24530615f81fa594d2bfa336b29d91a0e65e99727693dae41b11c53ac21aefcf",
+    "tests/unit/test_yard_diagnostics.py": "eff5391f67790f6cbcc3c50e69900b456fb8a4b743989015d033e1b9546c401f",
+    "tests/unit/test_yard_trial.py": "21e8f5f15cf29d7b0a1ccfeb1271c793246f56a7de8bb18bdbfc6213febb2a32"
+  },
+  "identity": {
+    "instance": "52f0be71d42beee01fce476257d43c8a154427d4a4dbc70be702ea7cb6f4619c",
+    "public": "ff0a78000d93759ea710f53190dded0f3b88f63303f5c8767bb5ad772cbc5e80"
+  },
+  "launch": {
+    "branch": "refs/heads/codex/cairn-p1",
+    "lock": "local exclusive + remote fast-forward",
+    "marker": "cloud/codex/p15/STARTED.json",
+    "parent_required": true,
+    "purpose": "start-once",
+    "repository": "https://github.com/Melon235/Cairn.git",
+    "resume": false,
+    "signing": "Ed25519"
+  },
+  "limits": {
+    "changes": 32,
+    "checks": 2,
+    "first_only": true,
+    "max_sessions": 78,
+    "output": 24576,
+    "payload_bytes": 131072,
+    "per_position": 1,
+    "per_reply": 2048,
+    "per_request_reserve_nusd": 786432000,
+    "planned": 72,
+    "requests": 24,
+    "retries": 6,
+    "total_nusd": 10000000000,
+    "wall_seconds": 1200
+  },
+  "model": "deepseek-flash",
+  "offline_head": "ce148e9f110d608c09a4b31239bc15db5e3cba52",
+  "original": "10d091cf6463681338e140c9bcbff6092cb7df2e7b95968df3aa401548a20f7c",
+  "original_file_sha256": "4ce9e9e5cf52fa897aee680ae98b5b6435675ef792831f24f8c4703394f08ef1",
+  "plan_sha256": "5180dae443b0ffe2d764579cdbdf7ea75a2d5cf0399bd891fe5823f449fb059b",
+  "previous_trial": {
+    "basis": "migration record, operator statement and local inventory",
+    "open_leases": 0,
+    "requests": 0,
+    "sessions": 0,
+    "spent_nusd": 0
+  },
+  "pricing": {
+    "offpeak_divisor": 2,
+    "peak_nusd": {
+      "hit": 6,
+      "miss": 300,
+      "output": 1200
+    },
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "verified_utc": "2026-12-26"
+  },
+  "replace_environment": {
+    "node": "v24.22.3",
+    "sandbox": "573236e5328ac2ebb08f59ae3a9805b4f8d12bdef14be8af4450d5463294985f"
+  },
+  "thinking": "disabled",
+  "tickets_sha256": "fe9a24079c7857fd1ad75288b4d68c869f4626a2b33a59a3daf18b41ca06cea9",
+  "transport": {
+    "automatic_retries": 0,
+    "binding": "trusted egress only, no live adapter admitted",
+    "concurrency": 1,
+    "credential": "dsh-managed signed grant reference over Unix IPC",
+    "endpoint": "https://api.deepseek.com/anthropic/v1/messages",
+    "method": "POST",
+    "redirects": 0,
+    "tls": "CONNECT/CA/hostname",
+    "version": "2023-06-01"
+  },
+  "version": "yard-cloud-03-v1"
+}

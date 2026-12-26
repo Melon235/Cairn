@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../.."
 [[ $# == 1 ]] || exit 2
 mode=$1
 case "$mode" in
-    setup|setup-host|public|doctor|smoke|interface|yard|offline) ;;
+    setup|setup-host|public|doctor|smoke|interface|yard|offline|rehearse|controls) ;;
     *) echo 'Unknown Cloud mode.' >&2; exit 2 ;;
 esac
 
@@ -45,7 +45,14 @@ if [[ $mode == setup* ]]; then
         if [[ -n ${!key:-} ]]; then proxy+=(--setenv "$key" "${!key}"); fi
     done
 else
-    out=$(mktemp -d /tmp/cairn-cloud.XXXXXXXX)
+    if [[ $mode == rehearse || $mode == controls ]]; then
+        # Bind one report directory, never the private parent or a signing key.
+        reports=/workspace/.cairn-p15-private/reports
+        [[ $(realpath "$reports") == "$reports" && -O $reports && $(stat -c %a "$reports") == 700 ]]
+        out=$(mktemp -d "$reports/rehearsal.XXXXXXXX")
+    else
+        out=$(mktemp -d /tmp/cairn-cloud.XXXXXXXX)
+    fi
     echo "Private Cloud report: $out"
     args+=(--bind "$out" /run/cairn-report)
     if [[ $mode != public ]]; then
