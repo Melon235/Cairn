@@ -1,0 +1,98 @@
+--- a/src/cairn/_probe_worker.py
++++ b/src/cairn/_probe_worker.py
+@@ -124,18 +124,77 @@
+     return {"adapter": "request_fixture", "cases": outcomes}
+
+
+-async def inventory() -> dict[str, Any]:
+-    from mcp import Client, StdioServerParameters
+-
+-    args = StdioServerParameters(
+-        command=sys.executable,
+-        args=["-I", "-B", "-S", "/worker.py", "serve"],
+-        env={"HOME": "/tmp", "CAIRN_ATLAS_WORKER_REUSE": "0"},
+-    )
++def inventory() -> dict[str, Any]:
++    """Share trusted SDK imports within one probe. Never fork after importing the target."""
++    import socket
++
++    sys.path.remove("/workspace/src")
++    sys.path.remove("/workspace")
++    import mcp
++
++    if (
++        len(os.listdir("/proc/self/task")) != 1
++        or "cairn" in sys.modules
++        or mcp.__file__ != "/packages/mcp/__init__.py"
++    ):
++        raise RuntimeError("Worker is not pristine")
++    parent, child = socket.socketpair()
++    with parent, child:
++        pid = os.fork()
++        if not pid:
++            try:
++                parent.close()
++                os.dup2(child.fileno(), 0)
++                os.dup2(child.fileno(), 1)
++                child.close()
++                # No copy of the reporting pipe, even if its FD is above the soft limit.
++                os.closerange(3, 1 + max(map(int, os.listdir("/proc/self/fd"))))
++                os.environ.clear()
++                os.environ.update(HOME="/tmp", LANG="C.UTF-8", CAIRN_ATLAS_WORKER_REUSE="0")
++                sys.path.extend(["/workspace/src", "/workspace"])
++                check_target()
++                from cairn.server import serve
++
++                asyncio.run(serve(None))  # type: ignore[arg-type]
++            except BaseException:
++                os._exit(1)
++            os._exit(0)
++        child.close()
++        try:
++            result = asyncio.run(fetch(parent))
++        finally:
++            parent.close()
++            _, status = os.waitpid(pid, 0)
++        if status != 0:
++            raise ValueError
++        return result
++
++
++async def fetch(channel: Any) -> dict[str, Any]:
++    import socket
++    from collections.abc import AsyncIterator
++    from contextlib import asynccontextmanager
++
++    import anyio
++    from mcp import Client
++    from mcp.server.stdio import stdio_server
++
++    @asynccontextmanager
++    async def streams() -> AsyncIterator[tuple[Any, Any]]:
++        with (
++            channel.makefile("r", encoding="utf-8") as incoming,
++            channel.makefile("w", encoding="utf-8") as outgoing,
++        ):
++            async with stdio_server(anyio.wrap_file(incoming), anyio.wrap_file(outgoing)) as io:
++                try:
++                    yield io
++                finally:
++                    channel.shutdown(socket.SHUT_WR)
++
+     tools: dict[str, str] = {}
+     cursor = None
+     seen = set()
+-    async with Client(args, read_timeout_seconds=3) as client:
++    async with Client(streams(), read_timeout_seconds=3) as client:
+         for _ in range(16):
+             page = await client.list_tools(cursor=cursor)
+             for tool in page.tools:
+@@ -187,7 +246,7 @@
+         check_target()
+         result = fixture_cases(data)
+     elif data["adapter"] == "mcp_inventory":
+-        result = asyncio.run(inventory())
++        result = inventory()
+     else:
+         raise ValueError
+     with os.fdopen(channel, "wb") as out:

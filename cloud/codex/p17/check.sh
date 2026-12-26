@@ -8,7 +8,13 @@ cd /workspace/Cairn
 [[ $# == 1 && -z ${GITHUB_ACTIONS:-} ]]
 services=(--ro-bind /var/run/docker.sock /run/docker.sock)
 case "$1" in
-    product|profile|index|benchmark|scale) command=(cloud.codex.p17.suite supervisor "$1") ;;
+    product|profile|index|benchmark|scale|interface-stock|interface-candidate) command=(cloud.codex.p17.suite supervisor "$1") ;;
+    discovery|handoff|line|retrieval|transfer)
+        inputs=/workspace/cairn-p17-input
+        [[ -d $inputs && ! -L $inputs && -O $inputs && $(stat -c %a "$inputs") == 700 ]]
+        services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops --ro-bind "$inputs" /input)
+        command=(cloud.codex.p17.suite supervisor "$1")
+        ;;
     preflight|stress) command=(tests.integration.p17_stack supervisor "$1") ;;
     placement)
         services=(--unshare-net)

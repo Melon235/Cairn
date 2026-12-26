@@ -1,0 +1,12 @@
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -216,7 +216,8 @@
+     )
+
+     if quote:
+-        value_out = "'{}'".format(value_to_set.replace("'", "\\'"))
++        escaped = value_to_set.replace("\\", "\\\\").replace("'", "\\'")
++        value_out = f"'{escaped}'"
+     else:
+         value_out = value_to_set
+     if export:

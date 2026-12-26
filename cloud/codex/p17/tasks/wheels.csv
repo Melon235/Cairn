@@ -1,0 +1,12 @@
+project,variant,wheel_sha256,build_environment_ms,acceptance_environment_ms,version_ms,upstream_passed,new_cases_passed,new_cases_failed,reference,missing_entry,broken_upgrade
+python-dotenv,baseline,93a5370239122a8c2b0f5cd6097d1ba2d9c42b954f09d5ff615d24168ca7be74,1469,6273,119,219,2,6,,,
+python-dotenv,patched,219b9d657563e0f287188721c8c622596267507c3bcf664b621ee4ed221fc3f2,1541,10645,115,219,8,0,,,
+python-dotenv,paths-only,02864da0c5fb88304b41e0c08d4f9c52c0079a988204fd8c2a05b8eca1d36ee1,1195,9141,137,219,6,2,,,
+python-dotenv,empty-only,b9ad9109eb3b22c511d284b01b5e77851aadef1b10666a5e407c6e0e327b7c32,1317,7643,120,219,4,4,,,
+python-dotenv,missing-paths-write,c586729353f31f465b94e422e9a28bee57ef779d4fe143a7ae31e29ecf64328c,1211,8115,113,219,6,2,,,
+python-dotenv,missing-paths-read,f96f359927119a0a8b973b8957230bb0ccb2fc42414e8d72f0a80daf71fb000d,1186,7660,143,219,4,4,,,
+python-dotenv,missing-empty-get,32a605f367b045cce81c0ab3e49f9a90a91e0a476290983233cb7fd9d60964f8,1208,9059,118,219,6,2,,,
+python-dotenv,missing-empty-comment,18ee30b5b635251a043d9d81f59c830f39912ddc9390edad90d809be8e66d780,1130,10019,115,219,7,1,,,
+sqlite-utils,clean-1,42a5ba93e01f3e2d486af240fa77133e4cd859ce1aa505738a9d9662b51fbe73,2639,26677,545,1011,,,PASS,ENTRY,MIGRATION
+sqlite-utils,clean-2,42a5ba93e01f3e2d486af240fa77133e4cd859ce1aa505738a9d9662b51fbe73,1670,28397,680,1011,,,PASS,ENTRY,MIGRATION
+sqlite-utils,clean-3,42a5ba93e01f3e2d486af240fa77133e4cd859ce1aa505738a9d9662b51fbe73,1626,26465,535,1011,,,PASS,ENTRY,MIGRATION

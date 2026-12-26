@@ -1,0 +1,14 @@
+--- a/src/dotenv/parser.py
++++ b/src/dotenv/parser.py
+@@ -22,8 +22,9 @@
+ _single_quoted_key = make_regex(r"'([^']+)'")
+ _unquoted_key = make_regex(r"([^=\#\s]+)")
+ _equal_sign = make_regex(r"(=[^\S\r\n]*)")
+-_single_quoted_value = make_regex(r"'((?:\\'|[^'])*)'")
+-_double_quoted_value = make_regex(r'"((?:\\"|[^"])*)"')
++# Consume escapes in pairs. Only a quote after an even run of slashes ends a value.
++_single_quoted_value = make_regex(r"'((?:[^'\\]|\\[\s\S])*)'")
++_double_quoted_value = make_regex(r'"((?:[^"\\]|\\[\s\S])*)"')
+ _unquoted_value = make_regex(r"([^\r\n]*)")
+ _comment = make_regex(r"(?:[^\S\r\n]*#[^\r\n]*)?")
+ _end_of_line = make_regex(r"[^\S\r\n]*(?:\r\n|\n|\r|$)")

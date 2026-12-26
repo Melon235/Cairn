@@ -20,7 +20,11 @@ CASES = {
     "index": ("p17_index.py",),
     "profile": ("p17_profile.py",),
     "product": ("p17_product.py", "p17_release.py", "dsh_product_case.py"),
+    "interface-stock": ("p17_metadata.py::test_fresh_installed_interface",),
+    "interface-candidate": ("p17_metadata.py",),
 }
+PROJECTS = ("discovery", "handoff", "line", "retrieval", "transfer")
+CASES.update({name: (f"/ops/{name}.py",) for name in PROJECTS})
 
 
 def supervisor(group):
@@ -30,6 +34,8 @@ def supervisor(group):
             cmd = isolate.sandbox("worker", ipc)
             i = cmd.index("--remount-ro")
             cmd[i:i] = ["--ro-bind", str(CACHE), "/uv"]
+            if group in PROJECTS:
+                cmd[i:i] = ["--ro-bind", "/ops", "/ops", "--ro-bind", "/input", "/input"]
             with subprocess.Popen(
                 [*cmd[:-1], "cloud.codex.p17.suite", "installed", group],
                 env={"PATH": PATH},
@@ -37,11 +43,12 @@ def supervisor(group):
             ) as child:
                 send(connection, child.stdin)
                 child.stdin.close()
-                require(child.wait() == 0, "Installed suite failed")
-    print("CLEAN", flush=True)
+                result = child.wait()
+    print("CLEAN" if result == 0 else "CLEAN_AFTER_FAILURE", flush=True)
+    require(result == 0, "Installed suite failed")
 
 
-def build(root):
+def build(root, *, group):
     """The test interpreter has no editable install or source checkout on its import path."""
     src = root / "build"
     src.mkdir()
@@ -52,6 +59,10 @@ def build(root):
         src / "src/cairn",
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
     )
+    if group == "interface-candidate":
+        from cloud.codex.p17.tasks.variant import prepare
+
+        prepare(src)
     cache = root / "uv"
     shutil.copytree("/uv", cache, symlinks=True)
     env = dict(
@@ -103,7 +114,11 @@ def installed(group):
     require(type(port) is int and 0 < port < 65536, "Invalid database port")
     with tempfile.TemporaryDirectory(dir="/run") as tmp:
         root = Path(tmp)
-        python = build(root)
+        python = build(root, group=group)
+        if group in ("interface-stock", "interface-candidate"):
+            from cloud.codex.p17.tasks.variant import verify_install
+
+            verify_install(python, group)
         with subprocess.Popen(
             [
                 "/usr/bin/systemd-socket-activate",

@@ -99,3 +99,113 @@ def test_rehearsal_pairs_and_worst_case_authorizations():
     assert attempts == {"N": 26, "G": 26, "B": 26}
     assert (done, extras, retry, arrivals) == (72, 6, False, 366)
     assert (spent, peak) == (4_731_876_000, 5_518_270_500)
+
+
+def test_wheel_controls_and_rebuilds():
+    records = rows(
+        "tasks/wheels.csv",
+        "project,variant,wheel_sha256,build_environment_ms,acceptance_environment_ms,"
+        "version_ms,upstream_passed,new_cases_passed,new_cases_failed,reference,"
+        "missing_entry,broken_upgrade",
+    )
+    faults = {
+        "baseline": 6,
+        "patched": 0,
+        "paths-only": 2,
+        "empty-only": 4,
+        "missing-paths-write": 2,
+        "missing-paths-read": 4,
+        "missing-empty-get": 2,
+        "missing-empty-comment": 1,
+    }
+    assert len(records) == 11
+    digests = defaultdict(set)
+    for (
+        project,
+        variant,
+        wheel,
+        build,
+        accept,
+        version,
+        upstream,
+        passed,
+        failed,
+        *orders,
+    ) in records:
+        assert len(wheel) == 64 and bytes.fromhex(wheel).hex() == wheel
+        assert int(build) > 0 and 0 < int(version) < int(accept)
+        digests[project].add(wheel)
+        if project == "python-dotenv":
+            assert int(upstream) == 219 and orders == ["", "", ""]
+            assert int(passed) + int(failed) == 8 and int(failed) == faults.pop(variant)
+        else:
+            assert project == "sqlite-utils" and int(upstream) == 1011
+            assert passed == failed == "" and orders == ["PASS", "ENTRY", "MIGRATION"]
+    assert not faults and len(digests["python-dotenv"]) == 8
+    assert {r[1] for r in records if r[0] == "sqlite-utils"} == {
+        "clean-1",
+        "clean-2",
+        "clean-3",
+    }
+    assert len(digests["sqlite-utils"]) == 1
+
+
+def test_retrieval_diagnostics_do_not_pool_development_and_transfer():
+    scores = rows(
+        "tasks/search.csv",
+        "cohort,project,question,input,target_count,target_1_rank,target_2_rank,sources_shown",
+    )
+    assert len(scores) == len({tuple(row[:4]) for row in scores}) == 56
+    by_project = Counter()
+    hits = Counter()
+    totals = Counter()
+    for cohort, project, question, mode, n, first, second, displayed in scores:
+        ranks = [int(x) for x in (first, second) if x]
+        assert len(ranks) == int(n) == (2 if cohort == "development" else 1)
+        assert all(0 <= rank <= int(displayed) for rank in ranks)
+        found = sum(1 for rank in ranks if rank)
+        hits[cohort, mode] += found
+        totals[cohort, mode] += len(ranks)
+        if cohort == "transfer" and mode == "terms":
+            assert question in {"1", "2", "3", "4"}
+            by_project[project] += found
+    assert by_project == {"dotenv": 2, "sqlite": 2, "cairn": 2}
+    assert {key: (hits[key], total) for key, total in totals.items()} == {
+        ("development", "raw"): (0, 10),
+        ("development", "terms"): (10, 10),
+        ("development", "cli"): (7, 10),
+        ("development", "combined"): (10, 10),
+        ("transfer", "raw"): (0, 12),
+        ("transfer", "terms"): (6, 12),
+        ("transfer", "symbol"): (12, 12),
+    }
+
+
+def test_two_orderings_of_cold_probes_use_the_same_budget():
+    from cloud.codex.p17.tasks.variant import AFTER, BEFORE
+
+    published = rows(
+        "tasks/interface.csv",
+        "build,version,worker_sha256_prefix,repetition,inventory,inventory_ms,"
+        "fixture,fixture_ms,within_3000ms",
+    )
+    assert len(published) == 20
+    passed = Counter()
+    first = defaultdict(list)
+    total = defaultdict(list)
+    for index, (build, version, prefix, rep, inventory, ms, fixture, elapsed, ok) in enumerate(
+        published
+    ):
+        assert int(build) == 1 + index // 5 and int(rep) == 1 + index % 5
+        assert version == ("stock" if int(build) in (1, 4) else "candidate")
+        assert prefix == (BEFORE if version == "stock" else AFTER)[:12]
+        assert inventory == "OBSERVED" and fixture in ("OBSERVED", "TIMEOUT")
+        assert 0 < int(ms) <= 3000 and int(elapsed) > 0
+        duration = int(ms) + int(elapsed)
+        assert int(ok) == int(fixture == "OBSERVED" and duration <= 3000)
+        passed[version] += int(ok)
+        first[version].append(int(ms))
+        total[version].append(duration)
+    assert passed == {"stock": 4, "candidate": 10}
+    assert median(first["stock"]) == 2717.5 and median(first["candidate"]) == 1622
+    assert median(total["candidate"]) == 2023 and max(total["candidate"]) == 2167

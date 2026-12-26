@@ -10,6 +10,8 @@
 
 [阶段 C](cloud/codex/Cloud-10.md)用断网回环和本机独立签名进程检查接管及预留。依次运行 `bash cloud/codex/p17/check.sh limits`、`bash cloud/codex/p17/check.sh preflight` 和 `bash cloud/codex/p17/check.sh stress`。整批验收需要同一次运行的 `FENCED`、`VERIFIED`、`CLEAN` 和退出码 0。跨实例恢复仍需另外验证。禁止把演练断点用于正式发送。
 
+[阶段 D 与综合评估](cloud/codex/Cloud-11.md)包括真实工单、安装测试、四轮脚本验收及[可选中文检索](docs/history-terms.md)。[公开材料与命令](cloud/codex/p17/tasks/README.md)说明如何核对上游输入、独立构建并检查正反例。仅使用公开数据与断网测试。参见 [P2 正式验证建议](cloud/codex/P2-readiness.md)了解缺失的权限和证据。P1.7 的提交和报告不启动任何正式批次。
+
 ## 当前试点状态与 P1.6 离线复核
 
 P1.5 的唯一启动已消耗。37 个位置已签收，第 38 个位置保留开放租约，后续 34 个位置未启动。保留 `STARTED.json` 和原账本。见[部分结算](cloud/codex/Cloud-04.md)、[独立重判](cloud/codex/Cloud-05.md)和 [P1.6 排查与恢复边界](cloud/codex/Cloud-06.md)。

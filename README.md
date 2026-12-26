@@ -1,6 +1,6 @@
 # Cairn
 
-**Codex Cloud 开发与测评**　从 [Cloud 迁移与交接说明](https://github.com/Melon235/Cairn/blob/codex/cairn-p1/CLOUD.md) 接手。参看 [P1.1–P1.5 交付记录](evaluation/development/flash/P1.md)和 [Yard 连续构建方案](evaluation/development/flash/construction/trial/PLAN.md)。原 P1.5 试点在第 38 位冻结，已有[独立重判](cloud/codex/Cloud-05.md)和[断网压力测试](cloud/codex/Cloud-07.md)。新开发从[已安装客户端与成品验证](cloud/codex/Cloud-08.md)接续。
+**Codex Cloud 开发与测评**　从 [Cloud 迁移与交接说明](https://github.com/Melon235/Cairn/blob/codex/cairn-p1/CLOUD.md) 接手。参看 [P1.1–P1.5 交付记录](evaluation/development/flash/P1.md)和 [Yard 连续构建方案](evaluation/development/flash/construction/trial/PLAN.md)。原 P1.5 试点在第 38 位冻结，已有[独立重判](cloud/codex/Cloud-05.md)和[断网压力测试](cloud/codex/Cloud-07.md)。P1.7 从[已安装客户端与成品验证](cloud/codex/Cloud-08.md)推进到[真实工单验收与综合评估](cloud/codex/Cloud-11.md)。[P2 正式验证建议](cloud/codex/P2-readiness.md)列出独立盲测和跨主机恢复尚需的条件。
 
 本分支在之前的公开快照上按阶段发布 P1 的实现和可离线复算的评测材料。原始本地开发历史与私有工作日志不随分支发布。可在安装依赖后执行 `make verify`，用 `.venv/bin/python -SB -m evaluation.development.flash.multifile.tally` 复算[多文件试验](evaluation/development/flash/multifile/results/README.md)。报告中的历史提交号用于标识原始版本。需要从这些提交提取旧源码的对照实验需另备相应的 Git 历史。
 
@@ -8,7 +8,7 @@
 
 例如，导入服务可能已经写入数据，但客户端没有收到响应。团队决定重试时必须沿用原批次号。下一位开发者可以在改代码前读回这条规则、适用条件和例外。即使有人刚提出按订单号去重，旧规则也会持续生效，直到新提案通过明确审查。
 
-**本地历史导入**　[可选的批量核验与摘要复用](docs/history-index.md)面向经常切换版本或重新启动的项目。原有 `cairn dsh-index` 可作为对照。
+**本地历史导入**　[可选的批量核验与摘要复用](docs/history-index.md)面向经常切换版本或重新启动的项目。原有 `cairn dsh-index` 可作为对照。中文问题检索英文源码时可以[显式启用技术词表](docs/history-terms.md)。
 
 **工作区 Wiki**　用 `change_capture.wiki_changes` 把流程解释和来源随记录一起保存。下个会话可通过 `wiki_get` 或 `cairn wiki get PAGE_ID` 读取整页或指定章节。待审稿不会替换有效正文。规则仍查 `context_get` 和 `memory_get`。完成索引同步后，可按范围检索已发布章节和原始记录。见[写入和读取示例](docs/interface.md#维护和读取-wiki-正文)。
 
