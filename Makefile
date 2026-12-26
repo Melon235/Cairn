@@ -127,7 +127,7 @@ verify-dsh-offline:
 FLASH = evaluation/development/flash
 .PHONY: verify-dsh-public test-dsh-records verify-dsh-history
 verify-dsh-public:
-	$(MAKE) -j1 BIN="$(BIN)" verify test-dsh test-dsh-records
+	$(MAKE) -j1 BIN="$(BIN)" verify test-dsh test-dsh-records test-dsh-yard-transport
 test-dsh-records:
 	$(PYTHON) -IB $(FLASH)/replay.py
 	$(PYTHON) -IB $(FLASH)/audit.py >/dev/null
@@ -137,6 +137,23 @@ test-dsh-records:
 	$(PYTHON) -ESB -m evaluation.development.flash.multifile.tally >/dev/null
 verify-dsh-history:
 	$(PYTHON) -IB $(FLASH)/replay.py --history
+
+.PHONY: verify-dsh-yard test-dsh-yard-transport test-dsh-yard test-dsh-yard-host
+verify-dsh-yard:
+	bash $(FLASH)/check.sh "$(BIN)" yard
+test-dsh-yard-transport:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC -u CAIRN_REQUEST_SPEC -u YARD_SPEC \
+		node --test --test-reporter=dot $(FLASH)/construction/trial/meter.test.mjs
+test-dsh-yard:
+	env -u DEEPSEEK_API_KEY -u CAIRN_DSN -u CAIRN_CONFIG $(TEST) tests/integration/dsh_yard_case.py
+test-dsh-yard-host:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC -u CAIRN_REQUEST_SPEC -u YARD_SPEC \
+		$(TEST) -s tests/integration/dsh_yard_host_case.py
+
+.PHONY: test-dsh-turn-length
+test-dsh-turn-length:
+	env -u DEEPSEEK_API_KEY -u CAIRN_SYNTHETIC_SPEC -u CAIRN_REQUEST_SPEC -u YARD_SPEC \
+		$(TEST) tests/integration/dsh_turn_length_case.py
 
 .PHONY: test-dsh-reader test-dsh-reader-atlas
 test-dsh-reader:

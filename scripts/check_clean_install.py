@@ -111,6 +111,7 @@ def inspect_release(artifacts, clean):
             "evaluation/development/flash/pilot/fixtures.py",
             "evaluation/development/flash/pilot/recount.py",
             "evaluation/development/flash/pilot/report.py",
+            "evaluation/development/flash/pilot/run.py",
             "evaluation/development/flash/pilot/tasks.py",
             "evaluation/development/flash/pilot/results/README.md",
             "evaluation/development/flash/pilot/results/run.json",
@@ -189,8 +190,23 @@ def inspect_release(artifacts, clean):
         flows = f"{flash}/multifile"
         protocol = json.loads((ROOT / flows / "protocol.json").read_bytes())
         needed.update(protocol["sources"])
+        yard = f"{flash}/construction/trial"
+        frozen = json.loads((ROOT / yard / "protocol.json").read_bytes())
+        # Load the installed wheel, never a second copy of the Python package.
+        needed.update(path for path in frozen["sources"] if not path.startswith("src/"))
         needed.update(
-            f"{flash}/latency/{name}" for name in ("README.md", "runs.jsonl", "report.py")
+            f"{yard}/{name}"
+            for name in (
+                "protocol.json",
+                "recount.py",
+                "diagnostics.py",
+                "meter.test.mjs",
+            )
+        )
+        needed.update({f"{flash}/P1.md", f"{flash}/construction/README.md"})
+        needed.update(
+            f"{flash}/latency/{name}"
+            for name in ("README.md", "runs.jsonl", "report.py", "p1-first-step.json")
         )
         needed.update(
             f"{flows}/{name}"
@@ -351,6 +367,19 @@ def check(base):
     assert counts["upper_nusd"] <= 10_000_000_000
     assert multifile["protocol_review"]["same_version_triplets"] == 35
     print("Recounted 18 timing pairs and 36 multi-file Flash triplets offline", flush=True)
+    run(
+        python,
+        "-EB",
+        "-c",
+        "from evaluation.development.flash.construction.trial import recount as r\n"
+        "import json\n"
+        "protocol = json.loads(r.PROTOCOL.read_bytes())\n"
+        "assert protocol['plan'] == list(r.SCHEDULE) and len(r.SCHEDULE) == 72\n"
+        "assert protocol['baseline']['tree'] == r.tree_hash(r.baseline())\n"
+        "assert protocol['tickets'] == {f'{p}-{s}': r.definition(p, s) "
+        "for p in r.FEATURES for s in range(1,5)}",
+    )
+    print("Reproduced the Yard base and all 24 milestone definitions offline", flush=True)
     # Optional Node client. Resolve all modules in the copied profile with the
     # wheel's entrypoint, without loading any dsh credentials or model provider.
     if (

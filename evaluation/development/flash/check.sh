@@ -23,6 +23,7 @@ if [[ ! -x "$python_bin" ]]; then
 fi
 case "${2:-full}" in
     full) make -j1 BIN="$bin" verify-dsh-public ;;
+    yard) make -j1 BIN="$bin" test-dsh-yard-transport test-dsh-yard ;;
     interface) ;; # Run the original two probes with their shared deadline.
     *) echo "Unknown offline suite" >&2; exit 2 ;;
 esac
@@ -61,6 +62,10 @@ for ((attempt=1; attempt<=60; attempt++)); do
         if [[ "${2:-full}" == interface ]]; then
             "$python_bin" -B -m pytest -qs \
                 tests/integration/dsh_release_case.py::test_packaged_interface_example_with_two_real_groups
+            exit 0
+        fi
+        if [[ "${2:-full}" == yard ]]; then
+            make -j1 BIN="$bin" test-dsh-yard-host test-dsh-turn-length
             exit 0
         fi
         "$python_bin" -B -m pytest -q tests/integration/test_mcp.py
