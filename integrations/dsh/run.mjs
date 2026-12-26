@@ -94,10 +94,6 @@ export function launch(opts, task) {
     if (managed) {
       patch.find(row => row.id === "credentials").config = { path: credentials, watch: false };
     }
-    if (!opts.preset) {
-      for (const id of ["llm-retry", "tool-web", "tool-subagent", "tool-subagent-control",
-        "tool-subagent-fork", "tool-workflow"]) patch.push({ id, disabled: true });
-    }
     writeFileSync(path, JSON.stringify(patch));
     const env = { ...process.env, DSH_HOME: home };
     if (opts["reader-socket"]) {
@@ -114,7 +110,7 @@ export function launch(opts, task) {
     if (child.error) throw child.error;
     if (child.status !== 0) return child.status ?? 1;
     if (opts.check) {
-      if (opts.preset === "flash") verifyDump(binary,child.stdout);
+      verifyDump(binary,child.stdout);
       if (!["cairn-recall", "cairn-dsh", "deepseek-flash"].every(k => child.stdout.includes(k))) {
         throw new Error("Expected profile entries not found");
       }

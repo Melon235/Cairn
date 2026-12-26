@@ -31,8 +31,9 @@ def test_scripted_latency(trial, case, variant, versions, tmp_path, repo, servic
     exercise(case, "BOUND", repo, service, tmp_path, runtime=versions[variant], clock=clock)
     assert clock["requests"] == {"definition": 2, "check": 3, "repair": 4}[case]
     if variant == "after":
+        clock["delivery_recheck"] = True
         ops = [op for op, _ in clock["ipc"]]
-        assert ops.count("plan") == clock["requests"]
+        assert ops.count("plan") == clock["requests"] + 1
         assert ops.count("probe") == int(case != "definition")
-        assert ops[-2:] == ["seal", "confirm"]
+        assert ops[-3:] == ["seal", "plan", "confirm"]
     print("LATENCY " + json.dumps(clock), flush=True)

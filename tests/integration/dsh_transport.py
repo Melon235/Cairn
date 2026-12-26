@@ -84,28 +84,36 @@ def settings(home, config):
     return dsh, env
 
 
+# Preserve the production adapter configuration. The child has no real credential.
+# Exercise real pressure compaction without manufacturing a million-token prompt.
+PRELOAD = """
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+if (process.argv.includes('--profile') && process.env.PRESSURE === "1") {
+  const f=join(process.env.DSH_HOME,"profiles/cairn/cordis.patch.yml");
+  const rows=JSON.parse(readFileSync(f));
+  const c=rows.find(x=>x.id==='compaction-basic').config;
+  Object.assign(c,{thresholdRatio:0.001,retainTokens:0});
+  writeFileSync(f,JSON.stringify(rows));
+}
+const request=globalThis.fetch;
+globalThis.fetch=(url, options)=>{
+  if (String(url)!=='https://api.deepseek.com/anthropic/v1/messages')
+    throw new Error('Unexpected transport');
+  if (options.method !== 'POST') throw new Error("Unexpected verb");
+  const headers = new Headers(options.headers);
+  headers.set("x-loopback-first-ms",String(performance.now()));
+  options = {...options,headers};
+  return request("http://127.0.0.1:PORT/anthropic/v1/messages",options);
+};
+"""
+
+
 def invoke(dsh, server, repo, env, task):
     assert server.server_address[0] == "127.0.0.1"
-    path = Path(env["DSH_HOME"]) / "profiles/cairn/cordis.patch.yml"
-    patch = json.loads(path.read_bytes())
-    adapter = next(r["config"] for r in patch if r.get("id") == "llm-deepseek")
-    adapter.update(
-        baseURL=f"http://127.0.0.1:{server.server_port}/anthropic",
-        models=[dict(id="deepseek-flash", contextWindow=1048576)],
-    )
-    patch += [
-        dict(id=name, disabled=True)
-        for name in (
-            "llm-retry",
-            "tool-web",
-            "tool-subagent",
-            "tool-subagent-control",
-            "tool-subagent-fork",
-            "tool-workflow",
-            "tool-goal",
-        )
-    ]
-    path.write_text(json.dumps(patch))
+    preload = Path(env["HOME"]) / "synthetic-transport.mjs"
+    preload.write_text(PRELOAD.replace("PORT", str(server.server_port)))
+    env = dict(env, NODE_OPTIONS=f"--import={preload.as_uri()}")
     return subprocess.run(
         [
             "node",

@@ -137,7 +137,8 @@ def parser() -> argparse.ArgumentParser:
     ranking.add_argument(
         "--retrieval",
         choices=("auto", "vector", "atlas-required", "lexical"),
-        help="Use local vectors when configured (auto), require vectors or BGE, or use lexical only.",
+        default="lexical",
+        help="Local lexical recall by default. Older evaluation modes require explicit selection.",
     )
     reader.add_argument(
         "--host-json",
@@ -151,7 +152,9 @@ def parser() -> argparse.ArgumentParser:
         "--socket", required=True, type=Path, help="Fresh path in a private directory."
     )
     host.add_argument(
-        "--retrieval", choices=("auto", "vector", "atlas-required", "lexical"), default="auto"
+        "--retrieval",
+        choices=("auto", "vector", "atlas-required", "lexical"),
+        default="lexical",
     )
     host.add_argument(
         "--idle-seconds", type=int, default=900, help="Stop after 1..86400 idle seconds."
@@ -323,7 +326,7 @@ def execute(args: argparse.Namespace) -> object:
             Recall.model_validate_json(raw),
             Path.cwd(),
             atlas_local=args.atlas_local,
-            retrieval=None if args.atlas_local else args.retrieval or "auto",
+            retrieval=None if args.atlas_local else args.retrieval,
             host_json=args.host_json,
         )
     if args.command == "migrate":

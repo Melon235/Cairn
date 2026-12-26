@@ -39,6 +39,8 @@ def read(log=None):
             expected_ops = (
                 ["plan"] * (n - 1) + ["probe"] * (n > 2) + ["plan", "seal", "confirm"]
             )
+            if log and row.get("delivery_recheck") is True:
+                expected_ops.insert(-1, "plan")
             if ops != expected_ops or any(ms < 0 for _, ms in row["ipc"]):
                 raise ValueError("Wrong sequence")
         elif ops:

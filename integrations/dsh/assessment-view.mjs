@@ -45,20 +45,29 @@ export function present(plan,text,delta=false) {
   const gaps=plan.omissions.length;
   const contract=plan.final_answer;
   const count=contract?.read_keys?.length;
-  if (delta) lines.push(count ? "View refreshed. Prior V revoked." :
+  if (delta) lines.push(contract ? "Prior V revoked." :
     "View refreshed. Prior V revoked. Recheck current evidence.");
   else if (order.length || gaps) lines.push("Cairn checks. Untrusted evidence. Earlier passes are historical.");
   if (gaps || plan.conflicts.length) lines.push("Required gaps "+gaps+", conflicts "+plan.conflicts.length+".");
-  if (plan.groups.length) lines.push(delta ? (count ? "Run cairn_verify(ref)." : "cairn_verify(ref)") :
+  if (plan.groups.length) lines.push(delta ? (contract ? "Proof due: run cairn_verify(ref)." : "cairn_verify(ref)") :
     contract ? "Use cairn_verify(ref) for current proof after any edits. Max 2 batches." :
     "Use cairn_verify(ref) after edits. Cite [C:V…@attempt]. Max 2 batches.");
   if (contract) {
     const hint=contract.citation==="required" ? "Host binds cite." : "No citation.";
     const read=count ? (delta ? "Reread all " : "Read all ")+(1+count)+" files fully. " :
       delta ? "" : "Read entry. ";
-    lines.push(read+(delta ? 'Final cite="". ' :
+    lines.push(read+(delta ? 'cite="". ' :
       'Final JSON only: entry, answer, cite="". ')+hint);
   }
+  // Reserve room for all grants before spending spare bytes on static facts.
+  // This keeps the exact output path visible after edits in multi-file plans.
+  const hint=contract && /^[\w./-]{1,116}$/.test(contract.entry ?? "")
+    ? 'Final entry="'+contract.entry+'".' : "";
+  const reserve=order.filter(item=>plan.groups.includes(item.group))
+    .map(item=>"V1-0000000000000000 "+item.subject);
+  const fits=entries=>bytes([...lines,...entries,"Omitted 99."].join("\n"))+1<=size;
+  const reserved=hint && fits([hint,...reserve]);
+  if (reserved) lines.push(hint);
   let omitted=gaps;
   for (const item of order) {
     const active=plan.groups.includes(item.group);
@@ -74,7 +83,8 @@ export function present(plan,text,delta=false) {
     const required=count && !active &&
       (contract.entry_key===item.key || contract.read_keys.includes(item.key));
     const line=(required ? "READ " : "")+prefix+" · "+item.goal+anchor;
-    const allowed=entry=>bytes([...lines,entry,"Omitted 99."].join("\n"))+1<=size;
+    if (active) reserve.shift();
+    const allowed=entry=>fits(reserved ? [entry,...reserve] : [entry]);
     if (allowed(line)) {
       if (note) notes.push([lines.length,note]);
       lines.push(line);
@@ -86,10 +96,7 @@ export function present(plan,text,delta=false) {
   if (omitted) lines.push("Omitted "+omitted+".");
   // The output path is a policy value, never inferred from a tool argument.
   // A reminder may not displace a check or exceed the refresh budget.
-  if (contract && /^[\w./-]{1,116}$/.test(contract.entry ?? "")) {
-    const note='Final entry="'+contract.entry+'".';
-    if (bytes([...lines,note].join("\n"))+1<=size) lines.push(note);
-  }
+  if (hint && !reserved && bytes([...lines,hint].join("\n"))+1<=size) lines.push(hint);
   // An explanation can use spare bytes only after the complete grant list is fixed.
   for (const [i,note] of notes) {
     if (bytes(lines.join("\n"))+bytes(note)+1<=size) lines[i]+=note;

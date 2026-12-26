@@ -2,7 +2,7 @@
 
 ## Flash 专用入口
 
-新项目使用 `--preset flash`。先设置 `CAIRN_ROOT` 为本仓库的绝对路径，`DSH_BIN` 为受信 dsh 的绝对路径。临时启动器和独立安装目录共用一份配置，唯一提供方为 `deepseek-official`，唯一模型为 `deepseek-flash`。主会话与压缩均受检查。检索固定为本地词法与符号定位，禁用独立模型服务、重试、Web、子代理、工作流和标题模型。旧目录是安装时的副本，需要安装到新名称才会生效。
+安装器和启动器默认且仅支持 `--preset flash`，省略该参数时行为相同。先设置 `CAIRN_ROOT` 为本仓库的绝对路径，`DSH_BIN` 为受信 dsh 的绝对路径。临时启动器和独立安装目录共用一份配置，唯一提供方为 `deepseek-official`，唯一模型为 `deepseek-flash`。主会话与压缩均受检查。检索固定为本地词法与符号定位，禁用独立模型服务、重试、Web、子代理、工作流和标题模型。旧目录是安装时的副本，需要安装到新名称才会生效。
 
 ```sh
 node "$CAIRN_ROOT/integrations/dsh/run.mjs" --preset flash --check --env-only
@@ -112,7 +112,7 @@ umask 077
 
 ## 读取策略
 
-Flash 入口仅支持 `lexical`。此节中 auto、向量、混合和重排的设置仅适用于早期兼容配置。
+当前插件、临时启动器、读取预检和套接字客户端固定为 `lexical`。历史评测中的其他排序仍可离线解析。原有安装目录不会自动替换，请使用新名称安装并检查主会话和压缩的模型选择。不要把旧版配置文件直接复制到新目录。
 
 `dsh-recall` 从标准输入接收 `Recall` JSON。首要字段为 `task`。`scope` 接受 `modules`、`concepts` 和项目相对的 `paths` 字符串数组。原规则匹配语义保持不变。未知的适用范围、需要复核的硬规则来源、冲突或强制项超预算会阻止注入。用户未指定范围时，历史通道只额外纳入有受信来源的实现、故障经验及严格匹配的已发布章节。硬规则仍按原业务范围判定。
 
@@ -137,13 +137,9 @@ printf '%s\n' '{"task":"Check refund limits and idempotence","scope":{"paths":["
 | 启动器与安装器参数 | 行为 |
 |---|---|
 | `--scope JSON` | 固定项目范围。路径按项目根解释 |
-| `--retrieval auto` | 默认。配置完整时查 AtlasRAG 向量分支，用本地词法结果融合。未配置、配置不全、索引不可用或落后会报告原因，允许保留词法结果 |
-| `--retrieval vector` | 严格词法加向量。要求索引版本一致、真实向量命中、无降级、无稀疏与重排分数。失败时在首次模型请求前停止 |
-| `--retrieval atlas-required` | 显式开启完整混合检索。必须索引版本一致、无降级、真实向量命中且有 BGE 分数，否则首个模型请求前停止 |
-| `--retrieval lexical` | 明确关闭向量与重排，只用受信范围内的本地词法排序 |
-| `--atlas-local` | 兼容旧选项，尝试本地 Atlas 并允许有标记的降级。与 `--retrieval` 互斥 |
-| `--details` / `--no-details` | 新 profile 默认提供 `cairn_read`。可显式关闭以节省工具描述 |
-| `--memory-bytes N` | 模型可见召回 JSON 的 UTF-8 字节预算，默认 3,800，可选 512 至 8,192。固定使用提示另计 |
+| `--retrieval lexical` | 本地词法与符号定位。旧的 `auto`、`vector`、`atlas-required` 和 `--atlas-local` 会在安装前拒绝 |
+| `--details` | 固定提供 `cairn_read`。不接受 `--no-details` |
+| `--memory-bytes N` | 可申请 512 至 8,192 B。实际默认和上限为 off、shadow 3,672 B，assist 3,160 B |
 | `--entry-limit N` | 可选。`entryLimit` 对应 CLI 请求 `entry_limit`，限制 E 条目为 0 至 8 个。定位、关联所需来源及补回都占名额，超限的章节和关联整体跳过。关闭 `more` 备用标题，保留必选规则、最低回归与已选详情补读，不补空位。宿主回显上限 |
 | `--tool-bytes N` | 单个合格工具显示的目标上限，默认 8,192，可选 2,048 至 65,536 |
 | `--step-bytes N` | 同一步并行只读显示的共享目标，默认 16,384，可选 2,048 至 262,144。0 关闭 |
@@ -153,32 +149,28 @@ printf '%s\n' '{"task":"Check refund limits and idempotence","scope":{"paths":["
 | `--source-root src --tests-root tests` | 配合追踪，显式指定互不包含的生产和测试目录，核对测试命令前后的 Python 源码指纹。测试目录默认 `tests` |
 | `--check-labels` | 仅在宿主已提供 `check <点分标签>` 包装器时开启。提供可推导的 `check_label`，启用该命令的追踪。不安装或替换项目运行器 |
 
-升级时请同步更新 Cairn 和独立插件副本。原来选择 `auto` 的配置升级后将使用词法加向量。需要完整混合的宿主可显式指定 `atlas-required`，兼容选项 `--atlas-local` 允许 BGE 不可用时带标记返回 RRF。已同步的同版本索引可在三种模式间共用。切换常驻模式要重启对应读取器，客户端与读取器的策略必须一致。
-
-使用本地向量或混合检索前按[本地检索配置](../../docs/operations.md)指定 `CAIRN_ATLAS_ROOT`、`CAIRN_ATLAS_PYTHON`、`CAIRN_ATLAS_DSN`、`CAIRN_MILVUS_URI`、`CAIRN_MILVUS_COLLECTION`，准备已缓存的 Qwen/Qwen3-Embedding-0.6B。完整混合另需 BAAI/bge-reranker-v2-m3。由宿主显式执行 `cairn index sync`，再用 `cairn dsh-recall --retrieval vector` 或 `--retrieval atlas-required` 读回。读取子进程只接收所需环境，排除模型密钥和 `CAIRN_RERANK_ENV`。这只约束记忆读取。启动真实 dsh 编码会话仍可能向模型发送代码和材料并产生费用。
+检索进程不会继承 DeepSeek、Atlas 或 GPU 模型配置。即使读取器返回有向量或重排计数的结果，插件也会停止交付。
 
 在项目根运行以下本地预检。`--recall-check` 走 profile 的真实读取器，不启动 dsh、不读取编码凭据、不请求生成。`--check` 仍只验证配置。请在新建的 profile 上验证，旧安装目录中的插件文件不会自行升级。
 
 ```sh
-printf '%s\n' 'Check refund settlement' | node "$DSH_PLUGIN/run.mjs" --recall-check --retrieval vector --entry-limit 6 -
-printf '%s\n' 'Check refund settlement' | node "$DSH_PLUGIN/run.mjs" --recall-check --retrieval atlas-required -
+printf '%s\n' 'Check refund settlement' | node "$DSH_PLUGIN/run.mjs" --recall-check --retrieval lexical --entry-limit 2 -
 ```
 
-运行时桥接必须同时支持 `dsh-recall --host-json --retrieval` 所选模式、版本固定的 `dsh-read` 及被绑定项目的 Atlas 配置。只返回旧版首包的转发器会被拒绝。`retrieval` 里的 `dense_hits` 和 `bm25_hits` 是双路候选数，`parents` 是已核验父块数，`scored` 是附有实际重排分数的父块数，`admitted` 是进入首包的 Atlas 来源数。`parent_channels` 按父块名次列出其最高排名子块是否带有向量、BM25 及重排分数。`report.mjs` 用 `atlasRank` 将其对应到具体条目的 `atlasChannels`。同一父块其他子块可能走不同分支。分支有命中不保证选入，选入不证明实际使用。词法无匹配时 BM25 允许返回零。`index sync` 建库等待按新增和复用的篇数估算，最短 900 秒，最长 12 小时。读取仍限制为 180 秒。不会自动调用远程 LLM。
+读取器必须支持 `dsh-recall --host-json --retrieval lexical` 和绑定版本的 `dsh-read`。旧版无宿主信息的转发结果、非零向量或重排计数、模型常驻标志和外部模型耗时都会被拒绝。统计中的 `bm25_hits` 仅记录外部检索通道，词法模式下为零。
 
-- 可选的 `retrieval.parent_flow` 与 `parent_channels` 按名次一一对应，保留在宿主和私有追踪，不进入模型上下文。`lexical` 记录父块对应文件或章节在本地融合前是否有词法或语法匹配。`signal` 区分 `POSITIVE`、`NONPOSITIVE` 和 `UNSCORED`。`state` 为 `VISIBLE`、`LOCATOR`、`SHARED` 表示实际送达，其余情况分为无有效身份、查询保护、缺少正分、语义名额不足、排名窗口外、首包未装入、重复和无有效定位。`SHARED` 依据真实历史关联，不能把低分父块记成正分命中。旧版第 2 版封装可以缺省整个字段。
-- `ranking` 标明 `LOCAL_BM25`、`ATLAS_DENSE+LOCAL_BM25`、`ATLAS_BGE+LOCAL_BM25` 或 `ATLAS_RRF+LOCAL_BM25`。向量模式直接使用受限范围内的 DenseRetriever，复核子块、按来源选父块，用父块排名增强词法候选。可经独立验证的共同变更补充定位。缺少词法证据时，单靠向量邻近不会注入无依据的正文。此模式不查询 Atlas BM25、不做 RRF、不加载 BGE。`bm25_hits` 只计算 Atlas 稀疏分支，本地词法仍运行。完整混合先用向量与 BM25、RRF 和本地 BGE 检索，再融合局部排名。完全无词面匹配时，原始记录和 Wiki 通道各最多补一个 BGE 分数大于 0.5 的候选。该阈值在当前 sigmoid 输出下对应正 logit，未经任务校准，不能解释为可信概率。RRF 不独自补无词面命中项。规则、来源闭包和一跳关联单独处理。`indexed` 对照实际索引版本，`degraded` 显示降级原因。索引不可用时仍可返回本地命中。关闭 Atlas 时不会自动构建索引。
+- 当前 `ranking` 必须为 `LOCAL_BM25`。其余历史格式只用于复算此前的检索实验。
 - `task_bytes` 和 `query_bytes` 记录完整任务及实际检索问题的 UTF-8 大小，追踪不保存问题正文。`partial` 表示本次候选、关联或入口有省略。`false` 只描述有界候选集。`details=true` 时，如预算允许，`more` 另列至多三个省略项。`cairn_read` 可用 `{"ref":"E1"}`、`{"ref":"W1"}` 或 `{"ref":"D1","offset":0}` 分段补读。后续使用 `next` 返回的字符偏移量，直至其值为 `null`。每段 JSON 最多 2,048 字节。工作区、版本、快照或有效来源改变后拒绝补读。静态 CLI `dsh-read` 使用 `DetailRequest`，不接受任意文件读请求。
 - 只在此前相同或更大读窗仍在上下文时缩短重复 `read`，再读一次可取回该窗口。`grep`、`glob` 及允许的简单只读 shell 命令也必须参数和完整结果相同才缩短显示。每次都实际执行工具。长文件给出行号及后续偏移量。长搜索或 shell 输出保留首尾、失败摘要和会话内完整显示的读取位置。原生工具值和退出状态不变。若完整显示无法保存则保留原文，追踪标为 `unavailable`。已被宿主截断的结果无法补造。权限拒绝、工具错误、混合媒体及修改工具不受该显示上限约束。
 
 ### 在同一个工作区复用读取进程
 
-Linux 宿主可从已绑定的项目根运行 `cairn dsh-reader`。仍兼容单次命令。启用复用需要显式指定私有套接字，路径位于项目之外，目录归当前用户独占，长度不超过 107 字节。以下示例只做读取预检，需先按上节配置并同步本地索引。使用仅词法模式时，两端都指定 `lexical` 并去掉 `--keep-models`。
+Linux 宿主可从已绑定的项目根运行 `cairn dsh-reader`。单次命令 `cairn dsh-recall` 和常驻读取器都默认使用本机词法检索，已有 Atlas 配置也不会自动选择其他模型。独立 CLI 的旧检索参数仅供显式复现历史实验，Flash 插件拒绝这些参数。启用复用需要显式指定私有套接字，路径位于项目之外，目录归当前用户独占，长度不超过 107 字节。以下示例只做本地词法读取预检。套接字仅供 off 使用。
 
 ```sh
 D=$(mktemp -d /tmp/cairn-reader.XXXXXXXX)
 SOCK="$D/read"
-"$CAIRN" dsh-reader --socket "$SOCK" --retrieval atlas-required --keep-models &
+"$CAIRN" dsh-reader --socket "$SOCK" --retrieval lexical &
 reader_pid=$!
 trap 'kill "$reader_pid" 2>/dev/null || true; wait "$reader_pid" || true; rmdir "$D"' EXIT
 for i in $(seq 1 100); do
@@ -187,15 +179,13 @@ for i in $(seq 1 100); do
 done
 for question in 'Trace refunds through the ledger' 'Locate payment limits'; do
   printf '%s\n' "$question" | node "$DSH_PLUGIN/run.mjs" --cairn "$CAIRN" \
-    --reader-socket "$SOCK" --recall-check --retrieval atlas-required -
+    --reader-socket "$SOCK" --recall-check --retrieval lexical -
 done
 ```
 
 - `run.mjs` 和 `install.mjs` 都支持 `--reader-socket`。安装器只保存路径。进程退出后该路径不可用，指定套接字失败会停止该次读取，不会重放或切换成单次命令。`run.mjs` 在套接字模式下从 dsh 子进程移除 `CAIRN_*`。持久 profile 应从不含数据库凭据的环境启动，凭据留在读取进程。运行真实编码任务仍需另行确认出站与费用。
 - 读取器默认空闲 900 秒后退出，`--idle-seconds` 支持 1 到 86,400。它只接收同一用户、本项目根、同一检索策略的读取。每次重新核对配置、代码、记忆与作用域。对已核验的导入历史可保留分词与符号表，最多 4,096 个文件，按词条和字符数估算的上限为 32 MiB。索引视图、可见记录版本、记忆版本或代码指纹改变后重新分词。详情权限只保存最近 16 个成功首包的随机轮次标记和地址摘要，详情必须匹配已发送的条目及快照。进程重启会使未完成的补读失效。它不维护历史答案缓存。
-- 每次请求使用新连接。Atlas 解释器由读取器独占，空闲 60 秒回收，最多处理 16 次请求，失败后不重放。`--keep-models` 可选，按照固定 AtlasRAG 版本把当前模式加载的权重停放在主机 RAM，下次再转回 GPU，避免闲置权重长期占用显存。该选项需要额外主机内存。未指定权重选项时仅复用解释器。
-- 专用单卡且显存足够同时容纳两个模型时，可用 `--gpu-idle-seconds 30` 代替 `--keep-models`。两者互斥，限本地 Atlas 读取，禁用外部重排网关。显存复用默认关闭（0），显式指定 1 到 60 秒，在这段空闲期内保留数据库的 GPU 租约。共享同一 Atlas 库的其他构建和查询可能暂不可用。请在索引同步完成后单独启动，空闲到期、切换配置、进程退出或达到 16 次上限后回收。读取器本身的空闲期限由 `--idle-seconds` 控制。仅权重跨查询保留，每次检索仍重新验证绑定、版本、规则和工作区内容。`retrieval.reader.gpu_idle_seconds` 记录申请值，实际成功时 `retrieval.timings.gpu_resident` 为 true，第二次起再检查各模型的复用标志。
-- `retrieval.reader.ordinal` 计算本进程进入检索的次数，包含开始后失败的尝试。`wall_ms` 是服务端耗时，`history_reused` 是实际复用分词结果的历史文件数。`retrieval.timings` 单列 `reused_worker`、`embedding_reused` 和 `reranker_reused`。`embedding_load_ms` 与 `reranker_load_ms` 包含加载或移回设备的时间。`ranking_ms` 已包括重排器加载，`worker_ms` 和 `total_ms` 也是包容时间，不能逐项相加。计量只留在宿主。核对复用要看后续请求的实际记录。
+- `retrieval.reader.ordinal` 计算本进程进入检索的次数，包含开始后失败的尝试。`wall_ms` 是服务端耗时，`history_reused` 是实际复用分词结果的历史文件数。
 
 ### 控制跨请求的重复携带
 
@@ -225,7 +215,7 @@ done
 
 ```sh
 mkdir -m 700 "$PRIVATE/trace"
-node "$DSH_PLUGIN/run.mjs" --check --env-only --details --atlas-local \
+node "$DSH_PLUGIN/run.mjs" --check --env-only --details --retrieval lexical \
   --minimum "$PRIVATE/minimum.json" --trace-dir "$PRIVATE/trace"
 ```
 
@@ -279,18 +269,15 @@ make test-dsh
 make test-dsh-host
 ```
 
-`make test-dsh-reader` 和 `make test-dsh-reader-atlas` 用两个独立 dsh 进程访问同一读取端，对照实际发送的首包和版本固定的补读，再修改合成工作树，确认旧地址失效。后者分别运行严格向量和完整混合模式，核对解释器和实际加载模型的复用状态。检索比较的抽样与判分见[独立评测协议](../../evaluation/development/dsh_retrieval/protocol.md)。
+`make test-dsh-reader` 用两个独立 dsh 进程访问同一词法读取端。旧版 Atlas 联动目标仅适用于历史代码，当前安装器会拒绝这些配置。
 
 `make test-dsh-carry` 从本机 Git 读取 `02cddac` 的产品文件，与本轮显式词法配置按固定 `read` 和只读 shell 动作比较。`make test-dsh-carry-atlas` 改由新版使用严格混合检索，同时核对索引、双路命中、BGE 打分和最终选入。真实 dsh 使用本机模拟传输。核对服务端收到的文本字节、完整请求体、相同行覆盖、故障和复测、原文哈希以及额外补读。此目标需要本地拥有该提交对象。
 
-`make test-dsh-host` 还会检查严格配置在未配置 Atlas 或桥接器忽略检索策略时不产生模型请求。
-
-`make test-dsh-atlas` 另需配置上述专用本机 AtlasRAG、GPU 和 Milvus。该目标实际构建索引，并核对 dsh 请求中的索引版本、排序模式、规则、故障经验、实现、章节和一跳关联。另验证写回使旧索引失效、过期时阻断请求、新增一节后仅构建一份文档并复用其余六份，以及默认配置的读回。随后用只有已缓存 Qwen 编码器的临时 `HF_HOME` 检查自动配置与严格向量正常工作、`--atlas-local` 报告 RRF 降级、严格混合配置发出零个模型请求。原缓存不变。`make test-dsh-semantic` 用合成英文经验检查中文提问、无关问题和缺失路径。`test_wiki_evidence.py` 使用确定性检索替身，只验证证据边界。
+`make test-dsh-host` 还会检查旧检索设置或读取器忽略宿主契约时不产生模型请求。
 
 验证归档时，另设 `CAIRN_TEST_RESTORE_DSN`，指向本机 `127.0.0.1` 或 `::1` 上与原库不同名的空数据库。每个目标各需新的空库，目标不会清空或删除数据库。记忆仓恢复到新位置，重新绑定同一个合成代码工作树，核对所有文件、Wiki 正文、记录和回执。
 
 - `make test-dsh-restore` 检查重新投影及离线 `cairn_read`，保留语义索引需重建的状态。
-- `make test-dsh-restore-atlas` 另用本地 AtlasRAG 重建索引后，从实际 dsh 发起联合检索。
 
 宿主用例执行真实 dsh 工具与 Cairn 读写。合成响应只验证工程行为。见[本轮本地检索与上下文复核](../../evaluation/development/dsh_local/README.md)。[此前 Django 实测](../../evaluation/development/dsh_memory/README.md)只对应冻结快照。
 
@@ -404,6 +391,8 @@ assist 召回前预热一个专用的 `dsh-assess --host-json --turn-worker` 子
 | `definition` | `YES` 或 `NO` | 单个肯定式定义问题，完整文件已读，静态覆盖完整。引用为 `pkg/billing.py#L1-L2` 这样的全文件范围 |
 | `checks` | `YES` 或 `NO` | 入口存在，唯一的隔离最低回归有明确的通过或反证，已送达本轮 `cairn_verify` 回执 |
 | `repair` | `FIXED` 或 `BLOCKED` | 同 checks，且报告修复成功需要本轮成功编辑和变化的源码指纹 |
+
+结构化答复会在刷新时提示重新核验，并在不挤掉授权的前提下显示准确入口。首次输出接受的正文前，再用已绑定的策略、代码和计划核对一次。版本变化或读取失败时只返回 `UNCONFIRMED`。输出后的独立终态确认仍然必需。
 
 模型用相对路径完整读取入口，最后给出 `{"entry":"pkg/billing.py","answer":"YES","cite":""}`。只接受一个平坦 JSON 对象，可带一层 JSON 围栏，原文上限 4096 B。引用必填时，宿主只给省略或留空的字段绑定唯一证据，显式错引会拒绝。策略指定 `"citation":"empty"` 时，即使是合法引用也会清空并记录动作。普通工具的文本回执不能代替签名回执。完整入口的编号读取结果限 64 KiB，须与批准的源码摘要相符并送达后续请求。编辑后动态结论还需重新检查。交付检查不增加模型调用。
 

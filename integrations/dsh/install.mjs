@@ -26,7 +26,7 @@ export function profile(executable, options = {}) {
   const mode = policy(retrieval, atlasLocal);
   if (readerSocket !== undefined) validate(readerSocket, mode);
   if (!isAbsolute(executable)) throw new Error("Expected an absolute Cairn executable");
-  if (flash?.verificationPolicy) flash.policyDigest = preparePolicy(executable,flash);
+  if (flash.verificationPolicy) flash.policyDigest = preparePolicy(executable,flash);
   if (memoryBytes !== undefined && (!Number.isInteger(memoryBytes) || memoryBytes < 512 || memoryBytes > 8192)) {
     throw new Error("memoryBytes must be 512..8192");
   }
@@ -41,11 +41,7 @@ export function profile(executable, options = {}) {
   if (roots && !traceDir) throw new Error("Source tracing requires --trace-dir");
   return [
     ...(managed ? [{id:"credentials", disabled:false}] : []),
-    ...(flash ? flashProfile() : [
-      {id:"agent-default-model", config:{provider:"deepseek-official",model:"deepseek-flash"}},
-      {id:"llm-deepseek", config:{baseURL:"https://api.deepseek.com/anthropic",apiKeyEnv:"DEEPSEEK_API_KEY"}},
-      {id:"session-title-llm", disabled:true},
-    ]),
+    ...flashProfile(),
     {insert:[{id:"cairn-recall", name:"cairn-dsh", config:{executable, scope, traceDir, toolBytes, ...budgets({stepBytes, historyBytes}), minimum, retrieval:mode, readerSocket, memoryBytes, entryLimit, details, roots, checkLabels,...flash}}]},
   ];
 }

@@ -3,7 +3,7 @@ import {randomBytes} from "node:crypto";
 import {realpathSync} from "node:fs";
 import {startFile} from "./trace.mjs";
 import {fingerprint, hash, inputRef, present, verifyReceipt, visible} from "./assessment-view.mjs";
-import {bindAnswer,finalStream,receiveRead,rememberRead,verifyCitations} from "./final-answer.mjs";
+import {bindAnswer,finalStream,receiveRead,rejected,rememberRead,verifyCitations} from "./final-answer.mjs";
 
 const nonce=()=>randomBytes(16).toString("hex");
 const readonly=new Set(["cairn_read","cairn_verify","read","glob","grep"]);
@@ -109,11 +109,31 @@ function request(s,options,next,api) {
     if (!active(s,epoch)) reject("VIEW_DRIFT");
     await seal(s,api,s.signal);
     if (s.closed || s.epoch!==epoch || s.signal.aborted) reject("VIEW_DRIFT");
-    const {review,text}=bindAnswer(s,raw);
+    const {review,text}=await reviewAnswer(s,raw,api);
     s.answer=review;
     record(s,"answer",review);
     return text;
   });
+}
+
+// A valid draft can go stale before the first text delta. Never release a
+// structured success based on that draft alone. The independent turn/end
+// confirmation remains necessary for changes after the response is shown.
+export async function reviewAnswer(s,raw,api) {
+  const candidate=bindAnswer(s,raw);
+  if (candidate.review.status!=="ACCEPTED") return candidate;
+  const {epoch,barrier,draft}=s;
+  try {
+    await current(s,api,s.signal);
+    const live=await s.bridge.send(s,"plan",s.input,s.signal);
+    if (!s.signal.aborted && !s.closed && !s.dirty && !s.writes && !s.untrusted &&
+        s.stopping && epoch===s.epoch && barrier===s.barrier && draft===s.draft &&
+        live.pin_id===s.plan.pin_id && live.plan_id===s.plan.plan_id) {
+      return bindAnswer(s,raw);
+    }
+  } catch { /* fail closed, do not disclose a collector error */ }
+  s.untrusted=true;
+  return rejected("UNCONFIRMED");
 }
 
 function citations(s,message) {

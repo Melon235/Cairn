@@ -36,10 +36,9 @@ export function flashProfile() {
 }
 
 export function flashOptions(options) {
-  const {preset, assessment, verificationPolicy, evidenceDir, maxChanges} = options;
+  const {preset="flash", assessment, verificationPolicy, evidenceDir, maxChanges} = options;
   if (maxChanges!==undefined && (assessment!=="assist" || !Number.isSafeInteger(maxChanges) ||
       maxChanges<1 || maxChanges>64)) throw new Error("maxChanges requires assist and an integer from 1 to 64");
-  if (preset === undefined && assessment === undefined && verificationPolicy === undefined && evidenceDir === undefined) return;
   const active = assessment === "shadow" || assessment === "assist";
   if (preset !== "flash" || options.atlasLocal || ![undefined,"lexical"].includes(options.retrieval) ||
       options.details === false || (!active && ![undefined,"off"].includes(assessment)) ||
@@ -107,6 +106,7 @@ export function verifyEntries(rows, allowed) {
   if (plugin?.name !== "cairn-dsh" || plugin.disabled === true ||
       plugin.config?.preset !== "flash" || plugin.config.retrieval !== "lexical" ||
       plugin.config.details !== true) deny();
+  try { flashOptions(plugin.config); } catch { deny(); }
   for (const row of rows) {
     if (row.disabled === true || row === plugin) continue;
     if (row.id === "include" && row.name === "cordis:include") continue;

@@ -415,7 +415,8 @@ def run_host(service, repo, tmp_path, use_atlas, *, details=False, restore_env=N
         assert stats["dense_hits"] and stats["bm25_hits"]
         print("verified retrieval", stats)
     else:
-        assert rows[0]["retrieval"]["reasons"] == ["ATLAS_NOT_CONFIGURED"]
+        assert rows[0]["retrieval"]["reasons"] == []
+        assert rows[0]["retrieval"]["requested"] == "lexical"
     assert memory["rules"][0]["version"] == rule.record_version
     assert memory["evidence"][0]["kind"] == "LESSON"
     assert memory["evidence"][0]["add_regression"] == ["gap1"]
@@ -555,7 +556,7 @@ def test_real_dsh_and_local_atlas_loopback(service, repo, tmp_path, monkeypatch)
 
 
 def strict_stop(repo, config, *, legacy=False, configured=False, missing_bge=False):
-    """Missing, stale, degraded and lexical-only readers must make zero model calls."""
+    """Non-Flash profiles and unwrapped readers must make zero model calls."""
     with (
         tempfile.TemporaryDirectory() as folder,
         HTTPServer(("127.0.0.1", 0), Loopback) as server,
@@ -572,13 +573,13 @@ def strict_stop(repo, config, *, legacy=False, configured=False, missing_bge=Fal
             shim = home / "legacy"
             shim.write_text(
                 f"#!{sys.executable} -IB\nimport subprocess,sys\nfrom pathlib import Path\n"
-                "assert sys.argv[1:]==['dsh-recall','--host-json','--retrieval','atlas-required']\n"
+                "assert sys.argv[1:]==['dsh-recall','--host-json','--retrieval','lexical']\n"
                 f"out=subprocess.check_output([{str(cli)!r},'dsh-recall'],input=sys.stdin.buffer.read())\n"
                 f"Path({str(marker)!r}).touch()\nsys.stdout.buffer.write(out)\n"
             )
             shim.chmod(0o700)
             cli = shim
-        subprocess.run(
+        installed = subprocess.run(
             [
                 "node",
                 PLUGIN / "install.mjs",
@@ -586,14 +587,19 @@ def strict_stop(repo, config, *, legacy=False, configured=False, missing_bge=Fal
                 "--cairn",
                 cli,
                 "--retrieval",
-                "atlas-required",
+                "lexical" if legacy else "atlas-required",
             ],
             cwd=repo,
             env=env,
-            check=True,
+            check=False,
             capture_output=True,
             timeout=15,
         )
+        if not legacy:
+            assert installed.returncode and b"POLICY_UNSUPPORTED" in installed.stderr
+            assert not (home / "runtime/profiles/cairn").exists()
+            return
+        assert installed.returncode == 0
         server.actions, server.details, server.received = [], False, []
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()
@@ -604,22 +610,7 @@ def strict_stop(repo, config, *, legacy=False, configured=False, missing_bge=Fal
             worker.join()
         assert out.returncode and server.received == [] and not getattr(server, "attempts", 0)
         assert b"Cairn recall unavailable" in out.stdout + out.stderr
-        if not legacy:
-            assert b"INDEX_UNAVAILABLE" in out.stdout + out.stderr
-        if legacy:
-            assert marker.is_file()
-        print(
-            "blocked before transport",
-            "legacy"
-            if legacy
-            else "no-bge"
-            if missing_bge
-            else "stale"
-            if configured
-            else "unconfigured",
-            "requests",
-            len(server.received),
-        )
+        assert marker.is_file()
 
 
 def test_real_dsh_strict_gate(service, repo, tmp_path):

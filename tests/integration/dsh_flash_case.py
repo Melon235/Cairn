@@ -16,31 +16,7 @@ from jsonschema import Draft202012Validator
 from cairn.safety import sha
 
 from .dsh_support import workspace
-from .dsh_transport import PLUGIN, respond, settings
-
-# Preserve the production adapter configuration. The child has no real credential.
-# Exercise real pressure compaction without manufacturing a million-token prompt.
-PRELOAD = """
-import {readFileSync,writeFileSync} from 'node:fs';
-import {join} from 'node:path';
-if (process.argv.includes('--profile') && process.env.PRESSURE === "1") {
-  const f=join(process.env.DSH_HOME,"profiles/cairn/cordis.patch.yml");
-  const rows=JSON.parse(readFileSync(f));
-  const c=rows.find(x=>x.id==='compaction-basic').config;
-  Object.assign(c,{thresholdRatio:0.001,retainTokens:0});
-  writeFileSync(f,JSON.stringify(rows));
-}
-const request=globalThis.fetch;
-globalThis.fetch=(url, options)=>{
-  if (String(url)!=='https://api.deepseek.com/anthropic/v1/messages')
-    throw new Error('Unexpected transport');
-  if (options.method !== 'POST') throw new Error("Unexpected verb");
-  const headers = new Headers(options.headers);
-  headers.set("x-loopback-first-ms",String(performance.now()));
-  options = {...options,headers};
-  return request("http://127.0.0.1:PORT/anthropic/v1/messages",options);
-};
-"""
+from .dsh_transport import PLUGIN, PRELOAD, respond, settings
 
 
 @contextmanager
@@ -82,11 +58,24 @@ def local_messages(home, env, choose, *, pressure=False, timings=None, limit=16)
 
 
 def run_flash(
-    home, repo, env, dsh, flags, task, *, temporary=False, patch=None, runtime=None, clock=None
+    home,
+    repo,
+    env,
+    dsh,
+    flags,
+    task,
+    *,
+    temporary=False,
+    patch=None,
+    runtime=None,
+    clock=None,
+    explicit=True,
 ):
     plugin, cli = runtime or (PLUGIN, os.path.join(os.path.dirname(sys.executable), "cairn"))
     base = ["--env-only", "--cairn", cli]
-    base.extend(["--preset", "flash", *flags])
+    if explicit:
+        base.extend(["--preset", "flash"])
+    base.extend(flags)
     if temporary:
         command = ["node", plugin / "run.mjs", "--dsh", dsh, *base, "-"]
     else:
@@ -138,7 +127,16 @@ def test_flash_route(service, repo, tmp_path, temporary, mode):
 
     flags = [] if mode == "off" else assessment_flags(tmp_path, static_policy(), mode)
     with local_messages(tmp_path, env, respond_to, pressure=True) as received:
-        out = run_flash(tmp_path, repo, env, dsh, flags, b"Check refund.", temporary=temporary)
+        out = run_flash(
+            tmp_path,
+            repo,
+            env,
+            dsh,
+            flags,
+            b"Check refund.",
+            temporary=temporary,
+            explicit=mode != "off",
+        )
     assert not out.returncode and out.stdout.strip() == b"DONE", (kinds, out.stderr[-2500:])
     assert kinds == ["normal", "compaction", "normal"]
     if mode != "off":
@@ -175,6 +173,7 @@ def test_flash_route(service, repo, tmp_path, temporary, mode):
         "compression_provider",
         "catalogue",
         "empty_catalogue",
+        "stripped_preset",
         "retry",
         "web",
         "subagent",
@@ -201,6 +200,8 @@ def test_flash_denied_before_transport(service, repo, tmp_path, breakage):
             configs["compaction-basic"]["summarizationProvider"] = "other"
         elif breakage == "catalogue":
             configs["llm-deepseek"]["models"].append({"id": "other", "contextWindow": 4096})
+        elif breakage == "stripped_preset":
+            del rows[-1]["insert"][0]["config"]["preset"]
         elif breakage == "empty_catalogue":
             configs["llm-deepseek"]["models"] = []
         elif breakage in {"retry", "web", "subagent"}:
@@ -219,6 +220,9 @@ def test_flash_denied_before_transport(service, repo, tmp_path, breakage):
     with local_messages(tmp_path, env, lambda _: ([], "UNEXPECTED")) as received:
         result = run_flash(tmp_path, repo, env, dsh, [], b"Check refund.", patch=change)
     assert not received and result.returncode
+    if breakage == "stripped_preset":
+        assert b"FLASH_ACTIVATION_FAILED" in result.stderr
+        return
     assert b"FLASH_ROUTE_DENIED" in result.stderr or b"POLICY_UNSUPPORTED" in result.stderr, (
         result.stderr[-500:]
     )

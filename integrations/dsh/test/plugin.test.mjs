@@ -92,11 +92,14 @@ test("reader gets only the bound task on stdin without model environment", async
   writeFileSync(reader, `#!/usr/bin/env node
 import {readFileSync} from "node:fs";
 const body = JSON.parse(readFileSync(0,"utf8"));
-const atlas = process.argv[3] === "--atlas-local";
-const passed = process.argv[2] === "dsh-recall" &&
-    (atlas ? process.env.CAIRN_ATLAS_ROOT === "/synthetic" : !process.env.CAIRN_ATLAS_ROOT) &&
-    !process.env.CAIRN_RERANK_ENV && !process.env.DEEPSEEK_API_KEY && !process.env.OTHER_FIELD;
-console.log(JSON.stringify({body,passed}));
+const passed = process.argv.slice(2).join(" ") === "dsh-recall --host-json --retrieval lexical" &&
+    !process.env.CAIRN_ATLAS_ROOT && !process.env.CAIRN_RERANK_ENV &&
+    !process.env.DEEPSEEK_API_KEY && !process.env.OTHER_FIELD;
+const memory={body,passed,ranking:"LOCAL_BM25",rules:[],evidence:[],wiki:[]};
+console.log(JSON.stringify({memory,display:memory,format:2,retrieval:{
+  requested:"lexical",ordering:"NONE",current:false,dense_hits:0,bm25_hits:0,scored:0,admitted:0,
+  parents:0,parent_channels:[],task_bytes:1,query_bytes:1,reasons:[]
+}}));
 `, {mode:0o700});
   // node:test isolates this test file. Never read an ambient model key.
   for (const [key, value] of Object.entries({ CAIRN_ATLAS_ROOT: "/synthetic",
@@ -107,13 +110,10 @@ console.log(JSON.stringify({body,passed}));
   }
   const scope={modules:["billing"]};
   const task="'$(echo literal)'";
-  assert.deepEqual(await fetchMemory(reader,root,task,AbortSignal.timeout(4000),scope), {
-    body: {task,max_bytes:3800,scope}, passed:true,
-  });
-  const opts = { atlasLocal: true, details: true, memoryBytes: 3328 };
-  assert.deepEqual(await fetchMemory(reader,root,task,AbortSignal.timeout(4000),scope,[],opts), {
-    body: { task, max_bytes: 3328, scope, minimum: [], details: true }, passed: true,
-  });
+  const result=await fetchMemory(reader,root,task,AbortSignal.timeout(4000),scope);
+  assert.equal(result.passed,true);
+  assert.deepEqual(result.body,{task,max_bytes:3672,scope,details:true});
+  assert.throws(()=>fetchMemory(reader,root,task,undefined,scope,[],{atlasLocal:true}), /POLICY_UNSUPPORTED/);
   assert.throws(() => fetchMemory("./untrusted",root,"input"),/absolute/);
 });
 

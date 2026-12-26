@@ -10,13 +10,13 @@
 
 **来源与维护**　来源变更后，任务上下文排除过期建议，仍保留硬规则并标记 `NEEDS_REVIEW`。可把故障触发条件、根因、修法和回归测试写成[有来源的经验](docs/interface.md#有代码和测试依据的故障经验)。[增量同步](docs/operations.md#增量同步与全量恢复)只构建发生变化的文档或章节。见[验证结果和适用范围](docs/acceptance.md#阶段与证据)。
 
-**DeepSeek Harness**　[原生 dsh 插件](integrations/dsh/README.md#flash-专用入口)用 `--preset flash` 把主会话和压缩固定到官方 `deepseek-flash`，召回使用本机 BM25。默认 `off` 仍提供规则、历史依据和补读。用 `shadow` 旁路核对，或在批准的工作区显式用 [`assist`](integrations/dsh/README.md#在本轮验证和交付) 核对定义、接口和最低测试。改动后旧验证失效，交付时单列缺口。插件不自动写回或审批。见 [P0 验收结果和证据](evaluation/development/flash/RESULTS.md)。
+**DeepSeek Harness**　[原生 dsh 插件](integrations/dsh/README.md#flash-专用入口)默认且仅支持 `--preset flash`，主会话与压缩固定到官方 `deepseek-flash`，召回使用本机 BM25。默认 `off` 仍提供规则、历史依据和补读。用 `shadow` 旁路核对，或在批准的工作区显式用 [`assist`](integrations/dsh/README.md#在本轮验证和交付) 核对定义、接口和最低测试。改动后旧验证失效，交付时单列缺口。插件不自动写回或审批。见 [P0 验收结果和证据](evaluation/development/flash/RESULTS.md)。
 
 [36 道新多文件题的三组复测](evaluation/development/flash/multifile/results/README.md)中，off 与旧版各有 28 道严格合格，新版 assist 为 32 道。新版比旧版在 34 道题上更快。包含 5 个通信恢复结果与 1 道重建记忆的题，证据和计费条件未全部达到。参见[单轮核对计时](evaluation/development/flash/latency/README.md)和[结构化交付配置](integrations/dsh/README.md#可选的结构化答复)。
 
 [大型项目构建测试方案](evaluation/development/flash/construction/README.md)包含可运行的千文件合成工程。局部检查通过后，遗漏入口适配器的预置版本仍有 3,072 个成品用例失败。真实项目的插件收益尚待验证。
 
-**既有检索实验**　旧 profile 支持自动、向量与混合检索。这些配置不在 Flash 专用入口的验收范围内。Linux 可[复用项目读取进程](integrations/dsh/README.md#在同一个工作区复用读取进程)。见[36 道新 PR 的等入口三组实测](evaluation/development/dsh_equal/README.md)、[30 道多文件 PR 的分层结果与耗时](evaluation/development/dsh_multifile/README.md)、[18 道公开 PR 的入口和成本对照](evaluation/development/dsh_retrieval/README.md)、[早期本地检索与上下文验证](evaluation/development/dsh_local/README.md)。[此前 Django 对照](evaluation/development/dsh_memory/README.md)使用旧版词法路径，不能说明当前混合检索配置的实际任务收益。
+**既有检索实验**　旧版实验用过自动、向量与混合检索。新版插件拒绝这些配置，历史指标可离线复算。Linux 可[复用项目读取进程](integrations/dsh/README.md#在同一个工作区复用读取进程)。见[36 道新 PR 的等入口三组实测](evaluation/development/dsh_equal/README.md)、[30 道多文件 PR 的分层结果与耗时](evaluation/development/dsh_multifile/README.md)、[18 道公开 PR 的入口和成本对照](evaluation/development/dsh_retrieval/README.md)、[早期本地检索与上下文验证](evaluation/development/dsh_local/README.md)。[此前 Django 对照](evaluation/development/dsh_memory/README.md)使用旧版词法路径，不能说明当前混合检索配置的实际任务收益。
 
 **跨会话验证**　把上次故障的风险、可观察行为、测试位置和证据缺口保存在[经验清单](docs/interface.md#经验清单与本次复核)。下一个会话可按记录版本提交复核结果，回执标明客户端报告和漏报项。历史结果不代表本次验证。
 

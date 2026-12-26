@@ -12,6 +12,16 @@ const rows = () => [...flashProfile().map(row => ({...row, name:"@deepseek-ai/ds
   (row.id === "llm-deepseek" ? "llm-deepseek-api-key" : row.id)})), plugin()];
 const allowed = new Map(rows().map(x=>[x.id,x.name]));
 
+test("omitting preset still pins provider, catalogue, compaction and every route guard",()=>{
+  assert.deepEqual(profile("/cli"),profile("/cli",active));
+  const installed=profile("/cli").at(-1).insert[0].config;
+  assert.deepEqual([installed.preset,installed.assessment,installed.retrieval],["flash","off","lexical"]);
+  for (const opt of [{preset:null},{preset:""},{retrieval:"auto"},{retrieval:"vector"},{atlasLocal:true}]) {
+    assert.throws(()=>profile("/cli",opt),/POLICY_UNSUPPORTED/);
+    assert.throws(()=>fetchMemory("/cli","/","q",undefined,undefined,undefined,opt),/POLICY_UNSUPPORTED/);
+  }
+});
+
 test("Flash profile rejects non-lexical choices before starting a child", () => {
   assert.equal(plugin().config.retrieval, "lexical");
   assert.equal(plugin().config.memoryBytes, 3672);

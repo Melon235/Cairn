@@ -22,12 +22,22 @@ function envelope() {
   }};
 }
 
-test("new profiles prefer configured local vectors and enable pinned reads, with explicit opt outs", () => {
+function lexical() {
+  const x=envelope();
+  x.memory.ranking="LOCAL_BM25";
+  delete x.memory.evidence[0].atlas_rank;
+  x.display=structuredClone(x.memory);
+  Object.assign(x.retrieval,{requested:"lexical",current:false,ordering:"NONE",dense_hits:0,
+    bm25_hits:0,parents:0,scored:0,admitted:0,parent_channels:[]});
+  return x;
+}
+
+test("all new profiles require pinned local lexical reads", () => {
   const config = opts => profile("/cairn", opts).at(-1).insert[0].config;
-  assert.equal(config().retrieval, "auto");
+  assert.equal(config().retrieval, "lexical");
   assert.equal(config().details, true);
-  assert.equal(config({atlasLocal:true}).retrieval, "atlas-local");
-  assert.equal(config({retrieval:"lexical", details:false}).details, false);
+  assert.throws(()=>config({atlasLocal:true}),/POLICY_UNSUPPORTED/);
+  assert.throws(()=>config({retrieval:"lexical", details:false}),/POLICY_UNSUPPORTED/);
   assert.throws(() => policy("remote"));
   assert.throws(() => config({retrieval:"lexical", atlasLocal:true}));
 });
@@ -65,22 +75,22 @@ test("offline check uses the configured reader, not dsh or model credentials", a
   const dir = mkdtempSync(join(tmpdir(), "cairn-reader-"));
   t.after(() => rmSync(dir, {recursive:true,force:true}));
   const reader = join(dir, "reader.mjs");
-  const result = envelope();
+  const result = lexical();
   writeFileSync(reader, `#!/usr/bin/env node
 import {readFileSync} from "node:fs";
 const input = JSON.parse(readFileSync(0,"utf8"));
-if (input.task !== "local only" || !input.details || process.env.CAIRN_ATLAS_ROOT !== "/synthetic" ||
+if (input.task !== "local only" || !input.details || process.env.CAIRN_ATLAS_ROOT ||
     process.env.DEEPSEEK_API_KEY || process.env.CAIRN_RERANK_ENV ||
-    process.argv.slice(2).join(" ") !== "dsh-recall --host-json --retrieval atlas-required") process.exit(1);
+    process.argv.slice(2).join(" ") !== "dsh-recall --host-json --retrieval lexical") process.exit(1);
 console.log(JSON.stringify(${JSON.stringify(result)}));
 `, {mode:0o700});
   for (const k of ["DEEPSEEK_API_KEY","CAIRN_RERANK_ENV","CAIRN_ATLAS_ROOT"]) {
     process.env[k] = "/synthetic";
     t.after(() => { delete process.env[k]; });
   }
-  const summary = await recallCheck({cairn:reader,retrieval:"atlas-required",details:true}, "local only");
+  const summary = await recallCheck({cairn:reader,retrieval:"lexical",details:true}, "local only");
   assert.equal(summary.evidence, 1);
-  assert.equal(summary.retrieval.dense_hits, 24);
+  assert.equal(summary.retrieval.dense_hits, 0);
   assert.doesNotMatch(JSON.stringify(summary), /internal only|synthetic|local only/);
 });
 
@@ -105,7 +115,7 @@ test("only public error codes can cross the reader boundary", async t => {
 process.stdin.resume();
 process.stdin.on("end", () => {console.error(JSON.stringify(${JSON.stringify(payload)})); process.exitCode=1;});
 `, {mode:0o700});
-    await assert.rejects(recallCheck({cairn:reader,retrieval:"atlas-required"}, "test"),
+    await assert.rejects(recallCheck({cairn:reader,retrieval:"lexical"}, "test"),
       error => !/diagnosis|unrecognized/.test(error.message) &&
         error.message.includes("INDEX_UNAVAILABLE") === (code === "INDEX_UNAVAILABLE"));
   }
@@ -195,14 +205,10 @@ test("same socket, fresh connections, host-only turn, no transport retry or prom
       const request = JSON.parse(raw);
       seen.push(request);
       if (seen.length === 1) {
-        const result = envelope();
+        const result = lexical();
         result.memory.snapshot = "b".repeat(64);
         Object.assign(result.memory.evidence[0], {version:"d".repeat(64),id:"item"});
         result.retrieval.reader = {ordinal:1,wall_ms:5,keep_models:false,history_reused:0};
-        result.retrieval.timings = {
-          reused_worker:false,embedding_reused:false,reranker_reused:false,
-          embedding_load_ms:1,reranker_load_ms:1,search_ms:1,ranking_ms:1,parents_ms:1,worker_ms:4,total_ms:5,
-        };
         peer.end(JSON.stringify({ok:true,turn,result}));
       } else if (seen.length === 2) {
         peer.end(JSON.stringify({ok:true,result:{version:"d".repeat(64),offset:0,
@@ -218,7 +224,7 @@ test("same socket, fresh connections, host-only turn, no transport retry or prom
   await once(service,"listening");
   t.after(() => { service.close(); rmSync(folder,{recursive:true,force:true}); });
   chmodSync(address,0o600);
-  const config = {executable:"/absent",retrieval:"atlas-required",readerSocket:address,details:true};
+  const config = {executable:"/absent",retrieval:"lexical",readerSocket:address,details:true};
   const get = c => fetchMemory(c.executable,process.cwd(),"hello", AbortSignal.timeout(5000),undefined,undefined,c);
   const result = await get(config);
   assert.equal(result[host].reader.ordinal,1);
@@ -231,6 +237,7 @@ test("same socket, fresh connections, host-only turn, no transport retry or prom
   const detail = await tool.execute({ref:"E1"}, {agent:{session}});
   assert.equal(JSON.parse(detail.fragment).text,"approved reference");
   assert.equal(seen[0].command,"dsh-recall");
+  assert.equal(seen[0].retrieval,"lexical");
   assert.equal(seen[0].turn,undefined);
   assert.equal(seen[1].command,"dsh-read");
   assert.equal(seen[1].turn,turn);

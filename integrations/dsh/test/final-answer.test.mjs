@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {hash,present} from "../assessment-view.mjs";
+import {reviewAnswer} from "../turn-ledger.mjs";
 import {bindAnswer, finalStream, parseAnswer, receiveRead, rememberRead,
   verifyCitations} from "../final-answer.mjs";
 
@@ -119,6 +120,8 @@ test("entry reminders and required-read hints never displace the check grant",()
     const view=present(p,delta ? "" : "a".repeat(3584),delta);
     assert.equal(view.grants.size,1);
     assert.match(view.text,/all 7 files fully/);
+    assert.ok(view.text.includes('Final entry="pkg/api.py".'));
+    if (delta) assert.match(view.text,/Proof due.*cairn_verify/);
     assert.ok(Buffer.byteLength(view.text)<=(delta ? 256 : 4096));
   }
   // A legal 96-byte minimum key must fit even in a refresh.
@@ -129,6 +132,35 @@ test("entry reminders and required-read hints never displace the check grant",()
   assert.ok(Buffer.byteLength(longest.text)<=256);
   p.final_answer.entry='pkg/x"wrong.py';
   assert.ok(!present(p,"").text.includes("Final entry="));
+});
+
+test("the last live view must still match before a structured answer leaves the host", async()=>{
+  const api={ensure:async()=>process.cwd()};
+  for (const change of ["none","pin","plan","cancel","late_write","revoked","failed","edit"]) {
+    const s=state();
+    s.cwd=process.cwd();
+    s.barrier=0;
+    const ctl=new AbortController();
+    s.signal=ctl.signal;
+    s.bridge={check(){},async send(_s,op){
+      assert.equal(op,"plan");
+      const plan={...s.plan};
+      if (change==="pin") plan.pin_id="changed";
+      if (change==="plan") plan.plan_id="changed";
+      if (change==="cancel") ctl.abort();
+      if (change==="late_write") ++s.barrier;
+      if (change==="revoked") s.results.clear();
+      if (change==="failed") throw new Error("private diagnostic");
+      if (change==="edit") ++s.epoch;
+      return plan;
+    }};
+    const result=await reviewAnswer(s,body,api);
+    if (change==="none") assert.equal(JSON.parse(result.text).cite,cite);
+    else {
+      assert.equal(result.review.status,"REJECTED");
+      assert.doesNotMatch(result.text,/YES|private diagnostic/);
+    }
+  }
 });
 
 test("P10: a common runner or a stale receipt cannot satisfy a signed claim",()=>{

@@ -12,6 +12,16 @@ from cairn.errors import CairnError
 from cairn.safety import canonical
 
 
+@pytest.mark.parametrize(
+    "args", [["dsh-reader", "--socket", "/private/socket"], ["dsh-recall"]]
+)
+def test_manual_dsh_invocations_do_not_discover_local_models(args, monkeypatch):
+    from cairn.cli import parser
+
+    monkeypatch.setenv("CAIRN_ATLAS_ROOT", "/configured")
+    assert parser().parse_args(args).retrieval == "lexical"
+
+
 @pytest.fixture
 def reader(tmp_path, monkeypatch):
     repo = tmp_path / "repo"

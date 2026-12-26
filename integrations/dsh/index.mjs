@@ -6,10 +6,9 @@ import { isAbsolute } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { limitDisplays } from "./context.mjs";
-import { host, policy, unpack, view } from "./retrieval.mjs";
+import { host, unpack, view } from "./retrieval.mjs";
 import { observe } from "./trace.mjs";
 import { exchange, turn } from "./reader.mjs";
-import { addLabels } from "./verification.mjs";
 import { assertLexical, flashOptions, guardFlash } from "./flash.mjs";
 import { assessmentHost } from "./assessment.mjs";
 
@@ -30,25 +29,21 @@ class ReaderFailure extends Error {
 }
 
 export function fetchMemory(executable, cwd, task, signal, scope, minimum, options = {}) {
-  if (options.preset) options = {...options,...flashOptions(options)};
-  // Older direct consumers use the unwrapped CLI contract. Installed profiles
-  // always negotiate the host protocol, even in explicit lexical mode.
-  const mode = options.retrieval === undefined ? undefined : policy(options.retrieval, options.atlasLocal);
+  const pinned = flashOptions(options);
   return invoke(executable, cwd, "dsh-recall", signal, {
-    task, max_bytes: options.memoryBytes ?? maxBytes, entry_limit: options.entryLimit,
-    scope, minimum, details: options.details,
-    check_root: mode && options.checkLabels === true ? options.roots?.tests ?? "tests" : undefined,
-  }, options.atlasLocal === true, mode, options.readerSocket).then(result => {
-    const memory = mode ? unpack(result, mode, options.entryLimit) : result;
-    if (options.preset === "flash") assertLexical(memory, memory[host]);
+    task, max_bytes:pinned.memoryBytes, entry_limit:options.entryLimit,
+    scope, minimum, details:true,
+    check_root:options.checkLabels === true ? options.roots?.tests ?? "tests" : undefined,
+  }, options.readerSocket).then(result => {
+    const memory = unpack(result, "lexical", options.entryLimit);
+    assertLexical(memory, memory[host]);
     if (result[turn]) Object.defineProperty(memory, turn, {value:result[turn]});
-    return !mode && options.checkLabels === true
-      ? addLabels(memory, options.roots?.tests, options.memoryBytes) : memory;
+    return memory;
   });
 }
 
-function invoke(executable, cwd, command, signal, input, atlasLocal = false, mode, address, grant) {
-  if (address !== undefined) return exchange(address, cwd, command, signal, input, mode, grant, ReaderFailure);
+function invoke(executable, cwd, command, signal, input, address, grant) {
+  if (address !== undefined) return exchange(address, cwd, command, signal, input, "lexical", grant, ReaderFailure);
   if (!isAbsolute(executable)) throw new Error("Cairn needs an absolute executable path");
   // The reader has no need for model keys or dsh session configuration.
   const env = { PATH: process.env.PATH, HOME: process.env.HOME, LANG: "C.UTF-8",
@@ -57,19 +52,10 @@ function invoke(executable, cwd, command, signal, input, atlasLocal = false, mod
     if (process.env[key]) env[key] = process.env[key];
   }
   const argv = [command];
-  if (mode) argv.push("--host-json");
-  if (atlasLocal || mode === "atlas-local") argv.push("--atlas-local");
-  else if (mode) argv.push("--retrieval", mode);
-  const useAtlas = atlasLocal || (mode && mode !== "lexical");
-  if (useAtlas) {
-    for (const key of ["CAIRN_ATLAS_ROOT", "CAIRN_ATLAS_PYTHON", "CAIRN_ATLAS_DSN",
-      "CAIRN_MILVUS_URI", "CAIRN_MILVUS_COLLECTION", "HF_HOME", "CUDA_VISIBLE_DEVICES"]) {
-      if (process.env[key]) env[key] = process.env[key];
-    }
-  }
+  if (command==="dsh-recall") argv.push("--host-json","--retrieval","lexical");
   return new Promise((resolve, reject) => {
     const child = execFile(executable, argv, {
-      cwd, signal, env, timeout: useAtlas ? 220000 : 60000, maxBuffer: 131072, encoding: "utf8",
+      cwd, signal, env, timeout: 60000, maxBuffer: 131072, encoding: "utf8",
     }, (error, stdout, stderr) => {
       if (error) return reject(new ReaderFailure(stderr));
       try { resolve(JSON.parse(stdout)); }
@@ -167,7 +153,7 @@ export function registerReader(ctx, defineTool, config) {
       if (cwd !== saved.cwd) throw new Error("Cairn working directory changed");
       const result = await invoke(config.executable, cwd, "dsh-read", exec.signal, {
         ...address, scope: config.scope, offset,
-      }, false, config.readerSocket ? config.retrieval : undefined, config.readerSocket, saved.turn);
+      }, config.readerSocket, saved.turn);
       const fragment = JSON.stringify(result);
       if (saved.suspended || sessions.get(exec.agent.session)!==saved) throw new Error("Unknown Cairn reference");
       if (result.version !== address.version || result.offset !== offset ||
@@ -202,8 +188,7 @@ export function registerReader(ctx, defineTool, config) {
 export async function apply(ctx, config) {
   try {
     await register(ctx,config);
-  } catch (error) {
-    if (config.preset!=="flash") throw error;
+  } catch {
     // Cordis can continue with the other plugins after a rejected activation.
     // Retain an explicit denial if a pinned API or tool registration fails.
     const halt=()=>{ throw new Error("Cairn FLASH_ACTIVATION_FAILED"); };
@@ -214,6 +199,9 @@ export async function apply(ctx, config) {
 }
 
 async function register(ctx,config) {
+  // Only an explicitly resolved Flash configuration may reach a model stream.
+  // Omitting the CLI flag is supported, removing it from a resolved profile is not.
+  if (config?.preset!=="flash") throw new Error("Cairn FLASH_ROUTE_DENIED");
   // Resolve the API in the CLI's own installation. No second dsh runtime or npm install.
   const atCli = createRequire(realpathSync(process.argv[1]));
   const { createUserMessage, freezeMessage, BlockAssembler } = await import(pathToFileURL(atCli.resolve("@deepseek-ai/dsh-llm")));
@@ -232,13 +220,12 @@ async function register(ctx,config) {
     startTrace?.(...args);
     startReads?.(...args);
   };
-  const assess = config.preset && config.assessment !== "off" ? assessmentHost(ctx, config,{
+  const assess = config.assessment !== "off" ? assessmentHost(ctx, config,{
     createUserMessage,defineTool,BlockAssembler,reads:startReads,
     ensure:(agent,signal)=>ctx.workingDirectory.ensure(agent,signal),
   }) : undefined;
   hook(ctx, createUserMessage, (cwd, task, signal) =>
-    fetchMemory(config.executable, cwd, task, signal, config.scope, config.minimum, {
-      ...config, retrieval: policy(config.retrieval, config.atlasLocal), atlasLocal: undefined,
-    }), begin, config.memoryBytes, assess);
-  if (config.preset) guardFlash(ctx, config, realpathSync(process.argv[1]));
+    fetchMemory(config.executable, cwd, task, signal, config.scope, config.minimum, config),
+    begin, config.memoryBytes, assess);
+  guardFlash(ctx, config, realpathSync(process.argv[1]));
 }

@@ -496,13 +496,21 @@ def test_host_auto_and_strict_retrieval_are_explicit_and_do_not_invoke_llm(
     args = ("dsh-recall", "--host-json")
     result = json.loads(cli(service, *args, body={"task": "billing"}).stdout)
     assert result["format"] == 2
-    assert result["retrieval"]["reasons"] == ["ATLAS_NOT_CONFIGURED"]
+    assert result["retrieval"]["requested"] == "lexical"
+    assert result["retrieval"]["reasons"] == []
     assert result["memory"]["ranking"] == "LOCAL_BM25"
+    legacy = cli(service, *args, "--retrieval", "auto", body={"task": "billing"})
+    auto_result = json.loads(legacy.stdout)
+    assert auto_result["retrieval"]["requested"] == "auto"
+    assert auto_result["retrieval"]["reasons"] == ["ATLAS_NOT_CONFIGURED"]
+    assert auto_result["memory"]["ranking"] == "LOCAL_BM25"
     for mode in ("atlas-required", "vector"):
         strict = cli(service, *args, "--retrieval", mode, body={"task": "billing"})
         assert strict.returncode and not strict.stdout
         assert json.loads(strict.stderr)["error_code"] == "INDEX_UNAVAILABLE"
     monkeypatch.setenv(atlas.VARIABLES[0], "synthetic")
+    local_default = recall(service, req, repo, host_json=True)
+    assert local_default["retrieval"] == result["retrieval"]
     auto = recall(service, req, repo, retrieval="auto", host_json=True)
     assert auto["retrieval"]["reasons"] == ["ATLAS_CONFIG_INCOMPLETE"]
     for key in atlas.VARIABLES:

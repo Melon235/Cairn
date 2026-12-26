@@ -88,8 +88,12 @@ def test_current_sources(identifier, mode, missing, repo, service, tmp_path):
         out = run_flash(tmp_path, repo, env, dsh, flags, task.prompt().encode())
     assert out.returncode == 0 and len(sent) == expected, out.stderr[-500:]
     assert "Read all 3 files fully." in json.dumps(sent[0]["messages"])
+    entry_hint = json.dumps(f'Final entry="{case.path}".')[1:-1]
+    assert entry_hint in json.dumps(sent[0]["messages"])
     if case.fix:
         assert "Reread all 3 files fully." in json.dumps(sent[2]["messages"])
+        assert "Proof due" in json.dumps(sent[2]["messages"])
+        assert json.dumps(sent[2]["messages"]).count(entry_hint) == 2
     assert service.store.head() == pin
     trace = events(tmp_path)
     (review,) = [e for e in trace if e["event"] == "answer"]
