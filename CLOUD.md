@@ -8,6 +8,8 @@
 
 [阶段 B](cloud/codex/Cloud-17.md)用[独立 dsh 客户端](docs/dsh-first-contact.md)核对实际展示、详情和辅助验证。用 `bash cloud/codex/p20/check.sh` 加 `client-smoke`、`client-guards` 或 `client` 做断网复验。用 `python3 -B -m cloud.codex.p20.client_report` 核对脱敏计数。[下一阶段的选题与判据](cloud/codex/p20/blind-plan.md)在看到检索成绩前登记。
 
+[阶段 C 的首轮盲测](cloud/codex/Cloud-18.md)保留 Django 24 题的首次观察、双版本独立安装和上游缺陷对照。只复算脱敏结果时运行 `python3 -B -m cloud.codex.p20.blind_report`。完整复验须签出这份报告对应的提交，并按[隔离步骤](cloud/codex/p20/blind/README.md)操作。后续检索代码发生变化会触发版本拒绝，禁止用新成绩覆盖原始记录。
+
 ## P1.8 开发验收
 
 [阶段 A](cloud/codex/Cloud-12.md)提供[可选的双语本地检索和交接](docs/guided-recall.md)。安装复验逐组执行 `bash cloud/codex/p18/check.sh` 加 `reference`、`candidate`、`review`、`compat` 或 `boundaries`。命令需要 P1.7 的公开材料。可以单独运行 `python3 -B -m cloud.codex.p18.quality` 复算已公开的 120 题结果。新入口不改变原 dsh 试点。

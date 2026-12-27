@@ -8,6 +8,17 @@ cd /workspace/Cairn
 [[ $# == 1 && -z ${GITHUB_ACTIONS:-} ]]
 services=(--ro-bind /var/run/docker.sock /run/docker.sock)
 case "$1" in
+    blind|blind-smoke)
+        base=/workspace/cairn-progress/P20/C
+        services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+        if [[ $1 == blind ]]; then
+            for path in "$base" "$base/subject" "$base/predictions"; do
+                [[ -d $path && ! -L $path && -O $path && $(stat -c %a "$path") == 700 && $(realpath "$path") == "$path" ]]
+            done
+            services+=(--ro-bind "$base/subject" /blind --bind "$base/predictions" /results)
+        fi
+        command=(cloud.codex.p20.blind.run "$1")
+        ;;
     client|client-smoke|client-guards)
         services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
         command=(cloud.codex.p20.suite supervisor "$1")

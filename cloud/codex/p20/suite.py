@@ -15,6 +15,7 @@ CASES = {
     "client-smoke": ("p20_client.py::test_line[envscan-B]",),
     "client": ("p20_client.py",),
     "client-guards": ("p20_reject.py",),
+    "blind": ("p20_blind.py",),
     "opening": ("p20_handoff.py::test_opening",),
     "regression": ("p20_handoff.py::test_regression",),
     "edges": ("p20_handoff.py::test_edges", "p20_authority.py"),

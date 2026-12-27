@@ -1,0 +1,67 @@
+{
+  "asgiref": {
+    "file": "asgiref-3.8.1-py3-none-any.whl",
+    "sha256": "3e1e3ecc849832fe52ccf2cb6686b7a55f82bb1d6aee72a58826471390335e47",
+    "version": "3.8.1"
+  },
+  "duckdb": {
+    "file": "duckdb-1.4.4-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "4c25d5b0febda02b7944e94fdae95aecf952797afc8cb920f677b46a7c251955",
+    "version": "1.4.4"
+  },
+  "jinja2": {
+    "file": "jinja2-3.1.6-py3-none-any.whl",
+    "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+    "version": "3.1.6"
+  },
+  "markupsafe": {
+    "file": "MarkupSafe-3.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "a123e330ef0853c6e822384873bef7507557d8e4a082961e1defa947aa59ba84",
+    "version": "3.0.2"
+  },
+  "packaging": {
+    "file": "packaging-24.2-py3-none-any.whl",
+    "sha256": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759",
+    "version": "24.2"
+  },
+  "pillow": {
+    "file": "pillow-11.2.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "b93a07e76d13bff9444f1a029e0af2964e654bfc2e2c2d46bfd080df5ad5f3d8",
+    "version": "11.2.1"
+  },
+  "pytz": {
+    "file": "pytz-2025.2-py2.py3-none-any.whl",
+    "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00",
+    "version": "2025.2"
+  },
+  "pyyaml": {
+    "file": "PyYAML-6.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "3ad2a3decf9aaba3d29c8f537ac4b243e36bef957511b4766cb0057d32b0be85",
+    "version": "6.0.2"
+  },
+  "setuptools": {
+    "file": "setuptools-75.8.0-py3-none-any.whl",
+    "sha256": "e3982f444617239225d675215d51f6ba05f845d4eec313da4418fdbb56fb27e3",
+    "version": "75.8.0"
+  },
+  "sqlparse": {
+    "file": "sqlparse-0.5.3-py3-none-any.whl",
+    "sha256": "cf2196ed3418f3ba5de6af7e82c694a9fbdbfecccdfc72e281548517081f16ca",
+    "version": "0.5.3"
+  },
+  "tblib": {
+    "file": "tblib-3.1.0-py3-none-any.whl",
+    "sha256": "670bb4582578134b3d81a84afa1b016128b429f3d48e6cbbaecc9d15675e984e",
+    "version": "3.1.0"
+  },
+  "tzdata": {
+    "file": "tzdata-2025.2-py2.py3-none-any.whl",
+    "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+    "version": "2025.2"
+  },
+  "wheel": {
+    "file": "wheel-0.45.1-py3-none-any.whl",
+    "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248",
+    "version": "0.45.1"
+  }
+}
