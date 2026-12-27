@@ -14,6 +14,21 @@ case "$1" in
         services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops --ro-bind "$inputs" /input)
         command=(cloud.codex.p18.suite supervisor "$1")
         ;;
+    witness|recovery|controls|guard)
+        services=(--unshare-net)
+        command=(pytest -q --tb=short -p no:cacheprovider)
+        if [[ $1 == recovery ]]; then command+=(-s); fi
+        if [[ $1 == guard ]]; then
+            command+=(tests/integration/p18_recovery.py::test_pre_dispatch_integrity)
+        elif [[ $1 == controls ]]; then
+            command+=(-p cloud.codex.p18.controls tests/integration/p17_limits.py)
+        else
+            command+=("tests/integration/p18_$1.py")
+        fi
+        ;;
+    preflight|stress)
+        command=(tests.integration.p18_stack supervisor "$1")
+        ;;
     *) exit 2 ;;
 esac
 if [[ ${services[0]} == --ro-bind ]]; then [[ -S /var/run/docker.sock ]]; fi
@@ -21,7 +36,14 @@ host=/workspace/.cairn-p1
 rt=/opt/codex/runtimes/codex-primary-runtime/dependencies
 [[ -O $host && ! -L $host && -O $host/bwrap && ! -L $host/bwrap ]]
 cmp /usr/bin/bwrap "$host/bwrap"
-exec env -i PATH=/usr/local/bin:/usr/bin:/bin /usr/bin/bwrap \
+case "$1" in
+    witness|recovery|controls|guard|preflight|stress)
+        journal=$(mktemp -d /tmp/cairn-p18.XXXXXXXXXX)
+        trap 'rmdir -- "$journal"' EXIT
+        services+=(--bind "$journal" /journal)
+        ;;
+esac
+env -i PATH=/usr/local/bin:/usr/bin:/bin /usr/bin/bwrap \
     --unshare-user --unshare-ipc --unshare-pid --unshare-uts --die-with-parent --cap-drop ALL \
     --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin \
     --tmpfs /usr/local/bin --ro-bind "$rt/node/bin/node" /usr/local/bin/node \
