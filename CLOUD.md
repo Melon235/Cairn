@@ -2,6 +2,10 @@
 
 从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
 
+## P2.0 离线开发与验证
+
+[阶段 A](cloud/codex/Cloud-16.md)引入[首次接手和记忆核对](docs/first-contact.md)。在准备好 P1.7 公共输入的 Cloud 主机上逐次运行 `bash cloud/codex/p20/check.sh` 加 `edges`、`opening` 或 `regression`。用 `python3 -B -m cloud.codex.p20.quality` 复算分语言和分组结果。新版本独立选用，原 P1.5 批次继续冻结，禁止从第 38 位重发或跳至第 39 位。
+
 ## P1.8 开发验收
 
 [阶段 A](cloud/codex/Cloud-12.md)提供[可选的双语本地检索和交接](docs/guided-recall.md)。安装复验逐组执行 `bash cloud/codex/p18/check.sh` 加 `reference`、`candidate`、`review`、`compat` 或 `boundaries`。命令需要 P1.7 的公开材料。可以单独运行 `python3 -B -m cloud.codex.p18.quality` 复算已公开的 120 题结果。新入口不改变原 dsh 试点。

@@ -120,6 +120,14 @@ def search(
         check_oid(previous)
     text = focus(request.task, request.intents)
     local = GuidedHistory(cwd, text, previous, request)
+    return _build(service, request, cwd, text, local)
+
+
+def _build(
+    service: MemoryService, request: Recall, cwd: Path, text: str, local: GuidedHistory
+) -> dict[str, Any]:
+    """Both installed readers share the same context, projection and final source checks."""
+    previous = local.previous
     query = QueryService(service, local)
     query.relations = True
     pack = query.context(

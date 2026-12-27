@@ -1,0 +1,37 @@
+application	language	answer	question
+envscan	zh	1	列出配置文件中每个有效名称的末次状态，区分未赋值、空字符串和非空值。所有输出只含名称或状态，不含配置值。
+envscan	en	1	Report configuration keys with missing or empty values. Keep their contents out of diagnostics.
+envscan	mixed	1	为 env 检查命令增加配置项状态列表，隐藏原始值。
+envscan	zh	0	如何调整海图上等深线的绘制间隔？
+envscan	en	0	Where is compress_thermal_image defined?
+envscan	mixed	0	检查一下这个 function 的结果
+envpack	zh	1	将有效配置打包为权限 0600 的稳定 UTF-8 JSON，保留空值和字面引用，不继承进程环境。拒绝未赋值或语法错误，出错不写入。
+envpack	en	1	Build a stable configuration package without expanding literal references.
+envpack	mixed	1	将配置导出为确定性的 JSON artifact，保留空字符串。
+envpack	zh	0	在哪里读取行星的光谱并校正误差？
+envpack	en	0	Inspect the field calibrate_telescope on the current object.
+envpack	mixed	0	帮我 check 这个文件
+stockbook	zh	1	从 JSON 清单一次创建库位和非负整数库存，拒绝重复库位、布尔数和重复初始化，失败时不留下部分记录。
+stockbook	en	1	Initialize stock from a list of bins and reject repeated bins.
+stockbook	mixed	1	给 inventory 增加唯一库位和非负数校验。
+stockbook	zh	0	生成乐谱的节拍标记在什么位置？
+stockbook	en	0	Where is play_stereo_channel implemented?
+stockbook	mixed	0	给代码写一个 test
+readings	zh	1	按事件编号导入带站名和整数读数的批次。完全相同的重放幂等，同一编号不同内容必须退回整批。
+readings	en	1	Ingest readings from sensors, safely repeating an identical event.
+readings	mixed	1	从 batch 导入站点读数，相同事件允许重放。
+readings	zh	0	音频解码时如何去掉静音片段？
+readings	en	0	Find the method parse_flight_recorder.
+readings	mixed	0	更新一下当前的 function
+notebook_api	zh	1	接受有内容的 JSON 笔记，返回资源路径并支持按编号读取。拒绝空白与错误类型，重启后内容和版本仍存在。
+notebook_api	en	1	Persist notes and let the client fetch one by identifier.
+notebook_api	mixed	1	为 notebook 添加按编号读取笔记的接口。
+notebook_api	zh	0	接入压缩机温控器的硬件总线。
+notebook_api	en	0	Explain the method encode_morse_packet.
+notebook_api	mixed	0	找出需要修改的 implementation
+room_api	zh	1	按会议室预订当天的半开分钟区间。相邻可用，重叠冲突，不同会议室独立。重启仍能识别冲突。
+room_api	en	1	Reject overlapping reservations in a room while allowing adjacent intervals.
+room_api	mixed	1	为 meeting room 增加预订冲突判断。
+room_api	zh	0	在哪里生成天文年历？
+room_api	en	0	Locate the symbol decrypt_radio_frame.
+room_api	mixed	0	这个 project 的入口写得怎么样？
