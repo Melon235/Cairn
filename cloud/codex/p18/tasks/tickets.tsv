@@ -1,0 +1,25 @@
+project	application	step	entry	fault	requirement
+dotenv	envscan	1	inventory	BARE	列出配置文件中每个有效名称的末次状态，区分未赋值、空字符串和非空值。所有输出只含名称或状态，不含配置值。
+dotenv	envscan	2	compare	MISSING	对照模板列出缺失和多余的名称，已声明但未赋值的名称算存在。两组都排序，不修改输入。
+dotenv	envscan	3	lint	LINES	在含注释和多行值的配置中逐行报告重复定义和无效语句的起始行号。发现问题返回非零，诊断不得带原文。
+dotenv	envscan	4	gate	GATE	将前面的检查合为发布检查。模板和实际文件都要合法且无重复，要求模板名称均有非空值。仅显式允许多余名称时接受扩展。
+dotenv	envpack	1	compile	LITERAL	将有效配置打包为权限 0600 的稳定 UTF-8 JSON，保留空值和字面引用，不继承进程环境。拒绝未赋值或语法错误，出错不写入。
+dotenv	envpack	2	compose	PRIORITY	覆盖层优先，允许空字符串清空既有值，保留未覆盖的配置。任何一层不合法都要保留此前的包。
+dotenv	envpack	3	select	ALLOWLIST	按发布名单从合成配置中选择名称。不得输出其他字段，存在未知或重复名称时拒绝整个发布。
+dotenv	envpack	4	promote	STALE	按原成品摘要更新已发布的选择结果，合作写入者串行核对版本。旧摘要、路径别名或损坏的输入均不能覆盖现有文件。
+sqlite	stockbook	1	seed	SEED	从 JSON 清单一次创建库位和非负整数库存，拒绝重复库位、布尔数和重复初始化，失败时不留下部分记录。
+sqlite	stockbook	2	upgrade	PRESERVE	为存量库位增加非负补货下限。重复升级不改变库存或已配置下限，非法升级不能留下半个版本。
+sqlite	stockbook	3	move	ROLLBACK	在已升级的库位之间原子调拨正整数库存。目标缺失、同库位、库存不足或第二步失败都不允许改变数据。
+sqlite	stockbook	4	shortages	SHORTFALL	按库位给出低于下限的补货量，恰好达标不纳入。以调拨后的持久数据为准，多次查询一致。
+sqlite	readings	1	load	REPLAY	按事件编号导入带站名和整数读数的批次。完全相同的重放幂等，同一编号不同内容必须退回整批。
+sqlite	readings	2	totals	GROUP	按站名排序汇总计数和读数总和，保留负数和零，不能合并不同站点。
+sqlite	readings	3	correct	ORIGINAL	用一条新事件为原读数追加差额。保留原行，校正不可嵌套且重试不能重复计量，未知原编号不能写入。
+sqlite	readings	4	page	CURSOR	按插入顺序分页同步读数及校正，跨进程按游标继续，后插入的记录也能读到，末页再读为空。
+bottle	notebook_api	1	POST /notes	CREATE	接受有内容的 JSON 笔记，返回资源路径并支持按编号读取。拒绝空白与错误类型，重启后内容和版本仍存在。
+bottle	notebook_api	2	PUT /notes/1	PRECONDITION	用 If-Match 条件修改。缺少版本或旧版本必须拒绝，成功更新版本号，两位客户的旧写入不应覆盖新内容。
+bottle	notebook_api	3	DELETE /notes/1	TOMBSTONE	按当前版本逻辑删除，旧版本不得删除。删除后不可再读写，保留可核对的删除标记且不复用编号。
+bottle	notebook_api	4	GET /changes	CHANGES	按变更序号同步创建、编辑和删除，只返回编号、版本及删除状态。重启接续不重复，非法游标返回客户端错误。
+bottle	room_api	1	POST /bookings	OVERLAP	按会议室预订当天的半开分钟区间。相邻可用，重叠冲突，不同会议室独立。重启仍能识别冲突。
+bottle	room_api	2	GET /bookings	ROOM	按会议室查询当天的预订，按开始时间和编号排序，名称区分大小写，未知房间返回空列表。
+bottle	room_api	3	PUT /bookings/1	RESCHEDULE	保持编号与会议室改期，排除与自身的冲突，遇到其他预订时拒绝并完整保留旧时段。
+bottle	room_api	4	DELETE /bookings/1	RELEASE	取消预订后可重新使用该时段。重复取消返回相同成功状态，重启后不影响同期其他会议室。

@@ -16,6 +16,14 @@ CASES = {
 }
 CASES["boundaries"] = ("p18_boundaries.py",)
 CASES["compat"] = ("p18_compat.py",)
+CASES["flow-check"] = ("p18_flow.py::test_line[envscan-B]",)
+CASES["flow"] = ("p18_flow.py",)
+CASES["flow-guard"] = ("p18_inputs.py",)
+CASES["flow-web"] = (
+    "p18_flow.py::test_line[notebook_api-B]",
+    "p18_flow.py::test_line[room_api-B]",
+)
+CASES["flow-empty"] = ("p18_flow.py::test_line[envscan-G]",)
 
 
 def supervisor(group):
@@ -24,7 +32,12 @@ def supervisor(group):
         with isolate.database(ipc) as connection:
             cmd = isolate.sandbox("worker", ipc)
             i = cmd.index("--remount-ro")
-            for path in ("/input", "/ops"):
+            paths = ["/ops"]
+            if group not in ("flow", "flow-check", "flow-empty", "flow-web"):
+                paths.append("/input")
+            if group == "flow-guard":
+                paths.append("/extra")
+            for path in paths:
                 cmd[i:i] = ["--ro-bind", path, path]
             cmd[i:i] = ["--ro-bind", str(suite.CACHE), "/uv"]
             with subprocess.Popen(

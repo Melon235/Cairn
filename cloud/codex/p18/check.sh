@@ -8,10 +8,19 @@ cd /workspace/Cairn
 [[ $# == 1 && -z ${GITHUB_ACTIONS:-} ]]
 services=(--ro-bind /var/run/docker.sock /run/docker.sock)
 case "$1" in
-    reference|candidate|review|compat|boundaries)
+    flow|flow-check|flow-empty|flow-web)
+        services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+        command=(cloud.codex.p18.suite supervisor "$1")
+        ;;
+    reference|candidate|review|compat|boundaries|flow-guard)
         inputs=/workspace/cairn-p17-input
         [[ -d $inputs && ! -L $inputs && -O $inputs && $(stat -c %a "$inputs") == 700 ]]
         services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops --ro-bind "$inputs" /input)
+        if [[ $1 == flow-guard ]]; then
+            extra=/workspace/cairn-p18-input
+            [[ -d $extra && ! -L $extra && -O $extra && $(stat -c %a "$extra") == 700 ]]
+            services+=(--ro-bind "$extra" /extra)
+        fi
         command=(cloud.codex.p18.suite supervisor "$1")
         ;;
     witness|recovery|controls|guard)

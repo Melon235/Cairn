@@ -8,6 +8,8 @@
 
 [阶段 B](cloud/codex/Cloud-13.md)在[独立测试入口](cloud/codex/p18/README.md)验证签名进程和落盘副本。按顺序运行 `witness`、`controls`、`recovery`、`preflight`。原正式数据库、原签发身份、原账本均不挂载。见证进程可单独替换，整台主机失效后的恢复仍需外部验证。
 
+[阶段 C](cloud/codex/Cloud-14.md)新增六个应用、四轮版本和 24 个单故障对照。按[工程库复验说明](cloud/codex/p18/tasks/README.md)准备公开材料，分别检查构建、新装、存量升级和断网客户端交付。仅需核对汇总时执行 `python3 -B -m cloud.codex.p18.tasks.review`。本轮题目及答案已公开，应排除在正式计分样本之外。
+
 ## P1.7 开发验收
 
 在本机重新打包安装并检查 CLI、MCP、打包入口、升级和恢复，运行 `bash cloud/codex/p17/check.sh product`。详见[阶段 A 记录](cloud/codex/Cloud-08.md)和[操作说明](docs/installed-acceptance.md)。P1.7 使用独立入口，原登记的源码检查只覆盖原范围。后续正式验证需另外固定包含新增子包的完整源码与安装产物。
