@@ -1,0 +1,52 @@
+{
+  "physical_hosts": 1,
+  "external_signer": false,
+  "cases": {
+    "cuts": {
+      "boots": 7,
+      "frames": 108,
+      "arrivals": 12,
+      "duplicates": 0,
+      "denied": 72,
+      "reconstructed": 12
+    },
+    "synthetic": {
+      "boots": 4,
+      "frames": 246,
+      "arrivals": 47,
+      "duplicates": 0,
+      "denied": 8,
+      "reconstructed": 47
+    },
+    "headroom": {
+      "boots": 4,
+      "frames": 186,
+      "arrivals": 31,
+      "duplicates": 0,
+      "denied": 3,
+      "reconstructed": 31
+    },
+    "schedule": {
+      "boots": 3,
+      "frames": 473,
+      "arrivals": 78,
+      "duplicates": 0,
+      "denied": 3,
+      "reconstructed": 78
+    }
+  },
+  "program": "d924605fed9e0eea63b4a24d07bed6c518c5c357611a018d218abedc83bb38cc",
+  "memory": {
+    "boots": 2,
+    "receipts": 2,
+    "excluded": 1,
+    "denied": 5,
+    "workspace_blocks": 4,
+    "fresh_indices": 1,
+    "identical_builds": 3,
+    "installed_entries": 1461,
+    "wheel": "b80929ed9786d6bb693becbc29d7cc7d0d1bafc84a4314d57980b1677b4a632a",
+    "environment": "3762ff59cc8f96f585731a44330099d4e74f4fbaf867939cf1fa9afb874295c3",
+    "image": "120dd853b7b4da4f35a1b8c35f7ab983c3fa27484af46d9aa26a5cbd27d68302"
+  }
+}

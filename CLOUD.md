@@ -12,6 +12,8 @@
 
 [阶段 C 追加盲测](cloud/codex/Cloud-18b.md)保留 Django 复例和另六个项目的 24 个新位置。按[复验说明](cloud/codex/p20/follow/README.md)重建，或用 `python3 -B -m cloud.codex.p20.follow.review` 复算已发布的两张表。另用 `bash cloud/codex/p20/bridge.sh verified` 在临时项目检查 G 与 B 的长问题展示和验证权限。报告模式需要宿主明确开启，不能用于原批次。
 
+[阶段 D 与总评](cloud/codex/Cloud-19.md)记录了三次安装、不同内核之间的存档恢复、旧机复活、克隆、竞争接管和合成预算边界。按[隔离演练说明](cloud/codex/p20/recovery/README.md)准备公开运行时，再执行 `bash cloud/codex/p20/recover.sh` 加 `preflight`、`memory`、`cuts`、`synthetic`、`headroom` 或 `schedule`。各虚拟机共用一台 Cloud 物理宿主。未验证不同物理故障域，不能据此恢复正式试点。
+
 ## P1.8 开发验收
 
 [阶段 A](cloud/codex/Cloud-12.md)提供[可选的双语本地检索和交接](docs/guided-recall.md)。安装复验逐组执行 `bash cloud/codex/p18/check.sh` 加 `reference`、`candidate`、`review`、`compat` 或 `boundaries`。命令需要 P1.7 的公开材料。可以单独运行 `python3 -B -m cloud.codex.p18.quality` 复算已公开的 120 题结果。新入口不改变原 dsh 试点。
