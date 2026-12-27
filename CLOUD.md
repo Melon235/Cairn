@@ -2,6 +2,10 @@
 
 从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
 
+## P2.1 真实模型验证准备
+
+**当前暂缓付费。** [验证方案和费用表](cloud/codex/P2.1-validation.md)与[离线准入结果](cloud/codex/Cloud-20.md)单独保存。用 `bash cloud/codex/p20/p21.sh review` 只读核对公开证据。当前应输出 `HOLD` 并返回 2。若材料不符，应输出 `INVALID` 并返回 1。两者均无启动权限。用同一脚本的 `design` 和 `costs` 分别检查未分配任务的顺序和峰价情景。这三个模式无账户查询、推理或恢复入口。原第 38 位继续冻结。
+
 ## P2.0 离线开发与验证
 
 [阶段 A](cloud/codex/Cloud-16.md)引入[首次接手和记忆核对](docs/first-contact.md)。在准备好 P1.7 公共输入的 Cloud 主机上逐次运行 `bash cloud/codex/p20/check.sh` 加 `edges`、`opening` 或 `regression`。用 `python3 -B -m cloud.codex.p20.quality` 复算分语言和分组结果。新版本独立选用，原 P1.5 批次继续冻结，禁止从第 38 位重发或跳至第 39 位。
