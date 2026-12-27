@@ -8,6 +8,10 @@ cd /workspace/Cairn
 [[ $# == 1 && -z ${GITHUB_ACTIONS:-} ]]
 services=(--ro-bind /var/run/docker.sock /run/docker.sock)
 case "$1" in
+    client|client-smoke|client-guards)
+        services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+        command=(cloud.codex.p20.suite supervisor "$1")
+        ;;
     opening|regression|edges)
         inputs=/workspace/cairn-p17-input
         [[ -d $inputs && ! -L $inputs && -O $inputs && $(stat -c %a "$inputs") == 700 ]]

@@ -12,6 +12,9 @@ from cloud.codex.p17 import suite
 from evaluation.development.flash.construction.trial.ledger import require
 
 CASES = {
+    "client-smoke": ("p20_client.py::test_line[envscan-B]",),
+    "client": ("p20_client.py",),
+    "client-guards": ("p20_reject.py",),
     "opening": ("p20_handoff.py::test_opening",),
     "regression": ("p20_handoff.py::test_regression",),
     "edges": ("p20_handoff.py::test_edges", "p20_authority.py"),
@@ -24,7 +27,8 @@ def supervisor(group):
         with isolate.database(ipc) as connection:
             cmd = isolate.sandbox("worker", ipc)
             i = cmd.index("--remount-ro")
-            for path in ("/ops", "/input"):
+            paths = ["/ops"] if group.startswith("client") else ["/ops", "/input"]
+            for path in paths:
                 cmd[i:i] = ["--ro-bind", path, path]
             cmd[i:i] = ["--ro-bind", str(suite.CACHE), "/uv"]
             with subprocess.Popen(

@@ -26,6 +26,7 @@ class Reader(GuidedHistory):
         self, root: Path, text: str, request: Recall, pins: Pins, entries: tuple[Script, ...]
     ):
         super().__init__(root, text, pins.previous, request)
+        self.prior_topics: tuple[str, ...] = ()
         self.entries = entries
         self.decision = "ABSENT"
 
@@ -37,7 +38,7 @@ class Reader(GuidedHistory):
         prior = previous_paths(self.directory, self.previous) if self.previous else frozenset()
         records = [r for r in scope.records if r.memory_id in self.history]
         self.decision, choices = select(
-            self.directory, records, query, self.aliases, prior, self.entries
+            self.directory, records, query, self.aliases, prior, self.entries, self.prior_topics
         )
         self.ranking = "LOCAL_HANDOFF"
         self.protected.clear()
@@ -79,13 +80,22 @@ def _bound(
     return scripts(root, pins)
 
 
-def search(service: MemoryService, request: Recall, cwd: Path, *, pins: Pins) -> dict[str, Any]:
+def search(
+    service: MemoryService,
+    request: Recall,
+    cwd: Path,
+    *,
+    pins: Pins,
+    prior_topics: tuple[str, ...] = (),
+) -> dict[str, Any]:
     """Return a bounded display plus host-only provenance for one read, never an authorization."""
     root = cwd.resolve()
     scan(canonical(request))
     entries = _bound(service, request, root, pins)
     text = focus(request.task, request.intents)
     reader = Reader(root, text, request, pins, entries)
+    require(not prior_topics or (pins.previous and len(prior_topics) <= 128))
+    reader.prior_topics = prior_topics
     result = _build(service, request, root, text, reader)
     info = result["memory"]
     require(info["head"] == pins.head, "VERSION_UNRESOLVED")

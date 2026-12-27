@@ -5,8 +5,9 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from ..guided.rank import Lead, _read, rank
-from ..guided.words import tokens
+from ..guided.words import hints, tokens
 from ..models import MemoryRecord
+from ..safety import sha
 from .manifest import Script
 
 # Small bilingual groups for matching command or module components, never complete paths.
@@ -78,12 +79,26 @@ def _topics(text: str, *, identifier: bool = False) -> set[str]:
     return words - _NOISE
 
 
+def topics(task: str) -> tuple[str, ...]:
+    """Host-only overlap signal from a verified ticket. Never store its raw text."""
+    generic = tokens(
+        "add help project check test code file implementation update function method command edit current change"
+    )
+    words = tokens(task + " " + hints(task)) - generic
+    return tuple(sha(b"handoff-v1\0" + w.encode()) for w in sorted(words)[:128])
+
+
 def _entry(
-    root: Path, records: list[MemoryRecord], query: str, scripts: tuple[Script, ...]
+    root: Path,
+    records: list[MemoryRecord],
+    query: str,
+    scripts: tuple[Script, ...],
+    *,
+    continuation: bool = False,
 ) -> tuple[Lead | None, set[str]]:
     """Only credit a unique, current, published command with matching subject matter."""
     related = _topics(query)
-    if not related or not scripts:
+    if (not related and not continuation) or not scripts:
         return None, set()
     names = {path for s in scripts for path in s.paths}
     candidates = [r for r in records if r.title in names]
@@ -105,7 +120,7 @@ def _entry(
         if len(lines) != 1:
             continue
         label = script.command + " " + script.module
-        count = len(related & _topics(label, identifier=True))
+        count = 1 if continuation else len(related & _topics(label, identifier=True))
         key = (rec.title, lines[0])
         if count and (key not in votes or count > votes[key][0]):
             votes[key] = (count, Lead(rec, float(count), (lines[0],)))
@@ -166,6 +181,7 @@ def select(
     aliases: str,
     prior: frozenset[str],
     scripts: tuple[Script, ...],
+    prior_topics: tuple[str, ...] = (),
 ) -> tuple[str, list[Lead]]:
     """A delivery is a scoped tie breaker, never a license to answer a new topic."""
     names = set(_EXACT.findall(query))
@@ -201,6 +217,21 @@ def select(
             return "ENTRY", [front]
     if tied and (not leads or leads[0].record.title in tied):
         return "AMBIGUOUS", []
+    if (
+        not front
+        and not tied
+        and len(prior) == 1
+        and prior_topics
+        and (not leads or (len(leads) > 1 and leads[0].score == leads[1].score < 1.0))
+        and len(set(topics(query)).intersection(prior_topics)) >= 2
+    ):
+        # The client presents a navigation anchor for the same line of work.
+        # Never promote a non-launcher or override a distinct subject or an exact miss.
+        launcher, _ = _entry(
+            root, [r for r in records if r.title in prior], query, scripts, continuation=True
+        )
+        if launcher:
+            return "CONTINUATION", [launcher]
     if not leads or not (tokens(query + " " + aliases) - _NOISE):
         return "ABSENT", []
     high = leads[0].score
