@@ -21,6 +21,7 @@ from . import p16_stack, p17_stack
 
 def reassess(history):
     count = 0
+    delivered = []
     with regrade.isolated() as compare:
         for row in history.rows:
             assert row["transport"] == "loopback"
@@ -33,11 +34,12 @@ def reassess(history):
             before, after = chain[k - 1], chain[k]
             assert tree_hash(before) == row["raw"]["prior"]
             compare(slot, before, after, row["raw"], row["grade"])
+            delivered.append([row["position"], tree_hash(before), tree_hash(after)])
             count += 1
             if count % 18 == 0:
                 print("REGRADED", count, flush=True)
     assert count == history.state["done"]
-    return count
+    return count, digest(delivered)
 
 
 def controller(group):
@@ -69,13 +71,16 @@ def controller(group):
         assert old["signed"] == len(events) == tip["payload"]["serial"]
         assert broker.restarts == (1 if group == "preflight" else 3)
         assert sources() == initial
-        count = reassess(history)
+        count, artifacts = reassess(history)
         assert sources() == initial and broker.audit() == events and authority.current() == tip
         print(
             "REPLICATED",
             encode(
                 dict(
                     manifest=digest(initial),
+                    signer=digest(["test-only", authority.public]),
+                    tip=digest(tip),
+                    artifacts=artifacts,
                     events=len(events),
                     replayed=count,
                     restarts=broker.restarts,

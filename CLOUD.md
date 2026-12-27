@@ -10,6 +10,8 @@
 
 [阶段 C](cloud/codex/Cloud-14.md)新增六个应用、四轮版本和 24 个单故障对照。按[工程库复验说明](cloud/codex/p18/tasks/README.md)准备公开材料，分别检查构建、新装、存量升级和断网客户端交付。仅需核对汇总时执行 `python3 -B -m cloud.codex.p18.tasks.review`。本轮题目及答案已公开，应排除在正式计分样本之外。
 
+[阶段 D 与综合评估](cloud/codex/Cloud-15.md)记录了原主机三场和[三份干净安装](cloud/codex/p18/clean/README.md)各自一场 72 位断网排演。用 `python3 -B -m cloud.codex.p18.series` 复算原主机结果，按[复验说明](cloud/codex/p18/README.md)核对两组数据。P1.5 正式试点第 38 位仍冻结，原启动权已使用。[P2 正式验证建议](cloud/codex/P2-validation.md)列出了正式验证前的封题、跨主机防重与费用授权要求。
+
 ## P1.7 开发验收
 
 在本机重新打包安装并检查 CLI、MCP、打包入口、升级和恢复，运行 `bash cloud/codex/p17/check.sh product`。详见[阶段 A 记录](cloud/codex/Cloud-08.md)和[操作说明](docs/installed-acceptance.md)。P1.7 使用独立入口，原登记的源码检查只覆盖原范围。后续正式验证需另外固定包含新增子包的完整源码与安装产物。
