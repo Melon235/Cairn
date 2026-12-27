@@ -1,0 +1,121 @@
+project	module	symbol	language	question
+dotenv	__init__	get_cli_string	zh	包的公开辅助函数在哪里把路径、操作和带空格的值拼成一条命令行字符串？
+dotenv	ipython	IPythonDotEnv.dotenv	zh	交互笔记本的魔法命令找不到文件时在哪里提示用户？
+dotenv	cli	run_command	mixed	run 子命令在不同平台怎样启动目标进程并传入环境？
+dotenv	main	_load_dotenv_disabled	en	Which function checks whether loading from disk has been disabled?
+dotenv	parser	Reader.get_marked	zh	解析器如何取出从上一次标记开始到当前位置的原文和行号？
+dotenv	variables	Literal.resolve	en	Where is a literal fragment returned unchanged during variable substitution?
+dotenv	main	DotEnv.set_as_environment_variables	zh	读取成功后在哪一处决定是否覆盖已有的环境变量？
+dotenv	parser	parse_unquoted_value	mixed	未加引号的 value 如何去掉末尾的空白和注释？
+dotenv	main	rewrite	zh	修改配置中途抛异常，临时文件的清理和替换在哪儿处理？
+dotenv	variables	Variable.__eq__	zh	两个变量引用是否相等，比较时会考虑默认值吗？
+dotenv	cli	enumerate_env	mixed	命令行未指定文件时，在哪里根据当前目录计算默认 .env 路径？
+dotenv	parser	Position.advance	en	Where is the parser line counter advanced after consuming text?
+dotenv	main	unset_key	zh	用库函数删除一个未定义的键，在哪里决定返回值和警告？
+dotenv	parser	Reader.read_regex	en	Which reader method advances the cursor only when a regular expression matches?
+dotenv	variables	Variable.resolve	zh	变量名已存在但对应内容为空时，替换器最后会给出什么文本？
+dotenv	main	resolve_variables	mixed	override 开关如何影响文件内先定义的变量与进程环境的优先级？
+dotenv	parser	parse_stream	zh	输入流如何被逐条解析成绑定记录？
+dotenv	main	DotEnv._get_stream	zh	配置路径不可用时在哪里决定是否改用传入的文本流？
+dotenv	parser	decode_escapes	mixed	哪个解码函数只对正则命中的 escape 序列做处理？
+dotenv	cli	set_value	en	Where does the command line print confirmation after setting a key?
+dotenv	main	_is_file_or_fifo	zh	配置路径的有效性检查在哪里兼容普通文件和命名管道？
+dotenv	cli	stream_file	en	Which CLI helper opens the selected input file and reports read errors?
+dotenv	parser	parse_key	zh	解析器遇到单引号包起来的键名或者注释开头时如何区分？
+dotenv	main	dotenv_values	mixed	哪个库入口读取 .env 并返回字典且不改进程环境？
+sqlite	db	Table.add_foreign_key	zh	通过表对象添加一个外键时，引用列缺省如何处理？
+sqlite	utils	flatten	zh	哪里把嵌套字典展开成一层字段？
+sqlite	cli	enable_wal	mixed	命令行批量为几个数据库打开 WAL 日志模式的入口在哪？
+sqlite	recipes	jsonsplit	en	Which conversion recipe splits delimited strings into JSON arrays?
+sqlite	hookspecs	register_commands	zh	插件添加命令行子命令所需的注册钩子在哪里声明？
+sqlite	db	Database.tracer	en	Where can library callers temporarily trace SQL executed through a database connection?
+sqlite	cli	insert_files	zh	命令行将目录中的文件内容作为记录插入，在哪里解析文件选项？
+sqlite	utils	decode_base64_values	mixed	导入时哪个工具函数能还原 Base64 编码的二进制字段？
+sqlite	recipes	parsedate	zh	转换配方如何把日期格式化为年、月、日并处理无效输入？
+sqlite	db	Database.m2m_table_candidates	zh	两张表之间可能有哪些多对多关联表，通过哪个方法查找？
+sqlite	cli	install	mixed	命令行装插件时由哪个入口调用 pip 并转交参数？
+sqlite	utils	ValueTracker.test_float	en	Which value tracking method tests if a value can be treated as floating point?
+sqlite	db	Table.transform_sql	zh	表结构变更前只想生成转换语句并检查它们，方法在哪？
+sqlite	cli	output_rows	en	Which CLI helper renders rows and decides whether a trailing comma is needed?
+sqlite	utils	file_progress	zh	按文件总字节数显示读取进度的包装函数在哪里？
+sqlite	db	Database.register_function	mixed	怎样用数据库对象为 SQLite 注册 Python 自定义函数？
+sqlite	cli	add_geometry_column	zh	命令行增加地理几何列在哪接收坐标系参数？
+sqlite	hookspecs	prepare_connection	zh	插件想在每次连接建立后初始化，相关连接准备钩子声明在哪？
+sqlite	db	Table.lookup	mixed	表对象的 lookup 在找不到匹配记录时怎样插入并返回主键？
+sqlite	utils	column_affinity	en	Where are SQLite column type names mapped to their type affinities?
+sqlite	db	Table.enable_fts	zh	用表对象启用全文搜索时如何选择分词器并决定是否建触发器？
+sqlite	cli	drop_view	en	Which CLI command removes a view and can ignore a missing view?
+sqlite	utils	chunks	zh	把迭代器按固定大小切成一批一批的通用函数在哪里？
+sqlite	plugins	get_plugins	mixed	插件管理器通过什么函数枚举 hook 名称并返回分发包信息？
+sqlite	db	Database.quote_default_value	zh	默认值作为建表语句的一部分时在哪里加引号？
+sqlite	cli	bulk	zh	命令行从输入文件批量执行自定义语句时在哪里处理参数？
+sqlite	utils	rows_from_file	mixed	把 CSV 或 JSON 输入流识别成记录迭代器的公共读取入口在哪？
+sqlite	db	Table.delete_where	en	Which table method deletes only rows matching a supplied condition?
+sqlite	cli	CaseInsensitiveChoice.convert	zh	命令行选项在哪里按不区分大小写的规则转换用户输入？
+sqlite	db	Database.resolve_foreign_keys	en	Where are foreign key specifications normalized before table creation in the library?
+sqlite	utils	maximize_csv_field_size_limit	zh	怎样调高逗号分隔文件的字段长度限制以读入超长文本？
+sqlite	db	Database.init_spatialite	mixed	Python 数据库实例初始化 SpatiaLite 扩展的步骤在哪里？
+sqlite	cli	memory	zh	命令行把临时数据加载进内存数据库执行查询的入口在哪？
+sqlite	utils	hash_record	zh	按指定列为一条记录生成稳定摘要的工具函数是什么？
+sqlite	db	Table.populate_fts	mixed	表对象如何填充已有的 FTS 全文检索表？
+sqlite	cli	uninstall	en	Where is plugin removal implemented for command line users?
+cairn	binding	registration	zh	加载登记信息时在哪里检查绑定文件的归属和权限？
+cairn	history	inspect_bundle	zh	在恢复前如何检查历史包中的提交和路径？
+cairn	dsh_display	Budget.view	mixed	发送给 dsh 的展示视图在哪里删掉机器用的标识并转换证据引用？
+cairn	store	Store.lock	en	Which method locks the memory store while it is being updated?
+cairn	pages	WikiPage.check_dependencies	zh	知识页在什么地方检查章节引用与依赖是否一致？
+cairn	schedule	due_hint	en	Where is the hint that scheduled work is due computed?
+cairn	context	QueryService._offset	zh	用户翻页时如何验证查询游标并恢复起始偏移？
+cairn	dsh_delivery	narrow_changes	mixed	从 Git 历史中筛选仅影响少数文件的共同提交在哪里实现？
+cairn	archive_files	publish_directory	zh	归档输出目录如何从暂存状态发布到最终路径？
+cairn	views	materialize	zh	项目与工作区两层记录怎样合成为一份有效视图？
+cairn	dsh_detail	read_detail	mixed	首次 dsh 检索只展示了摘要，怎样按版本继续读取详情？
+cairn	checks	plan_checks	en	Where are current test observations turned into a plan of checks to run?
+cairn	probes	sandbox_prefix	zh	探针进程使用的沙箱隔离命令前缀在哪里构造？
+cairn	relations	neighbors	en	How are neighboring records discovered from links between active memories?
+cairn	claim_review	review_delivery	zh	交付时怎样综合声明、探针和最低测试得出复核结论？
+cairn	atlas_session	WorkerSession._reap	mixed	Atlas 常驻工作进程退出后在哪回收子进程？
+cairn	safety	atomic_write	zh	安全地原子写入本地文件时如何同步父目录？
+cairn	wiki	Wiki.render	zh	知识库页面内容如何渲染成可读文档？
+cairn	dsh_exports	bindings	mixed	从包入口识别 __all__ 中的导出绑定时如何排除不明确的重赋值？
+cairn	service	MemoryService.change_get	en	Where does a client recover a change receipt after losing the write response?
+cairn	scopes	path_matches	zh	路径与作用域中的通配规则是怎样匹配的？
+cairn	archive_models	ArchivePolicy.valid_zone	en	Which archive policy validator checks the configured time zone?
+cairn	git	ancestor	zh	怎样检验一个提交是否是另一个提交的祖先？
+cairn	dsh_history	collect	mixed	导入 Python 历史时在哪收集源码文件的定位符与首父提交？
+cairn	artifacts	decode	zh	在哪里解码评测产物返回的多行结果并验证行数？
+cairn	claim_dependencies	affected_keys	zh	源码发生修改后如何找出需要重新检查的受影响声明键？
+cairn	evidence	publication	mixed	哪里查询 Atlas 检索索引的当前发布信息？
+cairn	server	dispatch	en	Where does the MCP server dispatch incoming tool calls?
+cairn	handoff	plan_handoff	zh	续接任务时如何组合历史教训、边界和最低测试形成交接计划？
+cairn	dsh_syntax	votes	en	Which function assigns retrieval votes for syntax like async iteration within one definition?
+cairn	mutations	preserved_sources	zh	修改记录时怎样保留既有来源并核对它们？
+cairn	dsh_faults	discover	mixed	dsh 如何从变化的源码中发现潜在故障缺口？
+cairn	archives	Archives.restore	zh	把归档恢复到空目标的正式入口在哪里？
+cairn	claim_checks	compare_scoped	zh	在限定范围内比较两个声明的依据时走哪个函数？
+cairn	dsh_assess	_Turn.admit	mixed	辅助验收在一次 turn 中如何控制进入的请求？
+cairn	code	read_blobs	en	Where are source blobs read in batches from a pinned code revision?
+cairn	models	Draft.check_sources	zh	记忆草稿的来源引用在什么地方做结构校验？
+cairn	dsh_reader	Reader.handle	en	Which method handles an incoming frame in the local dsh reader?
+cairn	regressions	contrast	zh	回归测试如何通过对照基线判断是否真正暴露了缺陷？
+cairn	entrypoints	locate	mixed	给定源码路径和测试，如何静态定位可用的 Python 入口？
+cairn	changes	ChangeRequest.check_closure	zh	变更请求包含多个操作时在哪里验证引用闭包？
+cairn	index_view	view_hash	zh	对当前索引视图计算指纹的函数在哪里？
+cairn	dsh_recall	_minimum	mixed	dsh 提示中的最低测试列表怎样标记需要复核的来源？
+cairn	atlas	configured	en	Which function decides if a local Atlas backend is configured?
+cairn	archive_verify	verify_in	zh	对已经展开的归档执行独立验证的入口在哪里？
+cairn	claim_refresh	difference	en	Where is the difference between previous and current claim views calculated?
+cairn	dsh_search	_blend	zh	如何把已有的语义排名与本地检索分数合并排序？
+cairn	binding	mark_data_root	mixed	设置本地数据根目录时如何添加 Cairn 标记？
+cairn	dsh_consumers	consumers	zh	查找某个已命名函数的静态调用方，哪些源文件会被选中？
+cairn	db	Database.watermark	zh	数据库在哪里查询当前进度水位？
+cairn	dsh_release	module_status	mixed	发版检查如何确定 Python 模块是否确实存在？
+cairn	context	match	en	Where is a record scope matched to the current task scope?
+cairn	safety	canonical	zh	生成摘要前在哪里将结构化数据序列化成规范字节？
+cairn	pages	page_is_current	en	Which function checks that a wiki page and its references are still current?
+cairn	checks	working_digest	zh	校验必跑测试前如何取得工作树中文件的实际摘要？
+cairn	dsh_detail	identify	mixed	如何把 dsh 追踪里的显示条目映射回原记录标识？
+cairn	history	unpack	zh	已核验的历史包在哪儿解包到目标仓库？
+cairn	archive_jobs	ArchiveJobs.transition	zh	归档任务状态流转时在哪里写入新的事件？
+cairn	probes	runtime_identity	mixed	如何确定执行探针的 Python 运行时身份？
+cairn	dsh_exports	symbol_groups	en	Where are published Python locators grouped into definitions, bindings and constants?
