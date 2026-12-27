@@ -48,7 +48,7 @@ def delivered(message):
     return result
 
 
-def client(home, repo, cfg, request, pins, answer, data):
+def client(home, repo, cfg, request, pins, answer, data, *, reports=False):
     home.mkdir(mode=0o700)
     dsh, env = line.settings(home, cfg)
     profile = Profile(
@@ -56,6 +56,7 @@ def client(home, repo, cfg, request, pins, answer, data):
         pins=pins,
         request_sha256=sha(canonical(request)),
         config_sha256=sha(cfg.read_bytes()),
+        reports=reports,
     )
     plugin = home / "plugin"
     prepare(plugin)

@@ -68,7 +68,7 @@ def transform(file, text):
             'const decisions = new Set(["auto", "lexical", "vector", "atlas-required", "atlas-local"]);',
             """import {createHash} from "node:crypto";
 const decisions = new Set(["handoff"]);
-const branches = new Set(["ABSENT","AMBIGUOUS","DIRECT","SYMBOL","ENTRY","MATCH","PREVIOUS","CONTINUATION"]);""",
+const branches = new Set(["ABSENT","AMBIGUOUS","DIRECT","SYMBOL","ENTRY","MATCH","PREVIOUS","CONTINUATION","REPORT"]);""",
         )
         change('retrieval ?? "auto"', 'retrieval ?? "handoff"')
         change(

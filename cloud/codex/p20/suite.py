@@ -16,6 +16,7 @@ CASES = {
     "client": ("p20_client.py",),
     "client-guards": ("p20_reject.py",),
     "blind": ("p20_blind.py",),
+    "follow": ("p20_narrative.py",),
     "opening": ("p20_handoff.py::test_opening",),
     "regression": ("p20_handoff.py::test_regression",),
     "edges": ("p20_handoff.py::test_edges", "p20_authority.py"),

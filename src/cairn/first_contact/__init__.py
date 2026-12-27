@@ -29,6 +29,7 @@ class Reader(GuidedHistory):
         self.prior_topics: tuple[str, ...] = ()
         self.entries = entries
         self.decision = "ABSENT"
+        self.reports = False
 
     def retrieve(self, query: str, scope: TrustedRetrievalScope) -> Evidence:
         if self.direct:
@@ -38,7 +39,14 @@ class Reader(GuidedHistory):
         prior = previous_paths(self.directory, self.previous) if self.previous else frozenset()
         records = [r for r in scope.records if r.memory_id in self.history]
         self.decision, choices = select(
-            self.directory, records, query, self.aliases, prior, self.entries, self.prior_topics
+            self.directory,
+            records,
+            query,
+            self.aliases,
+            prior,
+            self.entries,
+            self.prior_topics,
+            reports=self.reports,
         )
         self.ranking = "LOCAL_HANDOFF"
         self.protected.clear()
@@ -87,6 +95,7 @@ def search(
     *,
     pins: Pins,
     prior_topics: tuple[str, ...] = (),
+    reports: bool = False,
 ) -> dict[str, Any]:
     """Return a bounded display plus host-only provenance for one read, never an authorization."""
     root = cwd.resolve()
@@ -96,6 +105,8 @@ def search(
     reader = Reader(root, text, request, pins, entries)
     require(not prior_topics or (pins.previous and len(prior_topics) <= 128))
     reader.prior_topics = prior_topics
+    require(type(reports) is bool)
+    reader.reports = reports and not (pins.manifest or pins.previous)
     result = _build(service, request, root, text, reader)
     info = result["memory"]
     require(info["head"] == pins.head, "VERSION_UNRESOLVED")

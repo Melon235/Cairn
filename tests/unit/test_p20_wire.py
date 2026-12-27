@@ -29,6 +29,9 @@ function check(result) {
 }
 function sample(){return structuredClone({format:2,memory,display,retrieval});}
 assert.equal(check(sample())[host].decision,"ENTRY");
+const report=sample();
+report.retrieval.decision="REPORT";
+assert.equal(check(report)[host].decision,"REPORT");
 const direct=sample();
 direct.memory.ranking=direct.display.ranking="LOCAL_BM25";
 direct.retrieval.display_sha256=digest(direct.display);
@@ -71,7 +74,7 @@ for (const mutate of [
 def test_adapter_contract(tmp_path):
     bundle = tmp_path / "profile"
     digest = prepare(bundle)
-    assert digest == "16cbbefecb271bddcc45416fe3d7fe664e4bf4bd9f5a81a52d83add87c648088"
+    assert digest == "a4da58355dc35236be54abf878204311e785d693af68c8c22e8ebb65568fc66b"
     node = shutil.which("node")
     assert node
     proc = subprocess.run(

@@ -46,6 +46,7 @@ class Profile(Model):
     request_sha256: Digest
     config_sha256: Digest
     policy_sha256: Digest | None = None
+    reports: bool = Field(default=False, strict=True)
     last: Accepted | None = None
 
     @model_validator(mode="after")
@@ -181,6 +182,7 @@ def _read(service: MemoryService, root: Path, profile: Profile, argv: tuple[str,
             root,
             pins=pins,
             prior_topics=profile.last.topics if profile.last else (),
+            reports=profile.reports and profile.turn.step == 1,
         )
         result["retrieval"]["display_sha256"] = sha(canonical(result["display"]))
     data = canonical(result)

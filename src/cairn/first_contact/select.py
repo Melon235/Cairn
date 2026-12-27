@@ -174,6 +174,34 @@ def _line_names(lead: Lead) -> Iterable[str]:
         yield line.partition(":")[0].rpartition(".")[2]
 
 
+_DIRECTIVE = re.compile(
+    r"(?:\b(?:find|locate|look\s+up|where\s+(?:is|are|do|does)|go\s+to|definition\s+of|"
+    r"which\s+(?:file|module)|(?:is|are)\s+(?:implemented|defined)|search\s+for|"
+    r"show(?:\s+me)?\s+(?:the\s+)?(?:definition|implementation))\b"
+    r"|查找|寻找|搜索|定位|在哪里|在哪儿|在哪个文件|哪里定义|定义在|在哪定义|的定义|的实现位置|哪个模块|跳到|只找|精确匹配)",
+    re.I,
+)
+
+
+def narrative(text: str) -> bool:
+    """Excerpts in a bug report are context. Direct lookup instructions stay restrictive."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) < 2 or not _EXACT.search(text):
+        return False
+    if _EXACT.fullmatch(lines[0].strip(" \x60()")):
+        return False
+    if any(_DIRECTIVE.search(line) and _EXACT.search(line) for line in lines):
+        return False
+    if _DIRECTIVE.match(lines[0]) or any(_DIRECTIVE.fullmatch(line) for line in lines):
+        return False
+    return any(
+        len(re.findall(r"\b[A-Za-z]+(?:'[a-z]+)?\b", line)) >= 6
+        or len(re.findall(r"[\u3400-\u9fff]", line)) >= 8
+        for line in lines
+        if not line.startswith((">>>", "...", "#", "\x60\x60\x60"))
+    )
+
+
 def select(
     root: Path,
     records: list[MemoryRecord],
@@ -182,14 +210,21 @@ def select(
     prior: frozenset[str],
     scripts: tuple[Script, ...],
     prior_topics: tuple[str, ...] = (),
+    *,
+    reports: bool = False,
 ) -> tuple[str, list[Lead]]:
     """A delivery is a scoped tie breaker, never a license to answer a new topic."""
     names = set(_EXACT.findall(query))
     if not names and prior and _CONTINUE.fullmatch(query.strip()):
         resume = rank(root, [r for r in records if r.title in prior], "", "", prior)
         return "PREVIOUS" if resume else "ABSENT", resume
-    leads = rank(root, records, query, _related(query, aliases), separate_definitions=True)
-    if names:
+    prose = reports and not prior and not scripts and narrative(query)
+    leads = (
+        rank(root, records, query, aliases)
+        if prose
+        else rank(root, records, query, _related(query, aliases), separate_definitions=True)
+    )
+    if names and not prose:
         exact = [lead for lead in leads if names.intersection(_line_names(lead))]
         if not exact:
             return "ABSENT", []
@@ -248,6 +283,8 @@ def select(
         return "AMBIGUOUS", []
     if len(close) >= 4 and high == leads[3].score:
         return "AMBIGUOUS", []
+    if prose:
+        return "REPORT", [r for r in leads if r.score >= high * 0.38]
     return "PREVIOUS" if len(selected) == 1 else "MATCH", [
         r for r in leads if r.score >= high * 0.5
     ]

@@ -8,6 +8,26 @@ cd /workspace/Cairn
 [[ $# == 1 && -z ${GITHUB_ACTIONS:-} ]]
 services=(--ro-bind /var/run/docker.sock /run/docker.sock)
 case "$1" in
+    narrative-smoke)
+        services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+        command=(cloud.codex.p20.follow.run "$1")
+        ;;
+    contrast|narratives)
+        base=/workspace/cairn-progress/P20/C
+        input=$base/subject
+        target=$base/contrast
+        if [[ $1 == narratives ]]; then
+            input=$base/extension/subject
+            target=$base/extension/predictions
+        fi
+        [[ -d $base && ! -L $base && -O $base && $(stat -c %a "$base") == 700 && $(realpath "$base") == "$base" ]]
+        mkdir -p "$target"
+        for path in "$input" "$target"; do
+            [[ -d $path && ! -L $path && -O $path && $(stat -c %a "$path") == 700 && $(realpath "$path") == "$path" ]]
+        done
+        services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops --ro-bind "$input" /blind --bind "$target" /results)
+        command=(cloud.codex.p20.follow.run "$1")
+        ;;
     blind|blind-smoke)
         base=/workspace/cairn-progress/P20/C
         services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)

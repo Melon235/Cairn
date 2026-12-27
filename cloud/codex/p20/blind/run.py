@@ -115,7 +115,8 @@ def review(data, record, tree):
         )
 
 
-def observe(subject):
+def observe(subject, *, group="blind"):
+    require(group in {"blind", "follow"}, "Unknown trial")
     with tempfile.TemporaryDirectory() as tmp:
         ipc = Path(tmp)
         with isolate.database(ipc) as connection:
@@ -128,7 +129,7 @@ def observe(subject):
             ):
                 cmd[i:i] = ["--ro-bind", src, dest]
             with subprocess.Popen(
-                [*cmd[:-1], "cloud.codex.p20.suite", "installed", "blind"],
+                [*cmd[:-1], "cloud.codex.p20.suite", "installed", group],
                 env={"PATH": PATH},
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
