@@ -1,0 +1,100 @@
+"""Explicitly selected reader for long engineering reports and versioned handovers."""
+
+from dataclasses import replace
+from pathlib import Path
+from typing import Any
+
+from cairn.dsh_recall import Recall, _retrieval
+from cairn.dsh_search import LocalHistory, focus
+from cairn.errors import require
+from cairn.evidence import Evidence, TrustedRetrievalScope
+from cairn.first_contact import Reader, _bound
+from cairn.first_contact.bridge import Profile
+from cairn.guided import _build, previous_paths
+from cairn.guided.rank import Lead
+from cairn.safety import canonical, scan, sha
+from cairn.service import MemoryService
+
+from .reports import choices, intent
+
+__all__ = ["Continuity", "search"]
+
+
+class Continuity(Reader):
+    """Only rank imported, current definitions inside the scope granted by Cairn."""
+
+    def project(self, base: Evidence, leads: list[Lead]) -> Evidence:
+        self.ranking = "LOCAL_HANDOFF"
+        self.protected.clear()
+        self.locators.clear()
+        self.calls.clear()
+        self.narrow.clear()
+        documents = [d for d in base.documents if d["memory_id"] not in self.history]
+        for lead in leads[:3]:
+            rec = lead.record
+            self.hits[rec.memory_id] = [1]
+            self.locators[rec.memory_id] = lead.lines[0]
+            documents.append(
+                dict(
+                    memory_id=rec.memory_id,
+                    record_version=rec.record_version,
+                    content=", ".join(lead.lines),
+                    ordering=self.ranking,
+                )
+            )
+        self.limited = len(leads) > 3
+        self.matches = replace(base, documents=tuple(documents))
+        return self.matches
+
+    def retrieve(self, query: str, scope: TrustedRetrievalScope) -> Evidence:
+        if self.direct:
+            return super().retrieve(query, scope)
+        job = intent(query)
+        if not (job.report or job.names):
+            return super().retrieve(query, scope)
+        if self.previous:
+            previous_paths(self.directory, self.previous)
+        base = LocalHistory.retrieve(self, query, scope)
+        records = [r for r in scope.records if r.memory_id in self.history]
+        self.decision, selected = choices(self.directory, records, query, job, self.entries)
+        return self.project(base, selected)
+
+
+def search(
+    service: MemoryService, request: Recall, cwd: Path, *, profile: Profile
+) -> dict[str, Any]:
+    """Bind the decision to the approved turn and reuse the full authoritative pipeline."""
+    root = cwd.resolve()
+    scan(canonical(request))
+    profile = Profile.model_validate_json(canonical(profile))
+    profile.matches(request)
+    require(not profile.reports, "INVALID_REQUEST")
+    require((profile.turn.step == 1) == (profile.last is None), "INVALID_REQUEST")
+    pins = profile.pins
+    entries = _bound(service, request, root, pins)
+    text = focus(request.task, request.intents)
+    reader = Continuity(root, text, request, pins, entries)
+    reader.prior_topics = profile.last.topics if profile.last else ()
+    result = _build(service, request, root, text, reader)
+    info = result["memory"]
+    require(info["head"] == pins.head, "VERSION_UNRESOLVED")
+    require(info["revision"] == pins.revision, "REVISION_CONFLICT")
+    require(_bound(service, request, root, pins) == entries, "SOURCE_UNVERIFIED")
+    status = _retrieval("handoff", reader, pins.revision, info.get("degraded", []))
+    positions = {item["id"]: i for i, item in enumerate(info["evidence"], 1)}
+    status.update(
+        decision=reader.decision,
+        parent_flow=[],
+        lexical_protection=[
+            {"reason": reason, "position": positions.get(mid, 0)}
+            for mid, reason in reader.protected.items()
+        ],
+        task_bytes=len(request.task.encode()),
+        query_bytes=len(text.encode()),
+        admitted=0,
+        display_sha256=sha(canonical(result["display"])),
+    )
+    if request.entry_limit is not None:
+        status["entry_limit"] = request.entry_limit
+    scan(canonical(status))
+    return {"format": 2, **result, "retrieval": status}
