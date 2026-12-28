@@ -7,7 +7,7 @@ import socket
 import subprocess
 import sys
 import tempfile
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 from cloud.codex.p15b import isolate
@@ -19,9 +19,10 @@ from cloud.codex.p21.core import Stop, disconnected, exact, need
 from . import install
 
 HERE = Path(__file__).resolve().parent
-ROLES = {"observe", "session_cases"}
+ROLES = {"observe", "session_cases", "factor", "native"}
 ALLOWED = {("cloud.codex.p22.replay", mode) for mode in ("smoke", "collect")}
 ALLOWED.add(("cloud.codex.p22.sessions", "sessions"))
+ALLOWED.update(("cloud.codex.p22.factors", mode) for mode in ("factor-smoke", "factors"))
 
 
 def relay(command):
@@ -67,7 +68,11 @@ def worker(role):
     disconnected()
     artifact, marker = install.build()
     send({"image": marker})
-    subprocess.run(command(role, Path("/ipc"), installed=True), env={"PATH": PATH}, check=True)
+    subprocess.run(
+        command(role, None if role == "native" else Path("/ipc"), installed=True),
+        env={"PATH": PATH},
+        check=True,
+    )
     install.receipt(artifact)
     exact(
         artifacts.files(install.VENV),
@@ -86,6 +91,9 @@ def use(role):
             for p in ("/output", "/materials", "/hub", "/keys", "/audit", "/subjects")
         )
     )
+    if role == "native":
+        need(not Path("/ipc").exists() and "CAIRN_DSN" not in os.environ)
+        return launch("factor", dict(os.environ, PYTEST_DISABLE_PLUGIN_AUTOLOAD="1"))
     info = receive()
     port = info["port"]
     need(
@@ -111,23 +119,27 @@ def use(role):
                 CAIRN_DSN=f"postgresql://postgres:{info['password']}@127.0.0.1:{port}/cairn_flash",
                 PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
             )
-            subprocess.run(
-                [
-                    install.VENV / "bin/python",
-                    "-IB",
-                    "-c",
-                    "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));"
-                    "runpy.run_module(sys.argv.pop(1),run_name='__main__')",
-                    str(ROOT),
-                    "cloud.codex.p22." + role,
-                ],
-                env=env,
-                cwd=install.WORK,
-                check=True,
-            )
+            launch(role, env)
         finally:
             proxy.terminate()
             proxy.wait(15)
+
+
+def launch(role, env):
+    subprocess.run(
+        [
+            install.VENV / "bin/python",
+            "-IB",
+            "-c",
+            "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));"
+            "runpy.run_module(sys.argv.pop(1),run_name='__main__')",
+            str(ROOT),
+            "cloud.codex.p22." + role,
+        ],
+        env=env,
+        cwd=install.WORK,
+        check=True,
+    )
 
 
 @contextmanager
@@ -154,8 +166,10 @@ def _process(role, ipc):
 @contextmanager
 def session(role):
     disconnected()
-    with hub.connection() as (ipc, info), _process(role, ipc) as child:
-        send(info, child.stdin)
+    context = nullcontext((None, None)) if role == "native" else hub.connection()
+    with context as (ipc, info), _process(role, ipc) as child:
+        if role != "native":
+            send(info, child.stdin)
         result = installer.line(child, 420)
         exact(list(result), ["image"])
         exact(installer.line(child), "READY")

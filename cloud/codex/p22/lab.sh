@@ -39,6 +39,16 @@ case "$1" in
         else
             private_mount "$base/B/collected" /audit
         fi ;;
+    factors|factor-audit|factor-smoke)
+        command=(cloud.codex.p22.factors "$1")
+        if [[ $1 == factor-audit ]]; then
+            private_mount "$base/C/collected" /audit
+        else
+            [[ -S /var/run/docker.sock ]]
+            services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+            launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
+            if [[ $1 == factors ]]; then private_mount "$base/C/collected" /output --bind; fi
+        fi ;;
     *) exit 2 ;;
 esac
 host=/workspace/.cairn-p1
