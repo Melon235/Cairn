@@ -10,11 +10,13 @@ from cairn.errors import require
 from cairn.evidence import Evidence, TrustedRetrievalScope
 from cairn.first_contact import Reader, _bound
 from cairn.first_contact.bridge import Profile
-from cairn.guided import _build, previous_paths
+from cairn.first_contact.select import select
+from cairn.guided import _build
 from cairn.guided.rank import Lead
 from cairn.safety import canonical, scan, sha
 from cairn.service import MemoryService
 
+from .handover import Receipt, bind, choose_prior, resume_only
 from .reports import choices, intent
 
 __all__ = ["Continuity", "search"]
@@ -22,6 +24,8 @@ __all__ = ["Continuity", "search"]
 
 class Continuity(Reader):
     """Only rank imported, current definitions inside the scope granted by Cairn."""
+
+    receipt: Receipt | None = None
 
     def project(self, base: Evidence, leads: list[Lead]) -> Evidence:
         self.ranking = "LOCAL_HANDOFF"
@@ -47,21 +51,35 @@ class Continuity(Reader):
         return self.matches
 
     def retrieve(self, query: str, scope: TrustedRetrievalScope) -> Evidence:
+        # The host validated the prior separately. Explicit paths must perform an
+        # independent current lookup, without inheriting a previous version bonus.
         if self.direct:
-            return super().retrieve(query, scope)
+            self.decision = "DIRECT"
+            return LocalHistory.retrieve(self, query, scope)
         job = intent(query)
-        if not (job.report or job.names):
+        if not (job.report or job.names or self.receipt or resume_only(query)):
             return super().retrieve(query, scope)
-        if self.previous:
-            previous_paths(self.directory, self.previous)
         base = LocalHistory.retrieve(self, query, scope)
         records = [r for r in scope.records if r.memory_id in self.history]
-        self.decision, selected = choices(self.directory, records, query, job, self.entries)
+        if job.report or job.names:
+            self.decision, selected = choices(self.directory, records, query, job, self.entries)
+        else:
+            now = select(
+                self.directory, records, query, self.aliases, frozenset(), self.entries
+            )
+            self.decision, selected = choose_prior(
+                self.directory, records, query, self.receipt, now
+            )
         return self.project(base, selected)
 
 
 def search(
-    service: MemoryService, request: Recall, cwd: Path, *, profile: Profile
+    service: MemoryService,
+    request: Recall,
+    cwd: Path,
+    *,
+    profile: Profile,
+    receipt: Receipt | None = None,
 ) -> dict[str, Any]:
     """Bind the decision to the approved turn and reuse the full authoritative pipeline."""
     root = cwd.resolve()
@@ -74,12 +92,13 @@ def search(
     entries = _bound(service, request, root, pins)
     text = focus(request.task, request.intents)
     reader = Continuity(root, text, request, pins, entries)
-    reader.prior_topics = profile.last.topics if profile.last else ()
+    reader.receipt = bind(root, profile, receipt)
     result = _build(service, request, root, text, reader)
     info = result["memory"]
     require(info["head"] == pins.head, "VERSION_UNRESOLVED")
     require(info["revision"] == pins.revision, "REVISION_CONFLICT")
     require(_bound(service, request, root, pins) == entries, "SOURCE_UNVERIFIED")
+    require(bind(root, profile, receipt) == reader.receipt, "SOURCE_UNVERIFIED")
     status = _retrieval("handoff", reader, pins.revision, info.get("degraded", []))
     positions = {item["id"]: i for i, item in enumerate(info["evidence"], 1)}
     status.update(

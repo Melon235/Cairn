@@ -14,13 +14,24 @@ from cairn.git import commit
 from cairn.safety import canonical, sha
 from cairn_continuity import search
 
-request = Recall(task="Invoice totals are wrong during export.\nExample: debug_flag=True.",
-                 details=True, max_bytes=3672)
-pins = Pins(project=service.bound.project_id, workspace=service.bound.workspace_id,
-            head=commit(repo), revision=service.store.head(), scope=request.scope)
-profile = Profile(turn=Turn(batch="demo", line="billing", arm="G", step=1),
-                  pins=pins, request_sha256=sha(canonical(request)),
-                  config_sha256=sha(cfg.read_bytes()))
+request = Recall(
+    task="Invoice totals are wrong during export.\nExample: debug_flag=True.",
+    details=True,
+    max_bytes=3672,
+)
+pins = Pins(
+    project=service.bound.project_id,
+    workspace=service.bound.workspace_id,
+    head=commit(repo),
+    revision=service.store.head(),
+    scope=request.scope,
+)
+profile = Profile(
+    turn=Turn(batch="demo", line="billing", arm="G", step=1),
+    pins=pins,
+    request_sha256=sha(canonical(request)),
+    config_sha256=sha(cfg.read_bytes()),
+)
 result = search(service, request, repo, profile=profile)
 ```
 
@@ -33,3 +44,12 @@ result = search(service, request, repo, profile=profile)
 - 明确请求 `Find apply_discount` 时优先当前定义。缺少明确要求的符号时不拿示例补齐。报告中的示例赋值、围栏代码和回溯不会单凭出现过标识符就被当作精确查找指令。
 - 叙述中的真实名称仍可参与代码排序。直接文件路径走既有路径检索。该规则只调整受权范围内的现有历史事实，不能获取隐藏源码或未来版本。
 - 当前实现是有限的中英文启发式规则。歧义时允许弃答。候选数、预算、读取次数和实际命中须分开报告。开发回归的改善不能单独支持替换默认版本。
+
+## 跨会话
+
+适用于同一条工作线的第 2 至 4 步。`cairn_continuity.handover.capture` 对一份已提交的交付建立记录，包括上个任务的概念摘要、工作区、范围、组、步骤、Git 版本、变更的 Python 文件摘要、交付物摘要及验收结论。记录只适合私有保管。概念摘要仍可能被猜出，不能当成匿名数据。交付、验收和登记由宿主负责。
+
+1. 宿主用已验证的上一轮 `Turn` 调用 `capture`。验收通过时可以指定被独立确认的 `primary`。多份生产文件而没有主文件时，单说“继续”返回歧义。失败记录不给上一轮文件加权。当前明确查询仍独立执行。
+2. 宿主单独核对交付、判定、签收和作用域。由可信验签结果提供 `expected_digest` 给 `receipt.accepted(expected_digest)`，作为 `Profile.last`。这个适配函数只核对记录摘要。**把客户端传入的记录自行散列后再喂回此函数不构成认证。** [宿主测试例](../cloud/codex/p22/sessions.py)的临时签名属于隔离演练，不能签发或恢复正式任务。
+3. 仅在相同项目、工作区、范围、批次、工作线和组内使用。要求恰好下一步，`Pins.previous` 指向交付，`head` 为该提交或下一次未再改动相同 Python 文件的提交。重新索引并固定当前记忆版本。`search` 和 `stage` 均传入 `receipt=receipt`。回执缺失、文件替换、版本漂移或本地脏改动应中止。用户换题要新建第一步，不得伪装成相邻交付。
+4. 明确文件和符号优先。模糊续接至少要求两个有区分度的概念重合。先前的主文件还必须在本次可见的当前事实中。旧交付不能充当现工程的验证结果。支持的窗口很短，只处理相邻提交与有限的 Python 变更集，不推测更早的工作状态。

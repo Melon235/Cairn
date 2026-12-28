@@ -14,6 +14,7 @@ private_mount() {
     services+=("${3:---ro-bind}" "$1" "$2")
 }
 
+command=(cloud.codex.p22.replay "$1")
 case "$1" in
     smoke|collect)
         [[ -S /var/run/docker.sock ]]
@@ -28,9 +29,18 @@ case "$1" in
         private_mount /workspace/cairn-progress/P21/A/seal/tasks /keys
         private_mount "$base/A/collected" /audit
         if [[ $1 == score ]]; then private_mount "$base/A/scored" /output --bind; fi ;;
+    sessions|session-audit)
+        command=(cloud.codex.p22.sessions "$1")
+        if [[ $1 == sessions ]]; then
+            [[ -S /var/run/docker.sock ]]
+            services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+            launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
+            private_mount "$base/B/collected" /output --bind
+        else
+            private_mount "$base/B/collected" /audit
+        fi ;;
     *) exit 2 ;;
 esac
-command=(cloud.codex.p22.replay "$1")
 host=/workspace/.cairn-p1
 rt=/opt/codex/runtimes/codex-primary-runtime/dependencies
 [[ -O $host && ! -L $host && -O $host/bwrap && ! -L $host/bwrap ]]

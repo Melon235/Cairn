@@ -63,7 +63,20 @@ def trace(home, pins, answer, displays):
 
 
 def collect(
-    home, repo, cfg, memory, turn, pins, task, tree, *, module=None, prior=None, compare=False
+    home,
+    repo,
+    cfg,
+    memory,
+    turn,
+    pins,
+    task,
+    tree,
+    *,
+    module=None,
+    prior=None,
+    receipt=None,
+    compare=False,
+    follow=False,
 ):
     arm = turn.arm
     home.mkdir(mode=0o700)
@@ -86,7 +99,7 @@ def collect(
     )
     scan(canonical(request))
     profile = profile_for(cfg, turn, pins, request, home, prior)
-    answer = extension.search(memory, request, repo, profile=profile)
+    answer = extension.search(memory, request, repo, profile=profile, receipt=receipt)
     view = answer["display"]
     need(len(canonical(view)) <= LIMIT[arm] and not view.get("degraded"))
     if arm == "B":
@@ -106,8 +119,9 @@ def collect(
             )
     bundle = home / "client"
     prepare(bundle)
-    runtime = (bundle, stage(home / "host", repo, profile))
+    runtime = (bundle, stage(home / "host", repo, profile, receipt=receipt))
     displays = []
+    opened = []
     source = bool(view["evidence"])
     expected = bool(
         source
@@ -130,7 +144,7 @@ def collect(
         shown = delivered(msg)
         exact(shown, view if expected else None, "PROJECTION")
         displays.append(shown)
-        if source:
+        if source and len(displays) < 3:
             if len(displays) == 1:
                 return [("cairn_read", {"ref": "E1"})], ""
             result = json.loads(client.result_text(client.line.response(msg, 1)))
@@ -140,12 +154,28 @@ def collect(
                 and result["offset"] == 0
                 and result["text"]
             )
+            if follow:
+                target = shown["evidence"][0]["title"]
+                need(target in tree and file(repo / target) == tree[target])
+                return [("read", {"file_path": target})], ""
+        if len(displays) == 3:
+            target = shown["evidence"][0]["title"]
+            body = file(repo / target)
+            content = client.result_text(client.line.response(msg, 2))
+            need(
+                body == tree[target]
+                and all(v.strip() in content for v in body.decode().splitlines())
+            )
+            opened.append([sha(target.encode()), sha(body)])
         return [], "END"
 
-    with client.line.local_messages(home, env, respond, limit=2) as received:
+    with client.line.local_messages(home, env, respond, limit=2 + int(follow)) as received:
         out = client.line.run_flash(home, repo, env, dsh, flags, task.encode(), runtime=runtime)
     need(out.returncode == 0 and out.stdout.strip() == b"END")
-    need(len(received) == len(displays) == 1 + int(source))
+    need(len(received) == len(displays) == 1 + int(source) * (1 + int(follow)))
+    if follow:
+        need(len(opened) == int(source))
+        other.update(opened=opened)
     trace(home, pins, answer, displays)
     exact([head(repo), memory.store.head()], [pins.head, pins.revision])
     need(not git(repo, "status", "--porcelain"))

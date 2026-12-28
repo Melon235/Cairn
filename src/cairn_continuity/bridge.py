@@ -13,9 +13,12 @@ from cairn.safety import canonical, safe_path, scan, sha
 from cairn.service import MemoryService
 
 from . import search
+from .handover import Receipt, bind
 
 
-def stage(folder: Path, repo: Path, profile: Profile) -> Path:
+def stage(
+    folder: Path, repo: Path, profile: Profile, *, receipt: Receipt | None = None
+) -> Path:
     """Create in a private host directory outside the working copy. Never reuse a profile."""
     root = repo.resolve(strict=True)
     require(folder.is_absolute() and not folder.is_relative_to(root))
@@ -33,7 +36,15 @@ def stage(folder: Path, repo: Path, profile: Profile) -> Path:
     scan(encoded)
     require(not profile.reports and Profile.model_validate(decode(encoded)) == profile)
     require((profile.turn.step == 1) == (profile.last is None))
+    linked = bind(root, profile, receipt)
+    document = canonical(linked)
+    scan(document)
+    require(len(document) <= MAX_WIRE, "MANDATORY_CONTEXT_OVERFLOW")
     folder.mkdir(mode=0o700)
+    link = folder / "prior.json"
+    with link.open("xb") as stream:
+        stream.write(document)
+    link.chmod(0o400)
     path = folder / "profile.json"
     with path.open("xb") as stream:
         stream.write(encoded)
@@ -43,13 +54,13 @@ def stage(folder: Path, repo: Path, profile: Profile) -> Path:
         stream.write(
             f"#!{python} -I\n"
             "from cairn_continuity.bridge import main\n"
-            f"raise SystemExit(main({str(path)!r}, {sha(encoded)!r}))\n"
+            f"raise SystemExit(main({str(path)!r}, {sha(encoded)!r}, {sha(document)!r}))\n"
         )
     program.chmod(0o500)
     return program
 
 
-def main(path: str, checksum: str) -> int:
+def main(path: str, checksum: str, link_sha: str) -> int:
     argv = tuple(sys.argv[1:])
     if argv[:1] in (("dsh-read",), ("dsh-assess",)):
         return bridge.main(path, checksum)
@@ -63,7 +74,13 @@ def main(path: str, checksum: str) -> int:
         _private(config, root, profile.config_sha256)
         request = Recall.model_validate(decode(sys.stdin.buffer.read(MAX_WIRE + 1)))
         profile.matches(request)
-        result = search(MemoryService(load(config)), request, root, profile=profile)
+        link = Path(path).with_name("prior.json")
+        raw_link = _private(link, root, link_sha)
+        previous = None if raw_link == b"null" else Receipt.model_validate(decode(raw_link))
+        result = search(
+            MemoryService(load(config)), request, root, profile=profile, receipt=previous
+        )
+        _private(link, root, link_sha)
         raw = canonical(result)
         scan(raw)
         require(len(raw) + 1 <= MAX_WIRE, "MANDATORY_CONTEXT_OVERFLOW")
