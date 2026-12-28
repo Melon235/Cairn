@@ -1,0 +1,383 @@
+{
+  "evidence": {
+    "build": {
+      "files": 3546,
+      "product": "3762ff59cc8f96f585731a44330099d4e74f4fbaf867939cf1fa9afb874295c3",
+      "tests": "af02d25ed2e695133d15cbc45274cc838dfbf67b3fea2e8de35db72267d4f4c6",
+      "wheel": "b80929ed9786d6bb693becbc29d7cc7d0d1bafc84a4314d57980b1677b4a632a"
+    },
+    "chain": "239666a350c9a41bf388a02ba1a3d91545bc98b7450b22819769e036a3a59aba",
+    "code": "e29f279f69059c963fe4c34c15ad7108821c5e84dbfcf799bb639a27ab7f65d0",
+    "observations": 180,
+    "subjects": 6
+  },
+  "observations": "69af394321e8950a0694d10b109a958f9b4d090344645fd8b06c3a0ff432f148",
+  "results": {
+    "authorized": false,
+    "detail": 72,
+    "groups": {
+      "B": {
+        "guided": {
+          "by_kind": {
+            "exact": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "first": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "long": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "unknown": {
+              "answers": 0,
+              "false_positive": 18,
+              "first": 0,
+              "negatives": 18,
+              "omitted": 0,
+              "top5": 0,
+              "wrong_only": 0
+            },
+            "unrelated": {
+              "answers": 0,
+              "false_positive": 0,
+              "first": 0,
+              "negatives": 18,
+              "omitted": 0,
+              "top5": 0,
+              "wrong_only": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "answers": 18,
+              "false_positive": 6,
+              "first": 18,
+              "negatives": 12,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "mixed": {
+              "answers": 18,
+              "false_positive": 6,
+              "first": 18,
+              "negatives": 12,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "zh": {
+              "answers": 18,
+              "false_positive": 6,
+              "first": 18,
+              "negatives": 12,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            }
+          },
+          "total": {
+            "answers": 54,
+            "false_positive": 18,
+            "first": 54,
+            "negatives": 36,
+            "omitted": 0,
+            "top5": 54,
+            "wrong_only": 0
+          }
+        },
+        "handoff": {
+          "by_kind": {
+            "exact": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "first": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "long": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 0,
+              "negatives": 0,
+              "omitted": 18,
+              "top5": 0,
+              "wrong_only": 0
+            },
+            "unknown": {
+              "answers": 0,
+              "false_positive": 0,
+              "first": 0,
+              "negatives": 18,
+              "omitted": 0,
+              "top5": 0,
+              "wrong_only": 0
+            },
+            "unrelated": {
+              "answers": 0,
+              "false_positive": 0,
+              "first": 0,
+              "negatives": 18,
+              "omitted": 0,
+              "top5": 0,
+              "wrong_only": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 12,
+              "negatives": 12,
+              "omitted": 6,
+              "top5": 12,
+              "wrong_only": 0
+            },
+            "mixed": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 12,
+              "negatives": 12,
+              "omitted": 6,
+              "top5": 12,
+              "wrong_only": 0
+            },
+            "zh": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 12,
+              "negatives": 12,
+              "omitted": 6,
+              "top5": 12,
+              "wrong_only": 0
+            }
+          },
+          "total": {
+            "answers": 54,
+            "false_positive": 0,
+            "first": 36,
+            "negatives": 36,
+            "omitted": 18,
+            "top5": 36,
+            "wrong_only": 0
+          }
+        }
+      },
+      "G": {
+        "guided": {
+          "by_kind": {
+            "exact": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "first": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "long": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "unknown": {
+              "answers": 0,
+              "false_positive": 18,
+              "first": 0,
+              "negatives": 18,
+              "omitted": 0,
+              "top5": 0,
+              "wrong_only": 0
+            },
+            "unrelated": {
+              "answers": 0,
+              "false_positive": 0,
+              "first": 0,
+              "negatives": 18,
+              "omitted": 0,
+              "top5": 0,
+              "wrong_only": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "answers": 18,
+              "false_positive": 6,
+              "first": 18,
+              "negatives": 12,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "mixed": {
+              "answers": 18,
+              "false_positive": 6,
+              "first": 18,
+              "negatives": 12,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "zh": {
+              "answers": 18,
+              "false_positive": 6,
+              "first": 18,
+              "negatives": 12,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            }
+          },
+          "total": {
+            "answers": 54,
+            "false_positive": 18,
+            "first": 54,
+            "negatives": 36,
+            "omitted": 0,
+            "top5": 54,
+            "wrong_only": 0
+          }
+        },
+        "handoff": {
+          "by_kind": {
+            "exact": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "first": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 18,
+              "negatives": 0,
+              "omitted": 0,
+              "top5": 18,
+              "wrong_only": 0
+            },
+            "long": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 0,
+              "negatives": 0,
+              "omitted": 18,
+              "top5": 0,
+              "wrong_only": 0
+            },
+            "unknown": {
+              "answers": 0,
+              "false_positive": 0,
+              "first": 0,
+              "negatives": 18,
+              "omitted": 0,
+              "top5": 0,
+              "wrong_only": 0
+            },
+            "unrelated": {
+              "answers": 0,
+              "false_positive": 0,
+              "first": 0,
+              "negatives": 18,
+              "omitted": 0,
+              "top5": 0,
+              "wrong_only": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 12,
+              "negatives": 12,
+              "omitted": 6,
+              "top5": 12,
+              "wrong_only": 0
+            },
+            "mixed": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 12,
+              "negatives": 12,
+              "omitted": 6,
+              "top5": 12,
+              "wrong_only": 0
+            },
+            "zh": {
+              "answers": 18,
+              "false_positive": 0,
+              "first": 12,
+              "negatives": 12,
+              "omitted": 6,
+              "top5": 12,
+              "wrong_only": 0
+            }
+          },
+          "total": {
+            "answers": 54,
+            "false_positive": 0,
+            "first": 36,
+            "negatives": 36,
+            "omitted": 18,
+            "top5": 36,
+            "wrong_only": 0
+          }
+        }
+      }
+    },
+    "local_threshold": true,
+    "messages": 252,
+    "projections": 180,
+    "routes": {
+      "ABSENT": 108,
+      "ENTRY": 36,
+      "SYMBOL": 36
+    },
+    "third_party_approval": false
+  },
+  "scorer": "787ea8701f2a87456d6f729a23173985f3d1aa996bae751f468870f23520dace"
+}
