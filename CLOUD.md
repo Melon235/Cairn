@@ -14,7 +14,9 @@
 
 ## P2.1 真实模型验证准备
 
-**当前暂缓付费。** [验证方案和费用表](cloud/codex/P2.1-validation.md)与[离线准入结果](cloud/codex/Cloud-20.md)单独保存。用 `bash cloud/codex/p20/p21.sh review` 只读核对公开证据。当前应输出 `HOLD` 并返回 2。若材料不符，应输出 `INVALID` 并返回 1。两者均无启动权限。用同一脚本的 `design` 和 `costs` 分别检查未分配任务的顺序和峰价情景。这三个模式无账户查询、推理或恢复入口。原第 38 位继续冻结。
+[最新准入结果](cloud/codex/Cloud-25.md)为 **HOLD**。运行 `bash cloud/codex/p21/ready.sh review` 在断网环境复核 A 至 D 的公开证据，返回 2。`bash cloud/codex/p21/ready.sh plan` 复算[六位非计分校准方案](cloud/codex/P2.1-calibration.md)与预算，返回 0 仅表示建议可复算。材料或参数异常返回 1。这两个入口均无法发包、查询余额或授权旧试点。独立目标机、外部签发、全新独立任务及单独许可尚未齐备。
+
+**前一版准备记录。** [验证方案和费用表](cloud/codex/P2.1-validation.md)与[离线准入结果](cloud/codex/Cloud-20.md)单独保存。用 `bash cloud/codex/p20/p21.sh review` 只读核对公开证据。当前应输出 `HOLD` 并返回 2。若材料不符，应输出 `INVALID` 并返回 1。两者均无启动权限。用同一脚本的 `design` 和 `costs` 分别检查未分配任务的顺序和峰价情景。这三个模式无账户查询、推理或恢复入口。原第 38 位继续冻结。
 
 ## P2.0 离线开发与验证
 
