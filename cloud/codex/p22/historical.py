@@ -20,7 +20,7 @@ from tests.integration import p20_client as client
 from . import lab, observe
 
 
-def experiment(root, data):
+def experiment(root, data, *, page=False):
     for name in (
         "archives",
         "judge",
@@ -43,6 +43,11 @@ def experiment(root, data):
     exact(packet.inventory(tree), data["tree"])
     text = data["task"]
     stage = "QUESTION"
+
+    def progress(name):
+        nonlocal stage
+        stage = name
+
     try:
         scan(canonical(Recall(task=text, details=True, max_bytes=3672)))
         stage = "INDEX"
@@ -57,7 +62,17 @@ def experiment(root, data):
         turn = Turn(batch="exercise", arm="G", step=1, line="handoff")
         stage = "CLIENT"
         row = observe.collect(
-            root / "session", repo, cfg, memory, turn, pins, text, tree, compare=True
+            root / "session",
+            repo,
+            cfg,
+            memory,
+            turn,
+            pins,
+            text,
+            tree,
+            compare=True,
+            page=page,
+            progress=progress if page else None,
         )
         stage = "SNAPSHOT"
         need(all(file(repo / p) == v for p, v in tree.items()))

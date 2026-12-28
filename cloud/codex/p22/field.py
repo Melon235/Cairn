@@ -34,6 +34,20 @@ OUTPUT = Path("/output")
 METHODS = ("guided", "strict", "report", "candidate")
 CASES = tuple(range(1, 31))
 STATES = {"OK", "QUESTION", "INDEX", "CLIENT", "SNAPSHOT", "BLOCKED", "INTERRUPTED", "INFRA"}
+PAGE_STATES = STATES | {
+    "BINDING",
+    "REQUEST",
+    "RETRIEVAL",
+    "COMPARISON",
+    "INSTALL",
+    "LOOPBACK",
+    "TOOLS",
+    "PROJECTION",
+    "DETAIL",
+    "OPEN",
+    "FINALIZE",
+    "TRACE",
+}
 ROUTES = {"SYMBOL", "DIRECT", "MATCH", "ABSENT", "AMBIGUOUS", "ENTRY", "REPORT"}
 
 
@@ -58,13 +72,13 @@ def version():
     )
 
 
-def subject(folder, n, *, tree=None):
+def subject(folder, n, *, tree=None, django_count=12):
     directory(folder)
     data = load(folder / "request.json", private=True)
     exact(sorted(data), ["ordinal", "project", "task", "tree"])
     exact(data["ordinal"], n)
     project = data["project"]
-    if n <= 12:
+    if n <= django_count:
         exact(project, selection.DJ)
     else:
         need(project in confirm.ROOTS)
@@ -89,15 +103,18 @@ def subject(folder, n, *, tree=None):
     return data, tree, scope
 
 
-def validate(result, question, tree):
+def validate(result, question, tree, *, page=False):
     status = result["status"]
-    need(status in STATES)
+    need(status in (PAGE_STATES if page else STATES))
     if status != "OK":
         exact(result, dict(status=status))
         return
     exact(sorted(result), ["row", "status"])
     r = result["row"]
-    exact(sorted(r), sorted([*METHODS, "arm", "input", "route", "shown", "messages", "detail"]))
+    fields = [*METHODS, "arm", "input", "route", "shown", "messages", "detail"]
+    if page:
+        fields.append("opened")
+    exact(sorted(r), sorted(fields))
     exact([r["input"], r["arm"]], [digest(question), "G"])
     need(r["route"] in ROUTES)
     allowed = {sha(p.encode()) for p in tree}
@@ -111,11 +128,15 @@ def validate(result, question, tree):
         need(len(ids) == len(set(ids)) <= 8 and set(ids) <= allowed)
         need(all(type(v) is int and v > 0 for v in sizes) and sum(sizes) < size)
     detail = int(bool(r["candidate"]["candidates"]))
-    exact([r["messages"], r["detail"]], [1 + detail, detail])
+    exact([r["messages"], r["detail"]], [1 + (1 + int(page)) * detail, detail])
+    if page:
+        from . import opening
+
+        opening.validate(r, tree)
     need(type(r["shown"]) is int and detail <= r["shown"] <= 1)
 
 
-def live(data, tree, scope):
+def live(data, tree, scope, *, page=False):
     request = dict(
         task=data["task"],
         tree=packet.inventory(tree),
@@ -123,12 +144,12 @@ def live(data, tree, scope):
         files={k: base64.b64encode(v).decode("ascii") for k, v in tree.items()},
     )
     need(len(raw(request)) < MAX_FRAME)
-    with lab.session("historical") as (child, image):
+    with lab.session("onsite" if page else "historical") as (child, image):
         send(request, child.stdin)
         result = installer.line(child, 900)
         send("NEXT", child.stdin)
         exact(installer.line(child), "SEALED")
-    validate(result, data["task"], tree)
+    validate(result, data["task"], tree, page=page)
     return dict(observation=result, image=image)
 
 

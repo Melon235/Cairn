@@ -9,11 +9,30 @@ cd /workspace/Cairn
 base=/workspace/cairn-progress/P22
 services=()
 launch=()
+results=()
 private_mount() {
     [[ -d $1 && -O $1 && ! -L $1 && $(realpath "$1") == "$1" && $(stat -c %a "$1") == 700 ]]
     services+=("${3:---ro-bind}" "$1" "$2")
 }
 
+# A confirmation uses separate host storage and read-only result files.
+# The controller, subject roles, cost limits and grading remain identical.
+case "$1" in
+    confirm-collect|confirm-score|confirm-audit|confirm-sessions|confirm-session-audit|confirm-factors|confirm-factor-audit)
+        base=$base/F
+        set -- "${1#confirm-}"
+        files=()
+        case "$1" in
+            audit) files=(reports.json reports.csv) ;;
+            session-audit) files=(sessions.json) ;;
+            factor-audit) files=(factors.json) ;;
+        esac
+        folder=$PWD/cloud/codex/p22
+        for name in "${files[@]}"; do
+            [[ -f $folder/final-$name && ! -L $folder/final-$name && ! -L $folder/$name ]]
+            results+=(--ro-bind "$folder/final-$name" "$folder/$name")
+        done ;;
+esac
 command=(cloud.codex.p22.replay "$1")
 case "$1" in
     smoke|collect)
@@ -49,6 +68,16 @@ case "$1" in
             launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
             if [[ $1 == factors ]]; then private_mount "$base/C/collected" /output --bind; fi
         fi ;;
+    journeys|journey-audit)
+        command=(cloud.codex.p22.journeys "$1")
+        if [[ $1 == journeys ]]; then
+            [[ -S /var/run/docker.sock ]]
+            services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+            launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
+            private_mount "$base/H/collected" /output --bind
+        else
+            private_mount "$base/H/collected" /audit
+        fi ;;
     recheck)
         command=(cloud.codex.p22.field field)
         [[ -S /var/run/docker.sock ]]
@@ -56,6 +85,15 @@ case "$1" in
         launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
         private_mount "$base/P/inputs" /subjects
         private_mount "$base/T/observed" /output --bind ;;
+    unseen|unseen-smoke)
+        command=(cloud.codex.p22.unseen "$1")
+        [[ -S /var/run/docker.sock ]]
+        services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+        launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
+        if [[ $1 == unseen ]]; then
+            private_mount "$base/G/inputs" /subjects
+            private_mount "$base/G/observed" /output --bind
+        fi ;;
     field|field-smoke)
         command=(cloud.codex.p22.field "$1")
         [[ -S /var/run/docker.sock ]]
@@ -79,7 +117,7 @@ env -i PATH=/usr/local/bin:/usr/bin:/bin "${launch[@]}" /usr/bin/bwrap --unshare
     --ro-bind "$rt" "$rt" --ro-bind /etc/passwd /etc/passwd --ro-bind /etc/group /etc/group \
     --ro-bind /etc/hosts /etc/hosts --ro-bind /etc/nsswitch.conf /etc/nsswitch.conf \
     --proc /proc --dev /dev --tmpfs /tmp --dir /run --symlink /run /var/run \
-    "${services[@]}" --ro-bind "$PWD" "$PWD" \
+    "${services[@]}" --ro-bind "$PWD" "$PWD" "${results[@]}" \
     --ro-bind "$host/bwrap" "$host/bwrap" --ro-bind "$host/home/.cache" "$host/home/.cache" \
     --ro-bind "$host/home/.local/share/uv/python" "$host/home/.local/share/uv/python" \
     --chdir "$PWD" --clearenv --setenv PATH /usr/local/bin:/usr/bin:/bin \

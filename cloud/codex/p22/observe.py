@@ -78,7 +78,19 @@ def collect(
     receipt=None,
     compare=False,
     follow=False,
+    page=False,
+    progress=None,
 ):
+    def mark(name):
+        if progress is not None:
+            progress(name)
+
+    mark("BINDING")
+    need(not (follow and page))
+    if page:
+        from . import opening
+
+        follow = True
     arm = turn.arm
     home.mkdir(mode=0o700)
     dsh, env = client.line.settings(home, cfg)
@@ -90,6 +102,7 @@ def collect(
         )
     else:
         (home / "trace").mkdir(mode=0o700)
+    mark("REQUEST")
     request = Recall.model_validate(
         dict(
             task=task,
@@ -103,6 +116,7 @@ def collect(
     # The supervisor compares this original-input digest to the sealed manifest.
     ticket = digest(task)
     wire = message(task, ticket, request, profile)
+    mark("RETRIEVAL")
     answer = extension.search(memory, request, repo, profile=profile, receipt=receipt)
     exact(answer["retrieval"]["task_bytes"], len(wire))
     view = answer["display"]
@@ -112,6 +126,7 @@ def collect(
         need(target["action"] == "RUN" and target["status"] == "NOT_RUN")
     else:
         need("minimum" not in view)
+    mark("COMPARISON")
     context = guided(memory, request, repo)["display"]
     for key in ("rules", "wiki", "minimum"):
         exact(view.get(key), context.get(key))
@@ -122,6 +137,7 @@ def collect(
                 search(memory, request, repo, pins=pins, reports=method == "report")["display"],
                 tree,
             )
+    mark("INSTALL")
     bundle = home / "client"
     prepare(bundle)
     runtime = (bundle, stage(home / "host", repo, profile, receipt=receipt))
@@ -139,6 +155,7 @@ def collect(
     )
 
     def respond(msg):
+        mark("TOOLS")
         tools = {t["name"] for t in msg["tools"]}
         need(
             len(raw(msg)) <= 131072
@@ -146,10 +163,12 @@ def collect(
             and ("cairn_verify" in tools) == (arm == "B"),
             "TOOLS",
         )
+        mark("PROJECTION")
         shown = delivered(msg)
         exact(shown, view if expected else None, "PROJECTION")
         displays.append(shown)
         if source and len(displays) < 3:
+            mark("DETAIL")
             if len(displays) == 1:
                 return [("cairn_read", {"ref": "E1"})], ""
             result = json.loads(client.result_text(client.line.response(msg, 1)))
@@ -160,20 +179,29 @@ def collect(
                 and result["text"]
             )
             if follow:
+                mark("OPEN")
                 target = shown["evidence"][0]["title"]
                 need(target in tree and file(repo / target) == tree[target])
-                return [("read", {"file_path": target})], ""
+                options = {"file_path": target}
+                if page:
+                    options = opening.request(shown["evidence"][0])
+                    opening.receipt(target, tree[target], options["offset"])
+                return [("read", options)], ""
         if len(displays) == 3:
+            mark("OPEN")
             target = shown["evidence"][0]["title"]
             body = file(repo / target)
             content = client.result_text(client.line.response(msg, 2))
-            need(
-                body == tree[target]
-                and all(v.strip() in content for v in body.decode().splitlines())
-            )
-            opened.append([sha(target.encode()), sha(body)])
+            need(body == tree[target])
+            if page:
+                opened.append(opening.checked(shown["evidence"][0], repo, body, content))
+            else:
+                need(all(v.strip() in content for v in body.decode().splitlines()))
+                opened.append([sha(target.encode()), sha(body)])
+        mark("FINALIZE")
         return [], "END"
 
+    mark("LOOPBACK")
     with client.line.local_messages(home, env, respond, limit=2 + int(follow)) as received:
         out = client.line.run_flash(home, repo, env, dsh, flags, wire, runtime=runtime)
     need(out.returncode == 0 and out.stdout.strip() == b"END")
@@ -181,6 +209,7 @@ def collect(
     if follow:
         need(len(opened) == int(source))
         other.update(opened=opened)
+    mark("TRACE")
     trace(home, pins, answer, displays)
     exact([head(repo), memory.store.head()], [pins.head, pins.revision])
     need(not git(repo, "status", "--porcelain"))

@@ -16,6 +16,18 @@ mount_private() {
     [[ -d $1 && -O $1 && ! -L $1 && $(realpath "$1") == "$1" && $(stat -c %a "$1") == 700 ]]
     mounts+=("${3:---ro-bind}" "$1" "$2")
 }
+case "$1" in
+    confirm-grade|confirm-audit|confirm-rebuild)
+        base=$base/F
+        set -- "${1#confirm-}"
+        files=(factors.json)
+        if [[ $1 != grade ]]; then files+=(release.json); fi
+        folder=$PWD/cloud/codex/p22
+        for name in "${files[@]}"; do
+            [[ -f $folder/final-$name && ! -L $folder/final-$name && ! -L $folder/$name ]]
+            mounts+=(--ro-bind "$folder/final-$name" "$folder/$name")
+        done ;;
+esac
 mount_private /workspace/cairn-p17-input/dotenv /builders
 case "$1" in
     smoke) ;;

@@ -20,8 +20,8 @@ EXCLUDED = re.compile(
 )
 
 
-def pools(django, other):
-    previous = old.select(django) + confirm.select(other)
+def pools(django, other, *, disjoint=False):
+    previous = [dict(r, project=DJ) for r in old.select(django)] + confirm.select(other)
     prior_ids = {r["identity"] for r in previous}
     prior_revs = {r["base"] for r in previous}
     rows = [dict(r, project=DJ) for r in old.candidates(django)] + list(confirm.eligible(other))
@@ -40,10 +40,21 @@ def pools(django, other):
         if row["project"] == DJ and len(row["controls"]) != 2:
             continue
         eligible.append(row)
+    if disjoint:
+        exact(plan(eligible), PLAN)
+        previous += select(eligible)
+        used = {key: {r[key] for r in previous} for key in ("identity", "base", "text")}
+        targets = {(r["project"], r["target"]) for r in previous}
+        return [
+            r
+            for r in eligible
+            if (r["project"], r["target"]) not in targets
+            and all(r[key] not in used[key] for key in used)
+        ]
     return eligible
 
 
-def candidates(base):
+def candidates(base, *, disjoint=False):
     """Install only the independently pinned parquet decoder into a disposable directory."""
     exact(acquire.checksum(base / "verified.parquet"), old.PARQUET)
     exact(
@@ -95,7 +106,9 @@ def candidates(base):
                 )
                 conn.execute("set enable_external_access=false")
                 return pools(
-                    conn.execute(old.SQL).fetchall(), conn.execute(confirm.SQL).fetchall()
+                    conn.execute(old.SQL).fetchall(),
+                    conn.execute(confirm.SQL).fetchall(),
+                    disjoint=disjoint,
                 )
         finally:
             sys.path.pop(0)
