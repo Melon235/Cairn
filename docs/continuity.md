@@ -35,6 +35,16 @@ profile = Profile(
 result = search(service, request, repo, profile=profile)
 ```
 
+如果工单原来是字符串 `original`，从可信清单核对 `sha(canonical(original))`。用它建立 `Recall(task=original, ...)`，再按上例绑定请求。对 dsh 的标准输入使用下列字节。
+
+```python
+from cairn_continuity.dispatch import message
+
+wire = message(original, approved_input_digest, request, profile)
+```
+
+`approved_input_digest` 是宿主封存的原始 JSON 字符串摘要，与 `profile.request_sha256` 的完整请求摘要用途不同。Cairn 将 CRLF 和 CR 转成 LF，并使用 Unicode NFC。不要把未规范化原文直接送给按 `request.task` 计数的适配器。若首尾空白会在 dsh 中被自动移除，先由宿主明确正文、重新登记原始工单，再开始会话。客户端仍需检查长度、字节、摘要、工具能力和投影。错误时停止，不能靠关闭校验解决。
+
 1. 仅展示 `result["display"]`。其他字段由宿主核对。展示的线索和工具详情均为不可信证据，不能覆盖规则，也不能授权写入或宣称验证通过。内容、权限、任务、版本或校验异常时中止。
 2. 有明确包入口时，由宿主提供 `Manifest(path=..., sha256=...)` 给 `Pins`，绑定已提交的 `pyproject.toml`。不加载工单里提供的模块。G 的展示上限 3,672 字节。原 B 的上限 3,160 字节，另须确定必跑项和宿主策略摘要。两者都在规则、Wiki 和必跑项之后放置候选。
 3. 接入 dsh 时，在仓库外为每次请求新建权限 0700 的宿主目录。用 `cairn_continuity.bridge.stage(parent / "host", repo, profile)` 生成一次配置的读取入口，配合 [first_contact 适配器](../integrations/dsh/first_contact/build.py)。由宿主保护入口和配置，结束时销毁环境。这个入口只约束请求内容和版本，不能替代使用次数、支出或提权控制。可参考[离线客户端](../cloud/codex/p22/observe.py)。
@@ -42,6 +52,7 @@ result = search(service, request, repo, profile=profile)
 ## 行为边界
 
 - 明确请求 `Find apply_discount` 时优先当前定义。缺少明确要求的符号时不拿示例补齐。报告中的示例赋值、围栏代码和回溯不会单凭出现过标识符就被当作精确查找指令。
+- 明确提问优先于前面单独列出的名字。示例、引述命令、日志、代码块与否定的查找要求只影响检索视图。脱离正文的示例命令不能单独提供推荐理由。未闭合的围栏可能让其后的问题被视为代码。遇到这种情况应把问题提到独立正文中。
 - 叙述中的真实名称仍可参与代码排序。直接文件路径走既有路径检索。该规则只调整受权范围内的现有历史事实，不能获取隐藏源码或未来版本。
 - 当前实现是有限的中英文启发式规则。歧义时允许弃答。候选数、预算、读取次数和实际命中须分开报告。开发回归的改善不能单独支持替换默认版本。
 
@@ -52,7 +63,7 @@ result = search(service, request, repo, profile=profile)
 1. 宿主用已验证的上一轮 `Turn` 调用 `capture`。验收通过时可以指定被独立确认的 `primary`。多份生产文件而没有主文件时，单说“继续”返回歧义。失败记录不给上一轮文件加权。当前明确查询仍独立执行。
 2. 宿主单独核对交付、判定、签收和作用域。由可信验签结果提供 `expected_digest` 给 `receipt.accepted(expected_digest)`，作为 `Profile.last`。这个适配函数只核对记录摘要。**把客户端传入的记录自行散列后再喂回此函数不构成认证。** [宿主测试例](../cloud/codex/p22/sessions.py)的临时签名属于隔离演练，不能签发或恢复正式任务。
 3. 仅在相同项目、工作区、范围、批次、工作线和组内使用。要求恰好下一步，`Pins.previous` 指向交付，`head` 为该提交或下一次未再改动相同 Python 文件的提交。重新索引并固定当前记忆版本。`search` 和 `stage` 均传入 `receipt=receipt`。回执缺失、文件替换、版本漂移或本地脏改动应中止。用户换题要新建第一步，不得伪装成相邻交付。
-4. 明确文件和符号优先。模糊续接至少要求两个有区分度的概念重合。先前的主文件还必须在本次可见的当前事实中。旧交付不能充当现工程的验证结果。支持的窗口很短，只处理相邻提交与有限的 Python 变更集，不推测更早的工作状态。
+4. 明确文件和符号优先。模糊续接至少要求两个过滤常用动作后的概念重合。同一词的分词、别名或中文翻译只能提供一条线索。新版概念摘要使用独立的版本前缀，旧主题摘要不提供隐式加权，不能替旧交付补签。先前的主文件还必须在本次可见的当前事实中。旧交付不能充当现工程的验证结果。支持的窗口很短，只处理相邻提交与有限的 Python 变更集，不推测更早的工作状态。
 
 ## 观察记忆是否被使用
 

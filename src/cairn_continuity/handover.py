@@ -15,9 +15,11 @@ from cairn.first_contact.select import _CONTINUE, _EXACT
 from cairn.git import commit, git
 from cairn.guided import previous_paths
 from cairn.guided.rank import Lead, rank
-from cairn.guided.words import hints, tokens
+from cairn.guided.words import _PHRASES, VOCAB, tokens
 from cairn.models import Commit, Digest, Id, MemoryRecord, Model, RelativePath
 from cairn.safety import MAX_FILE, canonical, relative, safe_path, sha
+
+from .reports import subject_lines
 
 _ONLY = re.compile(
     r"(?:继续|接着|接续|恢复|延续)(?:上次|上一个|上轮|刚才|之前|上回|上一轮)(?:的)?"
@@ -36,15 +38,27 @@ _COMMON = tokens(
     "please continue previous last prior again task ticket project session work update code "
     "add change fix fail improve check test current new issue file command module command "
     "function support problem feature error existing implement continue handle should resume "
-    "today second step acceptance run example debug mode missing just need another same"
+    "today second step acceptance run example debug mode missing just need another same "
+    "bug repair investigate finish resolve find lookup search show where locate review "
+    "failure failed broken crash regression reproduce wrong unexpected implement correct fix"
 )
 _SKIP_DIRS = {"tests", "test", "testing", "check", "checks", "fixtures", "examples"}
 
 
 def concepts(task: str) -> tuple[str, ...]:
     """A shared generic verb or workflow term is insufficient to resume a task."""
-    terms = tokens(task + " " + hints(task)) - _COMMON
-    return tuple(sha(b"continuity-1\0" + w.encode()) for w in sorted(terms)[:128])
+    # Count a compound or a translation with several aliases as one clue.
+    # Do not mix these topics with receipts from the earlier token scheme.
+    prose = "\n".join(subject_lines(task))
+    surface = re.findall(r"[a-zA-Z_][a-zA-Z_0-9]*", prose)
+    surface.extend(VOCAB[k].split()[0] for k in _PHRASES.findall(prose))
+    terms: set[str] = set()
+    for word in surface:
+        whole = word.lower().strip("_")
+        keys = tokens(whole)
+        if keys:
+            terms.add(next(iter(keys)) if len(keys) == 1 else whole)
+    return tuple(sha(b"continuity-2\0" + w.encode()) for w in sorted(terms - _COMMON)[:128])
 
 
 def resume_only(text: str) -> bool:

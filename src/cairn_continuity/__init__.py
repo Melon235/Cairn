@@ -57,12 +57,12 @@ class Continuity(Reader):
             self.decision = "DIRECT"
             return LocalHistory.retrieve(self, query, scope)
         job = intent(query)
-        if not (job.report or job.names or self.receipt or resume_only(query)):
+        if not (job.excluded or job.report or job.names or self.receipt or resume_only(query)):
             return super().retrieve(query, scope)
         base = LocalHistory.retrieve(self, query, scope)
         records = [r for r in scope.records if r.memory_id in self.history]
-        if job.report or job.names:
-            self.decision, selected = choices(self.directory, records, query, job, self.entries)
+        if job.excluded or job.report or job.names:
+            self.decision, selected = choices(self.directory, records, job, self.entries)
         else:
             now = select(
                 self.directory, records, query, self.aliases, frozenset(), self.entries

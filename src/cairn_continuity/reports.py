@@ -33,12 +33,87 @@ _CONTEXT = re.compile(
     r"\w+\s*=[^=])",
     re.I,
 )
-_LITERAL = re.compile(r"^(?:>>>|\.\.\.|#|Traceback |File [\"']|\$ |[A-Za-z_]\w*\s*=[^=])")
-_EXAMPLE = re.compile(
-    r"(?:\b(?:for example|example|sample|e\.g\.|repro(?:duction)?(?: code)?|"
-    r"the example (?:sets|uses))\b|例如|示例|样例|复现代码|举例)",
+_LITERAL = re.compile(r"^(?:>|\.\.\.|#|Traceback |File [\"']|\$ |[A-Za-z_]\w*\s*=[^=])")
+_FENCE = re.compile(r"^(\x60{3,}|~{3,})")
+_QUOTED = re.compile(r"\x60[^\x60]+\x60|“[^”]+”|\"[^\"]+\"|(?<!\w)'[^']+'")
+_CLAUSE = re.compile(
+    r"(?<=[。！？;；])|(?<!e\.g\.)(?<=[.!?])(?=\s)",
     re.I,
 )
+_EXCERPT = re.compile(
+    r"(?:\b(?:for example|example|sample|repro(?:duction)?(?: code)?|the example (?:sets|uses))\b|"
+    r"\be\.g\.|\b(?:trace(?: output)?|logs?|output)\s*[:：]|"
+    r"例如|示例|样例|复现代码|举例|(?:错误)?日志\s*[:：])",
+    re.I,
+)
+_NEGATED = re.compile(
+    r"\b(?:do not|don't|never|no need to|avoid)\s+(?=find|look up|locate|show|search|jump)|"
+    r"(?:请)?(?:不要|勿|不用|不必)(?=找|查|搜|定位|跳)",
+    re.I,
+)
+_RESUME = re.compile(
+    r"(?:[,，]|\bbut\b|而是)\s*(?=(?:please )?(?:find|show|locate|look up|where|search)\b|请|查找|定位)",
+    re.I,
+)
+
+
+def _unquote(match: re.Match[str]) -> str:
+    value = match.group()
+    # Preserve a quoted name such as Find `send_invoice`, not a quoted instruction.
+    name = _EXACT.search(value)
+    if name and (_DIRECTIVE.search(value) or _PREFIX.search(value[: name.start()])):
+        # Keep the position occupied. A line containing a quotation is not
+        # an empty example heading for the next line.
+        return " … "
+    return value
+
+
+def subject_lines(text: str) -> list[str]:
+    """Remove quoted commands, examples and code from the ranking and topic views."""
+    kept: list[str] = []
+    fence = ""
+    next_example = False
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            next_example = False
+            continue
+        block = _FENCE.match(line)
+        if fence:
+            if block and line.startswith(fence) and block.end() == len(line):
+                fence = ""
+            continue
+        if block:
+            fence = block[1]
+            next_example = False
+            continue
+        if re.match(r"^#{2,6}\s", line):
+            line = line.lstrip("# ")
+            next_example = False
+        if next_example or _LITERAL.match(line):
+            next_example = False
+            continue
+        parts = []
+        for clause in _CLAUSE.split(_QUOTED.sub(_unquote, line)):
+            next_example = False
+            marker = _EXCERPT.search(clause)
+            if marker:
+                next_example = not clause[: marker.start()].strip() and clause[
+                    marker.end() :
+                ].strip() in {"", ":", "："}
+                clause = clause[: marker.start()]
+            while (negative := _NEGATED.search(clause)) is not None:
+                rest = _RESUME.search(clause, negative.end())
+                clause = clause[: negative.start()] + (
+                    " " + clause[rest.end() :] if rest else ""
+                )
+            if clause.strip():
+                parts.append(clause.strip())
+        if parts:
+            kept.append(" ".join(parts))
+    return kept
+
+
 _WORD = re.compile("[A-Za-z]{2,}")
 _HAN = re.compile("[\u3400-\u9fff]")
 
@@ -48,30 +123,24 @@ class Intent:
     names: tuple[str, ...] = ()
     report: bool = False
     subject: str = ""
+    excluded: bool = False
 
 
 def intent(text: str) -> Intent:
     """Classify the search view only. Never rewrite the task, context or check list."""
     if not _EXACT.search(text):
         return Intent()
-    lines = [part.strip() for part in text.splitlines() if part.strip()]
-    if _EXACT.fullmatch(lines[0].strip(" \x60()")):
-        return Intent((lines[0].strip(" \x60()"),))
+    lines = subject_lines(text)
+    prose = "\n".join(lines)
+    fallback = Intent(excluded=bool(set(_EXACT.findall(text)) - set(_EXACT.findall(prose))))
     explicit: list[str] = []
-    subject: list[str] = []
-    fenced = False
-    for line in lines:
-        if line.startswith(("\x60\x60\x60", "~~~")):
-            fenced = not fenced
-            continue
-        if fenced or _LITERAL.match(line):
-            continue
+    for i, line in enumerate(lines):
         previous_end = None
         for m in _EXACT.finditer(line):
             if (
                 not line[: m.start()].strip(" \x60")
-                and subject
-                and _PREFIX.search(subject[-1] + " ")
+                and i
+                and _PREFIX.search(lines[i - 1].rstrip(" :：") + " ")
             ):
                 explicit.append(m.group())
                 previous_end = m.end()
@@ -89,26 +158,26 @@ def intent(text: str) -> Intent:
             ):
                 explicit.append(m.group())
                 previous_end = m.end()
-        excerpt = _EXAMPLE.split(line, maxsplit=1)[0].strip()
-        if excerpt:
-            subject.append(excerpt)
     if explicit:
         return Intent(tuple(dict.fromkeys(explicit)))
-    # A split command such as "Find the definition of\nmissing_name" is still a lookup.
-    if any(_DIRECTIVE.fullmatch(s.strip(" .:：")) or _PREFIX.search(s + " ") for s in subject):
-        return Intent()
-    prose = "\n".join(subject)
+    # A bare first line is weaker than an actual question later in the report.
+    if lines and _EXACT.fullmatch(first := lines[0].strip(" \x60()")):
+        return Intent((first,))
+    if any(_DIRECTIVE.fullmatch(s.strip(" .:：")) or _PREFIX.search(s + " ") for s in lines):
+        return fallback
     words, chars = len(_WORD.findall(prose)), len(_HAN.findall(prose))
-    if (len(lines) > 1 and (words >= 6 or chars >= 8)) or (
+    if (len(text.splitlines()) > 1 and (words >= 6 or chars >= 8)) or (
         (words >= 3 or chars >= 4) and _CONTEXT.search(text)
     ):
         return Intent(report=True, subject=prose)
-    return Intent()
+    return fallback
 
 
 def choices(
-    root: Path, records: list[MemoryRecord], text: str, job: Intent, entries: tuple[Script, ...]
+    root: Path, records: list[MemoryRecord], job: Intent, entries: tuple[Script, ...]
 ) -> tuple[str, list[Lead]]:
+    if job.excluded:
+        return "ABSENT", []
     if job.names:
         # Do not let a valid example rescue an explicit request for an absent definition.
         requested = set(job.names)
@@ -126,21 +195,9 @@ def choices(
     scripted, tied = _entry(root, records, primary, entries)
     if tied:
         return "AMBIGUOUS", []
-    matches = rank(root, records, text, hints(text))
-    if primary != text:
-        # An identifier occurring only in example data cannot independently
-        # nominate the module that declares it. Real call sites remain useful.
-        sample_keys = set(re.findall(r"\b([a-zA-Z]\w*_\w+)\s*=[^=]", text, re.ASCII))
-        sample_keys.difference_update(_EXACT.findall(primary))
-        if sample_keys:
-            matches = [r for r in matches if not sample_keys.intersection(_line_names(r))]
+    matches = rank(root, records, primary, hints(primary))
     if scripted:
         matches = [scripted, *(r for r in matches if r.record.title != scripted.record.title)]
-    elif primary != text and _EXACT.search(text) and not _EXACT.search(primary):
-        support = rank(root, records, primary, hints(primary))
-        if support and support[0].score >= 2:
-            ids = {r.record.memory_id for r in support}
-            matches = support + [r for r in matches if r.record.memory_id not in ids]
     if not matches:
         return "ABSENT", []
     first = matches[0]
