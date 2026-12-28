@@ -19,9 +19,10 @@ from cloud.codex.p21.core import Stop, disconnected, exact, need
 from . import install
 
 HERE = Path(__file__).resolve().parent
-ROLES = {"observe", "session_cases", "factor", "native"}
+ROLES = {"observe", "session_cases", "factor", "native", "historical"}
 ALLOWED = {("cloud.codex.p22.replay", mode) for mode in ("smoke", "collect")}
 ALLOWED.add(("cloud.codex.p22.sessions", "sessions"))
+ALLOWED.update(("cloud.codex.p22.field", mode) for mode in ("field-smoke", "field"))
 ALLOWED.update(("cloud.codex.p22.factors", mode) for mode in ("factor-smoke", "factors"))
 
 
