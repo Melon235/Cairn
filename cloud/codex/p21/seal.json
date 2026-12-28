@@ -1,0 +1,150 @@
+{
+  "public": "25c73efe0af4da3eb05f287c541f0079750ae797e39b91826153d344ef308b88",
+  "receipt": {
+    "payload": {
+      "authorized": false,
+      "billable": false,
+      "counts": {
+        "calibration_dry": {
+          "distinct_builds": 6,
+          "executions": 140,
+          "installation_paths": 12,
+          "lines": 2,
+          "rounds": 1,
+          "tickets": 2
+        },
+        "rehearsal": {
+          "distinct_builds": 54,
+          "executions": 4488,
+          "installation_paths": 144,
+          "lines": 6,
+          "rounds": 4,
+          "tickets": 24
+        }
+      },
+      "domain": "p21-offline-materials-1",
+      "kind": "LOCAL_EXERCISE",
+      "lock": "f80f7f652b57c1a2b051262e8238714d9e0377bcd1803b3cb0f4f153bdb78f4d",
+      "pieces": {
+        "initial/1.json": "7578754b8acdd99df52b704f23c7620cae3ccc68096510b4e40cc3f74e2f9767",
+        "initial/2.json": "8094e72b68a360a72b4a51da5a6ff3c9c5e37f725d962071e7cf3b8bd39042c6",
+        "initial/3.json": "f149abcfe54bea7f919135af1508396c92a7554ccf9e138b7b128887294bb195",
+        "initial/4.json": "bb02f88e5c5ee8e6973a20f03605a285d5ab7f501028670009273a8eb09d64ba",
+        "initial/5.json": "ae411a40cf1f8a50bd7b5246603ecad9eadab731309d277dd2f028ca29d2aa5a",
+        "initial/6.json": "3dce1ab5fe8648b773e068c412254216fcd1b7f648fac307cac867a0c3005840",
+        "proof/1.json": "665f23441c135551d10ae3b5c5c4f642132f0787e70458ed6b716668176549b5",
+        "proof/2.json": "dfe786e1295ab2ca4622f661ea615457f470911cb3397e912ad488b2a3ee6b99",
+        "proof/3.json": "38816532fd790ffa27970fea99a4d96b47c174f33bee29b48d6b4cce23a627bf",
+        "proof/4.json": "26f5bb5800b5665bc5d6479ee96d37576da3f1e5898d36a009f52b124ee188b4",
+        "proof/5.json": "7d0d75e937fce1aeb2d1375c76dec1e731fcf394eef3072612677c81489c2e83",
+        "proof/6.json": "1a046b79e25bba50f2a6d29834050ace0d3584a68733563a84f4c172996d28e8",
+        "proof/7.json": "89ad63c3ded2d3fa7473bd0c55362007a8d205e48ad03d15bea74cad0f13bb70",
+        "proof/8.json": "3405f5f0f3bee38d35eef8ccea44e0482bf3cb0a748f2bb2cf74a914910d74d8",
+        "reader/1.json": "c329bfbcd0edd1937021302d7d4e83df4179aa844ac71af4cfa98bdf37a1b2b4",
+        "reader/2.json": "4944d9c18fee3b29f994e3bf3ddf5daf0003ed86526a4cbefa76454d99efd85e",
+        "reader/3.json": "6d7549cca49dc8a87ed8b4a0e4320e0b64284d3dd38a2d0bc832ddd7bc9f418e",
+        "reader/4.json": "fbc385d09c74e3bbb660b7603d3cfc27cdca96c86abe72dee42dd94c720c3180",
+        "reader/5.json": "bf053227e01335c6908e7428ef3122770de4c5dc354c29cee9d1c54a55cadcb9",
+        "reader/6.json": "1d679f04735c6d977ba0a720846cc216099b87995737d250299c5fd62c440820",
+        "scripts/1-1.json": "3d1ec7f18e86018eaf607bbbd3de45b73b54286d3244578ac742b0bfd5a0b32b",
+        "scripts/1-2.json": "1f1f57bb8623e6b15b13fc48ec20257b5c141458fe84db2334aaa43f257f0f63",
+        "scripts/1-3.json": "5ac3472417ab02ccb47cc62fb5a8762df69ce193ef9d1ead98aa561807e01541",
+        "scripts/1-4.json": "0467c05af28781ecffbde09df4464b0a73d7a61a8b7ee65c6aeaf58d12236228",
+        "scripts/2-1.json": "35633560332cf0480c8685c14a9f5d33114c84e7c1b588abf04fa0fa30f1def2",
+        "scripts/2-2.json": "efe98d7f0eff5b6fbede6a5c7c39cc3d016caf4bb6edbdb433e01063dd9b5786",
+        "scripts/2-3.json": "bb8cbb4a9023e6f5fa1e036afbd4f39a408d5c4622a27d6103dc932167902456",
+        "scripts/2-4.json": "0c539a97b7643f346640452f90f4f4bce79bfcfa8b5a0d6dbe678c3d160b3362",
+        "scripts/3-1.json": "dccbd7a2702c654c58552661dc9fd629f2972081c007ed996e9069294f840310",
+        "scripts/3-2.json": "403fd81c427f552c65d8c079b6560b35a2079d30811de22ede4fbb294bab7b78",
+        "scripts/3-3.json": "419287957fa9024528f67e4b4dc4b7b44634efc3b10b899389603f1137964751",
+        "scripts/3-4.json": "245882d2e29c5b127573410790c38c75ef71b89e051d42e9b6ae8e1744ebef7f",
+        "scripts/4-1.json": "b2429ec0da18a0066e6b7ddfd6a29e132b848a434e5928daea8f83c0bebc0dc1",
+        "scripts/4-2.json": "5ae74b5244f0e0d7a00044885b5749e616ed3274d3d2efbf78e40514455c0dd9",
+        "scripts/4-3.json": "beda292b7881e75da99911bb516949128761a83b041b164c3ffdcb3fdc310127",
+        "scripts/4-4.json": "cb6f0b9bfdc29b9e5fc82310a665297323e69f9872eaa2b9e77d6c23318c5670",
+        "scripts/5-1.json": "d1ad3d50a67813bfcc576c7f24d9ff7036dcaafbd9b126dd2565eb8b8e671ae6",
+        "scripts/5-2.json": "b3db0778d5e3a07c7413234f504385b17c3cd39bf41926a5ff3020f9e9984e78",
+        "scripts/5-3.json": "ce47d1c63da9c68ce736764d531cc78a6044a185a3a2e79c9cd8fe71b976cb16",
+        "scripts/5-4.json": "be266fc517fa9001564f2682008d24578cf9dd68779f5dfe05d50b7ad8336cbe",
+        "scripts/6-1.json": "f65dee71ab816fe3fd27ee86b865fc99439c9a1471c3dbd042e0ba406336ed91",
+        "scripts/6-2.json": "18dfdd206e4dc85570e212e271b320cd044b989a5746f97278edbcfaada068c3",
+        "scripts/6-3.json": "0c8cda3af4ec35380bed93ebf5dd49155eaac8ab6f6ad6b29fd6f892b9c3eeb7",
+        "scripts/6-4.json": "4ae7b1d5d0c6f32398f1e4ebba40b5f71af74d723f261253196795b936510f1b",
+        "tasks/1.json": "b300cb2e1506d86443aa18d50d35fa78d2e28220a2916ae8e8e568aa0a292c42",
+        "tasks/2.json": "67c4c3d209efbf9dfc57efb584f84da43bd9830852d5199e76e5f7fe014226bb",
+        "tasks/3.json": "399c8896f59e663edf77adba688a025777d8508c3a9e072457426bd0c9a8238b",
+        "tasks/4.json": "fe9cb4b8bf62f7445dbb83bc70e6dfd7600dc5ebf20c15178f6dbb84f8f23f13",
+        "tasks/5.json": "82f29e52ac039b2df60bee2f46c61aba1a7477b62bd867402611f98fc0f387ba",
+        "tasks/6.json": "941bcd93c4bed82116b7df1198d68594c01e89a713fc197dc8ca92983eb61dcf",
+        "tasks/7.json": "295c9ad903db24e76ce9b309804e5c775c70db501768357308b087fae123d840",
+        "tasks/8.json": "af025e46befe415ee85e1d87143876a958b29dc0be1e785414d9fe63fa09b681",
+        "tickets/1-1.json": "1baee5ed1c9d81c97b9b34972f550940ac4edf247c5de9a58aa04854d8739cf4",
+        "tickets/1-2.json": "277bb6d5e1d54cee3b5b21e2a7078b53384dabcb0dda0a6eb0ce143d1bf0e0f8",
+        "tickets/1-3.json": "96fe094671987e4f95d3f621ac84cbfd8f74d5854443242e2132e67298f47bef",
+        "tickets/1-4.json": "77f08a579790838ce43d3eda4e05573214cb862052525571008fbb9d1a7b6a4a",
+        "tickets/2-1.json": "c1344c388905a257183aea111d143482ca92ff7c1f269d7e8005c90163f2b086",
+        "tickets/2-2.json": "ab598f7ba1c61ff9978ea05078ebc91b4d8bb0adf4fcc9240a68905bb1f8f75f",
+        "tickets/2-3.json": "bb38e698226ed13635f9175c2931083835e9ae93b8d423c6f3b89cd4b93ca97e",
+        "tickets/2-4.json": "bd9a0ebad389929bbcc4f42579b829d0cf8244bc2ef61ba69647a69eab701852",
+        "tickets/3-1.json": "a03eb97cbf1dc4b3d5609e11e7fee5a6401da89cac64a397097ead9ed28f0985",
+        "tickets/3-2.json": "6be08030980376488f3782e901730a598276d59850c5fef6b9ea3a027340e476",
+        "tickets/3-3.json": "af11a828e2a442f186e997889248852cfa3586dbafd15a13516efcd497f46c92",
+        "tickets/3-4.json": "2e8c3161061d17693f5a1fd7ca6aa09448d190e80141faa5c38bf3c6da125133",
+        "tickets/4-1.json": "8d5fcc5da89384e038486588ed6b3d7bcd9231442fb006746bf2eef0ca2a3456",
+        "tickets/4-2.json": "9f54f1d6b2b7d05810e144007f833f84435fe48c02240b517d756d6b95776758",
+        "tickets/4-3.json": "a6c9da4d31258ff0f7e70eeb7a200013007d713d56664d06edb93cc4c2ee4ecd",
+        "tickets/4-4.json": "ba439c86850497f8dd6834f41e85f3d486ebaed754674f26e7547d24148a0190",
+        "tickets/5-1.json": "fa826f0d54caeb3c794740ff79c00e27bdf372184332952d699d194a22e57531",
+        "tickets/5-2.json": "a0649ce95cbf4766f2bc2b13b0dd2bea80a4c4ceda64b58fcfd5d2ba896e6108",
+        "tickets/5-3.json": "66ae9857daaaf757e9f51fc229ce1b091afdecce2354eb701e37380cf4c3e01d",
+        "tickets/5-4.json": "202f686d1a9bd2ed2d934cd3194745aa1726186987ff2aced9d9a308f1185393",
+        "tickets/6-1.json": "9c4b6bf4b4b4ebebdb9b03b216aa16648fc0c34b387a39c9a822e64576448e24",
+        "tickets/6-2.json": "95136ba73730b9f489928eaf9e0be709e54a72a29c0898c06713504283f6b37c",
+        "tickets/6-3.json": "a7c0584fd1269a09596d01ebf3cd72098ec739166b4bb4962d5545f805950e13",
+        "tickets/6-4.json": "b612ae151bcebbabf41ce514341509d0c1e07c3661a0e7acff224f080c553d40"
+      },
+      "policy": {
+        "manifest": "app/pyproject.toml",
+        "max_bytes": {
+          "B": 3160,
+          "G": 3672
+        },
+        "method": "handoff",
+        "prior": "same_line_arm_last_receipt",
+        "reader": "584b79f35514a05ce93b77c10c82a5619a6b7fa23e5de14a04e0d9fb7b62e8d3",
+        "reports": false,
+        "version": 1
+      },
+      "schedule": "9e0239f347615f2888ccb2ae158fe517103caacfa09f77d7c305a38736ab944f",
+      "third_party_custody": false,
+      "upstream": {
+        "humanize": {
+          "modules": 7,
+          "passed": 287
+        },
+        "jmespath": {
+          "modules": 9,
+          "passed": 42
+        },
+        "jsonpointer": {
+          "modules": 1,
+          "passed": 22
+        },
+        "mistune": {
+          "modules": 35,
+          "passed": 597
+        },
+        "pathspec": {
+          "modules": 8,
+          "passed": 83
+        },
+        "semver": {
+          "modules": 7,
+          "passed": 98
+        }
+      },
+      "version": "ac5de93dc0a20f8e8f8694ddf5023ac2ab5fec7c147e7b390af30cf3b1f35dda"
+    },
+    "signature": "b5728d27764948e3b03a18694c69fdc96f5ff18d8ebdb5ace6c3203d2c43639b47ac119bdb30b2df4daa1a86b7bfcd434affa9c47bf80becf9198374336c9b0f"
+  }
+}

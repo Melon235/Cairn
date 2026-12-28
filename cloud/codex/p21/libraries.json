@@ -1,0 +1,116 @@
+{
+  "humanize": {
+    "bdist_wheel": {
+      "bytes": 128305,
+      "file": "humanize-4.12.2-py3-none-any.whl",
+      "sha256": "e4e44dced598b7e03487f3b1c6fd5b1146c30ea55a110e71d5d4bca3e094259e",
+      "time": "2025-03-24T17:12:37.059672Z",
+      "url": "https://files.pythonhosted.org/packages/55/c7/6f89082f619c76165feb633446bd0fee32b0e0cbad00d22480e5aea26ade/humanize-4.12.2-py3-none-any.whl"
+    },
+    "license_file": "humanize-4.12.2/LICENCE",
+    "license_sha256": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+    "sdist": {
+      "bytes": 80871,
+      "file": "humanize-4.12.2.tar.gz",
+      "sha256": "ce0715740e9caacc982bb89098182cf8ded3552693a433311c6a4ce6f4e12a2c",
+      "time": "2025-03-24T17:12:39.167991Z",
+      "url": "https://files.pythonhosted.org/packages/e0/84/ae8e64a6ffe3291105e9688f4e28fa65eba7924e0fe6053d85ca00556385/humanize-4.12.2.tar.gz"
+    },
+    "version": "4.12.2"
+  },
+  "jmespath": {
+    "bdist_wheel": {
+      "bytes": 20256,
+      "file": "jmespath-1.0.1-py3-none-any.whl",
+      "sha256": "02e2e4cc71b5bcab88332eebf907519190dd9e6e82107fa7f83b1003a6252980",
+      "time": "2022-06-17T18:00:10.251235Z",
+      "url": "https://files.pythonhosted.org/packages/31/b4/b9b800c45527aadd64d5b442f9b932b00648617eb5d63d2c7a6587b7cafc/jmespath-1.0.1-py3-none-any.whl"
+    },
+    "license_file": "jmespath-1.0.1/LICENSE.txt",
+    "license_sha256": "66b313cce80ed0623fc7db3f24863a0c80fd83eb341a46b57864158ae74faa56",
+    "sdist": {
+      "bytes": 25843,
+      "file": "jmespath-1.0.1.tar.gz",
+      "sha256": "90261b206d6defd58fdd5e85f478bf633a2901798906be2ad389150c5c60edbe",
+      "time": "2022-06-17T18:00:12.224390Z",
+      "url": "https://files.pythonhosted.org/packages/00/2a/e867e8531cf3e36b41201936b7fa7ba7b5702dbef42922193f05c8976cd6/jmespath-1.0.1.tar.gz"
+    },
+    "version": "1.0.1"
+  },
+  "jsonpointer": {
+    "bdist_wheel": {
+      "bytes": 7595,
+      "file": "jsonpointer-3.0.0-py2.py3-none-any.whl",
+      "sha256": "13e088adc14fca8b6aa8177c044e12701e6ad4b28ff10e65f2267a90109c9942",
+      "time": "2024-06-10T19:24:40.698307Z",
+      "url": "https://files.pythonhosted.org/packages/71/92/5e77f98553e9e75130c78900d000368476aed74276eb8ae8796f65f00918/jsonpointer-3.0.0-py2.py3-none-any.whl"
+    },
+    "license_file": "jsonpointer-3.0.0/LICENSE.txt",
+    "license_sha256": "d8b24f15d472885f788a2d6e985850f264627b86012a17bb242c83f310d907e5",
+    "sdist": {
+      "bytes": 9114,
+      "file": "jsonpointer-3.0.0.tar.gz",
+      "sha256": "2b2d729f2091522d61c3b31f82e11870f60b68f43fbc705cb76bf4b832af59ef",
+      "time": "2024-06-10T19:24:42.462033Z",
+      "url": "https://files.pythonhosted.org/packages/6a/0a/eebeb1fa92507ea94016a2a790b93c2ae41a7e18778f85471dc54475ed25/jsonpointer-3.0.0.tar.gz"
+    },
+    "version": "3.0.0"
+  },
+  "mistune": {
+    "bdist_wheel": {
+      "bytes": 53410,
+      "file": "mistune-3.1.3-py3-none-any.whl",
+      "sha256": "1a32314113cff28aa6432e99e522677c8587fd83e3d51c29b82a52409c842bd9",
+      "time": "2025-03-19T14:27:23.451841Z",
+      "url": "https://files.pythonhosted.org/packages/01/4d/23c4e4f09da849e127e9f123241946c23c1e30f45a88366879e064211815/mistune-3.1.3-py3-none-any.whl"
+    },
+    "license_file": "mistune-3.1.3/LICENSE",
+    "license_sha256": "539013fd8e19f744f8bf0e27a532bbff54cd689ecef7a800f56ae5dc824be870",
+    "sdist": {
+      "bytes": 94347,
+      "file": "mistune-3.1.3.tar.gz",
+      "sha256": "a7035c21782b2becb6be62f8f25d3df81ccb4d6fa477a6525b15af06539f02a0",
+      "time": "2025-03-19T14:27:24.955381Z",
+      "url": "https://files.pythonhosted.org/packages/c4/79/bda47f7dd7c3c55770478d6d02c9960c430b0cf1773b72366ff89126ea31/mistune-3.1.3.tar.gz"
+    },
+    "version": "3.1.3"
+  },
+  "pathspec": {
+    "bdist_wheel": {
+      "bytes": 31191,
+      "file": "pathspec-0.12.1-py3-none-any.whl",
+      "sha256": "a0d503e138a4c123b27490a4f7beda6a01c6f288df0e4a8b79c7eb0dc7b4cc08",
+      "time": "2023-12-10T22:30:43.140207Z",
+      "url": "https://files.pythonhosted.org/packages/cc/20/ff623b09d963f88bfde16306a54e12ee5ea43e9b597108672ff3a408aad6/pathspec-0.12.1-py3-none-any.whl"
+    },
+    "license_file": "pathspec-0.12.1/LICENSE",
+    "license_sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+    "sdist": {
+      "bytes": 51043,
+      "file": "pathspec-0.12.1.tar.gz",
+      "sha256": "a482d51503a1ab33b1c67a6c3813a26953dbdc71c31dacaef9a838c4e29f5712",
+      "time": "2023-12-10T22:30:45.000082Z",
+      "url": "https://files.pythonhosted.org/packages/ca/bc/f35b8446f4531a7cb215605d100cd88b7ac6f44ab3fc94870c120ab3adbf/pathspec-0.12.1.tar.gz"
+    },
+    "version": "0.12.1"
+  },
+  "semver": {
+    "bdist_wheel": {
+      "bytes": 17912,
+      "file": "semver-3.0.4-py3-none-any.whl",
+      "sha256": "9c824d87ba7f7ab4a1890799cec8596f15c1241cb473404ea1cb0c55e4b04746",
+      "time": "2025-01-24T13:19:24.949425Z",
+      "url": "https://files.pythonhosted.org/packages/a6/24/4d91e05817e92e3a61c8a21e08fd0f390f5301f1c448b137c57c4bc6e543/semver-3.0.4-py3-none-any.whl"
+    },
+    "license_file": "semver-3.0.4/LICENSE.txt",
+    "license_sha256": "cc10179de9ced8655d7765bd3a8ac46438a61e663de7cf1c48d502d2baf9f3d5",
+    "sdist": {
+      "bytes": 269730,
+      "file": "semver-3.0.4.tar.gz",
+      "sha256": "afc7d8c584a5ed0a11033af086e8af226a9c0b206f313e0301f8dd7b6b589602",
+      "time": "2025-01-24T13:19:27.617118Z",
+      "url": "https://files.pythonhosted.org/packages/72/d1/d3159231aec234a59dd7d601e9dd9fe96f3afff15efd33c1070019b26132/semver-3.0.4.tar.gz"
+    },
+    "version": "3.0.4"
+  }
+}

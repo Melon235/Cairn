@@ -2,6 +2,10 @@
 
 从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
 
+## P2.1 断网工程验收
+
+[阶段 A](cloud/codex/Cloud-21.md)封存六条新工程与两道单轮校准练习。按[观察前固定的条件](cloud/codex/p21/protocol.md)区分排演和正式计分。仅在保管原封存材料的 Cloud 主机用 `bash cloud/codex/p21/check.sh audit` 复核三种构建、新装和升级。公开仓库只有签名摘要和验收程序，不含隐藏内容。禁止用相同工单申请付费正式计分。
+
 ## P2.1 真实模型验证准备
 
 **当前暂缓付费。** [验证方案和费用表](cloud/codex/P2.1-validation.md)与[离线准入结果](cloud/codex/Cloud-20.md)单独保存。用 `bash cloud/codex/p20/p21.sh review` 只读核对公开证据。当前应输出 `HOLD` 并返回 2。若材料不符，应输出 `INVALID` 并返回 1。两者均无启动权限。用同一脚本的 `design` 和 `costs` 分别检查未分配任务的顺序和峰价情景。这三个模式无账户查询、推理或恢复入口。原第 38 位继续冻结。
