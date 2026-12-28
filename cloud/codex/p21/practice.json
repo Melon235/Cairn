@@ -1,0 +1,49 @@
+{
+  "pieces": {
+    "initial/7.json": "930b53c97d65fb5503c93db8bd8ae32b1aa000151dd9673ce46a61f056c261ba",
+    "initial/8.json": "cd24e6b6fe1f1e4de86af90dfd6cbee675f6d58eb4f701d9a1e6589708c63907",
+    "scripts/7-1.json": "14c7664866352aff1244c3529d98f7201a4b68562bfb81e291709483aa23e2da",
+    "scripts/8-1.json": "172d8fc1d8d2ba68cee171dff11ec8c0e67d73009fe6a0f6ca753f79927d2c05",
+    "tickets/7-1.json": "3fa43305dec160dc69bfd63af8253e593ca3f0a3e2cb02ab7a7e2ea2d6f84fdc",
+    "tickets/8-1.json": "83b6413654d50165e273f04c18e6a1234d276e1ba39cbf08e5a5189520d12041"
+  },
+  "plan": [
+    {
+      "arm": "N",
+      "line": 7,
+      "rank": 1,
+      "step": 1
+    },
+    {
+      "arm": "G",
+      "line": 7,
+      "rank": 2,
+      "step": 1
+    },
+    {
+      "arm": "B",
+      "line": 7,
+      "rank": 3,
+      "step": 1
+    },
+    {
+      "arm": "B",
+      "line": 8,
+      "rank": 1,
+      "step": 1
+    },
+    {
+      "arm": "G",
+      "line": 8,
+      "rank": 2,
+      "step": 1
+    },
+    {
+      "arm": "N",
+      "line": 8,
+      "rank": 3,
+      "step": 1
+    }
+  ],
+  "source": "89200cc965d0995cc86d5d9f6b6afa0db831f424261a8f8e94439f0dd2b61227"
+}

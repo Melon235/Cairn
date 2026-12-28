@@ -10,6 +10,8 @@
 
 [阶段 C](cloud/codex/Cloud-23.md)在不同 Linux 内核和磁盘之间冷恢复，另用独立进程检查接管与防重。按[分端部署说明](cloud/codex/p21/deployment.md)区分同宿主复验与独立目标机验证。原保管主机只读运行 `bash cloud/codex/p21/deploy.sh audit` 和 `bash cloud/codex/p21/peer.sh audit`。
 
+[阶段 D](cloud/codex/Cloud-24.md)用预先封存的脚本回复完成 6 位单轮练习、72 位四轮排演及两次成品判定。保管主机用 `bash cloud/codex/p21/checkpoint.sh exercise` 核对签收断点，`bash cloud/codex/p21/dress.sh audit` 从原始交付重建成品，`bash cloud/codex/p21/rollover.sh audit` 复核脱敏摘要的虚拟机断电恢复。以上均无付费模型启动权。
+
 ## P2.1 真实模型验证准备
 
 **当前暂缓付费。** [验证方案和费用表](cloud/codex/P2.1-validation.md)与[离线准入结果](cloud/codex/Cloud-20.md)单独保存。用 `bash cloud/codex/p20/p21.sh review` 只读核对公开证据。当前应输出 `HOLD` 并返回 2。若材料不符，应输出 `INVALID` 并返回 1。两者均无启动权限。用同一脚本的 `design` 和 `costs` 分别检查未分配任务的顺序和峰价情景。这三个模式无账户查询、推理或恢复入口。原第 38 位继续冻结。

@@ -1,0 +1,181 @@
+{
+  "positions": [
+    {
+      "arm": "N",
+      "chain": "f14b222ab18d40e18346e45f9db5e6791613177df0cfdc72344e9a3723aea9fe",
+      "checked": 0,
+      "cumulative": 222300,
+      "detail": 0,
+      "lead": 0,
+      "line": 7,
+      "max_bytes": 9439,
+      "messages": 6,
+      "position": 1,
+      "proof": "331c1656f72acd94998217b4868c1e8926bb13e34b0d33554b3ea012ce562f71",
+      "rank": 1,
+      "route": "NATIVE",
+      "shown": 0,
+      "step": 1
+    },
+    {
+      "arm": "G",
+      "chain": "c2a9cae6bfbfcd724cc6a50390a1ec83bd00f3ed2582a1d08c34e65d1009074c",
+      "checked": 0,
+      "cumulative": 482700,
+      "detail": 1,
+      "lead": 1,
+      "line": 7,
+      "max_bytes": 10801,
+      "messages": 7,
+      "position": 2,
+      "proof": "331c1656f72acd94998217b4868c1e8926bb13e34b0d33554b3ea012ce562f71",
+      "rank": 2,
+      "route": "ENTRY",
+      "shown": 1,
+      "step": 1
+    },
+    {
+      "arm": "B",
+      "chain": "19139865225e71f4066b11375d8b5899ca2f1aba956224a8b89fbf02492d385f",
+      "checked": 1,
+      "cumulative": 781500,
+      "detail": 1,
+      "lead": 1,
+      "line": 7,
+      "max_bytes": 12936,
+      "messages": 8,
+      "position": 3,
+      "proof": "331c1656f72acd94998217b4868c1e8926bb13e34b0d33554b3ea012ce562f71",
+      "rank": 3,
+      "route": "ENTRY",
+      "shown": 1,
+      "step": 1
+    },
+    {
+      "arm": "B",
+      "chain": "9e193320fbfb401ceccae5cb5d9335bb49c459d0c60a59a6ab1c78bce2bd1871",
+      "checked": 1,
+      "cumulative": 1080300,
+      "detail": 1,
+      "lead": 1,
+      "line": 8,
+      "max_bytes": 12786,
+      "messages": 8,
+      "position": 4,
+      "proof": "ace39a88f8cb48297c57e04e0feec6b33b978b9f22ae98b07065d38b19a1b25e",
+      "rank": 1,
+      "route": "ENTRY",
+      "shown": 1,
+      "step": 1
+    },
+    {
+      "arm": "G",
+      "chain": "59bf2c74a923bd5f60dddd5b7202519c14916646819bf81fa4bf10670926d71e",
+      "checked": 0,
+      "cumulative": 1340700,
+      "detail": 1,
+      "lead": 1,
+      "line": 8,
+      "max_bytes": 10660,
+      "messages": 7,
+      "position": 5,
+      "proof": "ace39a88f8cb48297c57e04e0feec6b33b978b9f22ae98b07065d38b19a1b25e",
+      "rank": 2,
+      "route": "ENTRY",
+      "shown": 1,
+      "step": 1
+    },
+    {
+      "arm": "N",
+      "chain": "c74b04bce8d9f2fa6e68c43207112bfd9e76fa3389f1a055949e36303b28c11a",
+      "checked": 0,
+      "cumulative": 1563000,
+      "detail": 0,
+      "lead": 0,
+      "line": 8,
+      "max_bytes": 9302,
+      "messages": 6,
+      "position": 6,
+      "proof": "ace39a88f8cb48297c57e04e0feec6b33b978b9f22ae98b07065d38b19a1b25e",
+      "rank": 3,
+      "route": "NATIVE",
+      "shown": 0,
+      "step": 1
+    }
+  ],
+  "summary": {
+    "arms": {
+      "B": {
+        "checked": 2,
+        "continuations": 0,
+        "detail": 2,
+        "lead": 2,
+        "messages": 16,
+        "positions": 2,
+        "routes": {
+          "ENTRY": 2
+        },
+        "shown": 2
+      },
+      "G": {
+        "checked": 0,
+        "continuations": 0,
+        "detail": 2,
+        "lead": 2,
+        "messages": 14,
+        "positions": 2,
+        "routes": {
+          "ENTRY": 2
+        },
+        "shown": 2
+      },
+      "N": {
+        "checked": 0,
+        "continuations": 0,
+        "detail": 0,
+        "lead": 0,
+        "messages": 12,
+        "positions": 2,
+        "routes": {
+          "NATIVE": 2
+        },
+        "shown": 0
+      }
+    },
+    "authorized": false,
+    "build": {
+      "files": 3546,
+      "product": "3762ff59cc8f96f585731a44330099d4e74f4fbaf867939cf1fa9afb874295c3",
+      "tests": "af02d25ed2e695133d15cbc45274cc838dfbf67b3fea2e8de35db72267d4f4c6",
+      "wheel": "b80929ed9786d6bb693becbc29d7cc7d0d1bafc84a4314d57980b1677b4a632a"
+    },
+    "builds": 18,
+    "calls": 420,
+    "enrollment": {
+      "additional": 0,
+      "ceiling": 10000000000,
+      "history_floor": 995736444,
+      "real": false,
+      "reserve": 786432000,
+      "retries": 0
+    },
+    "ledger": {
+      "arrivals": 42,
+      "duplicates": 0,
+      "events": 145,
+      "input": 4370,
+      "output": 210,
+      "peak": 1783693644,
+      "root": "d2430ede12720653d5db74351d7001f05a5111511f6c604d6f15d9254ae7b512",
+      "tariff": 1563000,
+      "trial": "ec8b11b1e57788e023949b643247314eac936ccef59aaffff8932d48fb4e3a4d"
+    },
+    "paid": 0,
+    "paths": 36,
+    "program": "d202128dc340cb0d9df476af0f2f7b98fb0c83207c02bcc4681d704979e76cbc",
+    "real_model": false,
+    "rows": "3cbcc2bceb3cc63d5a348e247ecb3f392470201452011502bbe35861e7d4fa84",
+    "verified": 6,
+    "verified_commits": 18
+  }
+}

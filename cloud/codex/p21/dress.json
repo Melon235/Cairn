@@ -1,0 +1,75 @@
+{
+  "arms": {
+    "B": {
+      "checked": 24,
+      "continuations": 18,
+      "detail": 24,
+      "lead": 24,
+      "messages": 210,
+      "positions": 24,
+      "routes": {
+        "ENTRY": 24
+      },
+      "shown": 24
+    },
+    "G": {
+      "checked": 0,
+      "continuations": 18,
+      "detail": 24,
+      "lead": 24,
+      "messages": 186,
+      "positions": 24,
+      "routes": {
+        "ENTRY": 24
+      },
+      "shown": 24
+    },
+    "N": {
+      "checked": 0,
+      "continuations": 18,
+      "detail": 0,
+      "lead": 0,
+      "messages": 162,
+      "positions": 24,
+      "routes": {
+        "NATIVE": 24
+      },
+      "shown": 0
+    }
+  },
+  "authorized": false,
+  "build": {
+    "files": 3546,
+    "product": "3762ff59cc8f96f585731a44330099d4e74f4fbaf867939cf1fa9afb874295c3",
+    "tests": "af02d25ed2e695133d15cbc45274cc838dfbf67b3fea2e8de35db72267d4f4c6",
+    "wheel": "b80929ed9786d6bb693becbc29d7cc7d0d1bafc84a4314d57980b1677b4a632a"
+  },
+  "builds": 162,
+  "calls": 13464,
+  "enrollment": {
+    "additional": 0,
+    "ceiling": 10000000000,
+    "history_floor": 995736444,
+    "real": false,
+    "reserve": 786432000,
+    "retries": 0
+  },
+  "ledger": {
+    "arrivals": 558,
+    "duplicates": 0,
+    "events": 1891,
+    "input": 58272,
+    "output": 2790,
+    "peak": 1802959344,
+    "root": "73576c788f6451ed1376386a76c04790c351c8476672bd3ca79c6658f772e158",
+    "tariff": 20829600,
+    "trial": "5972c80c2f00a70e5e050f7b298d9258bd5c06ee9bbc631718e618e670e7fd76"
+  },
+  "paid": 0,
+  "paths": 432,
+  "program": "d202128dc340cb0d9df476af0f2f7b98fb0c83207c02bcc4681d704979e76cbc",
+  "real_model": false,
+  "rows": "b7fd83b815701688f49d385329006d99e2bf95e1ce94d0bd260df7e57b8e8110",
+  "verified": 72,
+  "verified_commits": 162
+}

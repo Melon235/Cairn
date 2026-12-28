@@ -1,0 +1,32 @@
+{
+  "public": "6ea5fa626e2328eafe8b3c8e5f8284af9195969da60931b60c9c3f0bb073a5fb",
+  "receipt": {
+    "payload": {
+      "authorized": false,
+      "boots": [
+        "59e01880549fd2046947fa4c651c8491a5fb8e541603852b7abbc95374a5ebb8",
+        "faaaac34e54d53fcd74e85c05fcd1cfce4d61b6203001b293ead471270520399"
+      ],
+      "catalog": "32d3369eac263554225ab13b18534d2a31609920588977369bb0d1abb0875bdd",
+      "counts": {
+        "excluded": 1,
+        "id_conflicts": 2,
+        "invalid_transfers": 5,
+        "projected": 72,
+        "replayed": 72,
+        "restored": 36
+      },
+      "disk": "0aa0c1b63a70e39c2635680484d343c11c74c5246abb3bfa4e88920a13e9b5aa",
+      "domain": "cairn-p20-isolated-guest-1",
+      "image": "47c9e6722b0c72e68ae4eff10e61dc05425c6cba19c5eba543ab5048495a8398",
+      "physically_separate": false,
+      "power_loss_after_export": true,
+      "purpose": "observer",
+      "requests": 0,
+      "test": "p21-public-receipt-recovery-1",
+      "trace": "13a617a37133f206fa53ef76965ef524968c6866468d9064721cee7ceffab12d",
+      "version": "c8dccd3f4c4f86f3c656c1dfb97e3ca943fb56da4757089deb97437b708c7ed4"
+    },
+    "signature": "cfd2145fa0a577a944c0a0b2533278d7902ce77a03b04f32536d4714c33e1c38a1ce8ff75712840230dfc1de94900b4a792d4cc5af72f73c4e4ff7af9f2b8f05"
+  }
+}
