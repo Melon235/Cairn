@@ -223,6 +223,8 @@ def smoke():
             "Find invoice_sum",
             "Invoice total is wrong.\nExample debug_flag=True.",
             "Find absent_code",
+            "Invoice total is wrong.\r\nExample debug_flag=True.",
+            "Cafe\u0301.\r\nFind invoice_sum",
         ],
         1,
     ):

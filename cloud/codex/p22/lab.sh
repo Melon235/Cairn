@@ -49,6 +49,13 @@ case "$1" in
             launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
             if [[ $1 == factors ]]; then private_mount "$base/C/collected" /output --bind; fi
         fi ;;
+    recheck)
+        command=(cloud.codex.p22.field field)
+        [[ -S /var/run/docker.sock ]]
+        services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
+        launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
+        private_mount "$base/P/inputs" /subjects
+        private_mount "$base/T/observed" /output --bind ;;
     field|field-smoke)
         command=(cloud.codex.p22.field "$1")
         [[ -S /var/run/docker.sock ]]

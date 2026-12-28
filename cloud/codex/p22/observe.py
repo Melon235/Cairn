@@ -18,6 +18,7 @@ from cairn.guided import search as guided
 from cairn.safety import canonical, scan, sha
 from cairn.service import MemoryService
 from cairn_continuity.bridge import stage
+from cairn_continuity.dispatch import message
 from cloud.codex.p15b.common import receive, send
 from cloud.codex.p18.questions import LIMIT
 from cloud.codex.p21 import installer, packet, readers, review
@@ -99,7 +100,11 @@ def collect(
     )
     scan(canonical(request))
     profile = profile_for(cfg, turn, pins, request, home, prior)
+    # The supervisor compares this original-input digest to the sealed manifest.
+    ticket = digest(task)
+    wire = message(task, ticket, request, profile)
     answer = extension.search(memory, request, repo, profile=profile, receipt=receipt)
+    exact(answer["retrieval"]["task_bytes"], len(wire))
     view = answer["display"]
     need(len(canonical(view)) <= LIMIT[arm] and not view.get("degraded"))
     if arm == "B":
@@ -170,7 +175,7 @@ def collect(
         return [], "END"
 
     with client.line.local_messages(home, env, respond, limit=2 + int(follow)) as received:
-        out = client.line.run_flash(home, repo, env, dsh, flags, task.encode(), runtime=runtime)
+        out = client.line.run_flash(home, repo, env, dsh, flags, wire, runtime=runtime)
     need(out.returncode == 0 and out.stdout.strip() == b"END")
     need(len(received) == len(displays) == 1 + int(source) * (1 + int(follow)))
     if follow:
@@ -180,7 +185,7 @@ def collect(
     exact([head(repo), memory.store.head()], [pins.head, pins.revision])
     need(not git(repo, "status", "--porcelain"))
     return dict(
-        input=digest(task),
+        input=ticket,
         arm=arm,
         shown=int(expected),
         detail=int(source),
