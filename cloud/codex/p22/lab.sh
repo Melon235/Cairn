@@ -7,6 +7,7 @@ ulimit -c 0
 cd /workspace/Cairn
 [[ $# == 1 && -z ${GITHUB_ACTIONS:-} ]]
 base=/workspace/cairn-progress/P22
+originals=$base/G/inputs
 services=()
 launch=()
 results=()
@@ -20,19 +21,27 @@ private_mount() {
 case "$1" in
     confirm-collect|confirm-score|confirm-audit|confirm-sessions|confirm-session-audit|confirm-factors|confirm-factor-audit)
         base=$base/F
-        set -- "${1#confirm-}"
-        files=()
-        case "$1" in
-            audit) files=(reports.json reports.csv) ;;
-            session-audit) files=(sessions.json) ;;
-            factor-audit) files=(factors.json) ;;
-        esac
-        folder=$PWD/cloud/codex/p22
-        for name in "${files[@]}"; do
-            [[ -f $folder/final-$name && ! -L $folder/final-$name && ! -L $folder/$name ]]
-            results+=(--ro-bind "$folder/final-$name" "$folder/$name")
-        done ;;
+        prefix=final ;;
+    current-collect|current-score|current-audit|current-sessions|current-session-audit|current-factors|current-factor-audit|current-unseen|current-journeys|current-journey-audit)
+        base=$base/I
+        prefix=current ;;
+    *) prefix="" ;;
 esac
+if [[ -n $prefix ]]; then
+    set -- "${1#*-}"
+    files=()
+    case "$1" in
+        audit) files=(reports.json reports.csv) ;;
+        session-audit) files=(sessions.json) ;;
+        factor-audit) files=(factors.json) ;;
+        journey-audit) files=(journeys.json) ;;
+    esac
+    folder=$PWD/cloud/codex/p22
+    for name in "${files[@]}"; do
+        [[ -f $folder/$prefix-$name && ! -L $folder/$prefix-$name && ! -L $folder/$name ]]
+        results+=(--ro-bind "$folder/$prefix-$name" "$folder/$name")
+    done
+fi
 command=(cloud.codex.p22.replay "$1")
 case "$1" in
     smoke|collect)
@@ -91,7 +100,7 @@ case "$1" in
         services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
         launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
         if [[ $1 == unseen ]]; then
-            private_mount "$base/G/inputs" /subjects
+            private_mount "$originals" /subjects
             private_mount "$base/G/observed" /output --bind
         fi ;;
     field|field-smoke)

@@ -6,14 +6,25 @@ umask 077
 ulimit -c 0
 cd /workspace/Cairn
 [[ $# == 1 && -z ${GITHUB_ACTIONS:-} ]]
-case "$1" in
-    grade|audit|rebuild) ;;
-    *) exit 2 ;;
-esac
 base=/workspace/cairn-progress/P20/C
 data=/workspace/cairn-progress/P22
-[[ -f $data/G/observed/complete.json && ! -L $data/G/observed/complete.json ]]
+originals=$data/G
 mounts=()
+case "$1" in
+    grade|audit|rebuild) ;;
+    current-grade|current-audit|current-rebuild)
+        data=$data/I
+        set -- "${1#current-}"
+        if [[ $1 != grade ]]; then
+            folder=$PWD/cloud/codex/p22
+            for name in unseen.json paired.json; do
+                [[ -f $folder/current-$name && ! -L $folder/current-$name && ! -L $folder/$name ]]
+                mounts+=(--ro-bind "$folder/current-$name" "$folder/$name")
+            done
+        fi ;;
+    *) exit 2 ;;
+esac
+[[ -f $data/G/observed/complete.json && ! -L $data/G/observed/complete.json ]]
 mount_private() {
     [[ -d $1 && -O $1 && ! -L $1 && $(realpath "$1") == "$1" && $(stat -c %a "$1") == 700 ]]
     mounts+=("${3:---ro-bind}" "$1" "$2")
@@ -23,8 +34,8 @@ mount_private "$base/reader-wheel" "$base/reader-wheel"
 source_file=$base/verified.parquet
 [[ -f $source_file && -O $source_file && $(realpath "$source_file") == "$source_file" ]]
 mounts+=(--ro-bind "$source_file" "$source_file")
-mount_private "$data/G/archives" /archives
-mount_private "$data/G/inputs" /subjects
+mount_private "$originals/archives" /archives
+mount_private "$originals/inputs" /subjects
 mount_private "$data/G/observed" /audit
 if [[ $1 == grade ]]; then
     mount_private "$data/G/graded" /graded --bind

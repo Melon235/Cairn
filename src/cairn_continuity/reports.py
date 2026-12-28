@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path
 
 from cairn.first_contact.manifest import Script
@@ -55,6 +56,26 @@ _RESUME = re.compile(
     r"(?:[,，]|\bbut\b|而是)\s*(?=(?:please )?(?:find|show|locate|look up|where|search)\b|请|查找|定位)",
     re.I,
 )
+
+
+# Only an explicit opening directive is a boundary. Preserve identifiers such
+# as new_topic, quoted commands and the words in "new topic creation fails".
+_CHANGE = re.compile(
+    r"^\s*(?:#{1,6}[ \t]+)?(?:"
+    r"(?:(?:please[ \t]+)?(?:new (?:topic|task|subject)|different task|unrelated|"
+    r"change of subject)|(?:请)?(?:新话题|新任务|换个话题|换个任务|与之前无关))"
+    r"(?=[ \t]*(?:$|\n|[:：,，;；。！？—]|[.!?-](?:\s|$)))"
+    r"|(?:please[ \t]+)?switch to(?=\s|[:：]|$)"
+    r"|(?:请)?(?:切换到|改做)"
+    r")[ \t]*(?:[:：,，;；。！？—.!?-])?\s*",
+    re.I,
+)
+
+
+def change_subject(query: str) -> str | None:
+    """Return the new topic or None if there is no explicit leading switch."""
+    marker = _CHANGE.match(query)
+    return query[marker.end() :] if marker else None
 
 
 def _unquote(match: re.Match[str]) -> str:
@@ -173,6 +194,22 @@ def intent(text: str) -> Intent:
     return fallback
 
 
+def _eligible(ranked: list[Lead]) -> list[Lead]:
+    return [item for item in ranked if item.score >= ranked[0].score * 0.38]
+
+
+def _combine(heading: list[Lead], body: list[Lead]) -> list[Lead]:
+    """Sum reciprocal file ranks. Prefer heading order on a tie, retain fuller locators."""
+    locations: dict[str, Lead] = {}
+    votes: dict[str, Fraction] = {}
+    for ranking in (heading, body):
+        for position, lead in enumerate(ranking, 1):
+            key = lead.record.memory_id
+            votes[key] = votes.get(key, Fraction()) + Fraction(1, position)
+            locations[key] = lead
+    return [locations[key] for key in sorted(votes, key=votes.__getitem__, reverse=True)]
+
+
 def choices(
     root: Path, records: list[MemoryRecord], job: Intent, entries: tuple[Script, ...]
 ) -> tuple[str, list[Lead]]:
@@ -205,4 +242,13 @@ def choices(
         repeated = first.lines[0].partition(":")[0] == matches[1].lines[0].partition(":")[0]
         if repeated or (len(matches) > 3 and matches[3].score == first.score):
             return "AMBIGUOUS", []
-    return "REPORT", [r for r in matches if r.score >= first.score * 0.38]
+    body = _eligible(matches)
+    # A short first line often names a feature more precisely than a long repro.
+    # It cannot override an entry point, ambiguity, missing request or abstention.
+    title, separator, _ = primary.partition("\n")
+    if scripted or not separator or not 1 < len(title) <= 256:
+        return "REPORT", body
+    heading = rank(root, records, title, hints(title), separate_definitions=True)
+    if not heading or (len(heading) > 1 and heading[0].score == heading[1].score):
+        return "REPORT", body
+    return "REPORT", _combine(_eligible(heading), body)

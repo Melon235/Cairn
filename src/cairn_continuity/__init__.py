@@ -13,11 +13,12 @@ from cairn.first_contact.bridge import Profile
 from cairn.first_contact.select import select
 from cairn.guided import _build
 from cairn.guided.rank import Lead
+from cairn.guided.words import hints
 from cairn.safety import canonical, scan, sha
 from cairn.service import MemoryService
 
 from .handover import Receipt, bind, choose_prior, resume_only
-from .reports import choices, intent
+from .reports import change_subject, choices, intent
 
 __all__ = ["Continuity", "search"]
 
@@ -53,16 +54,37 @@ class Continuity(Reader):
     def retrieve(self, query: str, scope: TrustedRetrievalScope) -> Evidence:
         # The host validated the prior separately. Explicit paths must perform an
         # independent current lookup, without inheriting a previous version bonus.
+        change = change_subject(query)
+        subject = query if change is None else change
         if self.direct:
             self.decision = "DIRECT"
-            return LocalHistory.retrieve(self, query, scope)
-        job = intent(query)
-        if not (job.excluded or job.report or job.names or self.receipt or resume_only(query)):
+            return LocalHistory.retrieve(self, subject, scope)
+        job = intent(subject)
+        if not (
+            change is not None
+            or job.excluded
+            or job.report
+            or job.names
+            or self.receipt
+            or resume_only(query)
+        ):
             return super().retrieve(query, scope)
         base = LocalHistory.retrieve(self, query, scope)
         records = [r for r in scope.records if r.memory_id in self.history]
         if job.excluded or job.report or job.names:
             self.decision, selected = choices(self.directory, records, job, self.entries)
+        elif change is not None:
+            # Scope, signed task and mandatory rules still come from the full request.
+            # A fresh subject must not inherit the earlier declaration or its aliases.
+            if not subject or resume_only(subject):
+                self.decision, selected = "ABSENT", []
+            else:
+                aliases = hints(subject)
+                if len(aliases) + 1 + len(subject) > 32768:
+                    aliases = ""
+                self.decision, selected = select(
+                    self.directory, records, subject, aliases, frozenset(), self.entries
+                )
         else:
             now = select(
                 self.directory, records, query, self.aliases, frozenset(), self.entries

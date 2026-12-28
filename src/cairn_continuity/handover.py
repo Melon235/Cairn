@@ -19,7 +19,7 @@ from cairn.guided.words import _PHRASES, VOCAB, tokens
 from cairn.models import Commit, Digest, Id, MemoryRecord, Model, RelativePath
 from cairn.safety import MAX_FILE, canonical, relative, safe_path, sha
 
-from .reports import subject_lines
+from .reports import change_subject, subject_lines
 
 _ONLY = re.compile(
     r"(?:继续|接着|接续|恢复|延续)(?:上次|上一个|上轮|刚才|之前|上回|上一轮)(?:的)?"
@@ -49,7 +49,8 @@ def concepts(task: str) -> tuple[str, ...]:
     """A shared generic verb or workflow term is insufficient to resume a task."""
     # Count a compound or a translation with several aliases as one clue.
     # Do not mix these topics with receipts from the earlier token scheme.
-    prose = "\n".join(subject_lines(task))
+    subject = change_subject(task)
+    prose = "\n".join(subject_lines(subject if subject is not None else task))
     surface = re.findall(r"[a-zA-Z_][a-zA-Z_0-9]*", prose)
     surface.extend(VOCAB[k].split()[0] for k in _PHRASES.findall(prose))
     terms: set[str] = set()
@@ -58,7 +59,7 @@ def concepts(task: str) -> tuple[str, ...]:
         keys = tokens(whole)
         if keys:
             terms.add(next(iter(keys)) if len(keys) == 1 else whole)
-    return tuple(sha(b"continuity-2\0" + w.encode()) for w in sorted(terms - _COMMON)[:128])
+    return tuple(sha(b"continuity-3\0" + w.encode()) for w in sorted(terms - _COMMON)[:128])
 
 
 def resume_only(text: str) -> bool:
