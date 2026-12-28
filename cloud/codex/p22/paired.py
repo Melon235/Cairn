@@ -15,7 +15,18 @@ from cloud.codex.p21.core import (
     sha,
 )
 
-from . import field, lab, materials, reservoir, sample, unseen, upstream, variations, verdict
+from . import (
+    field,
+    lab,
+    materials,
+    remaining,
+    reservoir,
+    sample,
+    unseen,
+    upstream,
+    variations,
+    verdict,
+)
 
 LOCATION = "unseen.json"
 CONTROL = "paired.json"
@@ -30,16 +41,17 @@ def identity():
     )
 
 
-def evaluate(marker, records):
-    cases = sample.locked(acquire.BASE)
-    manifest = reservoir.locks()
+def evaluate(marker, records, cohort=sample):
+    exact(marker["sample"], cohort.PLAN)
+    cases = cohort.locked(acquire.BASE)
+    manifest = reservoir.locks(cohort)
     exact(sorted(manifest), sorted(case["base"] for case in cases))
     exact(
         sorted(p.name for p in upstream.ARCHIVES.iterdir()),
         sorted(k + ".tar.gz" for k in manifest),
     )
-    exact(sorted(records), sorted(unseen.schedule()))
-    rows = {t: [] for t in sample.TRIALS}
+    exact(sorted(records), sorted(unseen.schedule(cohort)))
+    rows = {t: [] for t in cohort.TRIALS}
     for n, case in enumerate(cases, 1):
         base = case["base"]
         path = upstream.ARCHIVES / (base + ".tar.gz")
@@ -48,18 +60,24 @@ def evaluate(marker, records):
         raw = case["text"]
         info = dict(ordinal=n, project=case["project"], task=raw, tree=packet.inventory(tree))
         materials.check(field.SUBJECTS / f"{n:02d}", info, tree)
-        for t in sample.TRIALS:
+        for t in cohort.TRIALS:
             text = variations.prompt(raw, n, t, tree)
             rows[t].append(
                 verdict.row(n, t, case, tree, text, records[n, t], records[n, "original"])
             )
-    output = dict(seal=marker, grader=identity(), rows=rows, results=verdict.summarize(rows))
-    return output, cases[: sample.DJANGO], manifest
+    output = dict(
+        seal=marker, grader=identity(), rows=rows, results=verdict.summarize(rows, cohort)
+    )
+    return output, cases[: cohort.DJANGO], manifest
 
 
-def summary(pairs):
-    exact([r["n"] for r in pairs], list(range(1, sample.DJANGO + 1)))
-    exact([sum(r[k] for r in pairs) for k in ("defects", "controls")], [6, 6])
+def summary(pairs, cohort=sample):
+    need(cohort in (sample, remaining))
+    exact([r["n"] for r in pairs], list(range(1, cohort.DJANGO + 1)))
+    exact(
+        [sum(r[k] for r in pairs) for k in ("defects", "controls")],
+        [6, 6] if cohort is sample else list(remaining.LABELS),
+    )
     verdicts = []
     sides = 0
     results = {s: Counter() for s in judge.SIDES}
@@ -90,7 +108,7 @@ def summary(pairs):
     )
 
 
-def reproduction(cases, manifest, root, mode):
+def reproduction(cases, manifest, root, mode, cohort=sample):
     link = root
     rows = []
     names = [LOCATION, CONTROL]
@@ -125,7 +143,7 @@ def reproduction(cases, manifest, root, mode):
                 outcome=judge.verify(pair, case),
             )
         )
-    output = dict(locations=root, seal=link, rows=rows, results=summary(rows))
+    output = dict(locations=root, seal=link, rows=rows, results=summary(rows, cohort))
     upstream.compare(CONTROL, output, mode == "grade")
     exact(sorted(p.name for p in upstream.GRADED.iterdir()), sorted(names))
     print("PAIRED", len(rows), digest(output), flush=True)
@@ -134,14 +152,16 @@ def reproduction(cases, manifest, root, mode):
 def main():
     disconnected()
     (mode,) = sys.argv[1:]
+    cohort = remaining if mode.startswith("remaining-") else sample
+    mode = mode.removeprefix("remaining-")
     need(mode in ("grade", "audit", "rebuild"))
     directory(upstream.GRADED)
     directory(upstream.ARCHIVES)
-    marker, records = unseen.chain(Path("/audit"))
-    output, cases, manifest = evaluate(marker, records)
+    marker, records = unseen.chain(Path("/audit"), cohort=cohort)
+    output, cases, manifest = evaluate(marker, records, cohort)
     upstream.compare(LOCATION, output, mode == "grade")
     print("NAVIGATION", marker["count"], digest(output), flush=True)
-    reproduction(cases, manifest, digest(output), mode)
+    reproduction(cases, manifest, digest(output), mode, cohort)
 
 
 if __name__ == "__main__":

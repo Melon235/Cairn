@@ -23,6 +23,9 @@ case "$1" in
     current-grade|current-audit|current-rebuild)
         base=$base/I
         prefix=current ;;
+    repair-grade|repair-audit|repair-rebuild)
+        base=$base/J
+        prefix=repair ;;
     *) prefix="" ;;
 esac
 if [[ -n $prefix ]]; then

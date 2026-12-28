@@ -23,7 +23,9 @@ ROLES = {"observe", "session_cases", "factor", "native", "historical", "onsite",
 ALLOWED = {("cloud.codex.p22.replay", mode) for mode in ("smoke", "collect")}
 ALLOWED.add(("cloud.codex.p22.sessions", "sessions"))
 ALLOWED.add(("cloud.codex.p22.journeys", "journeys"))
-ALLOWED.update(("cloud.codex.p22.unseen", mode) for mode in ("unseen-smoke", "unseen"))
+ALLOWED.update(
+    ("cloud.codex.p22.unseen", mode) for mode in ("unseen-smoke", "unseen", "remaining")
+)
 ALLOWED.update(("cloud.codex.p22.field", mode) for mode in ("field-smoke", "field"))
 ALLOWED.update(("cloud.codex.p22.factors", mode) for mode in ("factor-smoke", "factors"))
 

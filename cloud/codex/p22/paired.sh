@@ -11,19 +11,29 @@ data=/workspace/cairn-progress/P22
 originals=$data/G
 mounts=()
 case "$1" in
-    grade|audit|rebuild) ;;
+    grade|audit|rebuild) prefix="" ;;
+    remaining-grade|remaining-audit|remaining-rebuild)
+        data=$data/M
+        originals=$data/G
+        prefix=remaining ;;
     current-grade|current-audit|current-rebuild)
         data=$data/I
-        set -- "${1#current-}"
-        if [[ $1 != grade ]]; then
-            folder=$PWD/cloud/codex/p22
-            for name in unseen.json paired.json; do
-                [[ -f $folder/current-$name && ! -L $folder/current-$name && ! -L $folder/$name ]]
-                mounts+=(--ro-bind "$folder/current-$name" "$folder/$name")
-            done
-        fi ;;
+        prefix=current ;;
+    repair-grade|repair-audit|repair-rebuild)
+        data=$data/J
+        prefix=repair ;;
     *) exit 2 ;;
 esac
+if [[ -n $prefix ]]; then
+    set -- "${1#*-}"
+    if [[ $1 != grade ]]; then
+        folder=$PWD/cloud/codex/p22
+        for name in unseen.json paired.json; do
+            [[ -f $folder/$prefix-$name && ! -L $folder/$prefix-$name && ! -L $folder/$name ]]
+            mounts+=(--ro-bind "$folder/$prefix-$name" "$folder/$name")
+        done
+    fi
+fi
 [[ -f $data/G/observed/complete.json && ! -L $data/G/observed/complete.json ]]
 mount_private() {
     [[ -d $1 && -O $1 && ! -L $1 && $(realpath "$1") == "$1" && $(stat -c %a "$1") == 700 ]]
@@ -42,6 +52,7 @@ if [[ $1 == grade ]]; then
 else
     mount_private "$data/G/graded" /graded
 fi
+if [[ $prefix == remaining ]]; then set -- "remaining-$1"; fi
 host=/workspace/.cairn-p1
 uv=$host/home/.cache/cairn-codex/uv-0.12.8/bin/uv
 python=$(realpath .venv/bin/python)

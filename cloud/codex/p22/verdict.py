@@ -52,10 +52,10 @@ FIELDS = {
 }
 
 
-def validate(rows):
-    projects = sample.projects()
+def validate(rows, cohort=sample):
+    projects = cohort.projects()
     for t, subset in rows.items():
-        exact(len(subset), sample.COUNT)
+        exact(len(subset), cohort.COUNT)
         for n, r in enumerate(subset, 1):
             exact(sorted(r), sorted(FIELDS))
             exact([r["n"], r["trial"], r["project"]], [n, t, projects[n - 1]])
@@ -94,7 +94,7 @@ def validate(rows):
                 exact(hit["other"] > 0, hit["count"] > int(bool(hit["rank"])))
                 if not r["within"]:
                     exact(hit["rank"], 0)
-        exact(sum(r["files"] for r in subset), sample.FILES)
+        exact(sum(r["files"] for r in subset), cohort.FILES)
 
 
 def selected(group):
@@ -108,13 +108,13 @@ def selected(group):
     )
 
 
-def summarize(rows):
-    exact(sorted(rows), sorted(sample.TRIALS))
-    validate(rows)
+def summarize(rows, cohort=sample):
+    exact(sorted(rows), sorted(cohort.TRIALS))
+    validate(rows, cohort)
     data = rows["original"]
     ranges = {
-        "django": selected(data[: sample.DJANGO]),
-        "packages": selected(data[sample.DJANGO :]),
+        "django": selected(data[: cohort.DJANGO]),
+        "packages": selected(data[cohort.DJANGO :]),
     }
     changed = rows["example"]
     pairs = [(a, b) for a, b in zip(data, changed, strict=True) if b["stable"] is not None]
@@ -136,7 +136,7 @@ def summarize(rows):
         absent=sum(r["route"] == "ABSENT" and not r["opened"] for r in absent),
         false_positive={m: sum(bool(r[m]["count"]) for r in absent) for m in field.METHODS},
     )
-    all_rows = [r for t in sample.TRIALS for r in rows[t]]
+    all_rows = [r for t in cohort.TRIALS for r in rows[t]]
     full = [r for r in all_rows if r["status"] == "OK"]
     return dict(
         status=dict(Counter(r["status"] for r in all_rows)),
@@ -149,6 +149,6 @@ def summarize(rows):
         probes=probes,
         eligible=(
             all(r["eligible"] for r in ranges.values())
-            and probes["absent"] == probes["unchanged"] == sample.COUNT
+            and probes["absent"] == probes["unchanged"] == cohort.COUNT
         ),
     )

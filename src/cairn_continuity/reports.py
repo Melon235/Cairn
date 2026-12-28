@@ -147,6 +147,31 @@ class Intent:
     excluded: bool = False
 
 
+_SUBJECT = re.compile(
+    r"\b(?:i|we)(?:\s+(?:often|always|still|usually|sometimes|also|now))?\s+$", re.I
+)
+_QUESTION = re.compile(
+    r"\b(?:how|where|when|why|can|could|did|do|might|would|should|will|may|must|shall|"
+    r"(?:can|won|wouldn|shouldn|couldn|didn|don)['’]t)\s+$",
+    re.I,
+)
+_SPEAKER = re.compile(r"(?:^|[，。！？；：、,\s])我们?(?:在|正在|曾经|已经|尝试|仍在)?\s*$")
+
+
+def _asks(prefix: str, report: bool) -> bool:
+    """In a report, 'I find' can introduce an observation. Keep 'where can I find'."""
+    match = _PREFIX.search(prefix, max(0, len(prefix) - 90))
+    if not match or not report:
+        return bool(match)
+    verb = match[0].casefold()
+    context = prefix[max(0, match.start() - 128) : match.start()]
+    if verb.startswith("find") and (speaker := _SUBJECT.search(context)) is not None:
+        return bool(_QUESTION.search(context[: speaker.start()]))
+    if verb.startswith(("找到", "查找", "定位")) and _SPEAKER.search(context):
+        return False
+    return True
+
+
 def intent(text: str) -> Intent:
     """Classify the search view only. Never rewrite the task, context or check list."""
     if not _EXACT.search(text):
@@ -154,6 +179,10 @@ def intent(text: str) -> Intent:
     lines = subject_lines(text)
     prose = "\n".join(lines)
     fallback = Intent(excluded=bool(set(_EXACT.findall(text)) - set(_EXACT.findall(prose))))
+    words, chars = len(_WORD.findall(prose)), len(_HAN.findall(prose))
+    report = (len(text.splitlines()) > 1 and (words >= 6 or chars >= 8)) or (
+        (words >= 3 or chars >= 4) and bool(_CONTEXT.search(text))
+    )
     explicit: list[str] = []
     for i, line in enumerate(lines):
         previous_end = None
@@ -161,7 +190,7 @@ def intent(text: str) -> Intent:
             if (
                 not line[: m.start()].strip(" \x60")
                 and i
-                and _PREFIX.search(lines[i - 1].rstrip(" :：") + " ")
+                and _asks(lines[i - 1].rstrip(" :：") + " ", report)
             ):
                 explicit.append(m.group())
                 previous_end = m.end()
@@ -174,9 +203,7 @@ def intent(text: str) -> Intent:
                 explicit.append(m.group())
                 previous_end = m.end()
                 continue
-            if _PREFIX.search(line[max(0, m.start() - 90) : m.start()]) or _SUFFIX.match(
-                line[m.end() : m.end() + 64]
-            ):
+            if _asks(line[: m.start()], report) or _SUFFIX.match(line[m.end() : m.end() + 64]):
                 explicit.append(m.group())
                 previous_end = m.end()
     if explicit:
@@ -184,12 +211,9 @@ def intent(text: str) -> Intent:
     # A bare first line is weaker than an actual question later in the report.
     if lines and _EXACT.fullmatch(first := lines[0].strip(" \x60()")):
         return Intent((first,))
-    if any(_DIRECTIVE.fullmatch(s.strip(" .:：")) or _PREFIX.search(s + " ") for s in lines):
+    if any(_DIRECTIVE.fullmatch(s.strip(" .:：")) or _asks(s + " ", report) for s in lines):
         return fallback
-    words, chars = len(_WORD.findall(prose)), len(_HAN.findall(prose))
-    if (len(text.splitlines()) > 1 and (words >= 6 or chars >= 8)) or (
-        (words >= 3 or chars >= 4) and _CONTEXT.search(text)
-    ):
+    if report:
         return Intent(report=True, subject=prose)
     return fallback
 

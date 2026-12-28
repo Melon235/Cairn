@@ -25,6 +25,9 @@ case "$1" in
     current-collect|current-score|current-audit|current-sessions|current-session-audit|current-factors|current-factor-audit|current-unseen|current-journeys|current-journey-audit)
         base=$base/I
         prefix=current ;;
+    repair-collect|repair-score|repair-audit|repair-sessions|repair-session-audit|repair-factors|repair-factor-audit|repair-unseen|repair-journeys|repair-journey-audit)
+        base=$base/J
+        prefix=repair ;;
     *) prefix="" ;;
 esac
 if [[ -n $prefix ]]; then
@@ -94,12 +97,16 @@ case "$1" in
         launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
         private_mount "$base/P/inputs" /subjects
         private_mount "$base/T/observed" /output --bind ;;
-    unseen|unseen-smoke)
+    unseen|unseen-smoke|remaining)
         command=(cloud.codex.p22.unseen "$1")
         [[ -S /var/run/docker.sock ]]
         services+=(--ro-bind "$PWD/cloud/codex/p17/tasks" /ops)
         launch=(.venv/bin/python -B -m cloud.codex.p22.lab relay)
-        if [[ $1 == unseen ]]; then
+        if [[ $1 == remaining ]]; then
+            base=$base/M
+            originals=$base/G/inputs
+        fi
+        if [[ $1 == unseen || $1 == remaining ]]; then
             private_mount "$originals" /subjects
             private_mount "$base/G/observed" /output --bind
         fi ;;

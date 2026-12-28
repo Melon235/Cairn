@@ -54,7 +54,7 @@ def pools(django, other, *, disjoint=False):
     return eligible
 
 
-def candidates(base, *, disjoint=False):
+def candidates(base, *, disjoint=False, partitions=False):
     """Install only the independently pinned parquet decoder into a disposable directory."""
     exact(acquire.checksum(base / "verified.parquet"), old.PARQUET)
     exact(
@@ -105,11 +105,15 @@ def candidates(base, *, disjoint=False):
                     [str(base / "verified.parquet")],
                 )
                 conn.execute("set enable_external_access=false")
-                return pools(
-                    conn.execute(old.SQL).fetchall(),
-                    conn.execute(confirm.SQL).fetchall(),
-                    disjoint=disjoint,
-                )
+                django = conn.execute(old.SQL).fetchall()
+                other = conn.execute(confirm.SQL).fetchall()
+                if partitions:
+                    need(not disjoint)
+                    previous = [
+                        dict(r, project=DJ) for r in old.select(django)
+                    ] + confirm.select(other)
+                    return previous, pools(django, other), pools(django, other, disjoint=True)
+                return pools(django, other, disjoint=disjoint)
         finally:
             sys.path.pop(0)
 

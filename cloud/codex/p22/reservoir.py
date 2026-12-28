@@ -17,36 +17,45 @@ from cloud.codex.p21.core import (
     sha,
 )
 
-from . import materials, sample
+from . import materials, remaining, sample
 
 ROOT = materials.ROOT.parent / "G"
 PIN = Path(__file__).parent / "new_archives.json"
 
 
-def locks():
-    exact(acquire.checksum(PIN), sample.LOCKS)
-    return load(PIN)
+def locks(cohort=sample):
+    need(cohort in (sample, remaining))
+    pin = PIN if cohort is sample else PIN.with_name("remaining_archives.json")
+    exact(acquire.checksum(pin), cohort.LOCKS)
+    return load(pin)
 
 
 def prepare():
-    need(__debug__ and len(sys.argv) == 2 and sys.argv[1] in ("fetch", "verify"))
+    need(
+        __debug__
+        and len(sys.argv) == 2
+        and sys.argv[1] in ("fetch", "verify", "remaining-fetch", "remaining-verify")
+    )
     need(
         not {"GITHUB_ACTIONS", "DEEPSEEK_API_KEY", "OPENAI_API_KEY", "CAIRN_DSN"}
         & os.environ.keys()
     )
-    rows = sample.locked(acquire.BASE)
-    known = locks()
-    directory(ROOT)
-    creating = sys.argv[1] == "fetch"
+    extra = sys.argv[1].startswith("remaining-")
+    cohort = remaining if extra else sample
+    rows = cohort.locked(acquire.BASE)
+    known = locks(cohort)
+    root = ROOT.parent / "M" / "G" if extra else ROOT
+    directory(root)
+    creating = sys.argv[1] in ("fetch", "remaining-fetch")
     if creating:
         for name in ("archives", "inputs"):
-            acquire.private(ROOT / name)
+            acquire.private(root / name)
     inputs = []
     total = 0
     for i, case in enumerate(rows, 1):
         rev = case["base"]
         project = case["project"]
-        archive = ROOT / "archives" / (rev + ".tar.gz")
+        archive = root / "archives" / (rev + ".tar.gz")
         if creating and not archive.exists():
             body = materials.get(project, rev)
             exact(sha(body), known[rev])
@@ -56,7 +65,7 @@ def prepare():
         record = dict(
             ordinal=i, project=project, task=case["text"], tree=packet.inventory(files)
         )
-        dest = ROOT / "inputs" / f"{i:02d}"
+        dest = root / "inputs" / f"{i:02d}"
         if creating and not dest.exists():
             dest.mkdir(mode=0o700)
             for key, data in files.items():
@@ -69,15 +78,15 @@ def prepare():
         total += len(files)
     exact(sorted(known), sorted(r["base"] for r in rows))
     exact(
-        sorted(p.name for p in (ROOT / "archives").iterdir()),
+        sorted(p.name for p in (root / "archives").iterdir()),
         sorted(k + ".tar.gz" for k in known),
     )
     exact(
-        sorted(p.name for p in (ROOT / "inputs").iterdir()),
-        [f"{i:02d}" for i in range(1, sample.COUNT + 1)],
+        sorted(p.name for p in (root / "inputs").iterdir()),
+        [f"{i:02d}" for i in range(1, cohort.COUNT + 1)],
     )
-    exact([len(inputs), total, digest(inputs)], [sample.COUNT, sample.FILES, sample.INPUTS])
-    print("DISJOINT", len(inputs), total, flush=True)
+    exact([len(inputs), total, digest(inputs)], [cohort.COUNT, cohort.FILES, cohort.INPUTS])
+    print("REMAINING" if extra else "DISJOINT", len(inputs), total, flush=True)
 
 
 if __name__ == "__main__":
