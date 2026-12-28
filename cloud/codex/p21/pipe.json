@@ -1,0 +1,115 @@
+{
+  "policy": "77ad9120caf67fec627d17ca00b77e199a2941747fcbc8d3b59c300a0bfa0361",
+  "proof": {
+    "chain": [
+      {
+        "payload": {
+          "evidence": {
+            "bytes": 67108864,
+            "disk": "41c1d5bacaab89913104cd66c1f023f5d1967ddfd6363b6ef74392fbb29f6d75",
+            "receipts": 2,
+            "source": "cbb6d8a613bb1b940784bd48c0297353f8ee6fff9e45177e89fc55f8b23fb2af",
+            "trace": "8a552f7eb3bde8386fa34378f8fcbc1b69e23be7aee6d8a9a5a204f52eeb00b8"
+          },
+          "previous": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scope": "cairn-p21-offline-snapshot-1",
+          "session": "4ff999ffc1d1bdc0ecf2e4e50f71df7b48469bf31ad1ca92a1ad0b05d4f8e2ce",
+          "step": "offer"
+        },
+        "signature": "dc1aeeb3e7040079359d644eca90a1acf79a6a735d2b6cdd3448a5e7044107b9def43cd528d2d5a670440d2870eaa80dcdc810de17d34d9c63a65f674bf01f06"
+      },
+      {
+        "payload": {
+          "evidence": {
+            "disk": "41c1d5bacaab89913104cd66c1f023f5d1967ddfd6363b6ef74392fbb29f6d75",
+            "target": "567a6d035a116215bd57fe37aa68c1e6fa78bd6848673d6721867b153d5a445e"
+          },
+          "previous": "0bf2421acefb791f578592102e25fb551fc786d4bb5761aaa7f9289efa608a9d",
+          "scope": "cairn-p21-offline-snapshot-1",
+          "session": "4ff999ffc1d1bdc0ecf2e4e50f71df7b48469bf31ad1ca92a1ad0b05d4f8e2ce",
+          "step": "ready"
+        },
+        "signature": "b73a29be11b24f5bc11d572f41207e84ffb558e10955722d6a135f45ebd298a380386e53593a66f4e6e9fdc7c24baa7570382ee0867ee7e4e87845d87a86ad04"
+      },
+      {
+        "payload": {
+          "evidence": {
+            "apply_once": true,
+            "disk": "41c1d5bacaab89913104cd66c1f023f5d1967ddfd6363b6ef74392fbb29f6d75",
+            "source": "cbb6d8a613bb1b940784bd48c0297353f8ee6fff9e45177e89fc55f8b23fb2af",
+            "target": "567a6d035a116215bd57fe37aa68c1e6fa78bd6848673d6721867b153d5a445e"
+          },
+          "previous": "d49d0f22bfd2fd496225bce1d3fe4960c96c4b493856d47a6b96eca698d71af6",
+          "scope": "cairn-p21-offline-snapshot-1",
+          "session": "4ff999ffc1d1bdc0ecf2e4e50f71df7b48469bf31ad1ca92a1ad0b05d4f8e2ce",
+          "step": "release"
+        },
+        "signature": "c96a26e7898966c4117c23e1e833f532b9990bd589a6e298ed48ceda7fa681938c1c7e08d0f64f8f46dc827afdc611c8735b543c87cf476e269680d15b239d03"
+      },
+      {
+        "payload": {
+          "evidence": {
+            "apply_once": true,
+            "disk": "41c1d5bacaab89913104cd66c1f023f5d1967ddfd6363b6ef74392fbb29f6d75",
+            "excluded": 1,
+            "receipts": 2,
+            "reindexed": 1,
+            "source": "cbb6d8a613bb1b940784bd48c0297353f8ee6fff9e45177e89fc55f8b23fb2af",
+            "target": "567a6d035a116215bd57fe37aa68c1e6fa78bd6848673d6721867b153d5a445e",
+            "trace": "8a552f7eb3bde8386fa34378f8fcbc1b69e23be7aee6d8a9a5a204f52eeb00b8",
+            "workspace_guards": 4
+          },
+          "previous": "e0b85e69014b45974d82a2bf9de0a3d5a7bcd072caf821d2186dc4d40b46106a",
+          "scope": "cairn-p21-offline-snapshot-1",
+          "session": "4ff999ffc1d1bdc0ecf2e4e50f71df7b48469bf31ad1ca92a1ad0b05d4f8e2ce",
+          "step": "restored"
+        },
+        "signature": "da59053e99e162dec83aef1510a1baa739cd4e26e9e230656010b7dcab747871af0f61c9b8cad89290a56cb1578139641aae58ec5c62f37f47803df8b6911900"
+      }
+    ],
+    "contract": {
+      "build": {
+        "environment": "3762ff59cc8f96f585731a44330099d4e74f4fbaf867939cf1fa9afb874295c3",
+        "image": "120dd853b7b4da4f35a1b8c35f7ab983c3fa27484af46d9aa26a5cbd27d68302",
+        "wheel": "b80929ed9786d6bb693becbc29d7cc7d0d1bafc84a4314d57980b1677b4a632a"
+      },
+      "fixture": "d924605fed9e0eea63b4a24d07bed6c518c5c357611a018d218abedc83bb38cc",
+      "live": false,
+      "observations": "2ce10f7acaa24984bfa4320870159002b9f8b94effdea109111863f373960e5f",
+      "program": "5dd954f32df7b4a129377a9c716023db2a3eec6d3039e61f25e49729c4ed12d4",
+      "reader": "787ea8701f2a87456d6f729a23173985f3d1aa996bae751f468870f23520dace",
+      "seal": "89200cc965d0995cc86d5d9f6b6afa0db831f424261a8f8e94439f0dd2b61227"
+    },
+    "pair": {
+      "destination": {
+        "key": "6bb5dfbb43744a3a2255baf33e22caa7f2339dcd82a0ff7e8ef0762b80ee78f8",
+        "nonce": "7ae1dc853c3a5fac00d2cea5daa1d481fa10c93a4dcfc5f3a7cc8c8257798bd9",
+        "role": "destination",
+        "version": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+      },
+      "domain": "cairn-p21-offline-snapshot-1",
+      "origin": {
+        "key": "2818acc00179690d9e0b89f5b789f2c94ddf4f5a451c55ec0616ea8e7d339c34",
+        "nonce": "732dbdb4a109eddc933160a6571c235514a6dee026e68b627eec01566600c54b",
+        "role": "origin",
+        "version": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+      }
+    },
+    "physical": false,
+    "refusals": {
+      "destination": [
+        "wrong_sender",
+        "bit_flip",
+        "wrong_build",
+        "wrong_target",
+        "repeat_apply"
+      ],
+      "origin": [
+        "wrong_recipient",
+        "same_boot",
+        "repeat_release"
+      ]
+    },
+    "sent": 0
+  }
+}

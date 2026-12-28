@@ -1,0 +1,426 @@
+{
+  "cuts": {
+    "durable_service": false,
+    "evidence": {
+      "keys": [
+        "44d2a4120cbec3380388058ec32bbc1ae5b08260bf6b61d384b0e4c5511f0e53",
+        "0b048fb50aaeaf41e8cb699a0ad525f40be5719f05d4a43c64029b437139ee52"
+      ],
+      "mode": "cuts",
+      "proof": {
+        "payload": {
+          "arrivals": "28249a83e24191e729788689627b4711c0f96c1cad6a208c7114940eba3c102e",
+          "domain": "cairn-p20-isolated-guest-1",
+          "issuer": "44d2a4120cbec3380388058ec32bbc1ae5b08260bf6b61d384b0e4c5511f0e53",
+          "items": [
+            {
+              "blocked": false,
+              "ceiling": 147372,
+              "charged": 147372,
+              "closed": 1,
+              "length": 9,
+              "sent": 1,
+              "slot": 1,
+              "tip": "9.5e0f64202010f3d9d51ddc5abdb34b077ad673b682d40ce2d2f387542ab67e4f"
+            },
+            {
+              "blocked": true,
+              "ceiling": 786432000,
+              "charged": 0,
+              "closed": 0,
+              "length": 4,
+              "sent": 0,
+              "slot": 2,
+              "tip": "4.abe92ed7e3c31ff77c52528ceb9d5258fb33c62309b848cef2bcb51ddf79fdb7"
+            },
+            {
+              "blocked": true,
+              "ceiling": 786432000,
+              "charged": 0,
+              "closed": 0,
+              "length": 5,
+              "sent": 1,
+              "slot": 3,
+              "tip": "5.90b307321d08d5c2fd772d2d39e1c91ba0ab6a46b8e08e76de19fec69c4a14f2"
+            },
+            {
+              "blocked": true,
+              "ceiling": 786432000,
+              "charged": 0,
+              "closed": 0,
+              "length": 5,
+              "sent": 1,
+              "slot": 4,
+              "tip": "5.e1a9b49b1b8eddaf79db5fb3f3c843755aaf195c9e883395d7d50ad0ffbcfbd0"
+            },
+            {
+              "blocked": true,
+              "ceiling": 786432000,
+              "charged": 147372,
+              "closed": 0,
+              "length": 6,
+              "sent": 1,
+              "slot": 5,
+              "tip": "6.c8979ed0b1ec236daba1629720059388b58d7dd9909bfc67d7d7aa78fe971cc1"
+            },
+            {
+              "blocked": true,
+              "ceiling": 786432000,
+              "charged": 147372,
+              "closed": 0,
+              "length": 6,
+              "sent": 1,
+              "slot": 6,
+              "tip": "6.63fee294bfdd3618557f79c10caaeae87208b9e69cbac8a97f7b19d462a126c2"
+            },
+            {
+              "blocked": false,
+              "ceiling": 147372,
+              "charged": 147372,
+              "closed": 1,
+              "length": 9,
+              "sent": 1,
+              "slot": 7,
+              "tip": "9.1b31270e716d7c947165746ea1a44755584dadb83de67c3d900c12285dbd1e61"
+            },
+            {
+              "blocked": false,
+              "ceiling": 147372,
+              "charged": 147372,
+              "closed": 1,
+              "length": 9,
+              "sent": 1,
+              "slot": 8,
+              "tip": "9.8de99c41775a390482b2ceddc5e74b07ffee286d73216e12dad755875096cac0"
+            },
+            {
+              "blocked": false,
+              "ceiling": 147372,
+              "charged": 147372,
+              "closed": 1,
+              "length": 9,
+              "sent": 1,
+              "slot": 9,
+              "tip": "9.ceea5283f8fa71dffbb1c9cb81366f53731062129a7bd5784b1550c3d01ddb02"
+            },
+            {
+              "blocked": false,
+              "ceiling": 786579372,
+              "charged": 786579372,
+              "closed": 2,
+              "length": 15,
+              "sent": 2,
+              "slot": 10,
+              "tip": "15.764c5fc8b4a46c8cbbe4da6612d261d53d80762b3e49177b2609f6b5d5640270"
+            },
+            {
+              "blocked": true,
+              "ceiling": 786432000,
+              "charged": 786432000,
+              "closed": 0,
+              "length": 6,
+              "sent": 1,
+              "slot": 11,
+              "tip": "6.fde17a20ecaff23f139bf36e49757fbbda895aeb2cdf1248b24733f934aa68f6"
+            },
+            {
+              "blocked": true,
+              "ceiling": 786432000,
+              "charged": 0,
+              "closed": 0,
+              "length": 4,
+              "sent": 0,
+              "slot": 20,
+              "tip": "4.cb278a61e6cb24f9f060894e52d734c925101bbc8398903ab49dd350006d2b11"
+            },
+            {
+              "blocked": false,
+              "ceiling": 147372,
+              "charged": 147372,
+              "closed": 1,
+              "length": 9,
+              "sent": 1,
+              "slot": 21,
+              "tip": "9.f583fb127da5f285c5dc90e2d55ad861e39808417bd992cdb16643c4c10edf92"
+            },
+            {
+              "blocked": false,
+              "ceiling": 147372,
+              "charged": 147372,
+              "closed": 1,
+              "length": 8,
+              "sent": 1,
+              "slot": 22,
+              "tip": "8.9a9ae43fc3e63955ddd7fbaa6382f9663c46dfc9ab14635165529ff613786dbd"
+            },
+            {
+              "blocked": true,
+              "ceiling": 786432000,
+              "charged": 0,
+              "closed": 0,
+              "length": 4,
+              "sent": 0,
+              "slot": 23,
+              "tip": "4.5935a2bc7e34046113db7d0633547dfa35e5e438e135eeac9bea99e7e199cdd6"
+            }
+          ],
+          "mode": "cuts",
+          "purpose": "observer",
+          "source": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+        },
+        "signature": "9c6a26742b573e0333f9e16493dbb5ddede226c24a9dbb64085e081ae332f52bf82d1d52bac836d1fd6d41cffc5086941844def188d516779100357be5c66c0f"
+      },
+      "source": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+    },
+    "signer_loss_blocked": true,
+    "stats": {
+      "arrivals": 12,
+      "boots": 7,
+      "denied": 72,
+      "duplicates": 0,
+      "frames": 108,
+      "reconstructed": 12
+    }
+  },
+  "headroom": {
+    "durable_service": false,
+    "evidence": {
+      "keys": [
+        "295726fb6bb9cbe3b12a20079de4d45502b59f102f5242109f596c2889651b34",
+        "3b57c47f267789d52ee00da8efdb3b27477931e803a2c54df11fbf52e219be9d"
+      ],
+      "mode": "headroom",
+      "proof": {
+        "payload": {
+          "arrivals": "7ce44be09dc3f8241c2824f24f6ce6011f38f8c8671292412a6c4f4825bd513e",
+          "domain": "cairn-p20-isolated-guest-1",
+          "issuer": "295726fb6bb9cbe3b12a20079de4d45502b59f102f5242109f596c2889651b34",
+          "items": [
+            {
+              "blocked": true,
+              "ceiling": 9860160000,
+              "charged": 9376185600,
+              "closed": 30,
+              "length": 186,
+              "sent": 31,
+              "slot": 99,
+              "tip": "186.96031dc0feca633e645dbe33cd1facf47edca33132ec0565c72b2938a6644dc5"
+            }
+          ],
+          "mode": "headroom",
+          "purpose": "observer",
+          "source": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+        },
+        "signature": "9ae63fc4f64540ff9a1a198d0817561394c5dc13c1f5bca792576601188ac75b6e51ac9294ecd38a2786cb6efb8b66dd124c46e57a68895db2d53a61b43aea09"
+      },
+      "source": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+    },
+    "signer_loss_blocked": true,
+    "stats": {
+      "arrivals": 31,
+      "boots": 4,
+      "denied": 3,
+      "duplicates": 0,
+      "frames": 186,
+      "reconstructed": 31
+    }
+  },
+  "schedule": {
+    "durable_service": false,
+    "evidence": {
+      "keys": [
+        "2a050102185e68cd62ef5ee4ae48241a0de54a1f46951b197cb16d722bf23f14",
+        "5e482c927e8bbec0c251d0d5472ac785ea931bd69d62c3882dcf103e917a3bfc"
+      ],
+      "mode": "schedule",
+      "proof": {
+        "payload": {
+          "arrivals": "fe26dc6e13faef049ff107de6d108ed71231004dd48b701944fa35932c361dd6",
+          "domain": "cairn-p20-isolated-guest-1",
+          "issuer": "2a050102185e68cd62ef5ee4ae48241a0de54a1f46951b197cb16d722bf23f14",
+          "items": [
+            {
+              "blocked": false,
+              "ceiling": 4729202784,
+              "charged": 4729202784,
+              "closed": 78,
+              "length": 473,
+              "sent": 78,
+              "slot": 72,
+              "tip": "473.216abc95ac8e3676d6c4cc5ed094e365ead3e28720309d153e01e4764ffebc5a"
+            }
+          ],
+          "mode": "schedule",
+          "purpose": "observer",
+          "source": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+        },
+        "signature": "bd2136a415ea62ef41fff718ef5d17e8125b38cee3119264f439ca23082a9fff4706da162cf068d865b925e625ad332ef13e75daab1048a100aa837c8484b00e"
+      },
+      "source": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+    },
+    "signer_loss_blocked": true,
+    "stats": {
+      "arrivals": 78,
+      "boots": 3,
+      "denied": 3,
+      "duplicates": 0,
+      "frames": 473,
+      "reconstructed": 78
+    }
+  },
+  "synthetic": {
+    "durable_service": false,
+    "evidence": {
+      "keys": [
+        "37afec44455d64a4c53990757b2783ab2ce52b6db55620330521a52858b00bac",
+        "b4505a9f042772746fc67ca684f7befe05fb714cbd4382ce640d1faff8dade67"
+      ],
+      "mode": "synthetic",
+      "proof": {
+        "payload": {
+          "arrivals": "4bb02a6700cad388dcaa2a623371540376627ab62d46ecaf48bea4a67d6d69da",
+          "domain": "cairn-p20-isolated-guest-1",
+          "issuer": "37afec44455d64a4c53990757b2783ab2ce52b6db55620330521a52858b00bac",
+          "items": [
+            {
+              "blocked": true,
+              "ceiling": 793211112,
+              "charged": 6926484,
+              "closed": 37,
+              "length": 246,
+              "sent": 47,
+              "slot": 38,
+              "tip": "246.84e213870881f2d9d8d94672d87200221401fd4e059918d58e60748578e82827"
+            }
+          ],
+          "mode": "synthetic",
+          "purpose": "observer",
+          "source": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+        },
+        "signature": "8773dad781aa091e5b4e607482990a93b174284d958ebfa7e3e12f53898c73bd29d46d42696c808c3e7750b88da6cba76345d2c9651a53598c748fc5897b4f0d"
+      },
+      "source": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+    },
+    "signer_loss_blocked": true,
+    "stats": {
+      "arrivals": 47,
+      "boots": 4,
+      "denied": 8,
+      "duplicates": 0,
+      "frames": 246,
+      "reconstructed": 47
+    }
+  },
+  "transfer": {
+    "chain": [
+      {
+        "payload": {
+          "evidence": {
+            "bytes": 67108864,
+            "disk": "dbbe2406d3bbbf66efc408dbb9748fed48fbd68a74e644740c91eee78e6d59ca",
+            "receipts": 2,
+            "source": "8affa78fd703a367a3aa583e3271d3be46752f525383472d920e3eb75cda9ee4",
+            "trace": "0f1c275817aeaf40084dd5a13b1a421c6303d8a44cd43e48cd5fa375875b8c36"
+          },
+          "previous": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scope": "cairn-p21-offline-snapshot-1",
+          "session": "c7cb36180a4aff53b7ee5fb9d225946aadc6143ea537c0a09e73ae5816a66cb6",
+          "step": "offer"
+        },
+        "signature": "7747378565e3fa76c172b477345cdb0b5991314b3f2581ee518d3d00cf1b6c441bc44da46a04d02aaf2246e67fdb7c53ad1957e898cbf0ed8bc51037b530c603"
+      },
+      {
+        "payload": {
+          "evidence": {
+            "disk": "dbbe2406d3bbbf66efc408dbb9748fed48fbd68a74e644740c91eee78e6d59ca",
+            "target": "88c1f6283024f2c3b000f2dcdd29f1730508fb0e63f391a3e69cf1d18a431225"
+          },
+          "previous": "bad6df717a80c92305dc023d69898a2e6179370c4d48a9eeb6631476692d7f20",
+          "scope": "cairn-p21-offline-snapshot-1",
+          "session": "c7cb36180a4aff53b7ee5fb9d225946aadc6143ea537c0a09e73ae5816a66cb6",
+          "step": "ready"
+        },
+        "signature": "98340e8b713b39c86a93c198e3c2d81fd3ff32e15e3a89becce0051e097331303c37232e18cc811340a8090df3508aec6e17bf28ed61d8a6aec7d8d02a1ae109"
+      },
+      {
+        "payload": {
+          "evidence": {
+            "apply_once": true,
+            "disk": "dbbe2406d3bbbf66efc408dbb9748fed48fbd68a74e644740c91eee78e6d59ca",
+            "source": "8affa78fd703a367a3aa583e3271d3be46752f525383472d920e3eb75cda9ee4",
+            "target": "88c1f6283024f2c3b000f2dcdd29f1730508fb0e63f391a3e69cf1d18a431225"
+          },
+          "previous": "e4449d0e569c6e24b58303e272a242465a4c7c40ebaa0be9c73620c6fdb0c676",
+          "scope": "cairn-p21-offline-snapshot-1",
+          "session": "c7cb36180a4aff53b7ee5fb9d225946aadc6143ea537c0a09e73ae5816a66cb6",
+          "step": "release"
+        },
+        "signature": "b926bd5752e853113b3bb02369dba66333f0ec8693b10794918052a7e4ee24eb4d0f30fd3b32d26a9393fd76c3b1db8a0ac7c7d1aff8c8eceda396c47b302702"
+      },
+      {
+        "payload": {
+          "evidence": {
+            "apply_once": true,
+            "disk": "dbbe2406d3bbbf66efc408dbb9748fed48fbd68a74e644740c91eee78e6d59ca",
+            "excluded": 1,
+            "receipts": 2,
+            "reindexed": 1,
+            "source": "8affa78fd703a367a3aa583e3271d3be46752f525383472d920e3eb75cda9ee4",
+            "target": "88c1f6283024f2c3b000f2dcdd29f1730508fb0e63f391a3e69cf1d18a431225",
+            "trace": "0f1c275817aeaf40084dd5a13b1a421c6303d8a44cd43e48cd5fa375875b8c36",
+            "workspace_guards": 4
+          },
+          "previous": "3db1c48a5887146f322e970b84d951daf520435a7ac057d590d9e36fcb6c2ed8",
+          "scope": "cairn-p21-offline-snapshot-1",
+          "session": "c7cb36180a4aff53b7ee5fb9d225946aadc6143ea537c0a09e73ae5816a66cb6",
+          "step": "restored"
+        },
+        "signature": "7d809a5b134a37034bcc6e35e893d7ea15e63c52eb0e13b4b31bb31ef58d158b275b762b221de3b8c24e69fc09b647cec807533f91e897feb66239d543d3700e"
+      }
+    ],
+    "contract": {
+      "build": {
+        "environment": "3762ff59cc8f96f585731a44330099d4e74f4fbaf867939cf1fa9afb874295c3",
+        "image": "120dd853b7b4da4f35a1b8c35f7ab983c3fa27484af46d9aa26a5cbd27d68302",
+        "wheel": "b80929ed9786d6bb693becbc29d7cc7d0d1bafc84a4314d57980b1677b4a632a"
+      },
+      "fixture": "d924605fed9e0eea63b4a24d07bed6c518c5c357611a018d218abedc83bb38cc",
+      "live": false,
+      "observations": "2ce10f7acaa24984bfa4320870159002b9f8b94effdea109111863f373960e5f",
+      "program": "5dd954f32df7b4a129377a9c716023db2a3eec6d3039e61f25e49729c4ed12d4",
+      "reader": "787ea8701f2a87456d6f729a23173985f3d1aa996bae751f468870f23520dace",
+      "seal": "89200cc965d0995cc86d5d9f6b6afa0db831f424261a8f8e94439f0dd2b61227"
+    },
+    "pair": {
+      "destination": {
+        "key": "6c91ff427370553c6c57ffc27b592e3fa82c6e1c1df08160d61dbfcb69320cfb",
+        "nonce": "e4fdfbf143028b8c078dc52c891257784413dce7391c8fc3e977d9ce0095c044",
+        "role": "destination",
+        "version": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+      },
+      "domain": "cairn-p21-offline-snapshot-1",
+      "origin": {
+        "key": "528b03abf2002fe5829142807ef92534c173460ebb315ebd5c44eeadc09bb699",
+        "nonce": "149b5f8c0ced836d160ccce66fd4fed9fbd8ece990f72cf1c661905f9b27549f",
+        "role": "origin",
+        "version": "3cfbce384d5679247ede7fc05a58e722df8700bb21b28ca2fe798e7d780f256d"
+      }
+    },
+    "physical": false,
+    "refusals": {
+      "destination": [
+        "wrong_sender",
+        "bit_flip",
+        "wrong_build",
+        "wrong_target",
+        "repeat_apply"
+      ],
+      "origin": [
+        "wrong_recipient",
+        "same_boot",
+        "repeat_release"
+      ]
+    },
+    "sent": 0
+  }
+}

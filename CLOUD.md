@@ -8,6 +8,8 @@
 
 [阶段 B](cloud/codex/Cloud-22.md)复核了固定的 `handoff` 和 180 次真实 dsh 本地会话。长报告存在漏检。持有原始材料的主机可用 `bash cloud/codex/p21/review.sh audit` 核对记录。仅有公开仓库时运行 `.venv/bin/python -B -c 'from cloud.codex.p21.metrics import verify; print(verify()["results"]["local_threshold"])'` 复算门槛。
 
+[阶段 C](cloud/codex/Cloud-23.md)在不同 Linux 内核和磁盘之间冷恢复，另用独立进程检查接管与防重。按[分端部署说明](cloud/codex/p21/deployment.md)区分同宿主复验与独立目标机验证。原保管主机只读运行 `bash cloud/codex/p21/deploy.sh audit` 和 `bash cloud/codex/p21/peer.sh audit`。
+
 ## P2.1 真实模型验证准备
 
 **当前暂缓付费。** [验证方案和费用表](cloud/codex/P2.1-validation.md)与[离线准入结果](cloud/codex/Cloud-20.md)单独保存。用 `bash cloud/codex/p20/p21.sh review` 只读核对公开证据。当前应输出 `HOLD` 并返回 2。若材料不符，应输出 `INVALID` 并返回 1。两者均无启动权限。用同一脚本的 `design` 和 `costs` 分别检查未分配任务的顺序和峰价情景。这三个模式无账户查询、推理或恢复入口。原第 38 位继续冻结。
