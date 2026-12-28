@@ -2,6 +2,15 @@
 
 从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
 
+## P2.2　检索、接续与成品验证
+
+[综合复盘](cloud/codex/Cloud-37.md)与[接入说明](docs/continuity.md)。可选读者随项目 wheel 安装。未改变默认读者、旧试点或真实服务。第 38 位继续冻结。以下入口都不能启动推理。
+
+- [A 长报告](cloud/codex/Cloud-27.md)、[B 跨会话](cloud/codex/Cloud-28.md)、[C 记忆使用与四组对照](cloud/codex/Cloud-29.md)、[D 成品验收](cloud/codex/Cloud-30.md)、[E 工程首测](cloud/codex/Cloud-31.md)均保留原始判定。原保管主机运行 `bash cloud/codex/p22/archive.sh` 加 `a`、`b`、`c`、`d`、`e`、`t`、`fa`、`fb`、`fc`、`fd`、`g`、`h`、`ia`、`ib`、`ic`、`id`、`ih` 或 `ig`，临时只读挂载相应版本复算。需要完整 Git 历史和对应断点，不更改工作树。
+- [T 传输修复与复验](cloud/codex/Cloud-32.md)、[F 修订版与重验](cloud/codex/Cloud-33.md)、[G 新文件盲测](cloud/codex/Cloud-34.md)、[H 四轮接续](cloud/codex/Cloud-35.md)和 [I 换题与排序修订](cloud/codex/Cloud-36.md)分别登记。[J 叙述与查找回归](cloud/codex/p22/narrative-result.md)和 [M 新工单](cloud/codex/p22/remaining-result.md)共用最终程序，保留全部中断。[K 打包清单对照](cloud/codex/p22/packaging.md)另行复核选址假设。[L 单独安装每个上游测试](cloud/codex/p22/label-result.md)复核真实历史基准。[四版排序](cloud/codex/p22/ranking.md)与[过滤和标题对照](cloud/codex/p22/ablation-result.md)只用已见工单。[复现代码信号](cloud/codex/p22/cue-result.md)仅在离线研究目录试验。开发复例、受控变体和新题分开统计。复核入口与环境条件见各阶段报告。
+- 在已按下文配置的 Cloud 主机按序运行，临时数据库一次只启动一套。用 `bash cloud/codex/p22/public.sh public` 复跑原有公开检查，外层仅回收本次运行的子孙进程。当前复核见[保管与复算](cloud/codex/p22/review.md)。仓库与提交不含私有材料，禁止为补齐成绩重派已留意图的会话。
+- 当前准入为 **HOLD**。在准备好的 Cloud 环境用 `bash cloud/codex/p22/review.sh review` 断网复核公开证据，返回 2 表示仍未获准。`bash cloud/codex/p22/review.sh plan` 返回 0 时只能说明[下一步建议及费用](cloud/codex/P2.2-validation.md)可以复算。输入或材料不符返回 1。
+
 ## P2.1 断网工程验收
 
 [阶段 A](cloud/codex/Cloud-21.md)封存六条新工程与两道单轮校准练习。按[观察前固定的条件](cloud/codex/p21/protocol.md)区分排演和正式计分。仅在保管原封存材料的 Cloud 主机用 `bash cloud/codex/p21/check.sh audit` 复核三种构建、新装和升级。公开仓库只有签名摘要和验收程序，不含隐藏内容。禁止用相同工单申请付费正式计分。
