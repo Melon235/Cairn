@@ -17,11 +17,14 @@ add() {
     mounts+=("${3:---ro-bind}" "$1" "$2")
 }
 launch=(.venv/bin/python -B -m cloud.codex.p23.supervise)
-[[ $1 == explain ]]
+case "$1" in
+    explain) module=overlap ;;
+    stages) module=rankcheck ;;
+    *) exit 2 ;;
+esac
 add "$base/C/seal/subjects" /subjects
 add "$base/C/seal/labels" /labels
 add "$base/C/long" /long
-module=overlap
 exec env -i PATH=/usr/local/bin:/usr/bin:/bin "${launch[@]}" /usr/bin/bwrap \
     --unshare-net --unshare-user --unshare-ipc --unshare-pid --unshare-uts \
     --new-session --die-with-parent --cap-drop ALL \
