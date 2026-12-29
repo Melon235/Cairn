@@ -153,7 +153,9 @@ def audit():
     base = common.VAULT
     directory(base)
     exact(sorted(p.name for p in base.iterdir()), sorted([*ROLES, "orders.json"]))
-    exact(file(base / "orders.json", private=True), file(common.HERE / "orders.json"))
+    need(
+        file(base / "orders.json", private=True) == file(common.HERE / "orders.json"), "ANCHOR"
+    )
     for role in ROLES:
         directory(base / role)
         exact(sorted(p.name for p in (base / role).iterdir()), sorted(records))
