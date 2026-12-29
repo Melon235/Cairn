@@ -2,6 +2,25 @@
 
 从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
 
+## P2.3　四组离线排演与真实校准准入
+
+[综合评估与准入检查](cloud/codex/P2.3-validation.md)汇总本轮。8 位校准与 64 位正式排演使用不同工单、真实 dsh 工具和固定的断网脚本。没有真实模型成绩。旧 P1.5 仍为 37 份关账、第 38 位缺签收并冻结，禁止续跑和补发。默认检索路径未改，真实校准为 **HOLD**。
+
+在已有 Cloud 工作区中执行以下任一只读检查。无需私有工单、试验日志、API 密钥或数据库。检查程序按当前归档的版本、签名和计数核对公开证据，不会派发位置。
+
+| 命令 | 如何读结果 |
+|---|---|
+| `bash cloud/codex/p23/review.sh review` | 退出码 2 和 `HOLD` 表示证据匹配，真实调用仍未准入。退出码 1 表示校验失败 |
+| `bash cloud/codex/p23/review.sh plan` | 退出码 0 表示成功读取送审方案及存档价格情景。不得据此发送请求 |
+| `bash cloud/codex/p22/public.sh public` | 运行项目公开回归测试。按本轮环境绑定 Node 并回收本轮子进程 |
+
+- [预登记](cloud/codex/Cloud-38.md)、[项目来源](cloud/codex/Cloud-39.md)、[工单封存](cloud/codex/Cloud-40.md)、[四组接入](cloud/codex/Cloud-41.md)、[普通测试工具](cloud/codex/P2.3-public.md)、[同会话编辑复测](cloud/codex/P2.3-editing.md)。
+- [机制预登记](cloud/codex/Cloud-42.md)、[比较器修正](cloud/codex/Cloud-43.md)、[检索与历史对照](cloud/codex/Cloud-46.md)、[整包排序复算](cloud/codex/P2.3-ranking.md)。
+- [数据库就绪](cloud/codex/Cloud-44.md)、[计数与中断](cloud/codex/Cloud-45.md)、[双机恢复](cloud/codex/P2.3-recovery.md)、[实收迁移](cloud/codex/P2.3-transfer.md)。两端位于同一物理宿主。
+- [交付预检](cloud/codex/P2.3-preflight.md)、[单次执行约束](cloud/codex/Cloud-47.md)、[校准复判](cloud/codex/Cloud-48.md)、[逐轮断点](cloud/codex/P2.3-rounds.md)、[正式排演结算](cloud/codex/Cloud-49.md)。
+
+原保管机可用 `bash cloud/codex/p23/trial.sh audit-e` 或 `bash cloud/codex/p23/trial.sh audit-f` 只读验签。私有资料不随 Git 分发。无需为复核重新创建或重跑试验。
+
 ## P2.2　检索、接续与成品验证
 
 [综合复盘](cloud/codex/Cloud-37.md)与[接入说明](docs/continuity.md)。可选读者随项目 wheel 安装。未改变默认读者、旧试点或真实服务。第 38 位继续冻结。以下入口都不能启动推理。
