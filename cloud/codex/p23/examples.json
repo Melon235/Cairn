@@ -1,0 +1,42 @@
+{
+  "click": {
+    "bdist_wheel": {
+      "bytes": 98188,
+      "file": "click-8.1.8-py3-none-any.whl",
+      "sha256": "63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2",
+      "time": "2024-12-21T18:38:41.666429Z",
+      "url": "https://files.pythonhosted.org/packages/7e/d4/7ebdbd03970677812aac39c869717059dbb71a4cfc033ca6e5221787892c/click-8.1.8-py3-none-any.whl"
+    },
+    "license_file": "LICENSE.txt",
+    "license_sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+    "root": "click-8.1.8",
+    "sdist": {
+      "bytes": 226593,
+      "file": "click-8.1.8.tar.gz",
+      "sha256": "ed53c9d8990d83c2a27deae68e4ee337473f6330c040a31d4225c9574d16096a",
+      "time": "2024-12-21T18:38:44.339161Z",
+      "url": "https://files.pythonhosted.org/packages/b9/2e/0090cbf739cee7d23781ad4b89a9894a41538e4fcf4c31dcdd705b78eb8b/click-8.1.8.tar.gz"
+    },
+    "version": "8.1.8"
+  },
+  "packaging": {
+    "bdist_wheel": {
+      "bytes": 53985,
+      "file": "packaging-24.1-py3-none-any.whl",
+      "sha256": "5b8f2217dbdbd2f7f384c41c628544e6d52f2d0f53c6d0c3ea61aa5d1d7ff124",
+      "time": "2024-06-09T23:19:21.909058Z",
+      "url": "https://files.pythonhosted.org/packages/08/aa/cc0199a5f0ad350994d660967a8efb233fe0416e4639146c089643407ce6/packaging-24.1-py3-none-any.whl"
+    },
+    "license_file": "LICENSE",
+    "license_sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+    "root": "packaging-24.1",
+    "sdist": {
+      "bytes": 148788,
+      "file": "packaging-24.1.tar.gz",
+      "sha256": "026ed72c8ed3fcce5bf8950572258698927fd1dbda10a5e981cdf0ac37f4f002",
+      "time": "2024-06-09T23:19:24.956008Z",
+      "url": "https://files.pythonhosted.org/packages/51/65/50db4dda066951078f0a96cf12f4b9ada6e4b811516bf0262c0f4f7064d4/packaging-24.1.tar.gz"
+    },
+    "version": "24.1"
+  }
+}

@@ -37,6 +37,24 @@ case "$1" in
             add "$base/B/$1-witness" /witness --bind
         fi
         if [[ $1 == four-audit ]]; then add "$base/B/four-witness" /witness; fi ;;
+    probes)
+        module=probes
+        builders
+        add "$base/C/inputs" /inputs
+        add "$base/C/source" /source
+        add "$base/C/seal" /out --bind ;;
+    long|adjacent|score|probe-audit)
+        module=mechanism
+        add "$base/C/seal/subjects" /subjects
+        if [[ $1 == long || $1 == adjacent ]]; then
+            disconnected_client
+            add "$base/C/$1" /out --bind
+        else
+            add "$base/C/seal/labels" /labels
+            add "$base/C/long" /long
+            add "$base/C/adjacent" /adjacent
+            if [[ $1 == score ]]; then add "$base/C/results" /out --bind; fi
+        fi ;;
     *) exit 2 ;;
 esac
 exec env -i PATH=/usr/local/bin:/usr/bin:/bin "${launch[@]}" /usr/bin/bwrap \
