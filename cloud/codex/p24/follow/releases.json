@@ -1,0 +1,90 @@
+{
+  "natsort": {
+    "bdist_wheel": {
+      "bytes": 38268,
+      "file": "natsort-8.4.0-py3-none-any.whl",
+      "sha256": "4732914fb471f56b5cce04d7bae6f164a592c7712e1c85f9ef585e197299521c",
+      "time": "2023-06-20T04:17:17.522111Z",
+      "url": "https://files.pythonhosted.org/packages/ef/82/7a9d0550484a62c6da82858ee9419f3dd1ccc9aa1c26a1e43da3ecd20b0d/natsort-8.4.0-py3-none-any.whl"
+    },
+    "license": "MIT",
+    "license_file": "natsort-8.4.0.dist-info/LICENSE",
+    "license_sha256": "81d078140eae25b31f257407190f4cdcb80177979749726e2aae4f2cdd90f623",
+    "modules": 11,
+    "root": "natsort-8.4.0",
+    "sdist": {
+      "bytes": 76575,
+      "file": "natsort-8.4.0.tar.gz",
+      "sha256": "45312c4a0e5507593da193dedd04abb1469253b601ecaf63445ad80f0a1ea581",
+      "time": "2023-06-20T04:17:19.925781Z",
+      "url": "https://files.pythonhosted.org/packages/e2/a9/a0c57aee75f77794adaf35322f8b6404cbd0f89ad45c87197a937764b7d0/natsort-8.4.0.tar.gz"
+    },
+    "version": "8.4.0"
+  },
+  "platformdirs": {
+    "bdist_wheel": {
+      "bytes": 18567,
+      "file": "platformdirs-4.3.8-py3-none-any.whl",
+      "sha256": "ff7059bb7eb1179e2685604f4aaf157cfd9535242bd23742eadc3c13542139b4",
+      "time": "2025-05-07T22:47:40.376056Z",
+      "url": "https://files.pythonhosted.org/packages/fe/39/979e8e21520d4e47a0bbe349e2713c0aac6f3d853d0e5b34d76206c439aa/platformdirs-4.3.8-py3-none-any.whl"
+    },
+    "license": "MIT",
+    "license_file": "platformdirs-4.3.8.dist-info/licenses/LICENSE",
+    "license_sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+    "modules": 8,
+    "root": "platformdirs-4.3.8",
+    "sdist": {
+      "bytes": 21362,
+      "file": "platformdirs-4.3.8.tar.gz",
+      "sha256": "3d512d96e16bcb959a814c9f348431070822a6496326a4be0911c40b5a74c2bc",
+      "time": "2025-05-07T22:47:42.121239Z",
+      "url": "https://files.pythonhosted.org/packages/fe/8b/3c73abc9c759ecd3f1f7ceff6685840859e8070c4d947c93fae71f6a0bf2/platformdirs-4.3.8.tar.gz"
+    },
+    "version": "4.3.8"
+  },
+  "pluggy": {
+    "bdist_wheel": {
+      "bytes": 20538,
+      "file": "pluggy-1.6.0-py3-none-any.whl",
+      "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+      "time": "2025-05-15T12:30:06.134003Z",
+      "url": "https://files.pythonhosted.org/packages/54/20/4d324d65cc6d9205fabedc306948156824eb9f0ee1633355a8f7ec5c66bf/pluggy-1.6.0-py3-none-any.whl"
+    },
+    "license": "MIT",
+    "license_file": "pluggy-1.6.0.dist-info/licenses/LICENSE",
+    "license_sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606",
+    "modules": 8,
+    "root": "pluggy-1.6.0",
+    "sdist": {
+      "bytes": 69412,
+      "file": "pluggy-1.6.0.tar.gz",
+      "sha256": "7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3",
+      "time": "2025-05-15T12:30:07.975376Z",
+      "url": "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe6ef3fa267035b518369d9511ffab804f839851d2779/pluggy-1.6.0.tar.gz"
+    },
+    "version": "1.6.0"
+  },
+  "toml": {
+    "bdist_wheel": {
+      "bytes": 16588,
+      "file": "toml-0.10.2-py2.py3-none-any.whl",
+      "sha256": "806143ae5bfb6a3c6e736a764057db0e6a0e05e338b5630894a5f779cabb4f9b",
+      "time": "2020-11-01T01:40:20.672915Z",
+      "url": "https://files.pythonhosted.org/packages/44/6f/7120676b6d73228c96e17f1f794d8ab046fc910d781c8d151120c3f1569e/toml-0.10.2-py2.py3-none-any.whl"
+    },
+    "license": "MIT",
+    "license_file": "toml-0.10.2.dist-info/LICENSE",
+    "license_sha256": "2d9294823df6c89357c8be4927fce79361d6561e5ee7532d5926e63939aaa536",
+    "modules": 5,
+    "root": "toml-0.10.2",
+    "sdist": {
+      "bytes": 22253,
+      "file": "toml-0.10.2.tar.gz",
+      "sha256": "b3bda1d108d5dd99f4a20d24d9c348e91c4db7ab1b749200bded2f839ccbe68f",
+      "time": "2020-11-01T01:40:22.204866Z",
+      "url": "https://files.pythonhosted.org/packages/be/ba/1f744cdc819428fc6b5084ec34d9b30660f6f9daaf70eead706e3203ec3c/toml-0.10.2.tar.gz"
+    },
+    "version": "0.10.2"
+  }
+}
