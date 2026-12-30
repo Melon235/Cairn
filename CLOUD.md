@@ -2,6 +2,12 @@
 
 从 [Melon235/Cairn 的 codex/cairn-p1 分支](https://github.com/Melon235/Cairn/tree/codex/cairn-p1) 开始。`main` 没有这组改动。GitHub 用于保存每个阶段的提交。后续开发和实验只在 Codex Cloud 进行，不用 GitHub Actions 跑实验。
 
+## P2.4　检索准确性与交付验收
+
+[综合评估和准入建议](cloud/codex/P2.4-validation.md)分开报告首版失败、换工程后的修订确认、历史回归和 96 份交付的安装验收，其中包括应当停手的场景。仅支持显式选用[首版导航](docs/navigation.md)或[长报告修订版](docs/reports.md)。默认入口保持原状。未调用付费模型，P1.5 第 38 位继续冻结，真实校准仍为 **HOLD**。
+
+在已配置的 Cloud 主机运行 `bash cloud/codex/p24/review.sh review`。退出 2 且返回 `HOLD` 和 `authorized=false` 表示公开证据匹配。`bash cloud/codex/p24/review.sh plan` 仅提供存档费用情景，成功退出 0。遇到退出 1 或无有效结果时停止。见[复核步骤](cloud/codex/P2.4-replay.md)。
+
 ## P2.3　四组离线排演与真实校准准入
 
 [综合评估与准入检查](cloud/codex/P2.3-validation.md)汇总本轮。8 位校准与 64 位正式排演使用不同工单、真实 dsh 工具和固定的断网脚本。没有真实模型成绩。旧 P1.5 仍为 37 份关账、第 38 位缺签收并冻结，禁止续跑和补发。默认检索路径未改，真实校准为 **HOLD**。
