@@ -134,3 +134,36 @@ def test_specific_retirement_must_be_opening_only(sample, monkeypatch, fault):
     else:
         with pytest.raises(Stop):
             record.opening(folder, counter, claim)
+
+
+def test_stopped_identity_remains_excluded_from_supplement():
+    from cloud.codex.p21.core import load
+    from cloud.codex.p24 import amendment, assign, material, policy
+
+    retired = load(material.HERE / "retired.json")
+    assert digest(retired) == amendment.RETIRED
+    assert common.attest("p24-retired", retired) == record.fixed()
+    assert control.tranche() != policy.CONTROLLER
+    initial = set()
+    after = set()
+    for n, triple in enumerate(plan.edits(), 1):
+        cell = assign.cell("edits", n, triple)
+        initial.add(digest(["p24-offline", policy.CONTROLLER, cell]))
+        if n > record.PREFIX:
+            after.add(digest(["p24-offline", control.tranche(), cell]))
+    assert len(initial) == 96 and len(after) == 18 and initial.isdisjoint(after)
+
+
+def test_joint_checkpoint_and_initial_prefixes():
+    from cloud.codex.p21.core import load
+    from cloud.codex.p24 import amendment, material
+
+    cert = load(material.HERE / "checkpoints.json")
+    assert digest(cert) == "bdd318779303205b653400f1a3d6ce7e273869e732121fba22798ec7c7c31676"
+    note = common.attest("p24-continuation", cert)
+    assert note["retired"] == amendment.RETIRED
+    assert tuple(digest(t) for t in note["prefixes"]) == record.CUTS
+    assert note["runs"]["positions"] == 96
+    assert note["runs"]["supplement"] == control.tranche()
+    assert note["runs"]["held"] == plan.RESERVE
+    assert control.more(note["runs"]["shadow"]) == plan.RESERVE
