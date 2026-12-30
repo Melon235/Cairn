@@ -1,0 +1,12 @@
+"""Hashes fixed before sourcing the new evaluation tickets. No execution authority."""
+
+PLAN = "351a44ff24292f0fc40ae14fbc905c495d333e027e1f6443e902b1a58b0d012c"
+READER = "cf7ebc1a30e7cf3c1b32a578249326f3583a300c10833b58bce27275c2455a33"
+LAB = "103856cd64e981b9f8467efd8e6a081828b3adebbfb6885a800494ea1506a1ab"
+GRADER = "f2ac5534394356b14defa13d1e36af8cd159247e860683f07c95faeed393dbe2"
+STAGES = "98341d61091660e544d6d08f807eb0de8bb969530b6490da2a176554541e1829"
+IMAGE = dict(
+    entries=3560,
+    sha256="038a32fc2afb85dda77852bea9325b648aa011691b3eac9d7b0a328097f3d701",
+    wheel="a00a163ba2a877eb38ba25d6010e9c52ef97a16198a098fea9d533221e0a1e34",
+)
