@@ -1,0 +1,90 @@
+{
+  "bidict": {
+    "bdist_wheel": {
+      "bytes": 32764,
+      "file": "bidict-0.23.1-py3-none-any.whl",
+      "sha256": "5dae8d4d79b552a71cbabc7deb25dfe8ce710b17ff41711e13010ead2abfc3e5",
+      "time": "2024-02-18T19:09:04.156501Z",
+      "url": "https://files.pythonhosted.org/packages/99/37/e8730c3587a65eb5645d4aba2d27aae48e8003614d6aaf15dda67f702f1f/bidict-0.23.1-py3-none-any.whl"
+    },
+    "license": "MPL-2.0",
+    "license_file": "bidict-0.23.1.dist-info/LICENSE",
+    "license_sha256": "f3f53adcecaa48d73a66e238fa5ba906cb41876783b45d28a1346b3142eebd9a",
+    "modules": 12,
+    "root": "bidict-0.23.1",
+    "sdist": {
+      "bytes": 29093,
+      "file": "bidict-0.23.1.tar.gz",
+      "sha256": "03069d763bc387bbd20e7d49914e75fc4132a41937fa3405417e1a5a2d006d71",
+      "time": "2024-02-18T19:09:05.748838Z",
+      "url": "https://files.pythonhosted.org/packages/9a/6e/026678aa5a830e07cd9498a05d3e7e650a4f56a42f267a53d22bcda1bdc9/bidict-0.23.1.tar.gz"
+    },
+    "version": "0.23.1"
+  },
+  "marshmallow": {
+    "bdist_wheel": {
+      "bytes": 48420,
+      "file": "marshmallow-4.0.0-py3-none-any.whl",
+      "sha256": "e7b0528337e9990fd64950f8a6b3a1baabed09ad17a0dfb844d701151f92d203",
+      "time": "2025-04-17T02:25:53.375729Z",
+      "url": "https://files.pythonhosted.org/packages/d6/26/6cc45d156f44dbe1d5696d9e54042e4dcaf7b946c0b86df6a97d29706f32/marshmallow-4.0.0-py3-none-any.whl"
+    },
+    "license": "MIT",
+    "license_file": "marshmallow-4.0.0.dist-info/licenses/LICENSE",
+    "license_sha256": "906b5d9051e426144cb173ad911667b8ebd05a9c584c2c26c135b32a3ed12001",
+    "modules": 14,
+    "root": "marshmallow-4.0.0",
+    "sdist": {
+      "bytes": 220507,
+      "file": "marshmallow-4.0.0.tar.gz",
+      "sha256": "3b6e80aac299a7935cfb97ed01d1854fb90b5079430969af92118ea1b12a8d55",
+      "time": "2025-04-17T02:25:54.925413Z",
+      "url": "https://files.pythonhosted.org/packages/1e/ff/26df5a9f5ac57ccf693a5854916ab47243039d2aa9e0fe5f5a0331e7b74b/marshmallow-4.0.0.tar.gz"
+    },
+    "version": "4.0.0"
+  },
+  "parso": {
+    "bdist_wheel": {
+      "bytes": 103650,
+      "file": "parso-0.8.4-py2.py3-none-any.whl",
+      "sha256": "a418670a20291dacd2dddc80c377c5c3791378ee1e8d12bffc35420643d43f18",
+      "time": "2024-04-05T09:43:53.299362Z",
+      "url": "https://files.pythonhosted.org/packages/c6/ac/dac4a63f978e4dcb3c6d3a78c4d8e0192a113d288502a1216950c41b1027/parso-0.8.4-py2.py3-none-any.whl"
+    },
+    "license": "MIT",
+    "license_file": "parso-0.8.4.dist-info/LICENSE.txt",
+    "license_sha256": "fa67973073753d17624caf8684d5ee816d70c89d912c5bca7ca0f08e7b150edb",
+    "modules": 21,
+    "root": "parso-0.8.4",
+    "sdist": {
+      "bytes": 400609,
+      "file": "parso-0.8.4.tar.gz",
+      "sha256": "eb3a7b58240fb99099a345571deecc0f9540ea5f4dd2fe14c2a99d6b281ab92d",
+      "time": "2024-04-05T09:43:55.897427Z",
+      "url": "https://files.pythonhosted.org/packages/66/94/68e2e17afaa9169cf6412ab0f28623903be73d1b32e208d9e8e541bb086d/parso-0.8.4.tar.gz"
+    },
+    "version": "0.8.4"
+  },
+  "pyparsing": {
+    "bdist_wheel": {
+      "bytes": 111120,
+      "file": "pyparsing-3.2.3-py3-none-any.whl",
+      "sha256": "a749938e02d6fd0b59b356ca504a24982314bb090c383e3cf201c95ef7e2bfcf",
+      "time": "2025-03-25T05:01:24.908117Z",
+      "url": "https://files.pythonhosted.org/packages/05/e7/df2285f3d08fee213f2d041540fa4fc9ca6c2d44cf36d3a035bf2a8d2bcc/pyparsing-3.2.3-py3-none-any.whl"
+    },
+    "license": "MIT",
+    "license_file": "pyparsing-3.2.3.dist-info/LICENSE",
+    "license_sha256": "10d5120a16805804ffda8b688c220bfb4e8f39741b57320604d455a309e01972",
+    "modules": 13,
+    "root": "pyparsing-3.2.3",
+    "sdist": {
+      "bytes": 1088608,
+      "file": "pyparsing-3.2.3.tar.gz",
+      "sha256": "b9c13f1ab8b3b542f72e28f634bad4de758ab3ce4546e4301970ad6fa77c38be",
+      "time": "2025-03-25T05:01:28.114005Z",
+      "url": "https://files.pythonhosted.org/packages/bb/22/f1129e69d94ffff626bdb5c835506b3a5b4f3d070f17ea295e12c2c6f60f/pyparsing-3.2.3.tar.gz"
+    },
+    "version": "3.2.3"
+  }
+}
